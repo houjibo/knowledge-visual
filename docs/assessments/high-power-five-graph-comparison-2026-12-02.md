@@ -19,6 +19,6 @@
 - 独立模型检查五个函数在 `−1、0、1、2` 的值、倒数断点、平方根起点、同窗口采样及反馈；通过。
 - 浏览器专项桌面／移动共 8 项通过，覆盖五幅 SVG 同尺度、两支分离、预测反馈、共同输入表、320px、键盘表格滚动、直接文件及发布子路径。人工查看桌面和 320px 图像、反馈与表格布局。
 - `CI=1 npm run check` 完整门禁通过：静态检查与 OpenSpec 严格校验通过（347 项），浏览器主套件 3098 项通过、8 项按配置跳过；421 项全站页面加载、22 项发布情境、421 项发布页面复测及逐项发布回归通过，新专项发布子路径 4 项通过。
-- Actions 和公开站点结果待本轮发布后补录。
+- [功能提交 Actions](https://github.com/houjibo/knowledge-visual/actions/runs/46883762191) 七个任务全部成功；公开 `release-version.json` 为 `51d79ee1dbe763ab5805ec582f1a6aec4288fef8` 且 `site_files_modified=false`。公开函数页与新模型脚本均与本地逐字节一致；公网专项桌面／移动 6 项通过、2 项仅本地路径用例按设计跳过。
 
-行为契约见[本轮 OpenSpec 变更](../../openspec/changes/high-power-five-graph-comparison/proposal.md)。
+行为契约见[本轮 OpenSpec 归档](../../openspec/changes/archive/2026-12-02-high-power-five-graph-comparison/proposal.md)。
