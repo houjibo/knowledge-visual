@@ -31,6 +31,6 @@
 - 新浏览器专项桌面／移动共 10 项通过，覆盖 `a=0.5`、`a=1`、`a=2`、Canvas 目标曲线与参考线调用、错误／缺项、反馈重置、320px、键盘、文件直开和发布子路径。人工检查 320px 图像与控件；真机和完整屏幕阅读器未验收。
 - `CI=1 npm run check` 对最终代码完整门禁通过：静态检查与 OpenSpec 严格校验通过（346 项），浏览器主套件 3090 项通过、8 项按配置跳过；另有 421 项页面发布加载、22 项发布情境、421 项发布页面复测及逐项发布回归通过，新专项发布子路径 5 项通过。
 - [首次 Actions](https://github.com/houjibo/knowledge-visual/actions/runs/46863067178) 的移动端专项曾因页签切换后 100ms 延迟重绘、测试采样到旧底数笔画而失败。改为页签切换时立即重绘后，移动端专项连续重复 12 轮、共 60 项通过，且上述完整门禁再次通过。
-- 修复提交的 Actions 与公开站点结果待部署后补录。
+- [修复提交的 Actions](https://github.com/houjibo/knowledge-visual/actions/runs/46868796913) 七个任务全部通过，公开 `release-version.json` 为 `1d5f203ee18360db202c875ef4ddab9d231c1bb2`，`site_files_modified=false`；公开页面和模型脚本与本地文件逐字节一致。公开专项首试遇到连接重置而未能载入页面，随后重试桌面／移动 8 项通过、2 项仅本地路径用例按设计跳过。
 
-行为契约见[本轮 OpenSpec 变更](../../openspec/changes/high-exp-log-base-boundary-prediction/proposal.md)。
+行为契约见[本轮 OpenSpec 归档](../../openspec/changes/archive/2026-12-02-high-exp-log-base-boundary-prediction/proposal.md)。
