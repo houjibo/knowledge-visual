@@ -19,6 +19,7 @@
 - 模型单测核对开放／闭合端点、`x=3` 最大值、边界探针、错误最小值判断、错误符号关系、缺项与非法值。
 - 新浏览器专项在桌面与移动共 6 项通过，覆盖端点像素、全域上下界关系、320px 键盘、模式切换重置、文件直开和发布子路径。人工查看 320px 图像、表单及反馈，无页面横向溢出。初始纯模型断言期望“没有最小值”，说明文字却写成“不是最小值”；已统一措辞并重跑通过。
 - `CI=1 npm run check` 完整通过：静态、课程映射与 OpenSpec 严格校验通过；全站交互 3044 项通过、8 项按配置跳过；开发站和发布包各 421 页加载通过，发布包关键流程 22 项通过，函数概念页相关专项在发布包桌面 18 项通过。新增模型脚本在发布包子路径实际加载。自动化不证明开放推导、真实设备或真实学习者迁移。
-- Actions 和公网结果待推送后核验。
+- 功能提交 `e7ed96ac2bd008cdc1b46a8b9627cbe9fc3bf881` 的 [Actions 运行](https://github.com/houjibo/knowledge-visual/actions/runs/46801949639) 中核心、桌面／移动交互、汇总、构建、部署和部署后核验全部成功；公开 `release-version.json` 的 revision 与该提交一致，`site_files_modified:false`。
+- 公网新增专项在桌面／移动共 4 项交互通过，2 项仅适用于本地文件与发布子路径的场景按配置跳过。结果只验证本轮两种定义域模式和结构化符号输入。
 
-行为契约见[本轮 OpenSpec 变更](../../openspec/changes/high-function-monotonicity-extrema-symbols/proposal.md)。
+行为契约见[归档的 OpenSpec 变更](../../openspec/changes/archive/2026-12-02-high-function-monotonicity-extrema-symbols/proposal.md)。
