@@ -242,6 +242,16 @@ canvas { display: block; margin: 0 auto; border-radius: 12px; max-width: 100%; h
 .feedback.show { display: block; }
 .feedback.ok { background: rgba(56,239,125,0.12); color: #38ef7d; }
 .feedback.no { background: rgba(244,92,67,0.12); color: #f45c43; }
+.parity-domain-lab .domain-controls, .parity-domain-lab .domain-predictions { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin: 12px 0; }
+.parity-domain-lab label { display: grid; gap: 5px; font-size: 14px; }
+.parity-domain-lab select { width: 100%; padding: 8px; border-radius: 8px; border: 1px solid #94a3b8; font: inherit; color: #101827; background: #fff; }
+.parity-domain-lab input[type="range"] { width: 100%; max-width: 420px; accent-color: #ffd200; }
+.parity-domain-lab svg { display: block; width: 100%; max-width: 420px; height: auto; margin: 12px auto; border-radius: 10px; }
+.parity-domain-lab .domain-feedback { padding: 10px; margin: 12px 0; border-radius: 8px; line-height: 1.6; background: #14532d; overflow-wrap: anywhere; }
+.parity-domain-lab .domain-feedback.error { background: #7c2d12; }
+.parity-domain-lab .domain-feedback[hidden] { display: none; }
+.parity-domain-lab :focus-visible { outline: 3px solid #ffd200; outline-offset: 3px; }
+@media (max-width: 600px) { .parity-domain-lab .domain-controls, .parity-domain-lab .domain-predictions { grid-template-columns: 1fr; } }
 .monotonic-lab select, .monotonic-lab input[type="text"] { width: 100%; padding: 8px; border-radius: 8px; border: 1px solid #94a3b8; font: inherit; color: #101827; background: #fff; }
 .monotonic-lab fieldset { border: 1px solid #64748b; border-radius: 10px; padding: 12px; margin: 14px 0; }
 .monotonic-lab .symbol-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
@@ -569,6 +579,30 @@ canvas { display: block; margin: 0 auto; border-radius: 12px; max-width: 100%; h
     <div id="parityCards"></div>
   </div>
 
+  <section class="card parity-domain-lab" id="parity-domain-lab" aria-labelledby="parity-domain-title">
+    <h3 id="parity-domain-title">奇偶性 · 先看定义域</h3>
+    <p class="info-text">只有定义域中的每个 x 都有 −x 与之成对，才能进一步比较 f(−x) 与 f(x)。调整函数、区间左右范围和删点，观察图像是否仍关于 y 轴或原点对称。</p>
+    <div class="domain-controls">
+      <label>函数式<select id="parity-domain-family"></select></label>
+      <label>左端为 −a，选 a<select id="parity-domain-left"></select></label>
+      <label>右端为 b，选 b<select id="parity-domain-right"></select></label>
+      <label>从区间中删去<select id="parity-domain-hole"></select></label>
+    </div>
+    <p id="parity-domain-label" class="info-text"></p>
+    <svg id="parity-domain-svg" viewBox="0 0 420 280" role="img" aria-label="函数在所选定义域上的图像，含端点与删点；下方有文字描述"></svg>
+    <p id="parity-domain-graph-description" class="info-text"></p>
+    <label for="parity-domain-probe">镜像探针：正数 x 为 <span id="parity-domain-probe-value">1</span></label>
+    <input id="parity-domain-probe" type="range" min="1" max="3" step="1" value="1">
+    <p id="parity-domain-probe-output" class="info-text" role="status"></p>
+    <div class="domain-predictions">
+      <label>定义域是否关于 0 对称<select id="parity-domain-symmetric"><option value="">请选择</option><option value="yes">是</option><option value="no">否</option></select></label>
+      <label>整个函数的奇偶性<select id="parity-domain-answer"><option value="">请选择</option><option value="even">偶函数</option><option value="odd">奇函数</option><option value="neither">非奇非偶</option></select></label>
+      <label>关键依据<select id="parity-domain-reason"><option value="">请选择</option><option value="domain">定义域中有 x，却没有 −x</option><option value="even">对所有定义域内的 x，f(−x)=f(x)</option><option value="odd">对所有定义域内的 x，f(−x)=−f(x)</option><option value="values">定义域对称，但两个等式都不成立</option></select></label>
+    </div>
+    <button type="button" class="btn orange" id="parity-domain-check">核对奇偶性与理由</button>
+    <p id="parity-domain-feedback" class="domain-feedback" role="status" hidden></p>
+  </section>
+
   <div class="card">
     <h3>📊 单调性判定</h3>
     <p class="info-text">
@@ -641,6 +675,7 @@ canvas { display: block; margin: 0 auto; border-radius: 12px; max-width: 100%; h
 <script src="assets/piecewise-function-model.js"></script>
 <script src="assets/piecewise-model-builder.js"></script>
 <script src="assets/monotonicity-extrema-model.js"></script>
+<script src="assets/parity-domain-model.js"></script>
 <script>
 // ===== Tab Switching =====
 document.querySelectorAll('.tab').forEach(tab => {
@@ -1338,6 +1373,110 @@ function renderPropertyCards() {
   });
 }
 renderPropertyCards();
+
+// ===== Panel 3: Parity depends on the whole domain =====
+const parityDomainModel = window.KVParityDomainModel;
+const parityDomainLab = document.getElementById('parity-domain-lab');
+const parityFamily = document.getElementById('parity-domain-family');
+const parityLeft = document.getElementById('parity-domain-left');
+const parityRight = document.getElementById('parity-domain-right');
+const parityHole = document.getElementById('parity-domain-hole');
+const parityProbe = document.getElementById('parity-domain-probe');
+const parityDomainFeedback = document.getElementById('parity-domain-feedback');
+parityDomainModel.families.forEach(item => parityFamily.add(new Option(item.label, item.id)));
+parityDomainModel.parameters.forEach(n => {
+  parityLeft.add(new Option(String(n), String(n)));
+  parityRight.add(new Option(String(n), String(n)));
+});
+parityDomainModel.holes.forEach(item => parityHole.add(new Option(item.label, item.id)));
+parityLeft.value = '2'; parityRight.value = '2';
+function parityDomainConfig() {
+  return {family: parityFamily.value, left: Number(parityLeft.value),
+    right: Number(parityRight.value), hole: parityHole.value};
+}
+function paritySvgElement(name, attrs, textValue) {
+  const element = document.createElementNS(svgNamespace, name);
+  for (const [key, value] of Object.entries(attrs)) element.setAttribute(key, String(value));
+  if (textValue !== undefined) element.textContent = textValue;
+  return element;
+}
+function drawParityDomainGraph() {
+  const config = parityDomainConfig();
+  const info = parityDomainModel.info(config);
+  const svg = document.getElementById('parity-domain-svg');
+  svg.replaceChildren();
+  const px = x => 210 + x * 50;
+  const originY = config.family === 'cube' ? 140 : 220;
+  const py = y => originY - y * info.family.scale;
+  svg.append(paritySvgElement('rect', {x: 0, y: 0, width: 420, height: 280, fill: '#111b36'}));
+  svg.append(paritySvgElement('line', {x1: 45, y1: originY, x2: 375, y2: originY, stroke: '#94a3b8'}));
+  svg.append(paritySvgElement('line', {x1: px(0), y1: 16, x2: px(0), y2: 255, stroke: '#94a3b8'}));
+  for (const x of [-3, -2, -1, 0, 1, 2, 3]) {
+    svg.append(paritySvgElement('text', {x: px(x), y: 270, fill: '#e2e8f0',
+      'text-anchor': 'middle', 'font-size': 12}, String(x)));
+  }
+  info.segments.forEach(segment => {
+    const steps = Math.max(2, Math.ceil((segment.to - segment.from) * 40));
+    let path = '';
+    for (let i = 0; i <= steps; i++) {
+      const x = segment.from + (segment.to - segment.from) * i / steps;
+      const y = info.family.formula(x);
+      path += `${i ? ' L' : 'M'}${px(x).toFixed(2)},${py(y).toFixed(2)}`;
+    }
+    svg.append(paritySvgElement('path', {d: path, fill: 'none', stroke: '#38bdf8',
+      'stroke-width': 3, 'data-domain-segment': 'true'}));
+  });
+  const probeX = Number(parityProbe.value);
+  const probe = parityDomainModel.probe(config, probeX);
+  const endpoints = new Map([[-config.left, true], [config.right, true]]);
+  if (info.hole !== null) endpoints.set(info.hole, false);
+  for (const [x, closed] of endpoints) {
+    svg.append(paritySvgElement('circle', {cx: px(x), cy: py(info.family.formula(x)), r: 5,
+      fill: closed ? '#38bdf8' : '#111b36', stroke: '#38bdf8', 'stroke-width': 2,
+      'data-domain-endpoint': String(x), 'data-closed': String(closed)}));
+  }
+  for (const [x, value, color, side] of [
+    [probeX, probe.positive, '#ffd200', 'positive'],
+    [-probeX, probe.negative, '#f7971e', 'negative']
+  ]) {
+    if (value === null) continue;
+    svg.append(paritySvgElement('circle', {cx: px(x), cy: py(value), r: 5,
+      fill: color, 'data-probe-side': side}));
+  }
+  document.getElementById('parity-domain-label').textContent = `${info.family.label}，定义域 D=${info.domain}。`;
+  document.getElementById('parity-domain-graph-description').textContent =
+    `图中只绘制 D 上的曲线；蓝色实心点可取、空心点不可取。` +
+    `左端 x=−${config.left}，右端 x=${config.right}` +
+    `${info.hole === null ? '，没有删点。' : `，x=${info.hole} 被删去。`}` +
+    '黄色与橙色点分别表示正、负镜像探针；缺点时不画对应标记。';
+  document.getElementById('parity-domain-probe-value').textContent = String(probeX);
+  document.getElementById('parity-domain-probe-output').textContent = probe.text;
+  svg.setAttribute('aria-label', `${info.family.label} 在定义域 ${info.domain} 上的图像；端点、删点和探针见下方文字`);
+}
+function refreshParityDomain() {
+  parityDomainLab.querySelectorAll('#parity-domain-symmetric, #parity-domain-answer, #parity-domain-reason')
+    .forEach(input => { input.value = ''; });
+  parityDomainFeedback.hidden = true;
+  parityProbe.value = '1';
+  drawParityDomainGraph();
+}
+for (const input of [parityFamily, parityLeft, parityRight, parityHole]) {
+  input.addEventListener('change', refreshParityDomain);
+}
+parityProbe.addEventListener('input', () => { parityDomainFeedback.hidden = true; drawParityDomainGraph(); });
+for (const id of ['parity-domain-symmetric', 'parity-domain-answer', 'parity-domain-reason']) {
+  document.getElementById(id).addEventListener('change', () => { parityDomainFeedback.hidden = true; });
+}
+document.getElementById('parity-domain-check').addEventListener('click', () => {
+  const answer = {symmetric: document.getElementById('parity-domain-symmetric').value,
+    parity: document.getElementById('parity-domain-answer').value,
+    reason: document.getElementById('parity-domain-reason').value};
+  const result = parityDomainModel.check(parityDomainConfig(), answer);
+  parityDomainFeedback.textContent = result.feedback;
+  parityDomainFeedback.classList.toggle('error', result.status !== 'correct');
+  parityDomainFeedback.hidden = false;
+});
+refreshParityDomain();
 
 // ===== Panel 3: Monotonicity and extrema from a constrained graph =====
 const monotonicModel = window.KVMonotonicityExtremaModel;
