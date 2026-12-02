@@ -21,6 +21,7 @@
 - 纯模型单测核对三个情境的样本、定义域与数值；确认测量任务不对 2.5 天插值，注水在 2 分钟前后速率变化，计费 2.5 小时的精确值，以及缺项、非法数值和错误选择反馈。
 - 新浏览器专项在桌面与移动共 8 项通过，覆盖点图不连线、连续折线、表式同源、反馈重置、320px 键盘、文件直开与发布子路径。人工查看 320px 测量任务的表、点图、纵轴起点和文字说明；该截图不证明真实设备或完整屏幕阅读器体验。
 - `CI=1 npm run check` 完整通过：静态、课程映射与 344 项 OpenSpec 严格校验通过；全站交互 3070 项通过、8 项按配置跳过；开发站和发布包各 421 页加载通过，发布关键流程 22 项通过，高中函数相关发布包专项 31 项通过。新模型脚本在发布子路径实际加载。自动化不证明开放数据建模、真实设备或真实学习者迁移。
-- Actions 与公开站点结果待本轮推送部署后补录。
+- 功能提交 `6b4acfc10d4c69bab28be163a8175ffebf41035d` 的 [Actions 运行](https://github.com/houjibo/knowledge-visual/actions/runs/46826090474) 中核心、桌面／移动交互、汇总、构建、部署与部署后核验全部成功；公开 `release-version.json` 的 revision 与该提交一致，`site_files_modified:false`。
+- 公开站点专项在桌面与移动共 6 项情境操作通过；另 2 项文件直开／本地发布子路径场景按公网配置跳过。结果只证明三种有限情境上线行为，不代表开放表示转换或真实学习者迁移。
 
-行为契约见[本轮 OpenSpec 变更](../../openspec/changes/high-function-representation-choice/proposal.md)。
+行为契约见[归档的 OpenSpec 变更](../../openspec/changes/archive/2026-12-02-high-function-representation-choice/proposal.md)。
