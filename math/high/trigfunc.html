@@ -57,6 +57,16 @@
         .progress-fill { height: 100%; background: linear-gradient(90deg, #E65100, #F57C00); border-radius: 4px; transition: width 0.3s; }
         .formula { font-family: 'Times New Roman', serif; font-size: 1.1em; color: #333; background: #f9f9f9; padding: 8px 14px; border-radius: 6px; display: inline-block; margin: 4px 0; }
         .angle-display { text-align: center; font-size: 1.2em; font-weight: 700; color: #E65100; margin: 10px 0; }
+        .period-lab { margin-top: 32px; border-top: 2px solid #ffe0b2; padding-top: 24px; }
+        .period-lab .period-field { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .period-lab label { font-weight: 600; color: #555; }
+        .period-lab select { font: inherit; padding: 8px; border: 1px solid #aaa; border-radius: 6px; background: white; min-height: 42px; }
+        .period-lab svg { display: block; width: 100%; height: auto; border: 2px solid #e0e0e0; border-radius: 12px; background: #fafcff; }
+        .period-lab .period-legend { display: flex; gap: 18px; flex-wrap: wrap; margin: 10px 0; font-size: .92em; }
+        .period-lab .period-legend span::before { content: ''; display: inline-block; width: 24px; border-top: 3px solid; margin-right: 6px; vertical-align: middle; }
+        .period-lab .period-original::before { border-color: #e65100 !important; }
+        .period-lab .period-shifted::before { border-color: #1565c0 !important; border-top-style: dashed !important; }
+        .period-lab .period-feedback[hidden] { display: none; }
     </style>
     <script src="../assets/js/common.js"></script>
 </head>
@@ -187,6 +197,22 @@
                     • tan 0°=0, tan 30°=√3/3, tan 45°=1, tan 60°=√3
                 </div>
             </div>
+            <section class="period-lab" aria-labelledby="period-title">
+                <h2 class="section-title" id="period-title">↔️ 平移检验周期</h2>
+                <p class="section-desc">选择函数和正平移量 T，对照橙色 f(x) 与蓝色虚线 f(x+T)。只有定义域平移后保持相同，且对定义域内每个 x 都有 f(x+T)=f(x)，T 才是周期；最小正周期是所有正周期中最小的一个。</p>
+                <div class="controls">
+                    <div class="period-field"><label for="period-function">函数</label><select id="period-function"><option value="sin">sin x</option><option value="cos">cos x</option><option value="tan">tan x</option><option value="sin2">sin(2x)</option><option value="linear">x（非周期对照）</option></select></div>
+                    <div class="period-field"><label for="period-shift">平移量 T</label><select id="period-shift"><option value="0.5">π/2</option><option value="1">π</option><option value="2">2π</option><option value="4">4π</option></select></div>
+                </div>
+                <svg id="period-graph" viewBox="0 0 900 320" role="img" aria-label="原函数与平移后函数的图像对比"></svg>
+                <div class="period-legend"><span class="period-original">橙色实线：f(x)</span><span class="period-shifted">蓝色虚线：f(x+T)，图像向左平移 T</span></div>
+                <div class="controls">
+                    <div class="period-field"><label for="period-guess">T 是周期吗？</label><select id="period-guess"><option value="">先选择</option><option value="yes">是</option><option value="no">不是</option></select></div>
+                    <div class="period-field"><label for="period-least">T 是最小正周期吗？</label><select id="period-least"><option value="">先选择</option><option value="yes">是</option><option value="no">不是</option></select></div>
+                    <button class="btn btn-primary" id="period-check" type="button">核对判断</button>
+                </div>
+                <div class="info-box period-feedback" id="period-feedback" role="status" aria-live="polite" hidden></div>
+            </section>
         </div>
 
         <!-- Tab 3: 练习 -->
@@ -200,6 +226,7 @@
     </div>
 </div>
 
+<script src="assets/period-shift-model.js"></script>
 <script>
 function switchTab(idx) {
     document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', i===idx));
@@ -431,9 +458,11 @@ function drawWave() {
     let formula = `y = ${A===1?'':A} ${funcName}(${omega===1?'':omega}x${phiStr})`;
     document.getElementById('waveFormula').textContent = formula;
 
-    const T = 2*Math.PI/omega;
-    document.getElementById('wavePeriod').textContent = `2π/${omega.toFixed(1)} ≈ ${T.toFixed(2)}`;
-    document.getElementById('waveFreq').textContent = `${omega.toFixed(1)}/(2π) ≈ ${(omega/(2*Math.PI)).toFixed(3)}`;
+    const periodBase = waveFunc === 'tan' ? Math.PI : 2*Math.PI;
+    const T = periodBase/omega;
+    const periodSymbol = waveFunc === 'tan' ? 'π' : '2π';
+    document.getElementById('wavePeriod').textContent = `${periodSymbol}/${omega.toFixed(1)} ≈ ${T.toFixed(2)}`;
+    document.getElementById('waveFreq').textContent = `${omega.toFixed(1)}/(${periodSymbol}) ≈ ${(1/T).toFixed(3)}`;
     if(waveFunc==='tan') document.getElementById('waveRange').textContent = 'R（全体实数）';
     else document.getElementById('waveRange').textContent = `[-${A.toFixed(1)}, ${A.toFixed(1)}]`;
 }
@@ -513,6 +542,94 @@ function drawCompare() {
         ctxC.fillText(fn+'(x)', 780, 30+i*25);
     });
 }
+
+// === Period shift workbench ===
+const periodFunction = document.getElementById('period-function');
+const periodShift = document.getElementById('period-shift');
+const periodGuess = document.getElementById('period-guess');
+const periodLeast = document.getElementById('period-least');
+const periodFeedback = document.getElementById('period-feedback');
+const periodGraph = document.getElementById('period-graph');
+
+function periodSvg(name, attributes, content) {
+    const node = document.createElementNS('http://www.w3.org/2000/svg', name);
+    Object.entries(attributes).forEach(([key, value]) => node.setAttribute(key, value));
+    if (content) node.textContent = content;
+    periodGraph.appendChild(node);
+    return node;
+}
+
+function periodCurve(fn, shift, color, dashed) {
+    let path = '', drawing = false, previousCos = null;
+    for (let i = 0; i <= 840; i += 2) {
+        const x = (i - 420) * Math.PI / 210;
+        const input = x + shift;
+        const y = fn.value(input);
+        const cos = Math.cos(input);
+        const breakTan = fn === PeriodShiftModel.functions.tan && previousCos !== null && cos * previousCos < 0;
+        previousCos = cos;
+        if (y === null || Math.abs(y) > 2.45 || breakTan) { drawing = false; continue; }
+        path += (drawing ? 'L' : 'M') + (30 + i).toFixed(1) + ',' + (160 - y * 55).toFixed(1);
+        drawing = true;
+    }
+    periodSvg('path', {d: path, fill: 'none', stroke: color, 'stroke-width': 3,
+        'stroke-dasharray': dashed ? '8 6' : '', 'stroke-linecap': 'round'});
+}
+
+function drawPeriodGraph() {
+    periodGraph.replaceChildren();
+    for (let k = -4; k <= 4; k++) {
+        const px = 450 + k * 105;
+        periodSvg('line', {x1: px, y1: 15, x2: px, y2: 300, stroke: '#e2e7ee'});
+        periodSvg('text', {x: px, y: 178, fill: '#555', 'font-size': 13, 'text-anchor': 'middle'},
+            k === 0 ? '0' : (k % 2 === 0 ? `${k / 2}π` : `${k}π/2`));
+    }
+    periodSvg('line', {x1: 30, y1: 160, x2: 870, y2: 160, stroke: '#777', 'stroke-width': 1.5});
+    periodSvg('line', {x1: 450, y1: 15, x2: 450, y2: 300, stroke: '#777', 'stroke-width': 1.5});
+    const fn = PeriodShiftModel.functions[periodFunction.value];
+    periodCurve(fn, 0, '#e65100', false);
+    periodCurve(fn, Number(periodShift.value) * Math.PI, '#1565c0', true);
+    const shiftLabel = periodShift.selectedOptions[0].textContent;
+    periodGraph.setAttribute('aria-label', `${fn.label} 与 ${fn.label.replace('x', '(x+' + shiftLabel + ')')} 的图像对比`);
+}
+
+function formatPeriodValue(value) {
+    if (value === null) return '未定义';
+    if (Math.abs(value) < 1e-8) return '0';
+    return Number(value.toFixed(3)).toString();
+}
+
+function checkPeriod() {
+    if (!periodGuess.value || !periodLeast.value) {
+        periodFeedback.textContent = '请先完成两项判断。';
+        periodFeedback.hidden = false;
+        return;
+    }
+    const shift = Number(periodShift.value);
+    const result = PeriodShiftModel.inspect(periodFunction.value, shift);
+    const correct = (periodGuess.value === 'yes') === result.period && (periodLeast.value === 'yes') === result.least;
+    const label = periodShift.selectedOptions[0].textContent;
+    let reason;
+    if (result.period) {
+        const least = result.leastPi === 1 ? 'π' : '2π';
+        reason = `定义域平移后不变，且对每个定义域内的 x 都有 f(x+${label})=f(x)。最小正周期为 ${least}；${label}${result.least ? '恰好是它' : '是周期，但不是最小正周期'}。`;
+    } else {
+        const {x, before, after} = result.witness;
+        const xLabel = Math.abs(x) < 1e-8 ? '0' : (x < 0 ? '−π/4' : x === Math.PI / 4 ? 'π/4' : x === Math.PI / 2 ? 'π/2' : '3π/4');
+        reason = `反例：x=${xLabel} 时，f(x)=${formatPeriodValue(before)}，f(x+${label})=${formatPeriodValue(after)}。${before === null || after === null ? '平移后定义域不保持相同。' : '两值不相等。'}${result.leastPi === null ? '函数 x 没有正周期。' : '因此这个 T 不是周期，也不是最小正周期。'}`;
+    }
+    periodFeedback.textContent = `${correct ? '判断正确。' : '请再核对周期与最小正周期。'}${reason}`;
+    periodFeedback.hidden = false;
+}
+
+for (const input of [periodFunction, periodShift]) input.addEventListener('change', () => {
+    periodGuess.value = '';
+    periodLeast.value = '';
+    periodFeedback.hidden = true;
+    drawPeriodGraph();
+});
+document.getElementById('period-check').addEventListener('click', checkPeriod);
+drawPeriodGraph();
 
 // === Tab 3: Quiz ===
 const quizData = [
