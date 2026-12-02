@@ -20,6 +20,7 @@
 - 独立模型核对 36 组坐标、四种函数底数组合的趋势、定义域／窗口、误差与过近采样边界；通过。
 - 桌面／移动浏览器专项 10 项通过，覆盖四种采样图、错误点不落图、切换重置、320px 键盘及局部滚动、文件直开和发布子路径。人工查看 320px 图形与点表布局。
 - `CI=1 npm run check` 完整门禁通过：静态检查、交互证据、页面清单、跨表映射和 OpenSpec 严格校验均通过；浏览器主套件 3132 项通过、8 项按配置跳过；421 项全站页面加载、22 项发布情境、421 项发布页面复测及逐项发布回归通过，新专项发布子路径 5 项通过。
-- 功能提交的 Actions、公开 revision 与线上专项结果在提交发布后补记。
+- [功能提交 `1d77e6a`](https://github.com/houjibo/knowledge-visual/commit/1d77e6a4db21009567739f345223facc6f090783) 的 [Actions 运行](https://github.com/houjibo/knowledge-visual/actions/runs/46922714219) 七项任务全部通过（含部署验证）；公开 `release-version.json` 的 revision 为该完整提交号，`site_files_modified=false`。
+- 公开页面 `math/high/exponential-log.html` 与模型 `math/high/assets/exp-log-plot-model.js` 均与本地功能提交逐字节一致；公开站点专项桌面／移动共 8 项通过、2 项按配置跳过（文件直开与本地发布服务情境）。
 
-行为契约见[本轮 OpenSpec 变更](../../openspec/changes/high-exp-log-self-plotting-lab/proposal.md)。
+行为契约见[本轮 OpenSpec 归档](../../openspec/changes/archive/2026-12-03-high-exp-log-self-plotting-lab/proposal.md)。
