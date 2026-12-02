@@ -19,6 +19,6 @@
 - 纯模型单测遍历 25,920 组函数族、振幅、角频率、初相与位移参数，检查最简相位分数、周期、最小性、正切定义域反例及非周期波峰反例。特别核对零振幅正弦没有最小正周期、零振幅正切极点仍被排除。
 - 新浏览器专项在桌面与移动共 10 项通过，覆盖相位输入、任意 `x` 恒等式、倍数周期、波峰和极点反例、320px 键盘、错误与缺项、文件直开及发布子路径。人工查看 320px 公式、表单、论证反馈和相位余量图；未做真实设备或完整屏幕阅读器验收。
 - 最终代码的 `CI=1 npm run check` 完整通过：3,080 项交互回归通过、8 项按项目配置跳过；开发与发布包各 421 页加载、22 项发布流程、36 项相关发布专项均通过。OpenSpec 严格校验 345 项通过，课程映射校验仍为 6 条必修部分覆盖、1 条选学缺失。
-- Actions 与公开站点结果待本轮部署后补录。
+- 功能提交 `9337d15b60b9cc4e7827b4722533ff4387e0e4ca` 的 [Actions 运行](https://github.com/houjibo/knowledge-visual/actions/runs/46849703199) 中核心、桌面／移动交互、汇总、构建、部署与部署后核验七项作业全部成功。公开 `release-version.json` 的 revision 与功能提交一致，`site_files_modified:false`；页面和模型脚本均返回 HTTP 200，字节内容与本地提交一致。公网桌面／移动专项 8 项通过，2 项本地文件路径用例按条件跳过。
 
-行为契约见[本轮 OpenSpec 变更](../../openspec/changes/high-trig-period-general-proof/proposal.md)。
+行为契约见[已归档的 OpenSpec 变更](../../openspec/changes/archive/2026-12-02-high-trig-period-general-proof/proposal.md)。
