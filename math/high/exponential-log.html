@@ -214,6 +214,19 @@
             color: #7b2ff7;
         }
 
+        .base-status { margin: 12px 0; line-height: 1.6; }
+        .base-prediction { margin: 16px 0; padding: 16px; border: 1px solid rgba(255,255,255,0.25); border-radius: 12px; }
+        .base-prediction h4 { margin-bottom: 10px; color: #00d4ff; }
+        .base-prediction-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 12px; }
+        .base-prediction label { display: grid; gap: 6px; }
+        .base-prediction select { min-width: 0; width: 100%; padding: 9px; border-radius: 8px; font: inherit; color: #1a1a2e; }
+        .base-prediction button:focus-visible, .base-prediction select:focus-visible, .slider-group input:focus-visible { outline: 3px solid #00d4ff; outline-offset: 3px; }
+        .base-prediction button { max-width: 100%; padding: 10px 14px; font-size: .95rem; }
+        .base-prediction [hidden] { display: none; }
+        .prediction-feedback { margin-top: 12px; padding: 12px; border-radius: 8px; line-height: 1.6; }
+        .prediction-feedback.correct { background: rgba(40,167,69,0.23); border: 1px solid #4ade80; }
+        .prediction-feedback.wrong, .prediction-feedback.incomplete { background: rgba(255,193,7,0.18); border: 1px solid #ffd54f; }
+
         .legend {
             display: flex;
             justify-content: center;
@@ -227,6 +240,7 @@
             align-items: center;
             gap: 8px;
         }
+        .legend-item[hidden] { display: none; }
 
         .legend-color {
             width: 20px;
@@ -450,6 +464,7 @@
         }
 
         @media (max-width: 768px) {
+            .base-prediction-grid { grid-template-columns: minmax(0, 1fr); }
             .header h1 {
                 font-size: 1.8rem;
             }
@@ -583,12 +598,22 @@
                         <canvas id="expCanvas" width="600" height="400"></canvas>
                     </div>
                     <div class="slider-group">
-                        <label>底数 a =</label>
+                        <label for="expBase">底数 a =</label>
                         <input type="range" id="expBase" min="0.1" max="5" step="0.1" value="2">
                         <span class="slider-value" id="expBaseValue">2.0</span>
                     </div>
+                    <p class="base-status" id="expBaseStatus" role="status" aria-live="polite"></p>
+                    <div class="base-prediction">
+                        <h4>观察底数，预测指数函数性质</h4>
+                        <div class="base-prediction-grid">
+                            <label for="expDirection">单调方向<select id="expDirection"><option value="">先选择</option><option value="increasing">递增</option><option value="decreasing">递减</option><option value="invalid">a=1，非本类函数</option></select></label>
+                            <label for="expPoint">特殊点<select id="expPoint"><option value="">先选择</option><option value="zero-one">(0,1)</option><option value="one-zero">(1,0)</option><option value="none">不适用</option></select></label>
+                        </div>
+                        <button class="btn btn-primary" type="button" id="expCheck">核对指数预测</button>
+                        <p class="prediction-feedback" id="expPredictionFeedback" role="status" aria-live="polite" hidden></p>
+                    </div>
                     <div class="legend">
-                        <div class="legend-item">
+                        <div class="legend-item" id="expTargetLegend">
                             <div class="legend-color" style="background: #00d4ff;"></div>
                             <span>y = a^x</span>
                         </div>
@@ -605,12 +630,22 @@
                         <canvas id="logCanvas" width="600" height="400"></canvas>
                     </div>
                     <div class="slider-group">
-                        <label>底数 a =</label>
+                        <label for="logBase">底数 a =</label>
                         <input type="range" id="logBase" min="0.1" max="5" step="0.1" value="2">
                         <span class="slider-value" id="logBaseValue">2.0</span>
                     </div>
+                    <p class="base-status" id="logBaseStatus" role="status" aria-live="polite"></p>
+                    <div class="base-prediction">
+                        <h4>观察底数，预测对数函数性质</h4>
+                        <div class="base-prediction-grid">
+                            <label for="logDirection">单调方向<select id="logDirection"><option value="">先选择</option><option value="increasing">递增</option><option value="decreasing">递减</option><option value="invalid">a=1，非本类函数</option></select></label>
+                            <label for="logPoint">特殊点<select id="logPoint"><option value="">先选择</option><option value="zero-one">(0,1)</option><option value="one-zero">(1,0)</option><option value="none">不适用</option></select></label>
+                        </div>
+                        <button class="btn btn-primary" type="button" id="logCheck">核对对数预测</button>
+                        <p class="prediction-feedback" id="logPredictionFeedback" role="status" aria-live="polite" hidden></p>
+                    </div>
                     <div class="legend">
-                        <div class="legend-item">
+                        <div class="legend-item" id="logTargetLegend">
                             <div class="legend-color" style="background: #7b2ff7;"></div>
                             <span>y = log_a(x)</span>
                         </div>
@@ -739,6 +774,7 @@
         </div>
     </div>
 
+    <script src="assets/exp-log-base-model.js"></script>
     <script>
         // Tab切换
         document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -765,11 +801,44 @@
         const expCtx = expCanvas.getContext('2d');
         const expBaseSlider = document.getElementById('expBase');
         const expBaseValue = document.getElementById('expBaseValue');
+        const baseModel = window.KVExpLogBaseModel;
+
+        function hidePrediction(family, clearAnswers = false) {
+            const prefix = family === 'exp' ? 'exp' : 'log';
+            const feedback = document.getElementById(`${prefix}PredictionFeedback`);
+            feedback.hidden = true;
+            if (clearAnswers) {
+                document.getElementById(`${prefix}Direction`).value = '';
+                document.getElementById(`${prefix}Point`).value = '';
+            }
+        }
+
+        for (const family of ['exp', 'log']) {
+            const prefix = family === 'exp' ? 'exp' : 'log';
+            for (const suffix of ['Direction', 'Point']) {
+                document.getElementById(`${prefix}${suffix}`).addEventListener('change', () => hidePrediction(family));
+            }
+            document.getElementById(`${prefix}Check`).addEventListener('click', () => {
+                const result = baseModel.check(family, document.getElementById(`${prefix}Base`).value, {
+                    direction: document.getElementById(`${prefix}Direction`).value,
+                    point: document.getElementById(`${prefix}Point`).value
+                });
+                const feedback = document.getElementById(`${prefix}PredictionFeedback`);
+                feedback.className = `prediction-feedback ${result.status}`;
+                feedback.textContent = result.feedback;
+                feedback.hidden = false;
+            });
+        }
 
         function drawExpGraph() {
             const width = expCanvas.width;
             const height = expCanvas.height;
             const a = parseFloat(expBaseSlider.value);
+            const state = baseModel.inspect('exp', a);
+            document.getElementById('expBaseStatus').textContent = state.valid
+                ? `a=${state.label}，满足 a>0 且 a≠1；观察图像并预测。`
+                : state.reason;
+            document.getElementById('expTargetLegend').hidden = !state.valid;
             
             expCtx.clearRect(0, 0, width, height);
             
@@ -820,38 +889,41 @@
             expCtx.stroke();
             expCtx.setLineDash([]);
             
-            // 绘制 y = a^x
-            expCtx.strokeStyle = '#00d4ff';
-            expCtx.lineWidth = 3;
-            expCtx.beginPath();
-            let started = false;
-            for (let px = 0; px < width; px++) {
-                const x = (px - centerX) / scale;
-                const y = Math.pow(a, x);
-                const py = centerY - y * scale;
-                if (py >= -100 && py <= height + 100) {
-                    if (!started) {
-                        expCtx.moveTo(px, Math.max(0, Math.min(height, py)));
-                        started = true;
-                    } else {
-                        expCtx.lineTo(px, Math.max(0, Math.min(height, py)));
+            if (state.valid) {
+                // 绘制有效的 y = a^x
+                expCtx.strokeStyle = '#00d4ff';
+                expCtx.lineWidth = 3;
+                expCtx.beginPath();
+                let started = false;
+                for (let px = 0; px < width; px++) {
+                    const x = (px - centerX) / scale;
+                    const y = Math.pow(a, x);
+                    const py = centerY - y * scale;
+                    if (py >= -100 && py <= height + 100) {
+                        if (!started) {
+                            expCtx.moveTo(px, Math.max(0, Math.min(height, py)));
+                            started = true;
+                        } else {
+                            expCtx.lineTo(px, Math.max(0, Math.min(height, py)));
+                        }
                     }
                 }
+                expCtx.stroke();
+
+                // 标注点 (0, 1)
+                expCtx.fillStyle = '#00d4ff';
+                expCtx.beginPath();
+                expCtx.arc(centerX, centerY - scale, 5, 0, Math.PI * 2);
+                expCtx.fill();
+                expCtx.fillStyle = 'white';
+                expCtx.font = '14px sans-serif';
+                expCtx.fillText('(0, 1)', centerX + 10, centerY - scale - 10);
             }
-            expCtx.stroke();
-            
-            // 标注点 (0, 1)
-            expCtx.fillStyle = '#00d4ff';
-            expCtx.beginPath();
-            expCtx.arc(centerX, centerY - scale, 5, 0, Math.PI * 2);
-            expCtx.fill();
-            expCtx.fillStyle = 'white';
-            expCtx.font = '14px sans-serif';
-            expCtx.fillText('(0, 1)', centerX + 10, centerY - scale - 10);
         }
 
         expBaseSlider.addEventListener('input', () => {
             expBaseValue.textContent = parseFloat(expBaseSlider.value).toFixed(1);
+            hidePrediction('exp', true);
             drawExpGraph();
         });
 
@@ -865,6 +937,11 @@
             const width = logCanvas.width;
             const height = logCanvas.height;
             const a = parseFloat(logBaseSlider.value);
+            const state = baseModel.inspect('log', a);
+            document.getElementById('logBaseStatus').textContent = state.valid
+                ? `a=${state.label}，满足 a>0 且 a≠1；观察图像并预测。`
+                : state.reason;
+            document.getElementById('logTargetLegend').hidden = !state.valid;
             
             logCtx.clearRect(0, 0, width, height);
             
@@ -903,54 +980,59 @@
             logCtx.lineWidth = 2;
             logCtx.setLineDash([5, 5]);
             logCtx.beginPath();
+            let referenceStarted = false;
             for (let px = centerX; px < width; px++) {
                 const x = (px - centerX) / scale;
                 if (x > 0) {
                     const y = Math.log(x) / Math.log(2);
                     const py = centerY - y * scale;
                     if (py >= 0 && py <= height) {
-                        if (px === centerX) logCtx.moveTo(px, py);
+                        if (!referenceStarted) logCtx.moveTo(px, py);
                         else logCtx.lineTo(px, py);
-                    }
+                        referenceStarted = true;
+                    } else referenceStarted = false;
                 }
             }
             logCtx.stroke();
             logCtx.setLineDash([]);
             
-            // 绘制 y = log_a(x)
-            logCtx.strokeStyle = '#7b2ff7';
-            logCtx.lineWidth = 3;
-            logCtx.beginPath();
-            let started = false;
-            for (let px = centerX; px < width; px++) {
-                const x = (px - centerX) / scale;
-                if (x > 0) {
-                    const y = Math.log(x) / Math.log(a);
-                    const py = centerY - y * scale;
-                    if (py >= -100 && py <= height + 100) {
-                        if (!started) {
-                            logCtx.moveTo(px, Math.max(0, Math.min(height, py)));
-                            started = true;
-                        } else {
-                            logCtx.lineTo(px, Math.max(0, Math.min(height, py)));
+            if (state.valid) {
+                // 绘制有效的 y = log_a(x)
+                logCtx.strokeStyle = '#7b2ff7';
+                logCtx.lineWidth = 3;
+                logCtx.beginPath();
+                let started = false;
+                for (let px = centerX; px < width; px++) {
+                    const x = (px - centerX) / scale;
+                    if (x > 0) {
+                        const y = Math.log(x) / Math.log(a);
+                        const py = centerY - y * scale;
+                        if (py >= -100 && py <= height + 100) {
+                            if (!started) {
+                                logCtx.moveTo(px, Math.max(0, Math.min(height, py)));
+                                started = true;
+                            } else {
+                                logCtx.lineTo(px, Math.max(0, Math.min(height, py)));
+                            }
                         }
                     }
                 }
+                logCtx.stroke();
+
+                // 标注点 (1, 0)
+                logCtx.fillStyle = '#7b2ff7';
+                logCtx.beginPath();
+                logCtx.arc(centerX + scale, centerY, 5, 0, Math.PI * 2);
+                logCtx.fill();
+                logCtx.fillStyle = 'white';
+                logCtx.font = '14px sans-serif';
+                logCtx.fillText('(1, 0)', centerX + scale + 10, centerY - 10);
             }
-            logCtx.stroke();
-            
-            // 标注点 (1, 0)
-            logCtx.fillStyle = '#7b2ff7';
-            logCtx.beginPath();
-            logCtx.arc(centerX + scale, centerY, 5, 0, Math.PI * 2);
-            logCtx.fill();
-            logCtx.fillStyle = 'white';
-            logCtx.font = '14px sans-serif';
-            logCtx.fillText('(1, 0)', centerX + scale + 10, centerY - 10);
         }
 
         logBaseSlider.addEventListener('input', () => {
             logBaseValue.textContent = parseFloat(logBaseSlider.value).toFixed(1);
+            hidePrediction('log', true);
             drawLogGraph();
         });
 

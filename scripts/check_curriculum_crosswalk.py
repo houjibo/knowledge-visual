@@ -210,6 +210,24 @@ def check_high_math_function_concept_properties_baseline() -> None:
     assert all(row["source_locator"].endswith("印刷页19") for row in rows), path
 
 
+def check_high_math_power_exponential_log_baseline() -> None:
+    """Preserve the eight HS25 source units and the optional logarithm history task."""
+    path = MAPS / "high-math-power-exponential-log-hs25.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    assert data["id"] == "HS25-MATH-FUN-PEL" and data["baseline_status"] == "current", path
+    assert len(data.get("source_sha256", "")) == 64, path
+    rows = data["requirements"]
+    assert [row["id"] for row in rows] == [f"HS25-MATH-FUN-PEL-{index:02d}" for index in range(1, 9)], path
+    assert Counter(row["module"].split("／")[2] for row in rows[:7]) == {
+        "幂函数": 1, "指数函数": 3, "对数函数": 3
+    }, path
+    assert [row.get("course_requirement") for row in rows] == ["mandatory"] * 7 + ["optional"], path
+    assert rows[7]["module"].startswith("选学／函数／对数"), path
+    assert rows[0]["source_locator"].endswith("印刷页19") and all(
+        row["source_locator"].endswith("印刷页20") for row in rows[1:]
+    ), path
+
+
 def check_equation_baseline(data: dict) -> None:
     """Preserve the source denominator and identify its single optional item."""
     assert data.get("id") == "CE25-MATH-L4-EQI"
@@ -237,6 +255,7 @@ def main() -> None:
     check_high_math_equality_inequality_baseline()
     check_high_math_quadratic_function_baseline()
     check_high_math_function_concept_properties_baseline()
+    check_high_math_power_exponential_log_baseline()
     check_equation_baseline(json.loads((MAPS / "middle-math-equations-inequalities-ce25.json").read_text(encoding="utf-8")))
 
 

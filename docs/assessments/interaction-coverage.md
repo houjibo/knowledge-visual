@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：387；已登记部分交互证据：251；尚未登记：136。
+主题总数：387；已登记部分交互证据：252；尚未登记：135。
 
 ## 已登记部分交互证据
 
@@ -147,6 +147,8 @@
   - 桌面与移动视口验证连续键盘、模拟鼠标拖动、函数按钮与模式切换；对数定义域、极值算法、真实触屏与整页无障碍尚未全面验收。 [derivative-continuous-exploration.spec.js](../../tests/browser/derivative-continuous-exploration.spec.js)
   - 桌面与移动视口验证六个主题顶层模式的键盘顺序、Enter／空格、选中状态、内容与指针切换；页面内部控件、真实设备和整页无障碍尚未全面验收。 [high-math-mode-keyboard-access.spec.js](../../tests/browser/high-math-mode-keyboard-access.spec.js)
   - 初中、高中、大学目录的跨标签徽章、存储异常及同名主题隔离；不代表全部主题的完成条件已核验。 [math-stage-directory-progress.spec.js](../../tests/browser/math-stage-directory-progress.spec.js)、[math-progress.spec.js](../../tests/browser/math-progress.spec.js)
+- [指数与对数 - 高中数学可视化](../../math/high/exponential-log.html)
+  - 桌面与移动视口核对指数／对数底数 0.5、1、2 的单调性及特殊点预测、无效底数时目标曲线与标记消失、对数参考线起笔、错误与缺项、反馈重置、320px 键盘、文件直开及发布子路径；自主描点、真实学习者及完整屏幕阅读器未验收。 [high-exp-log-base-boundary-prediction.spec.js](../../tests/browser/high-exp-log-base-boundary-prediction.spec.js)
 - [函数 - 互动可视化](../../math/high/function.html)
   - 桌面与移动视口验证定义域刻度与函数图像的网格、数字及二次函数代表点；真实设备与其他图形尚未全面验收。 [function-graph-coordinate-scale.spec.js](../../tests/browser/function-graph-coordinate-scale.spec.js)
   - 桌面与移动视口验证实际公式、零系数、指数底数 0.5、1、2、函数类型和参数控件名称；其他图形及真实设备尚未全面验收。 [function-graph-label-and-exponential-boundary.spec.js](../../tests/browser/function-graph-label-and-exponential-boundary.spec.js)
@@ -659,7 +661,6 @@
 - [量子化学基础 · 大学化学互动可视化](../../chemistry/uni/quantum-chemistry.html)
 - [立体化学 · 手性与对映异构 · 大学化学互动可视化](../../chemistry/uni/stereochemistry.html)
 - [化学热力学 · 大学化学互动可视化](../../chemistry/uni/thermodynamics.html)
-- [指数与对数 - 高中数学可视化](../../math/high/exponential-log.html)
 - [直线与圆 - 高中数学](../../math/high/line-circle.html)
 - [数列 - 高中数学](../../math/high/sequence.html)
 - [立体几何初步 · 空间几何体互动可视化](../../math/high/solid-geometry.html)
