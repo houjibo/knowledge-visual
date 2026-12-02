@@ -67,6 +67,14 @@
         .period-lab .period-original::before { border-color: #e65100 !important; }
         .period-lab .period-shifted::before { border-color: #1565c0 !important; border-top-style: dashed !important; }
         .period-lab .period-feedback[hidden] { display: none; }
+        .period-proof { margin-top: 32px; border-top: 2px solid #ffe0b2; padding-top: 24px; }
+        .period-proof .proof-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 14px 0; }
+        .period-proof label { display: grid; gap: 5px; color: #555; font-weight: 600; font-size: .93em; }
+        .period-proof select, .period-proof input, .period-proof textarea { min-width: 0; width: 100%; padding: 8px; border: 1px solid #999; border-radius: 6px; background: #fff; font: inherit; color: #222; }
+        .period-proof textarea { min-height: 76px; resize: vertical; }
+        .period-proof svg { display: block; width: 100%; max-width: 400px; height: auto; margin: 12px auto; border: 1px solid #ddd; border-radius: 8px; background: #fafcff; }
+        .period-proof :focus-visible { outline: 3px solid #1565c0; outline-offset: 2px; }
+        .period-proof [hidden] { display: none; }
     </style>
     <script src="../assets/js/common.js"></script>
 </head>
@@ -213,6 +221,34 @@
                 </div>
                 <div class="info-box period-feedback" id="period-feedback" role="status" aria-live="polite" hidden></div>
             </section>
+            <section class="period-proof" aria-labelledby="period-proof-title">
+                <h2 class="section-title" id="period-proof-title">🧮 从相位增量说明周期</h2>
+                <p class="section-desc">自选函数与正位移 T=nπ/d。先算 ωT/π 的最简分数，再判断是否对所有有效 x 成立；图像重合只作线索，证明要同时顾及三角恒等式和原式定义域。振幅为 0 的正切仍保留极点。</p>
+                <div class="proof-grid">
+                    <label for="proof-family">函数族<select id="proof-family"><option value="sin">sin</option><option value="cos">cos</option><option value="tan">tan</option></select></label>
+                    <label for="proof-amplitude">振幅 A<select id="proof-amplitude"><option value="0">0</option><option value="1" selected>1</option><option value="2">2</option></select></label>
+                    <label for="proof-omega">角频率 ω<select id="proof-omega"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label>
+                    <label for="proof-phase">初相 φ<select id="proof-phase"><option value="-2">−π/2</option><option value="-1">−π/4</option><option value="0" selected>0</option><option value="1">π/4</option><option value="2">π/2</option></select></label>
+                    <label for="proof-shift-n">位移分子 n<input id="proof-shift-n" type="number" min="1" max="12" step="1" value="2"></label>
+                    <label for="proof-shift-d">位移分母 d<input id="proof-shift-d" type="number" min="1" max="12" step="1" value="3"></label>
+                </div>
+                <p class="formula" id="proof-formula"></p>
+                <p class="section-desc" id="proof-domain"></p>
+                <div class="proof-grid">
+                    <label for="proof-phase-n">ωT/π 最简分子<input id="proof-phase-n" type="text" inputmode="numeric" autocomplete="off"></label>
+                    <label for="proof-phase-d">ωT/π 最简分母<input id="proof-phase-d" type="text" inputmode="numeric" autocomplete="off"></label>
+                    <label for="proof-period">T 是周期吗？<select id="proof-period"><option value="">先选择</option><option value="yes">是</option><option value="no">不是</option></select></label>
+                    <label for="proof-least">T 是最小正周期吗？<select id="proof-least"><option value="">先选择</option><option value="yes">是</option><option value="no">不是</option><option value="none">此函数没有最小正周期</option></select></label>
+                    <label for="proof-reason">论证或反例类型<select id="proof-reason"><option value="">先选择</option><option value="full-turn">正弦／余弦增加整数个 2π</option><option value="tan-identity">正切增加整数个 π，极点仍排除</option><option value="peak">波峰函数值给出反例</option><option value="pole">正切极点给出定义域反例</option><option value="zero">全域零函数的每个正位移都成立</option></select></label>
+                </div>
+                <label for="proof-draft">用自己的话写论证草稿（只供自检，不自动评分）<textarea id="proof-draft" placeholder="说明任意 x 的相位怎样变化，或指出一个反例输入"></textarea></label>
+                <div class="controls"><button class="btn btn-primary" type="button" id="proof-check">核对相位与论证</button></div>
+                <div class="info-box" id="proof-feedback" role="status" aria-live="polite" hidden></div>
+                <div id="proof-result" hidden>
+                    <svg id="proof-phase-bar" viewBox="0 0 400 110" role="img" aria-label="相位余量示意图" aria-describedby="proof-phase-description"></svg>
+                    <p id="proof-phase-description" class="section-desc"></p>
+                </div>
+            </section>
         </div>
 
         <!-- Tab 3: 练习 -->
@@ -227,6 +263,7 @@
 </div>
 
 <script src="assets/period-shift-model.js"></script>
+<script src="assets/period-proof-model.js"></script>
 <script>
 function switchTab(idx) {
     document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', i===idx));
@@ -630,6 +667,96 @@ for (const input of [periodFunction, periodShift]) input.addEventListener('chang
 });
 document.getElementById('period-check').addEventListener('click', checkPeriod);
 drawPeriodGraph();
+
+// === Parameterized period proof ===
+const proofModel = window.KVPeriodProofModel;
+const proofConfigIds = ['proof-family', 'proof-amplitude', 'proof-omega', 'proof-phase', 'proof-shift-n', 'proof-shift-d'];
+const proofAnswerIds = ['proof-phase-n', 'proof-phase-d', 'proof-period', 'proof-least', 'proof-reason', 'proof-draft'];
+const proofFeedback = document.getElementById('proof-feedback');
+const proofResult = document.getElementById('proof-result');
+const proofBar = document.getElementById('proof-phase-bar');
+function readProofConfig() {
+    return {
+        family: document.getElementById('proof-family').value,
+        amplitude: document.getElementById('proof-amplitude').value,
+        omega: document.getElementById('proof-omega').value,
+        phaseQuarter: document.getElementById('proof-phase').value,
+        shiftNumerator: document.getElementById('proof-shift-n').value,
+        shiftDenominator: document.getElementById('proof-shift-d').value
+    };
+}
+function hideProofResult() {
+    proofFeedback.hidden = true;
+    proofResult.hidden = true;
+}
+function refreshProofFormula() {
+    const raw = readProofConfig();
+    try {
+        const {config} = proofModel.inspect(raw);
+        const phaseLabel = document.getElementById('proof-phase').selectedOptions[0].textContent;
+        const phaseTerm = config.phaseQuarter === 0 ? '' : config.phaseQuarter > 0 ? `+${phaseLabel}` : phaseLabel;
+        const shift = proofModel.piLabel(proofModel.reduce(config.shiftNumerator, config.shiftDenominator));
+        document.getElementById('proof-formula').textContent =
+            `f(x)=${config.amplitude}${config.family}(${config.omega}x${phaseTerm})；T=${shift}`;
+        document.getElementById('proof-domain').textContent = config.family === 'tan'
+            ? '原式定义域：ωx+φ≠π/2+kπ（k∈Z）；A=0 时极点仍被排除。'
+            : '原式定义域：全体实数。';
+    } catch (_) {
+        document.getElementById('proof-formula').textContent = '请填写范围内的正整数位移分子和分母。';
+        document.getElementById('proof-domain').textContent = '';
+    }
+    hideProofResult();
+}
+function proofSvg(name, attributes, content) {
+    const node = document.createElementNS('http://www.w3.org/2000/svg', name);
+    Object.entries(attributes).forEach(([key, value]) => node.setAttribute(key, value));
+    if (content !== undefined) node.textContent = content;
+    proofBar.append(node);
+    return node;
+}
+function drawProofBar(result) {
+    proofBar.replaceChildren();
+    const endpoint = 30 + result.remainder * 340;
+    proofSvg('line', {x1: 30, y1: 58, x2: 370, y2: 58, stroke: '#999', 'stroke-width': 5});
+    proofSvg('line', {x1: 30, y1: 58, x2: endpoint, y2: 58, stroke: '#1565c0', 'stroke-width': 6});
+    proofSvg('circle', {cx: 30, cy: 58, r: 6, fill: '#e65100'});
+    proofSvg('circle', {cx: endpoint, cy: 58, r: 6, fill: '#1565c0'});
+    proofSvg('text', {x: 30, y: 32, fill: '#444', 'font-size': 14, 'text-anchor': 'middle'}, '0');
+    proofSvg('text', {x: 370, y: 32, fill: '#444', 'font-size': 14, 'text-anchor': 'middle'}, `${result.basePi}π`);
+    proofSvg('text', {x: 200, y: 91, fill: '#444', 'font-size': 14, 'text-anchor': 'middle'},
+        `余相位 ${proofModel.piLabel(result.remainderPi)}`);
+    const description = `ωT=${proofModel.piLabel(result.phase)}；按 ${result.basePi}π 取余后为 ${proofModel.piLabel(result.remainderPi)}。` +
+        (result.config.amplitude === 0 && result.config.family !== 'tan'
+            ? '全域零函数即使相位没有回到原位，函数值仍处处相同。'
+            : result.config.family === 'tan' ? '正切还须保持极点排除的定义域。' : '相位必须回到原位才构成这类非零三角函数的周期。');
+    document.getElementById('proof-phase-description').textContent = description;
+    proofBar.setAttribute('aria-label', description);
+}
+for (const id of proofConfigIds) {
+    const input = document.getElementById(id);
+    input.addEventListener(input.tagName === 'SELECT' ? 'change' : 'input', () => {
+        for (const answerId of proofAnswerIds) document.getElementById(answerId).value = '';
+        refreshProofFormula();
+    });
+}
+for (const id of proofAnswerIds) {
+    const input = document.getElementById(id);
+    input.addEventListener(input.tagName === 'SELECT' ? 'change' : 'input', hideProofResult);
+}
+document.getElementById('proof-check').addEventListener('click', () => {
+    const result = proofModel.check(readProofConfig(), {
+        phaseNumerator: document.getElementById('proof-phase-n').value,
+        phaseDenominator: document.getElementById('proof-phase-d').value,
+        period: document.getElementById('proof-period').value,
+        least: document.getElementById('proof-least').value,
+        reason: document.getElementById('proof-reason').value
+    });
+    proofFeedback.textContent = result.feedback;
+    proofFeedback.hidden = false;
+    proofResult.hidden = !['correct', 'wrong'].includes(result.status);
+    if (!proofResult.hidden) drawProofBar(result);
+});
+refreshProofFormula();
 
 // === Tab 3: Quiz ===
 const quizData = [
