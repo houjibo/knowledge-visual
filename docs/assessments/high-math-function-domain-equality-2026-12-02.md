@@ -20,5 +20,7 @@
 - 新专项桌面／移动 10 项通过；函数页新旧相关专项合计 34 项通过。含 320px 键盘、文件直开和发布子路径。人工查看了 320px 两区及核对后的数轴与三值表，文字与开闭点一致。
 - 最初模型单测把组合式在 `x=b` 的可取性预期写错，已修正；初版 OpenSpec 的窄屏要求缺场景，已补齐。两处初始失败均未计为通过。
 - `CI=1 npm run check` 从头完整通过：静态、课程映射和 OpenSpec 严格校验通过；浏览器功能矩阵 3032 项通过、8 项按配置跳过；开发站与发布包各 421 页加载通过，发布包关键流程 22 项通过，函数概念页三组专项在发布包桌面共 12 项通过。自动化不证明真实学习者迁移、真实设备或整页屏幕阅读器可用性。
+- 功能提交 `a92aa2b10043f1d24f20a549cb6ef0cdbb17d685` 的 [Actions 运行](https://github.com/houjibo/knowledge-visual/actions/runs/46784969551) 中核心、桌面／移动、汇总、构建、部署和部署后核验全部成功；公开 `release-version.json` 的 revision 与提交一致，`site_files_modified:false`。
+- 公网新增专项在桌面／移动共 8 项交互通过，2 项仅适用于本地文件与发布子路径的场景按条件跳过。此结果限于这三类简单表达式与三种固定函数比较。
 
-行为契约见[OpenSpec 变更](../../openspec/changes/high-function-domain-equality-workbench/proposal.md)。
+行为契约见[归档的 OpenSpec 变更](../../openspec/changes/archive/2026-12-02-high-function-domain-equality-workbench/proposal.md)。
