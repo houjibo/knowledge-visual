@@ -21,6 +21,6 @@
 - 独立模型遍历两种底数下 56 组有理指数，核对正根、幂值、三条指数法则和反馈；八组精确平方界及包含关系与区间收缩通过。
 - 浏览器专项桌面／移动共 12 项通过，覆盖正确、错误、缺项、负分母、底数方向、四级界、320px 键盘、文件直开及发布子路径。
 - `CI=1 npm run check` 完整门禁通过：静态检查、交互证据、页面清单、跨表映射与 OpenSpec 严格校验均通过；浏览器主套件 3110 项通过、8 项按配置跳过；421 项全站页面加载、22 项发布情境、421 项发布页面复测及逐项发布回归通过，新专项发布子路径 6 项通过。
-- 功能提交的 Actions、公开 revision 与线上专项结果在提交发布后补记。
+- [功能提交 Actions](https://github.com/houjibo/knowledge-visual/actions/runs/46895045929) 七个任务全部成功；公开 `release-version.json` 为 `875cbb3b9e12e2e6536d2a960f54dc49fa46579a` 且 `site_files_modified=false`。公开指数与对数页、新模型脚本与本地逐字节一致；公网专项桌面／移动 10 项通过、2 项仅本地路径用例按设计跳过。
 
-行为契约见[本轮 OpenSpec 变更](../../openspec/changes/high-exp-power-extension-workbench/proposal.md)。
+行为契约见[本轮 OpenSpec 归档](../../openspec/changes/archive/2026-12-02-high-exp-power-extension-workbench/proposal.md)。
