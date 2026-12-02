@@ -161,6 +161,16 @@ canvas { display: block; margin: 0 auto; border-radius: 12px; max-width: 100%; h
 .piecewise-lab table { border-collapse: collapse; width: 100%; margin: 10px 0; }
 .piecewise-lab th, .piecewise-lab td { border: 1px solid #64748b; padding: 6px; text-align: center; }
 .piecewise-lab :focus-visible { outline: 3px solid #ffd200; outline-offset: 3px; }
+.model-builder select, .model-builder input[type="text"] { width: 100%; padding: 8px; border-radius: 8px; border: 1px solid #94a3b8; font: inherit; color: #101827; background: #fff; }
+.model-builder .builder-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin: 12px 0; }
+.model-builder .builder-grid label { display: grid; gap: 5px; font-size: 14px; }
+.model-builder .builder-feedback { padding: 10px; border-radius: 8px; line-height: 1.6; background: #14532d; }
+.model-builder .builder-feedback.error { background: #7c2d12; }
+.model-builder .builder-feedback[hidden], .model-builder .builder-results[hidden] { display: none; }
+.model-builder table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+.model-builder th, .model-builder td { border: 1px solid #64748b; padding: 7px; text-align: center; }
+.model-builder :focus-visible { outline: 3px solid #ffd200; outline-offset: 3px; }
+@media (max-width: 360px) { .model-builder .builder-grid { grid-template-columns: 1fr; } }
 .correspondence-lab table { width: 100%; border-collapse: collapse; margin: 10px 0; }
 .correspondence-lab th, .correspondence-lab td { border: 1px solid #64748b; padding: 6px 2px; text-align: center; }
 .correspondence-lab th { font-size: 13px; }
@@ -453,6 +463,33 @@ canvas { display: block; margin: 0 auto; border-radius: 12px; max-width: 100%; h
     </div>
   </section>
 
+  <section class="card model-builder" id="piecewise-builder" aria-labelledby="builder-title">
+    <h3 id="builder-title">分段建模 · 自己写规则</h3>
+    <p class="info-text">从新情境写出两段 <strong>mx+c</strong>。填写定义域和分界点后再核对；连续距离画线，整数页数只画点。</p>
+    <label for="builder-scenario">选择情境</label><select id="builder-scenario"></select>
+    <p id="builder-context" class="info-text"></p>
+    <div class="builder-grid">
+      <label>变量类型<select data-builder-field="kind"><option value="">请选择</option><option value="continuous">连续量</option><option value="discrete">整数离散量</option></select></label>
+      <label>定义域起点<input type="text" inputmode="numeric" data-builder-field="start"></label>
+      <label>起点是否可取<select data-builder-field="startClosed"><option value="">请选择</option><option value="yes">可取</option><option value="no">不可取</option></select></label>
+      <label>定义域终点<input type="text" inputmode="numeric" data-builder-field="end"></label>
+      <label>终点是否可取<select data-builder-field="endClosed"><option value="">请选择</option><option value="yes">可取</option><option value="no">不可取</option></select></label>
+      <label>分界点<input type="text" inputmode="numeric" data-builder-field="boundary"></label>
+      <label>分界点属于<select data-builder-field="boundaryBranch"><option value="">请选择</option><option value="first">前段</option><option value="second">后段</option></select></label>
+      <label>前段斜率 m<input type="text" inputmode="numeric" data-builder-field="firstSlope"></label>
+      <label>前段常数项 c<input type="text" inputmode="numeric" data-builder-field="firstIntercept"></label>
+      <label>后段斜率 m<input type="text" inputmode="numeric" data-builder-field="secondSlope"></label>
+      <label>后段常数项 c<input type="text" inputmode="numeric" data-builder-field="secondIntercept"></label>
+    </div>
+    <button type="button" class="btn orange" id="builder-check">核对模型并看图表</button>
+    <p id="builder-feedback" class="builder-feedback" role="status" hidden></p>
+    <div id="builder-results" class="builder-results" hidden>
+      <table><caption>分界点附近的输入和费用</caption><thead><tr><th scope="col">输入</th><th scope="col">费用（元）</th></tr></thead><tbody id="builder-table"></tbody></table>
+      <canvas id="builder-canvas" width="400" height="250" role="img" aria-label="分段模型图像；连续量画线，整数离散量只画点"></canvas>
+      <p id="builder-graph-description" class="info-text"></p>
+    </div>
+  </section>
+
   <div class="card">
     <h3>📐 函数三要素</h3>
     <div class="grid-2">
@@ -554,6 +591,7 @@ canvas { display: block; margin: 0 auto; border-radius: 12px; max-width: 100%; h
 <script src="assets/correspondence-model.js"></script>
 <script src="assets/domain-equality-model.js"></script>
 <script src="assets/piecewise-function-model.js"></script>
+<script src="assets/piecewise-model-builder.js"></script>
 <script>
 // ===== Tab Switching =====
 document.querySelectorAll('.tab').forEach(tab => {
@@ -859,6 +897,81 @@ document.getElementById('piecewise-check').addEventListener('click', () => {
   if (result.status === 'correct' || result.status === 'wrong') showPiecewiseResults(scenario);
 });
 refreshPiecewiseScenario();
+
+// ===== Panel 1: Build a piecewise model from a new situation =====
+const builderModel = window.KVPiecewiseModelBuilder;
+const builderLab = document.getElementById('piecewise-builder');
+const builderScenario = document.getElementById('builder-scenario');
+const builderFeedback = document.getElementById('builder-feedback');
+const builderResults = document.getElementById('builder-results');
+builderModel.scenarios.forEach(scenario => builderScenario.add(new Option(scenario.title, scenario.id)));
+function hideBuilderResult() { builderFeedback.hidden = true; builderResults.hidden = true; }
+function refreshBuilderScenario() {
+  document.getElementById('builder-context').textContent = builderModel.getScenario(builderScenario.value).context;
+  builderLab.querySelectorAll('[data-builder-field]').forEach(input => { input.value = ''; });
+  hideBuilderResult();
+}
+function drawBuilderGraph(scenario) {
+  const canvas = document.getElementById('builder-canvas');
+  const ctx = canvas.getContext('2d');
+  const maxX = scenario.end, maxY = scenario.id === 'taxi' ? 20 : 26;
+  const px = x => 50 + x * 320 / maxX;
+  const py = y => 210 - y * 175 / maxY;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(50, 20); ctx.lineTo(50, 210); ctx.lineTo(370, 210); ctx.stroke();
+  ctx.fillStyle = '#e2e8f0'; ctx.font = '12px sans-serif';
+  for (const x of scenario.id === 'taxi' ? [0, 3, 8] : [0, 1, 5, 10, 15]) {
+    ctx.fillText(String(x), px(x) - 5, 229);
+  }
+  ctx.fillText(`${scenario.variable}（${scenario.unit}）`, 275, 246);
+  ctx.fillText('元', 16, 20);
+  ctx.strokeStyle = '#38bdf8'; ctx.fillStyle = '#38bdf8'; ctx.lineWidth = 3;
+  if (scenario.kind === 'continuous') {
+    for (const [from, to, coefficients] of [[scenario.start, scenario.boundary, scenario.first],
+      [scenario.boundary, scenario.end, scenario.second]]) {
+      ctx.beginPath(); ctx.moveTo(px(from), py(coefficients[0] * from + coefficients[1]));
+      ctx.lineTo(px(to), py(coefficients[0] * to + coefficients[1])); ctx.stroke();
+    }
+    for (const [x, y, closed] of [[0, 10, false], [3, 10, true], [8, 20, true]]) {
+      ctx.beginPath(); ctx.arc(px(x), py(y), 5, 0, Math.PI * 2);
+      ctx.fillStyle = closed ? '#38bdf8' : '#0f0c29'; ctx.fill();
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.stroke();
+    }
+  } else {
+    for (let x = scenario.start; x <= scenario.end; x++) {
+      ctx.beginPath(); ctx.arc(px(x), py(builderModel.valueAt(scenario.id, x)), 4, 0, Math.PI * 2);
+      ctx.fillStyle = '#38bdf8'; ctx.fill();
+    }
+  }
+}
+builderScenario.addEventListener('change', refreshBuilderScenario);
+builderLab.querySelectorAll('[data-builder-field]').forEach(input => {
+  input.addEventListener(input.tagName === 'SELECT' ? 'change' : 'input', hideBuilderResult);
+});
+document.getElementById('builder-check').addEventListener('click', () => {
+  const answer = {};
+  builderLab.querySelectorAll('[data-builder-field]').forEach(input => { answer[input.dataset.builderField] = input.value; });
+  const result = builderModel.check(builderScenario.value, answer);
+  builderFeedback.textContent = result.feedback;
+  builderFeedback.classList.toggle('error', result.status !== 'correct');
+  builderFeedback.hidden = false;
+  if (result.status !== 'correct' && result.status !== 'wrong') return;
+  const tbody = document.getElementById('builder-table'); tbody.replaceChildren();
+  result.table.forEach(({input, value}) => {
+    const row = document.createElement('tr');
+    for (const text of [input, value]) {
+      const cell = document.createElement('td'); cell.textContent = String(text); row.append(cell);
+    }
+    tbody.append(row);
+  });
+  document.getElementById('builder-graph-description').textContent = result.scenario.kind === 'continuous'
+    ? '距离 0<d≤8 为连续量：图像由两段线组成；(0,10) 空心，(3,10) 和 (8,20) 实心，分界处连续。横纵比例不同。'
+    : '页数 p 只取 1 至 15 的整数：图像是独立点，不能在整数页之间连线；p=10 时 20 元，p=11 时 21 元。横纵比例不同。';
+  builderResults.hidden = false;
+  drawBuilderGraph(result.scenario);
+});
+refreshBuilderScenario();
 
 // ===== Panel 1: Domain Explorer =====
 const funcExamples = [
