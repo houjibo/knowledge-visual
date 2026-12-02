@@ -242,6 +242,24 @@
         .power-extension-feedback.wrong, .power-extension-feedback.incomplete, .power-extension-feedback.invalid { background: rgba(255,193,7,0.2); border: 1px solid #ffd54f; }
         .power-extension-evidence { background: rgba(255,255,255,0.07); }
         .power-extension-evidence p + p { margin-top: 8px; }
+        .self-plot { margin: 24px 0; padding: 20px; border: 1px solid rgba(0,212,255,0.45); border-radius: 15px; background: rgba(0,0,0,0.2); line-height: 1.6; }
+        .self-plot h3 { color: #00d4ff; margin-bottom: 10px; }
+        .self-plot h4 { color: #c89dff; margin-bottom: 10px; }
+        .self-plot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 12px; margin: 16px 0; }
+        .self-plot label { display: grid; gap: 5px; min-width: 0; }
+        .self-plot input, .self-plot select { min-width: 0; width: 100%; padding: 9px; border: 1px solid #94a3b8; border-radius: 8px; background: white; color: #1a1a2e; font: inherit; }
+        .self-plot button { max-width: 100%; padding: 10px 16px; border-radius: 9px; }
+        .self-plot :focus-visible { outline: 3px solid #00d4ff; outline-offset: 3px; }
+        .self-plot [hidden] { display: none; }
+        .self-plot .prediction-feedback { margin: 12px 0; }
+        .self-plot .prediction-feedback.invalid, .self-plot .prediction-feedback.duplicate { background: rgba(255,193,7,0.18); border: 1px solid #ffd54f; }
+        .self-plot-visual { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; align-items: start; margin: 18px 0; }
+        .self-plot-svg-wrap { min-width: 0; overflow-x: auto; border-radius: 10px; }
+        .self-plot svg { display: block; width: 100%; min-width: 440px; height: auto; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; }
+        .self-plot-list { min-width: 0; padding: 12px; border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; }
+        .self-plot-list ol { padding-left: 22px; overflow-wrap: anywhere; }
+        .self-plot-list li + li { margin-top: 8px; }
+        @media (max-width: 600px) { .self-plot-visual { grid-template-columns: minmax(0, 1fr); } }
 
         .legend {
             display: flex;
@@ -673,6 +691,44 @@
                     <p>拖动滑块观察参数变化对函数图像的影响</p>
                 </div>
 
+                <section class="self-plot" id="exp-log-self-plot" aria-labelledby="self-plot-title">
+                    <h3 id="self-plot-title">先自己描点，再看自动曲线</h3>
+                    <p>选择函数和底数，自由输入当前窗口中的 x 与预测 y。核对相差不超过 0.05 的坐标才会落点；不同横坐标至少相距 0.5。指数函数的窗口为 −2≤x≤2，对数函数为 1/4≤x≤4；窗口范围不等于全局定义域。</p>
+                    <div class="self-plot-grid">
+                        <label for="self-plot-family">函数<select id="self-plot-family"><option value="exp">指数 y=a^x</option><option value="log">对数 y=logₐx</option></select></label>
+                        <label for="self-plot-base">底数 a<select id="self-plot-base"><option value="two">2</option><option value="half">1/2</option></select></label>
+                        <label for="self-plot-x">自选横坐标 x<input id="self-plot-x" type="number" step="any" inputmode="decimal"></label>
+                        <label for="self-plot-y">预测纵坐标 y<input id="self-plot-y" type="number" step="any" inputmode="decimal"></label>
+                    </div>
+                    <div class="controls">
+                        <button class="btn btn-primary" id="self-plot-add" type="button">核对并描点</button>
+                        <button class="btn btn-secondary" id="self-plot-reset" type="button">重置当前描点</button>
+                    </div>
+                    <p class="prediction-feedback" id="self-plot-point-feedback" role="status" aria-live="polite" hidden></p>
+                    <div class="self-plot-visual">
+                        <div class="self-plot-svg-wrap" tabindex="0" aria-label="采样坐标图，窄屏可横向滚动">
+                            <svg id="self-plot-svg" viewBox="0 0 480 320" role="img" aria-label="学习者的有限采样坐标图" aria-describedby="self-plot-svg-desc">
+                                <desc id="self-plot-svg-desc">仅显示已核对的坐标；相同坐标见右侧文字列表。</desc>
+                                <rect x="50" y="20" width="380" height="240" fill="none" stroke="rgba(255,255,255,0.35)"></rect>
+                                <g id="self-plot-grid-lines"></g>
+                                <g id="self-plot-points"></g>
+                            </svg>
+                        </div>
+                        <div class="self-plot-list">
+                            <h4>已核坐标</h4>
+                            <p id="self-plot-count" role="status" aria-live="polite">尚未描点</p>
+                            <ol id="self-plot-list"></ol>
+                        </div>
+                    </div>
+                    <div class="self-plot-grid">
+                        <label for="self-plot-direction">从左到右的变化<select id="self-plot-direction"><option value="">先判断</option><option value="increasing">递增</option><option value="decreasing">递减</option></select></label>
+                        <label for="self-plot-special">特殊点的理由<select id="self-plot-special"><option value="">先判断</option><option value="exp-zero">a⁰=1，经过 (0,1)</option><option value="log-one">logₐ1=0，经过 (1,0)</option></select></label>
+                    </div>
+                    <button class="btn btn-primary" id="self-plot-trend-check" type="button">核对采样趋势</button>
+                    <p class="prediction-feedback" id="self-plot-trend-feedback" role="status" aria-live="polite" hidden></p>
+                    <p style="margin-top: 12px;">至少描出特殊点及其左右各一点再判断。窄屏可在坐标图内横向滚动，文字点表列出全部坐标。图上折线只连接有限样本，不是完整函数曲线；下方自动图像可用于事后对照。</p>
+                </section>
+
                 <div class="graph-container">
                     <h3 style="text-align: center; margin-bottom: 20px; color: #00d4ff;">指数函数 y = a^x</h3>
                     <div class="canvas-wrapper">
@@ -858,6 +914,7 @@
     <script src="assets/exp-log-base-model.js"></script>
     <script src="assets/exp-power-extension-model.js"></script>
     <script src="assets/log-change-base-model.js"></script>
+    <script src="assets/exp-log-plot-model.js"></script>
     <script>
         // Tab切换
         document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -1073,6 +1130,112 @@
             }
         });
         updateLogChangePrompt();
+
+        // 学习者自行选点；新 SVG 只显示已核点，不预画解析曲线
+        const plotModel = window.KVExpLogPlotModel;
+        const plotFamily = document.getElementById('self-plot-family');
+        const plotBase = document.getElementById('self-plot-base');
+        const plotX = document.getElementById('self-plot-x');
+        const plotY = document.getElementById('self-plot-y');
+        const plotPointFeedback = document.getElementById('self-plot-point-feedback');
+        const plotTrendFeedback = document.getElementById('self-plot-trend-feedback');
+        const plotGrid = document.getElementById('self-plot-grid-lines');
+        const plotLayer = document.getElementById('self-plot-points');
+        const plotList = document.getElementById('self-plot-list');
+        const svgNS = 'http://www.w3.org/2000/svg';
+        let plotPoints = [];
+
+        function svgElement(name, attributes, content) {
+            const element = document.createElementNS(svgNS, name);
+            for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, String(value));
+            if (content !== undefined) element.textContent = content;
+            return element;
+        }
+
+        function plotXPixel(x) { return 50 + (x + 2) * 380 / 6; }
+        function plotYPixel(y) { return 20 + (5 - y) * 240 / 8; }
+
+        function drawPlotGrid() {
+            for (let x = -2; x <= 4; x++) {
+                const px = plotXPixel(x);
+                plotGrid.appendChild(svgElement('line', {x1: px, y1: 20, x2: px, y2: 260,
+                    stroke: x === 0 ? 'rgba(255,255,255,0.7)' : 'rgba(255,255,255,0.15)'}));
+                plotGrid.appendChild(svgElement('text', {x: px, y: 279, 'text-anchor': 'middle', fill: 'white', 'font-size': 12}, String(x)));
+            }
+            for (let y = -3; y <= 5; y++) {
+                const py = plotYPixel(y);
+                plotGrid.appendChild(svgElement('line', {x1: 50, y1: py, x2: 430, y2: py,
+                    stroke: y === 0 ? 'rgba(255,255,255,0.7)' : 'rgba(255,255,255,0.15)'}));
+                plotGrid.appendChild(svgElement('text', {x: 38, y: py + 4, 'text-anchor': 'end', fill: 'white', 'font-size': 12}, String(y)));
+            }
+            plotGrid.appendChild(svgElement('text', {x: 438, y: 279, fill: 'white', 'font-size': 14}, 'x'));
+            plotGrid.appendChild(svgElement('text', {x: 29, y: 16, fill: 'white', 'font-size': 14}, 'y'));
+        }
+
+        function drawLearnerPoints() {
+            plotLayer.replaceChildren();
+            plotList.replaceChildren();
+            const ordered = [...plotPoints].sort((a, b) => a.x - b.x);
+            if (ordered.length >= 2) {
+                plotLayer.appendChild(svgElement('polyline', {
+                    points: ordered.map(point => `${plotXPixel(point.x)},${plotYPixel(point.y)}`).join(' '),
+                    fill: 'none', stroke: '#fbbf24', 'stroke-width': 3, 'stroke-linejoin': 'round'
+                }));
+            }
+            for (const point of ordered) {
+                const circle = svgElement('circle', {cx: plotXPixel(point.x), cy: plotYPixel(point.y), r: 5,
+                    fill: plotFamily.value === 'exp' ? '#00d4ff' : '#c89dff', 'data-learner-point': ''});
+                circle.appendChild(svgElement('title', {}, `(${plotModel.format(point.x)}, ${plotModel.format(point.y)})`));
+                plotLayer.appendChild(circle);
+                const item = document.createElement('li');
+                item.textContent = `(${plotModel.format(point.x)}, ${plotModel.format(point.y)})；函数值约 ${plotModel.format(point.expected)}`;
+                plotList.appendChild(item);
+            }
+            document.getElementById('self-plot-count').textContent = ordered.length ? `已核 ${ordered.length} 个点` : '尚未描点';
+            document.getElementById('self-plot-svg-desc').textContent = `当前 ${plotFamily.value === 'exp' ? '指数' : '对数'}函数，底数 ${plotModel.bases[plotBase.value].label}，已核 ${ordered.length} 个采样点；坐标逐项见文字列表。折线不是完整曲线。`;
+        }
+
+        function resetLearnerPlot() {
+            plotPoints = [];
+            plotX.value = '';
+            plotY.value = '';
+            document.getElementById('self-plot-direction').value = '';
+            document.getElementById('self-plot-special').value = '';
+            plotPointFeedback.hidden = true;
+            plotTrendFeedback.hidden = true;
+            drawLearnerPoints();
+        }
+
+        for (const field of [plotFamily, plotBase]) field.addEventListener('change', resetLearnerPlot);
+        for (const field of [plotX, plotY]) field.addEventListener('input', () => { plotPointFeedback.hidden = true; });
+        document.getElementById('self-plot-reset').addEventListener('click', resetLearnerPlot);
+        document.getElementById('self-plot-add').addEventListener('click', () => {
+            const result = plotModel.checkPoint(plotFamily.value, plotBase.value, plotX.value, plotY.value, plotPoints);
+            plotPointFeedback.className = `prediction-feedback ${result.status}`;
+            plotPointFeedback.textContent = result.feedback;
+            plotPointFeedback.hidden = false;
+            if (result.status === 'correct') {
+                plotPoints.push(result.point);
+                plotX.value = '';
+                plotY.value = '';
+                plotTrendFeedback.hidden = true;
+                drawLearnerPoints();
+            }
+        });
+        for (const name of ['direction', 'special']) {
+            document.getElementById(`self-plot-${name}`).addEventListener('change', () => { plotTrendFeedback.hidden = true; });
+        }
+        document.getElementById('self-plot-trend-check').addEventListener('click', () => {
+            const result = plotModel.checkTrend(plotFamily.value, plotBase.value, plotPoints, {
+                direction: document.getElementById('self-plot-direction').value,
+                specialReason: document.getElementById('self-plot-special').value
+            });
+            plotTrendFeedback.className = `prediction-feedback ${result.status}`;
+            plotTrendFeedback.textContent = result.feedback;
+            plotTrendFeedback.hidden = false;
+        });
+        drawPlotGrid();
+        drawLearnerPoints();
 
         function drawExpGraph() {
             const width = expCanvas.width;

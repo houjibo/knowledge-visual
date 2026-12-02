@@ -151,6 +151,7 @@
   - 桌面与移动视口核对指数／对数底数 0.5、1、2 的单调性及特殊点预测、无效底数时目标曲线与标记消失、对数参考线起笔、错误与缺项、反馈重置、320px 键盘、文件直开及发布子路径；自主描点、真实学习者及完整屏幕阅读器未验收。 [high-exp-log-base-boundary-prediction.spec.js](../../tests/browser/high-exp-log-base-boundary-prediction.spec.js)
   - 桌面与移动视口核对正底数有理指数正根构造、负分母规范化、三条法则、√2 四级平方界及幂值方向、错误与缺项、320px 键盘、文件直开及发布子路径；一般实数指数严格构造和真实学习者迁移未验收。 [high-exp-power-extension-workbench.spec.js](../../tests/browser/high-exp-power-extension-workbench.spec.js)
   - 桌面与移动视口核对合法底数与正真数、符号及换底分子分母预测、ln/lg 推导和数值核对、错误与缺项、原页签、320px 键盘、文件直开及发布子路径；开放法则运用和真实学习者迁移未验收。 [high-log-change-of-base-workbench.spec.js](../../tests/browser/high-log-change-of-base-workbench.spec.js)
+  - 桌面与移动视口核对指数／对数两种代表底数下自选坐标、有限采样图与单调特殊点反馈、定义域和窗口、错误与近点、切换重置、320px 图形局部滚动和键盘、文件直开及发布子路径；一般底数与真实学习者迁移未验收。 [high-exp-log-self-plotting.spec.js](../../tests/browser/high-exp-log-self-plotting.spec.js)
 - [函数 - 互动可视化](../../math/high/function.html)
   - 桌面与移动视口验证定义域刻度与函数图像的网格、数字及二次函数代表点；真实设备与其他图形尚未全面验收。 [function-graph-coordinate-scale.spec.js](../../tests/browser/function-graph-coordinate-scale.spec.js)
   - 桌面与移动视口验证实际公式、零系数、指数底数 0.5、1、2、函数类型和参数控件名称；其他图形及真实设备尚未全面验收。 [function-graph-label-and-exponential-boundary.spec.js](../../tests/browser/function-graph-label-and-exponential-boundary.spec.js)
