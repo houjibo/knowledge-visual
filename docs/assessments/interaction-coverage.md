@@ -155,6 +155,7 @@
   - 桌面与移动视口核对负偶次幂左右分支、零次幂、反比例函数正负零系数及代表画布坐标；概念演示与其他模型尚未全面核验。 [high-function-power-reciprocal-accuracy.spec.js](../../tests/browser/high-function-power-reciprocal-accuracy.spec.js)
   - 桌面与移动视口核对两种固定分段情境的定义域、分界点函数值、图表端点、320px 键盘、文件直开与发布子路径；自主建模和真实学习者迁移未验收。 [high-function-piecewise-situations.spec.js](../../tests/browser/high-function-piecewise-situations.spec.js)
   - 桌面与移动视口核对两种新收费情境的结构化自填模型、错误反馈、连续端点与整数离散图、320px 键盘、文件直开和发布子路径；开放表达及真实学习者迁移未验收。 [high-function-piecewise-model-builder.spec.js](../../tests/browser/high-function-piecewise-model-builder.spec.js)
+  - 桌面与移动视口核对模拟测量记录、连续注水转折、计费表外输入的表图式选择与数值证据、实测点不连线、320px 键盘、文件直开及发布子路径；开放数据采集和真实学习者迁移未验收。 [high-function-representation-choice.spec.js](../../tests/browser/high-function-representation-choice.spec.js)
   - 桌面与移动视口核对实际矩形和退化数学扩展的图像端点、探针、最大单调区间、全称关系、无最小值与双端最小值、320px 键盘、文件直开和发布子路径；开放推导与真实学习者迁移未验收。 [high-function-monotonicity-extrema-symbols.spec.js](../../tests/browser/high-function-monotonicity-extrema-symbols.spec.js)
   - 桌面与移动视口核对平方、立方和混合式在可变左右区间及单点删除后的定义域对称、镜像点、图像空实点、错误理由、320px 键盘、文件直开和发布子路径；开放证明与真实学习者迁移未验收。 [high-function-parity-domain-symmetry.spec.js](../../tests/browser/high-function-parity-domain-symmetry.spec.js)
   - 桌面与移动视口核对有限集合对应的漏配、一对多、合法多对一、陪域与值域、图文同步、320px 键盘、文件直开与发布子路径；开放实数定义域及真实学习者迁移未验收。 [high-function-correspondence-lab.spec.js](../../tests/browser/high-function-correspondence-lab.spec.js)

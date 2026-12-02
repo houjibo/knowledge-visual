@@ -171,6 +171,17 @@ canvas { display: block; margin: 0 auto; border-radius: 12px; max-width: 100%; h
 .model-builder th, .model-builder td { border: 1px solid #64748b; padding: 7px; text-align: center; }
 .model-builder :focus-visible { outline: 3px solid #ffd200; outline-offset: 3px; }
 @media (max-width: 360px) { .model-builder .builder-grid { grid-template-columns: 1fr; } }
+.representation-lab select, .representation-lab input { max-width: 100%; padding: 8px; border-radius: 8px; border: 1px solid #94a3b8; font: inherit; color: #101827; background: #fff; }
+.representation-lab .choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
+.representation-lab .choice-grid label { display: grid; gap: 5px; font-size: 14px; }
+.representation-lab .representation-feedback { padding: 10px; border-radius: 8px; line-height: 1.6; background: #14532d; }
+.representation-lab .representation-feedback.error { background: #7c2d12; }
+.representation-lab .representation-feedback[hidden], .representation-lab .representation-results[hidden] { display: none; }
+.representation-lab table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+.representation-lab th, .representation-lab td { border: 1px solid #64748b; padding: 7px; text-align: center; }
+.representation-lab svg { display: block; width: 100%; max-width: 440px; height: auto; margin: 12px auto; background: #111b36; border-radius: 10px; }
+.representation-lab :focus-visible { outline: 3px solid #ffd200; outline-offset: 3px; }
+@media (max-width: 360px) { .representation-lab .choice-grid { grid-template-columns: 1fr; } }
 .correspondence-lab table { width: 100%; border-collapse: collapse; margin: 10px 0; }
 .correspondence-lab th, .correspondence-lab td { border: 1px solid #64748b; padding: 6px 2px; text-align: center; }
 .correspondence-lab th { font-size: 13px; }
@@ -394,6 +405,7 @@ canvas { display: block; margin: 0 auto; border-radius: 12px; max-width: 100%; h
     <p id="correspondence-feedback" class="correspondence-feedback" role="status" hidden></p>
   </section>
 
+
   <div class="card">
     <h3>🔍 定义域探索器</h3>
     <p class="info-text">点击不同函数，查看其定义域和值域的确定方法：</p>
@@ -508,6 +520,31 @@ canvas { display: block; margin: 0 auto; border-radius: 12px; max-width: 100%; h
       <table><caption>分界点附近的输入和费用</caption><thead><tr><th scope="col">输入</th><th scope="col">费用（元）</th></tr></thead><tbody id="builder-table"></tbody></table>
       <canvas id="builder-canvas" width="400" height="250" role="img" aria-label="分段模型图像；连续量画线，整数离散量只画点"></canvas>
       <p id="builder-graph-description" class="info-text"></p>
+    </div>
+  </section>
+
+  <section class="card representation-lab" id="representation-lab" aria-labelledby="representation-title">
+    <h3 id="representation-title">表、图、式 · 按问题选择表示</h3>
+    <p class="info-text">三种表示可以互相补充。先看当前要解决的问题，选最直接的表示和依据，再给出具体数值；核对后比较同一情境的表、图与式。测量记录是模拟数据。</p>
+    <label for="representation-case">问题情境</label>
+    <select id="representation-case"></select>
+    <p id="representation-context" class="info-text"></p>
+    <p id="representation-question" class="formula"></p>
+    <div class="choice-grid">
+      <label for="representation-method">当前用途最直接的表示<select id="representation-method"><option value="">请选择</option><option value="table">列表</option><option value="graph">图象</option><option value="formula">解析式</option></select></label>
+      <label for="representation-reason">选择依据<select id="representation-reason"><option value="">请选择</option><option value="record">直接读取已有精确记录</option><option value="trend">观察变化速度和转折</option><option value="calculate">计算表中未列出的有效输入</option></select></label>
+      <label for="representation-value">数值判断<input id="representation-value" type="text" inputmode="decimal" autocomplete="off"></label>
+    </div>
+    <button type="button" class="btn orange" id="representation-check">核对选择并比较三种表示</button>
+    <p id="representation-feedback" class="representation-feedback" role="status" hidden></p>
+    <div id="representation-results" class="representation-results" hidden>
+      <h4>列表：保留这些输入的数值</h4>
+      <table><caption id="representation-table-caption">当前情境的输入和输出</caption><thead><tr><th scope="col" id="representation-input-heading">输入</th><th scope="col" id="representation-output-heading">输出</th></tr></thead><tbody id="representation-table"></tbody></table>
+      <h4>图象：看形状与变化</h4>
+      <svg id="representation-graph" viewBox="0 0 440 260" role="img" aria-label="当前情境的函数图象" aria-describedby="representation-graph-description"></svg>
+      <p id="representation-graph-description" class="info-text"></p>
+      <h4>解析式：按已知规则计算</h4>
+      <p id="representation-formula" class="info-text"></p>
     </div>
   </section>
 
@@ -674,6 +711,7 @@ canvas { display: block; margin: 0 auto; border-radius: 12px; max-width: 100%; h
 <script src="assets/domain-equality-model.js"></script>
 <script src="assets/piecewise-function-model.js"></script>
 <script src="assets/piecewise-model-builder.js"></script>
+<script src="assets/representation-choice-model.js"></script>
 <script src="assets/monotonicity-extrema-model.js"></script>
 <script src="assets/parity-domain-model.js"></script>
 <script>
@@ -1056,6 +1094,100 @@ document.getElementById('builder-check').addEventListener('click', () => {
   drawBuilderGraph(result.scenario);
 });
 refreshBuilderScenario();
+
+// ===== Panel 1: Choose a representation for a question =====
+const representationModel = window.KVRepresentationChoice;
+const representationCase = document.getElementById('representation-case');
+const representationMethod = document.getElementById('representation-method');
+const representationReason = document.getElementById('representation-reason');
+const representationValue = document.getElementById('representation-value');
+const representationFeedback = document.getElementById('representation-feedback');
+const representationResults = document.getElementById('representation-results');
+const representationGraph = document.getElementById('representation-graph');
+representationModel.cases.forEach(item => representationCase.add(new Option(item.title, item.id)));
+
+function hideRepresentationResult() {
+  representationFeedback.hidden = true;
+  representationResults.hidden = true;
+}
+function refreshRepresentationCase() {
+  const item = representationModel.getCase(representationCase.value);
+  document.getElementById('representation-context').textContent = item.context;
+  document.getElementById('representation-question').textContent = item.question;
+  representationMethod.value = '';
+  representationReason.value = '';
+  representationValue.value = '';
+  hideRepresentationResult();
+}
+function representationSvg(name, attrs, content) {
+  const node = document.createElementNS(svgNamespace, name);
+  Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, value));
+  if (content !== undefined) node.textContent = content;
+  representationGraph.append(node);
+  return node;
+}
+function drawRepresentationGraph(item, table) {
+  representationGraph.replaceChildren();
+  const maxX = item.samples[item.samples.length - 1];
+  const minY = item.id === 'measure' ? 11.5 : 0;
+  const maxY = item.id === 'measure' ? 14.5 : Math.max(...table.map(row => row.output));
+  const px = x => 54 + x / maxX * 330;
+  const py = y => 214 - (y - minY) / (maxY - minY) * 180;
+  representationSvg('line', {x1: 54, y1: 34, x2: 54, y2: 214, stroke: '#94a3b8', 'stroke-width': 2});
+  representationSvg('line', {x1: 54, y1: 214, x2: 384, y2: 214, stroke: '#94a3b8', 'stroke-width': 2});
+  for (const x of item.samples) {
+    representationSvg('line', {x1: px(x), y1: 211, x2: px(x), y2: 217, stroke: '#94a3b8'});
+    representationSvg('text', {x: px(x), y: 235, fill: '#e2e8f0', 'text-anchor': 'middle', 'font-size': 13}, String(x));
+  }
+  for (const y of [minY, maxY]) {
+    representationSvg('text', {x: 47, y: py(y) + 4, fill: '#e2e8f0', 'text-anchor': 'end', 'font-size': 12}, String(y));
+  }
+  representationSvg('text', {x: 388, y: 253, fill: '#e2e8f0', 'text-anchor': 'end', 'font-size': 13}, item.variable);
+  if (item.mode === 'line') {
+    const d = table.map(({input, output}, index) => `${index ? 'L' : 'M'}${px(input)},${py(output)}`).join(' ');
+    representationSvg('path', {d, 'data-representation-line': '', fill: 'none', stroke: '#38bdf8', 'stroke-width': 3});
+  }
+  table.forEach(({input, output}) => representationSvg('circle', {
+    cx: px(input), cy: py(output), r: 5, fill: '#ffd200', stroke: '#111b36', 'stroke-width': 1,
+    'data-representation-point': String(input)
+  }));
+  representationGraph.setAttribute('aria-label', `${item.title}的${item.mode === 'line' ? '连续折线' : '独立测量点'}图`);
+}
+function showRepresentationResults(item, table) {
+  const tbody = document.getElementById('representation-table');
+  tbody.replaceChildren();
+  table.forEach(({input, output}) => {
+    const row = document.createElement('tr');
+    for (const value of [input, output]) {
+      const cell = document.createElement('td');
+      cell.textContent = String(value);
+      row.append(cell);
+    }
+    tbody.append(row);
+  });
+  document.getElementById('representation-table-caption').textContent = `${item.title}的已列输入与输出`;
+  document.getElementById('representation-input-heading').textContent = item.variable;
+  document.getElementById('representation-output-heading').textContent = item.output;
+  document.getElementById('representation-graph-description').textContent = item.graphDescription;
+  document.getElementById('representation-formula').textContent = item.formula;
+  drawRepresentationGraph(item, table);
+  representationResults.hidden = false;
+}
+representationCase.addEventListener('change', refreshRepresentationCase);
+for (const input of [representationMethod, representationReason, representationValue]) {
+  input.addEventListener(input === representationValue ? 'input' : 'change', hideRepresentationResult);
+}
+document.getElementById('representation-check').addEventListener('click', () => {
+  const item = representationModel.getCase(representationCase.value);
+  const result = representationModel.check(item.id, {
+    representation: representationMethod.value, reason: representationReason.value, value: representationValue.value
+  });
+  representationFeedback.textContent = result.feedback;
+  representationFeedback.classList.toggle('error', result.status !== 'correct');
+  representationFeedback.hidden = false;
+  if (result.table) showRepresentationResults(item, result.table);
+});
+refreshRepresentationCase();
 
 // ===== Panel 1: Domain Explorer =====
 const funcExamples = [
