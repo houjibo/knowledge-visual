@@ -149,6 +149,7 @@
   - 初中、高中、大学目录的跨标签徽章、存储异常及同名主题隔离；不代表全部主题的完成条件已核验。 [math-stage-directory-progress.spec.js](../../tests/browser/math-stage-directory-progress.spec.js)、[math-progress.spec.js](../../tests/browser/math-progress.spec.js)
 - [指数与对数 - 高中数学可视化](../../math/high/exponential-log.html)
   - 桌面与移动视口核对指数／对数底数 0.5、1、2 的单调性及特殊点预测、无效底数时目标曲线与标记消失、对数参考线起笔、错误与缺项、反馈重置、320px 键盘、文件直开及发布子路径；自主描点、真实学习者及完整屏幕阅读器未验收。 [high-exp-log-base-boundary-prediction.spec.js](../../tests/browser/high-exp-log-base-boundary-prediction.spec.js)
+  - 桌面与移动视口核对正底数有理指数正根构造、负分母规范化、三条法则、√2 四级平方界及幂值方向、错误与缺项、320px 键盘、文件直开及发布子路径；一般实数指数严格构造和真实学习者迁移未验收。 [high-exp-power-extension-workbench.spec.js](../../tests/browser/high-exp-power-extension-workbench.spec.js)
 - [函数 - 互动可视化](../../math/high/function.html)
   - 桌面与移动视口验证定义域刻度与函数图像的网格、数字及二次函数代表点；真实设备与其他图形尚未全面验收。 [function-graph-coordinate-scale.spec.js](../../tests/browser/function-graph-coordinate-scale.spec.js)
   - 桌面与移动视口验证实际公式、零系数、指数底数 0.5、1、2、函数类型和参数控件名称；其他图形及真实设备尚未全面验收。 [function-graph-label-and-exponential-boundary.spec.js](../../tests/browser/function-graph-label-and-exponential-boundary.spec.js)
