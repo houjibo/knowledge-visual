@@ -15,6 +15,7 @@
 - 纯模型单测覆盖连续定义域开端、分界点两侧、末端，整数页的 10/11 页费用及非整数排除；缺项、非法输入和错误字段均有断言。
 - 新浏览器专项在桌面与移动共 6 项通过：车费端点像素、印刷页数之间的透明像素、320px 键盘、反馈重置、文件直开及发布子路径。人工查看 320px 表单、三值表和离散图，无页面横向溢出；没有进行真实设备和完整屏幕阅读器验收。
 - `CI=1 npm run check` 完整通过：静态、课程映射与 OpenSpec 严格校验通过；全站交互 3038 项通过、8 项按配置跳过；开发站与发布包各 421 页加载通过，发布包关键流程 22 项通过，函数概念相关专项在发布包桌面 15 项通过。模型脚本在发布包子路径实际加载。
-- Actions 与公开站点的部署结果待推送后核验。
+- 功能提交 `ec241402e26b7858a7d7fc15c894839952630f47` 的 [Actions 运行](https://github.com/houjibo/knowledge-visual/actions/runs/46793062358) 中核心、桌面／移动交互、汇总、构建、部署及部署后核验全部成功；公开 `release-version.json` 的 revision 与该提交一致，`site_files_modified:false`。
+- 公网专项桌面与移动的四项情境交互最终均通过；两项文件直开／本地发布子路径场景按公网配置跳过。前两次公网专项运行曾因加载 `function.html` 时 `ERR_CONNECTION_RESET`／超时而失败，远端部署后核验仍成功，随后桌面和移动情境分别重跑通过。此记录保留网络波动，不把首轮失败计为通过。
 
-行为契约见[本轮 OpenSpec 变更](../../openspec/changes/high-function-piecewise-model-builder/proposal.md)。
+行为契约见[归档的 OpenSpec 变更](../../openspec/changes/archive/2026-12-02-high-function-piecewise-model-builder/proposal.md)。
