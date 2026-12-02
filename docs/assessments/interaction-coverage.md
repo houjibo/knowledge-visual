@@ -155,6 +155,7 @@
   - 桌面与移动视口验证绝对值解析、性质题键盘锁定、2/6 未通过、4/6 通过及保存失败重试；实机及其他习题内容尚未全面验收。 [high-function-practice-reliability.spec.js](../../tests/browser/high-function-practice-reliability.spec.js)
   - 桌面与移动视口验证五种定义域示例代表坐标、倒数断点、键盘选中状态及窄屏画布；其他图示和真实设备尚未全面验收。 [function-domain-visual-consistency.spec.js](../../tests/browser/function-domain-visual-consistency.spec.js)
   - 桌面与移动视口核对负偶次幂左右分支、零次幂、反比例函数正负零系数及代表画布坐标；概念演示与其他模型尚未全面核验。 [high-function-power-reciprocal-accuracy.spec.js](../../tests/browser/high-function-power-reciprocal-accuracy.spec.js)
+  - 桌面与移动验证五种 HS25 指定幂函数同尺度 SVG、倒数断点和平方根起点、定义域／对称性／变化预测、共同输入表、错误与缺项、320px 键盘、直接文件及发布子路径；自主作图、真实设备与完整屏幕阅读器待核。 [high-power-five-graph-comparison.spec.js](../../tests/browser/high-power-five-graph-comparison.spec.js)
   - 桌面与移动视口核对两种固定分段情境的定义域、分界点函数值、图表端点、320px 键盘、文件直开与发布子路径；自主建模和真实学习者迁移未验收。 [high-function-piecewise-situations.spec.js](../../tests/browser/high-function-piecewise-situations.spec.js)
   - 桌面与移动视口核对两种新收费情境的结构化自填模型、错误反馈、连续端点与整数离散图、320px 键盘、文件直开和发布子路径；开放表达及真实学习者迁移未验收。 [high-function-piecewise-model-builder.spec.js](../../tests/browser/high-function-piecewise-model-builder.spec.js)
   - 桌面与移动视口核对模拟测量记录、连续注水转折、计费表外输入的表图式选择与数值证据、实测点不连线、320px 键盘、文件直开及发布子路径；开放数据采集和真实学习者迁移未验收。 [high-function-representation-choice.spec.js](../../tests/browser/high-function-representation-choice.spec.js)
