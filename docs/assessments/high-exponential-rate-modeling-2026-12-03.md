@@ -19,6 +19,7 @@
 - 纯模型检查三情境的正确参数、半时刻计算、固定差额对照、空值与非有限数值、时间域和容差边界；通过。
 - 桌面／移动浏览器专项各 4 项，共 8 项通过：三情境建模、错误反馈、切换重置、320px 键盘、文件直开和发布子路径。
 - `CI=1 npm run check` 完整门禁通过：静态检查、交互证据、页面清单、课程映射和 OpenSpec 严格校验通过；浏览器主套件 3140 项通过、8 项按配置跳过；421 项全站页面加载、22 项发布情境、421 项发布页面复测以及逐项发布回归通过，新建模专项发布子路径桌面 4 项通过。
-- Actions、公网 revision 与线上专项在发布后补记。
+- [功能提交 `d43bc44`](https://github.com/houjibo/knowledge-visual/commit/d43bc44d2a7d3752322dea98288c3c6e47a52e33) 的 [Actions 运行](https://github.com/houjibo/knowledge-visual/actions/runs/46932621709) 七项任务全部通过（含部署后验证）；公开 `release-version.json` 的 revision 为该完整提交号，`site_files_modified=false`。
+- 公开页面 `math/high/exponential-log.html` 与模型 `math/high/assets/exponential-rate-model.js` 均与本地功能提交逐字节一致；公开站点专项桌面／移动共 6 项通过、2 项按配置跳过（文件直开与本地发布服务情境）。
 
-行为契约见[本轮 OpenSpec 变更](../../openspec/changes/high-exponential-rate-modeling/proposal.md)。
+行为契约见[本轮 OpenSpec 归档](../../openspec/changes/archive/2026-12-03-high-exponential-rate-modeling/proposal.md)。
