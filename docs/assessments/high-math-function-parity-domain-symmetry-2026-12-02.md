@@ -19,6 +19,7 @@
 - 纯模型单测遍历全部 81 组函数、左右范围与删点组合，核对定义域对称、奇偶性、反例点、删点段数、错误理由及镜像探针；特别核查 `±3` 都缺失时不误报“不对称”。
 - 新浏览器专项在桌面与移动共 10 项通过，覆盖对称平方、非对称平方、对称删零的立方、只删一侧、混合式、320px 键盘、文件直开和发布子路径。人工查看 320px 的删点图像与镜像探针，图文一致。
 - `CI=1 npm run check` 完整通过：静态、课程映射与 OpenSpec 严格校验通过；全站交互 3054 项通过、8 项按配置跳过；开发站和发布包各 421 页加载通过，发布包关键流程 22 项通过，函数页相关专项在发布包桌面 23 项通过。新增模型脚本在发布包子路径实际加载。自动化不证明开放证明能力、真实设备或真实学习者迁移。
-- Actions 与公网结果待推送后核验。
+- 功能提交 `92f6c6964ee0c78f2a56ef920708e41e9ac2f25f` 的 [Actions 运行](https://github.com/houjibo/knowledge-visual/actions/runs/46811214185) 中核心、桌面／移动交互、汇总、构建、部署及部署后核验全部成功；公开 `release-version.json` 的 revision 与该提交一致，`site_files_modified:false`。
+- 公网新增专项桌面／移动共 8 项情境交互通过，2 项仅适用于本地文件与发布子路径的场景按配置跳过；结果限于本轮有限函数族和参数。
 
-行为契约见[本轮 OpenSpec 变更](../../openspec/changes/high-function-parity-domain-symmetry/proposal.md)。
+行为契约见[归档的 OpenSpec 变更](../../openspec/changes/archive/2026-12-02-high-function-parity-domain-symmetry/proposal.md)。
