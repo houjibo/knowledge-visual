@@ -19,6 +19,6 @@
 - 独立模型核对五种底数、六种真数、两种参考底数的 60 组组合，以指数逆运算与 `ln`／`lg` 比值交叉检查，并覆盖零值、无效底数和非正真数。
 - 桌面／移动浏览器专项 12 项通过：正负与零值方向、换底分子分母、条件反馈、原页签、320px 键盘、文件直开及发布子路径。人工查看 320px 工作台布局。
 - `CI=1 npm run check` 完整门禁通过：静态检查、交互证据、页面清单、跨表映射与 OpenSpec 严格校验均通过；浏览器主套件 3122 项通过、8 项按配置跳过；421 项全站页面加载、22 项发布情境、421 项发布页面复测及逐项发布回归通过，新专项发布子路径 6 项通过。
-- 功能提交的 Actions、公开 revision 与线上专项结果在提交发布后补记。
+- [功能提交 Actions](https://github.com/houjibo/knowledge-visual/actions/runs/46906554690) 七个任务全部成功；公开 `release-version.json` 为 `3968d050f327f40fe8fdb4a3142862210ef14e70` 且 `site_files_modified=false`。公开指数与对数页、新换底模型脚本与本地逐字节一致；公网专项桌面／移动 10 项通过、2 项仅本地路径用例按设计跳过。
 
-行为契约见[本轮 OpenSpec 变更](../../openspec/changes/high-log-change-of-base-workbench/proposal.md)。
+行为契约见[本轮 OpenSpec 归档](../../openspec/changes/archive/2026-12-02-high-log-change-of-base-workbench/proposal.md)。
