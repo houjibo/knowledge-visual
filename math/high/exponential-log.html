@@ -718,13 +718,16 @@
 
                 <section class="self-plot" id="exp-log-self-plot" aria-labelledby="self-plot-title">
                     <h3 id="self-plot-title">先自己描点，再看自动曲线</h3>
-                    <p>选择函数和底数，自由输入当前窗口中的 x 与预测 y。核对相差不超过 0.05 的坐标才会落点；不同横坐标至少相距 0.5。指数函数的窗口为 −2≤x≤2，对数函数为 1/4≤x≤4；窗口范围不等于全局定义域。</p>
+                    <p>选择函数和正底数 a（a≠1），自由输入当前窗口中的 x 与预测 y。指数横窗、对数纵窗会随底数调整；坐标轴仍是线性刻度。容差和相邻点最小间距随显示尺度核对，窗口范围不等于全局定义域。</p>
                     <div class="self-plot-grid">
                         <label for="self-plot-family">函数<select id="self-plot-family"><option value="exp">指数 y=a^x</option><option value="log">对数 y=logₐx</option></select></label>
-                        <label for="self-plot-base">底数 a<select id="self-plot-base"><option value="two">2</option><option value="half">1/2</option></select></label>
+                        <label for="self-plot-base">底数 a<select id="self-plot-base"><option value="two">2</option><option value="half">1/2</option><option value="custom">自填合法底数</option></select></label>
+                        <label for="self-plot-custom-base" id="self-plot-custom-wrap" hidden>自填底数 a<input id="self-plot-custom-base" type="number" step="any" inputmode="decimal" placeholder="例如 3 或 0.8"></label>
                         <label for="self-plot-x">自选横坐标 x<input id="self-plot-x" type="number" step="any" inputmode="decimal"></label>
                         <label for="self-plot-y">预测纵坐标 y<input id="self-plot-y" type="number" step="any" inputmode="decimal"></label>
                     </div>
+                    <p class="prediction-feedback" id="self-plot-base-feedback" role="status" aria-live="polite" hidden></p>
+                    <p class="power-extension-formula" id="self-plot-window" role="status" aria-live="polite"></p>
                     <div class="controls">
                         <button class="btn btn-primary" id="self-plot-add" type="button">核对并描点</button>
                         <button class="btn btn-secondary" id="self-plot-reset" type="button">重置当前描点</button>
@@ -734,7 +737,7 @@
                         <div class="self-plot-svg-wrap" tabindex="0" aria-label="采样坐标图，窄屏可横向滚动">
                             <svg id="self-plot-svg" viewBox="0 0 480 320" role="img" aria-label="学习者的有限采样坐标图" aria-describedby="self-plot-svg-desc">
                                 <desc id="self-plot-svg-desc">仅显示已核对的坐标；相同坐标见右侧文字列表。</desc>
-                                <rect x="50" y="20" width="380" height="240" fill="none" stroke="rgba(255,255,255,0.35)"></rect>
+                                <rect x="85" y="20" width="345" height="240" fill="none" stroke="rgba(255,255,255,0.35)"></rect>
                                 <g id="self-plot-grid-lines"></g>
                                 <g id="self-plot-points"></g>
                             </svg>
@@ -751,7 +754,7 @@
                     </div>
                     <button class="btn btn-primary" id="self-plot-trend-check" type="button">核对采样趋势</button>
                     <p class="prediction-feedback" id="self-plot-trend-feedback" role="status" aria-live="polite" hidden></p>
-                    <p style="margin-top: 12px;">至少描出特殊点及其左右各一点再判断。窄屏可在坐标图内横向滚动，文字点表列出全部坐标。图上折线只连接有限样本，不是完整函数曲线；下方自动图像可用于事后对照。</p>
+                    <p style="margin-top: 12px;">至少描出特殊点及其左右各一点再判断。窄屏可在坐标图内横向滚动，文字点表列出全部坐标。图上折线只连接有限样本，不是完整函数曲线。下方自动图像使用独立滑块；只有滑块可设为同一底数时才可作同函数对照。</p>
                 </section>
 
                 <div class="graph-container">
@@ -1203,6 +1206,8 @@
         const plotModel = window.KVExpLogPlotModel;
         const plotFamily = document.getElementById('self-plot-family');
         const plotBase = document.getElementById('self-plot-base');
+        const plotCustomBase = document.getElementById('self-plot-custom-base');
+        const plotBaseFeedback = document.getElementById('self-plot-base-feedback');
         const plotX = document.getElementById('self-plot-x');
         const plotY = document.getElementById('self-plot-y');
         const plotPointFeedback = document.getElementById('self-plot-point-feedback');
@@ -1212,6 +1217,9 @@
         const plotList = document.getElementById('self-plot-list');
         const svgNS = 'http://www.w3.org/2000/svg';
         let plotPoints = [];
+        let plotConfig = null;
+
+        function selectedPlotBase() { return plotBase.value === 'custom' ? plotCustomBase.value : plotBase.value; }
 
         function svgElement(name, attributes, content) {
             const element = document.createElementNS(svgNS, name);
@@ -1220,37 +1228,48 @@
             return element;
         }
 
-        function plotXPixel(x) { return 50 + (x + 2) * 380 / 6; }
-        function plotYPixel(y) { return 20 + (5 - y) * 240 / 8; }
+        function plotXPixel(x) {
+            const {xMin, xMax} = plotConfig.viewport;
+            return 85 + (x - xMin) * 345 / (xMax - xMin);
+        }
+        function plotYPixel(y) {
+            const {yMin, yMax} = plotConfig.viewport;
+            return 20 + (yMax - y) * 240 / (yMax - yMin);
+        }
 
         function drawPlotGrid() {
-            for (let x = -2; x <= 4; x++) {
+            plotGrid.replaceChildren();
+            if (!plotConfig) return;
+            const {xMin, xMax, xTicks, yTicks} = plotConfig.viewport;
+            for (const x of xTicks) {
                 const px = plotXPixel(x);
                 plotGrid.appendChild(svgElement('line', {x1: px, y1: 20, x2: px, y2: 260,
-                    stroke: x === 0 ? 'rgba(255,255,255,0.7)' : 'rgba(255,255,255,0.15)'}));
-                plotGrid.appendChild(svgElement('text', {x: px, y: 279, 'text-anchor': 'middle', fill: 'white', 'font-size': 12}, String(x)));
+                    stroke: x === plotConfig.family.specialX ? 'rgba(255,255,255,0.7)' : 'rgba(255,255,255,0.15)'}));
+                plotGrid.appendChild(svgElement('text', {x: px, y: 279,
+                    'text-anchor': x === xMin ? 'start' : x === xMax ? 'end' : 'middle',
+                    fill: 'white', 'font-size': 12}, plotModel.axisFormat(x)));
             }
-            for (let y = -3; y <= 5; y++) {
+            for (const y of yTicks) {
                 const py = plotYPixel(y);
-                plotGrid.appendChild(svgElement('line', {x1: 50, y1: py, x2: 430, y2: py,
+                plotGrid.appendChild(svgElement('line', {x1: 85, y1: py, x2: 430, y2: py,
                     stroke: y === 0 ? 'rgba(255,255,255,0.7)' : 'rgba(255,255,255,0.15)'}));
-                plotGrid.appendChild(svgElement('text', {x: 38, y: py + 4, 'text-anchor': 'end', fill: 'white', 'font-size': 12}, String(y)));
+                plotGrid.appendChild(svgElement('text', {x: 78, y: py + 4, 'text-anchor': 'end', fill: 'white', 'font-size': 12}, plotModel.axisFormat(y)));
             }
             plotGrid.appendChild(svgElement('text', {x: 438, y: 279, fill: 'white', 'font-size': 14}, 'x'));
-            plotGrid.appendChild(svgElement('text', {x: 29, y: 16, fill: 'white', 'font-size': 14}, 'y'));
+            plotGrid.appendChild(svgElement('text', {x: 70, y: 16, fill: 'white', 'font-size': 14}, 'y'));
         }
 
         function drawLearnerPoints() {
             plotLayer.replaceChildren();
             plotList.replaceChildren();
             const ordered = [...plotPoints].sort((a, b) => a.x - b.x);
-            if (ordered.length >= 2) {
+            if (plotConfig && ordered.length >= 2) {
                 plotLayer.appendChild(svgElement('polyline', {
                     points: ordered.map(point => `${plotXPixel(point.x)},${plotYPixel(point.y)}`).join(' '),
                     fill: 'none', stroke: '#fbbf24', 'stroke-width': 3, 'stroke-linejoin': 'round'
                 }));
             }
-            for (const point of ordered) {
+            for (const point of plotConfig ? ordered : []) {
                 const circle = svgElement('circle', {cx: plotXPixel(point.x), cy: plotYPixel(point.y), r: 5,
                     fill: plotFamily.value === 'exp' ? '#00d4ff' : '#c89dff', 'data-learner-point': ''});
                 circle.appendChild(svgElement('title', {}, `(${plotModel.format(point.x)}, ${plotModel.format(point.y)})`));
@@ -1260,7 +1279,29 @@
                 plotList.appendChild(item);
             }
             document.getElementById('self-plot-count').textContent = ordered.length ? `已核 ${ordered.length} 个点` : '尚未描点';
-            document.getElementById('self-plot-svg-desc').textContent = `当前 ${plotFamily.value === 'exp' ? '指数' : '对数'}函数，底数 ${plotModel.bases[plotBase.value].label}，已核 ${ordered.length} 个采样点；坐标逐项见文字列表。折线不是完整曲线。`;
+            document.getElementById('self-plot-svg-desc').textContent = plotConfig
+                ? `当前 ${plotFamily.value === 'exp' ? '指数' : '对数'}函数，底数 ${plotConfig.base.label}，已核 ${ordered.length} 个采样点；线性轴的范围见上方文字，坐标逐项见列表。折线不是完整曲线。`
+                : '当前底数无效，采样图为空；请先输入有限正底数且不等于 1。';
+        }
+
+        function updatePlotConfiguration() {
+            document.getElementById('self-plot-custom-wrap').hidden = plotBase.value !== 'custom';
+            try {
+                plotConfig = plotModel.setup(plotFamily.value, selectedPlotBase());
+                plotBaseFeedback.hidden = true;
+                const {xMin, xMax, yMin, yMax} = plotConfig.viewport;
+                const sample = plotFamily.value === 'exp'
+                    ? [plotModel.format(xMin / 2), '0', plotModel.format(xMax / 2)] : ['0.5', '1', '2'];
+                document.getElementById('self-plot-window').textContent = `当前线性坐标窗口约为：${plotModel.axisFormat(xMin)}≤x≤${plotModel.axisFormat(xMax)}，${plotModel.axisFormat(yMin)}≤y≤${plotModel.axisFormat(yMax)}；相邻横坐标至少相距 ${plotModel.axisFormat(plotConfig.spacing)}。可从 x=${sample.join('、')} 起步。指数函数全局定义域为实数，对数函数为 x>0；窗口仅供描点。`;
+            } catch (error) {
+                plotConfig = null;
+                plotBaseFeedback.className = 'prediction-feedback invalid';
+                plotBaseFeedback.textContent = error.message;
+                plotBaseFeedback.hidden = false;
+                document.getElementById('self-plot-window').textContent = '请先选择合法底数，坐标窗口才会显示。';
+            }
+            drawPlotGrid();
+            drawLearnerPoints();
         }
 
         function resetLearnerPlot() {
@@ -1271,14 +1312,15 @@
             document.getElementById('self-plot-special').value = '';
             plotPointFeedback.hidden = true;
             plotTrendFeedback.hidden = true;
-            drawLearnerPoints();
+            updatePlotConfiguration();
         }
 
         for (const field of [plotFamily, plotBase]) field.addEventListener('change', resetLearnerPlot);
+        plotCustomBase.addEventListener('input', resetLearnerPlot);
         for (const field of [plotX, plotY]) field.addEventListener('input', () => { plotPointFeedback.hidden = true; });
         document.getElementById('self-plot-reset').addEventListener('click', resetLearnerPlot);
         document.getElementById('self-plot-add').addEventListener('click', () => {
-            const result = plotModel.checkPoint(plotFamily.value, plotBase.value, plotX.value, plotY.value, plotPoints);
+            const result = plotModel.checkPoint(plotFamily.value, selectedPlotBase(), plotX.value, plotY.value, plotPoints);
             plotPointFeedback.className = `prediction-feedback ${result.status}`;
             plotPointFeedback.textContent = result.feedback;
             plotPointFeedback.hidden = false;
@@ -1294,7 +1336,7 @@
             document.getElementById(`self-plot-${name}`).addEventListener('change', () => { plotTrendFeedback.hidden = true; });
         }
         document.getElementById('self-plot-trend-check').addEventListener('click', () => {
-            const result = plotModel.checkTrend(plotFamily.value, plotBase.value, plotPoints, {
+            const result = plotModel.checkTrend(plotFamily.value, selectedPlotBase(), plotPoints, {
                 direction: document.getElementById('self-plot-direction').value,
                 specialReason: document.getElementById('self-plot-special').value
             });
@@ -1302,8 +1344,7 @@
             plotTrendFeedback.textContent = result.feedback;
             plotTrendFeedback.hidden = false;
         });
-        drawPlotGrid();
-        drawLearnerPoints();
+        updatePlotConfiguration();
 
         function drawExpGraph() {
             const width = expCanvas.width;

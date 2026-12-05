@@ -115,6 +115,7 @@ test('320px 键盘提交和采样图文字说明', async ({page}) => {
   expect(await page.evaluate(() => {
     const box = document.querySelector('#exp-log-self-plot').getBoundingClientRect();
     return [...document.querySelectorAll('#exp-log-self-plot input, #exp-log-self-plot select, #exp-log-self-plot button')]
+      .filter(element => element.getClientRects().length)
       .every(element => {
         const rect = element.getBoundingClientRect();
         return rect.left >= box.left - 1 && rect.right <= box.right + 1;
