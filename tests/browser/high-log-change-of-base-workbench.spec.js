@@ -89,7 +89,7 @@ test('静态对数法则显示合法条件且旧图像和反函数页签仍可�
   await expect(page.locator('#concept .info-box .property-list')).toContainText('logₐ(1) = 0（a>0 且 a≠1）');
   await page.getByRole('button', {name: '函数图像'}).click();
   await expect(page.locator('#logBaseStatus')).toContainText('a=2.0');
-  await page.getByRole('button', {name: '反函数'}).click();
+  await page.getByRole('button', {name: '反函数', exact: true}).click();
   await expect(page.locator('#inverse')).toBeVisible();
 });
 
