@@ -34,3 +34,9 @@
 - [修复提交的 Actions](https://github.com/houjibo/knowledge-visual/actions/runs/46868796913) 七个任务全部通过，公开 `release-version.json` 为 `1d5f203ee18360db202c875ef4ddab9d231c1bb2`，`site_files_modified=false`；公开页面和模型脚本与本地文件逐字节一致。公开专项首试遇到连接重置而未能载入页面，随后重试桌面／移动 8 项通过、2 项仅本地路径用例按设计跳过。
 
 行为契约见[本轮 OpenSpec 归档](../../openspec/changes/archive/2026-12-02-high-exp-log-base-boundary-prediction/proposal.md)。
+
+## 2026-12-05 来源实页复核
+
+从学校附件页进入后取得 2025 PDF（9,537,415 字节），SHA-256 与原登记的 `fc9258bb37ed2e052a4b1be608865a5481f770ae7e28ce536e835d2354353f86` 一致。已用 Poppler 渲染并查看 PDF 第 23 页／印刷页 20，指数函数（2）①确为 `m,n∈Z，且 n≠0`；与前次已查看的 2020 版 `n>0` 差异得到实页确认。该页也确认同底数反函数条件与对数史小论文的选学标记。此前“待视觉复核”只保留为历史核查状态，不再作为当前未决项。
+
+来源下载可用性不等于已取得教育部稳定附件；本轮未新增对整科版本差异或学习覆盖的结论。下一项选学的资料与验收准备见[史料任务计划](../plans/high-log-history-inquiry-plan.md)。

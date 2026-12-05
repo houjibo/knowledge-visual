@@ -124,3 +124,7 @@
 7. 大学线性代数沿 [MIT 18.06 对照](../assessments/university-linear-algebra-mit-18-06-2026-11-17.md) 逐项推进；SVD 有限工作台已公开验收，[Haar 基变换与图像系数截断实验](../assessments/university-haar-basis-compression-2026-11-17.md)已完成本地、远端及公网验收。[非正交基坐标与相似变换工作台](../assessments/university-nonorthogonal-basis-similarity-2026-11-17.md)已完成本地、远端及公网验收；[消元与 PLU 有限工作台](../assessments/university-plu-elimination-workbench-2026-11-18.md)已完成本地、远端及公网验收；[奇异方程完整解增量](../assessments/university-plu-singular-solutions-2026-11-18.md)已完成本地、远端及公网验收；下一步核一般维度、数值病态与真实图像编码，不把有限模型计为完整课程覆盖。
 
 2026-12-05 增量：[同底数反函数自主点对任务](../assessments/high-exp-log-inverse-point-2026-12-05.md) 为 HS25-MATH-FUN-PEL-07 增加一般合法底数的双向坐标交换、定义域值域判断和同尺度对称观察；保持部分覆盖，下一步核开放代数解释与真实迁移。
+
+后续选学准备见[对数形成史料任务计划](high-log-history-inquiry-plan.md)：先核原始书页与现代解释，再交付查表计算、来源比较和可修订小论文；现状仍为缺失，不改变必修优先顺序。
+
+2026-12-05 来源盘点：[三角函数九条映射](../assessments/high-math-trigonometric-hs25-2026-12-05.md)为 0 已验证、8 部分、1 缺失；优先补角与弧度及周期情境建模，既有周期任务不代表整单元已验收。
