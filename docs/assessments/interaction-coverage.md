@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：387；已登记部分交互证据：252；尚未登记：135。
+主题总数：387；已登记部分交互证据：253；尚未登记：134。
 
 ## 已登记部分交互证据
 
@@ -473,6 +473,8 @@
   - 高斯消元有符号系数预览、增广矩阵、代回、无效输入重置和键盘及发布路径；不覆盖任意矩阵完整参数解或数值稳定性。 [university-linear-system-signed-input.spec.js](../../tests/browser/university-linear-system-signed-input.spec.js)
 - [行列式与矩阵 · 大学数学互动可视化](../../math/uni/matrix.html)
   - 逆与秩面板的离散小行列式、零矩阵、秩一、键盘及发布路径；不覆盖整页、任意浮点矩阵和真实设备。 [university-matrix-small-determinant-correctness.spec.js](../../tests/browser/university-matrix-small-determinant-correctness.spec.js)
+- [数值分析 · 大学数学互动可视化](../../math/uni/numerical-methods.html)
+  - 二分法连续性、端点根、同号/异号反例及一道保证条件题；桌面/移动、320px文字、原生单步键盘、文件和发布子路径。其他数值算法、其余题库与完整无障碍未验收。 [university-bisection-continuity-conditions.spec.js](../../tests/browser/university-bisection-continuity-conditions.spec.js)
 - [正定性与二次型 · 大学数学互动可视化](../../math/uni/positive-definite.html)
   - 桌面与移动视口核验六类二次型符号、对称与非对称矩阵、首个顺序主子式与行列式反例、非零符号及零方向见证、预测完成条件、无效输入、320px、键盘、文件直开及发布子路径；模型限 2×2 与 −5 到 5 整数，真实学习者及完整屏幕阅读器待核。 [university-positive-definite-quadratic-forms.spec.js](../../tests/browser/university-positive-definite-quadratic-forms.spec.js)
 - [随机过程入门 · 马尔可夫链 / 泊松过程 / 布朗运动](../../math/uni/stochastic-process.html)
@@ -742,7 +744,6 @@
 - [大学数学 - 重积分可视化](../../math/uni/multiple-integrals.html)
 - [多元函数微分 · 大学数学互动可视化](../../math/uni/multivariable.html)
 - [初等数论 · 互动可视化](../../math/uni/number-theory.html)
-- [数值分析 · 大学数学互动可视化](../../math/uni/numerical-methods.html)
 - [常微分方程 · 概念、求解与应用互动可视化](../../math/uni/ode.html)
 - [偏微分方程 · 热方程、波动方程与拉普拉斯方程互动可视化](../../math/uni/pde.html)
 - [消元与 PLU 分解 · 大学数学互动可视化](../../math/uni/plu-elimination.html)

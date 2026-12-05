@@ -95,3 +95,5 @@
 2026-12-05 来源增量：函数主题四单元已有 29 条内容来源单位（27 必修、2 选学），见[函数应用核查](../assessments/high-math-function-applications-hs25-2026-12-05.md)。本计数不含学业要求，不是达成率或整科分母。
 
 2026-12-05 学习增量：[周期情境建模](../assessments/high-trig-periodic-wheel-model-2026-12-05.md)补 TRIG-09 的有限理想模型任务，并为 TRIG-04 增加参数意义证据；九条均仅为部分覆盖，真实采集与迁移待核。
+
+2026-12-05 准确性修复：[大学二分法条件与歧义题](../assessments/university-bisection-conditions-2026-12-05.md)补连续性、至少一根、端点根及同号反例，并校正一道题；其他数值模型与高中流程图等要求仍待核。
