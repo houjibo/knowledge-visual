@@ -1,6 +1,6 @@
 # 平面向量数量积：统一状态与夹角边界修复
 
-2026-12-05，来自[HS25平面向量16条映射及基线](high-math-plane-vectors-hs25-2026-12-05.md)。仅修数量积面板，课程VEC-06/07/08/12仍部分覆盖。隔离实现待主线完整门禁、Actions及公网上线验收。
+2026-12-05，来自[HS25平面向量16条映射及基线](high-math-plane-vectors-hs25-2026-12-05.md)。仅修数量积面板，课程VEC-06/07/08/12仍部分覆盖。已集成主线，默认完整门禁、主线Actions及公网上线验收待完成。
 
 ## 原因、依据与修复
 
@@ -25,3 +25,5 @@
 契约见[本轮OpenSpec](../../openspec/changes/high-vector-dot-accuracy/proposal.md)。
 
 已同步主线d485748（现实模型阅读及来源盘点），在合并头9bd7286上与阅读、原函数练习、二分法及六页模式入口专项合计42项桌面/移动通过。主线运行行为中除本向量面板外的阅读文件未改，包清单和证据索引合并保留双方专项；默认全量与发布仍由后续主线集成头核验。
+
+代码组合头f688adf的[Actions 47495504277](https://github.com/houjibo/knowledge-visual/actions/runs/47495504277)core、desktop/mobile矩阵与checks全部成功，发布相关任务按分支规则跳过。后合入复数/立体几何来源文档的36ff05f与f688adf之间无math/assets/tests/package运行差异，静态门禁再次通过；正式上线仍按新的主线集成头独立核验。
