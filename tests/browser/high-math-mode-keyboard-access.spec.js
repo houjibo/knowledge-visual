@@ -1,6 +1,6 @@
 const {test, expect} = require('@playwright/test');
 
-for (const [slug, count] of [['complex-numbers', 3], ['conic-sections', 5], ['derivative', 4], ['function', 5], ['inequality', 4], ['sets', 4]]) {
+for (const [slug, count] of [['complex-numbers', 3], ['conic-sections', 5], ['derivative', 4], ['function', 6], ['inequality', 4], ['sets', 4]]) {
   test(`${slug} 的模式入口支持键盘和指针`, async ({page}, testInfo) => {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
