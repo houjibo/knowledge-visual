@@ -20,6 +20,7 @@
 - 纯模型核对 10 组增长／衰减、接近 1、最小与最大可表示正底数，以及定义域、窗口、容差、间距和趋势；旧 36 组坐标及四种趋势回归通过。
 - 桌面／移动专项各 5 项，共 10 项通过，覆盖自填底数、动态线性轴、无效输入、点表与 SVG、320px 键盘、文件直开和发布子路径；旧描点专项 10 项通过。人工查看 320px 自填底数与采样图布局。
 - `CI=1 npm run check` 完整门禁通过：静态检查、交互证据、页面清单、课程映射及 OpenSpec 严格校验通过；浏览器主套件 3150 项通过、8 项按配置跳过；421 项全站页面加载、22 项发布情境、421 项发布页面复测及逐项发布回归通过，新专项发布子路径桌面 5 项通过。
-- Actions、公网 revision 与线上专项在发布后补记。
+- [功能提交 `1ac53ab`](https://github.com/houjibo/knowledge-visual/commit/1ac53ab5425c6e40fa61c53f4bfdd53cef18d61d) 的 [Actions 运行](https://github.com/houjibo/knowledge-visual/actions/runs/47477384669) 七项任务全部通过（含部署后验证）；公开 `release-version.json` 的 revision 为该完整提交号，`site_files_modified=false`。
+- 公开页面 `math/high/exponential-log.html` 与模型 `math/high/assets/exp-log-plot-model.js` 均与本地功能提交逐字节一致；线上新旧描点专项桌面／移动共 16 项通过、4 项按配置跳过（文件直开与本地发布服务情境）。
 
-行为契约见[本轮 OpenSpec 变更](../../openspec/changes/high-exp-log-general-base-plotting/proposal.md)。
+行为契约见[本轮 OpenSpec 归档](../../openspec/changes/archive/2026-12-05-high-exp-log-general-base-plotting/proposal.md)。
