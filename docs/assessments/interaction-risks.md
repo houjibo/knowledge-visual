@@ -48,7 +48,7 @@
 - [math/uni/matrix.html](../../math/uni/matrix.html)：102 行（tab）、103 行（tab）、104 行（tab）、105 行（tab）
 - [math/uni/multivariable.html](../../math/uni/multivariable.html)：107 行（tab）、108 行（tab）、109 行（tab）、110 行（tab）、111 行（tab）
 - [math/uni/number-theory.html](../../math/uni/number-theory.html)：80 行（tab）、81 行（tab）、82 行（tab）、83 行（tab）、84 行（tab）
-- [math/uni/numerical-methods.html](../../math/uni/numerical-methods.html)：78 行（tab）、79 行（tab）、80 行（tab）、81 行（tab）
+- [math/uni/numerical-methods.html](../../math/uni/numerical-methods.html)：79 行（tab）、80 行（tab）、81 行（tab）、82 行（tab）
 - [math/uni/ode.html](../../math/uni/ode.html)：75 行（tab）、76 行（tab）、77 行（tab）、78 行（tab）、79 行（tab）、80 行（tab）
 - [math/uni/pde.html](../../math/uni/pde.html)：67 行（tab）、68 行（tab）、69 行（tab）、70 行（tab）、71 行（tab）
 - [math/uni/probability.html](../../math/uni/probability.html)：173 行（tab）、174 行（tab）、175 行（tab）、176 行（tab）
