@@ -17,7 +17,13 @@
 ## 验证与状态
 
 - 新专项桌面/移动共 8 项通过，覆盖条件和反例、该题正误反馈、320px可读和原生单步键盘、文件及发布子路径；已查看窄屏截图。
-- 隔离工作树 `npm run check:static` 已通过，新增说明导致的交互风险索引行号已同步；修复现已集成主线，默认入口完整门禁及发布待完成。专项临时用4184端口，明确只运行使用相对地址的新专项，不将其当全站等价门禁。
+- 隔离工作树 `npm run check:static` 已通过，新增说明导致的交互风险索引行号已同步；修复已集成主线，默认入口完整门禁及公网验收均已完成。专项临时用4184端口，明确只运行使用相对地址的新专项，不将其当全站等价门禁。
 - 完整无障碍、整个题库、二分法一般输入/端点停止及所有数值模型尚未全面核验；高中主动区间判断、流程图与精度控制仍缺。
 
-契约见[本轮 OpenSpec](../../openspec/changes/university-bisection-continuity-conditions/proposal.md)。
+契约见[本轮 OpenSpec](../../openspec/changes/archive/2026-12-05-university-bisection-continuity-conditions/proposal.md)。
+
+## 主线交付证据
+
+集成提交 `03e09801286edda5d43ecec4fbab254225995d1c` 的 [Actions 47488678809](https://github.com/houjibo/knowledge-visual/actions/runs/47488678809) 七项任务全部成功，含两端浏览器、核心、汇总、构建、部署和部署后验证。公开清单 revision 匹配该提交且 `site_files_modified=false`，页面与本地逐字节一致。线上专项桌面/移动共6项通过、2项按配置跳过（文件和本地发布服务）。
+
+默认 `CI=1 npm run check` 完整门禁退出码0：静态、映射、交互登记、项目覆盖及严格OpenSpec（356项）通过；浏览器3180项通过、8项按配置跳过；421页全站冒烟、22项发布情境、421页发布复测及全部逐项发布回归通过，含新专项发布子路径桌面4项。
