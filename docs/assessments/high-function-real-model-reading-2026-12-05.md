@@ -1,6 +1,6 @@
 # 高中现实模型来源阅读与资料卡
 
-对应[HS25 函数应用映射](../plans/curriculum-crosswalks/high-math-function-applications-hs25.json) APP-05。2026-12-05核查，新增引导阅读与收集任务，只标部分覆盖；默认完整门禁、Actions及公网尚待完成。
+对应[HS25 函数应用映射](../plans/curriculum-crosswalks/high-math-function-applications-hs25.json) APP-05。2026-12-05核查，已集成主线的引导阅读与收集任务，只标部分覆盖；默认完整门禁、主线Actions及公网尚待完成。
 
 ## 原文与教学化边界
 
@@ -18,3 +18,5 @@
 纯模型独立核两来源的6组数值、SI面积换算、教材值区别、上下界/无效数值、分项错误、7字段/URL结构与导出，不给开放解释判事实分。新阅读专项8项，与原练习、二分法和六页模式键盘专项合计32项通过（桌面/移动），含实际下载内容、错误URL阻止、注入文本安全、草稿保留和刷新清空、320px键盘与进度不变、文件直开/发布子路径。已查看320px来源导读和资料卡反馈截图；控件、链接、公式与反馈可见。`npm run check:static` 已通过。隔离专项用相对URL及4184端口，不当默认完整门禁；后者与Actions/公网仍待完成。资料卡自动化只验证操作/字段与下载内容；未核开放内容正确性、真实学生阅读/语言负担、真实设备及完整屏幕阅读器。APP-05不标verified。
 
 契约见[本轮OpenSpec](../../openspec/changes/high-function-real-model-reading/proposal.md)。
+
+隔离分支3ef37c6的[Actions 47493445217](https://github.com/houjibo/knowledge-visual/actions/runs/47493445217)core、双浏览器矩阵和checks全部通过；构建/部署/部署后核验按非主线规则跳过，不当上线证明。合并后须在新主线头完成默认完整门禁与公网核验。
