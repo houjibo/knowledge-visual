@@ -368,13 +368,32 @@ canvas { display: block; margin: 0 auto; border-radius: 12px; max-width: 100%; h
 .domain-item { font: inherit; color: inherit; text-align: left; }
 .quiz-opt { font: inherit; text-align: left; width: 100%; }
 .quiz-opt:focus-visible, .domain-item:focus-visible, .tab:focus-visible { outline: 3px solid #ffdb70; outline-offset: 3px; }
+
+.bisect-lab { line-height:1.8; }
+.bisect-lab .bisect-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr)); gap:12px; margin:14px 0; }
+.bisect-lab label { display:grid; gap:4px; min-width:0; }
+.bisect-lab input,.bisect-lab select,.bisect-lab textarea { width:100%; min-width:0; padding:9px; font:inherit; color:#18182b; background:#fff; border:1px solid #aaa; border-radius:6px; }
+.bisect-lab textarea { min-height:75px; }
+.bisect-lab [hidden] { display:none; }
+.bisect-lab :focus-visible { outline:3px solid #ffd200; outline-offset:3px; }
+.bisect-lab .bisect-scroll { overflow:auto; min-width:0; margin:12px 0; }
+.bisect-lab svg { display:block; width:100%; min-width:500px; height:auto; background:#171936; }
+.bisect-lab #bisect-flow-svg { min-width:540px; max-width:700px; }
+.bisect-lab table { width:100%; border-collapse:collapse; font-size:13px; }
+.bisect-lab td,.bisect-lab th { padding:6px; border:1px solid #676787; text-align:left; }
+.bisect-lab .bisect-feedback { margin:12px 0; padding:12px; border-left:4px solid #ffd200; background:rgba(255,255,255,.06); overflow-wrap:anywhere; }
+.bisect-lab .correct { border-left-color:#70e7a4; }
+.bisect-lab .wrong,.bisect-lab .invalid { border-left-color:#ff9a9a; }
+.bisect-lab ol { padding-left:25px; }
+.bisect-lab li { margin:10px 0; padding:8px; border:1px solid #71718a; border-radius:6px; }
+.bisect-lab .btn { max-width:100%; }
 </style>
 </head>
 <body>
 
 <div class="header">
   <h1>📈 函数</h1>
-  <p>高中数学 · 函数概念 / 图像 / 性质 / 互动练习</p>
+  <p>高中数学 · 函数概念 / 图像 / 性质 / 零点与二分法 / 互动练习</p>
 </div>
 
 <div class="tabs">
@@ -382,6 +401,7 @@ canvas { display: block; margin: 0 auto; border-radius: 12px; max-width: 100%; h
   <button type="button" class="tab" data-panel="graph" aria-pressed="false">图像探索</button>
   <button type="button" class="tab" data-panel="property" aria-pressed="false">性质判定</button>
   <button type="button" class="tab" data-panel="quiz" aria-pressed="false">互动练习</button>
+  <button type="button" class="tab" data-panel="bisect" aria-pressed="false">零点与二分法</button>
 </div>
 
 <!-- Panel 1: 函数概念 -->
@@ -744,6 +764,53 @@ canvas { display: block; margin: 0 auto; border-radius: 12px; max-width: 100%; h
   </div>
 </div>
 
+<div class="panel" id="panel-bisect">
+ <section class="card bisect-lab" aria-labelledby="bisect-title">
+  <h3 id="bisect-title">从零点条件到二分流程</h3>
+  <p class="info-text">先自选区间并判断零点保证，再用给定节点构造流程，逐步预测如何保留含根区间。端点限 −10 到 10、最多两位小数；ε 为 0.000001—0.5。有限浮点实验不能代替一般连续函数的开放论证。</p>
+  <div class="bisect-fields">
+   <label for="bisect-family">函数<select id="bisect-family"><option value="sqrt2">x²−2</option><option value="cubic">x³−x−2</option><option value="cosine">cos x−x（rad）</option><option value="reciprocal">1/x（反例）</option><option value="square">x²（同号反例）</option><option value="three">x³−x（多个零点）</option></select></label>
+   <label for="bisect-a">左端点 a<input id="bisect-a" type="number" step="0.01" value="1"></label>
+   <label for="bisect-b">右端点 b<input id="bisect-b" type="number" step="0.01" value="2"></label>
+   <label for="bisect-epsilon">位置误差 ε<input id="bisect-epsilon" type="number" step="any" value="0.05"></label>
+   <label for="bisect-condition">当前区间应如何处理？<select id="bisect-condition"><option value="">先判断</option><option value="opposite">连续且异号，内部至少一根</option><option value="endpoint">端点已给出根</option><option value="same">连续但同号，本保证不能用</option><option value="discontinuous">闭区间不连续，不能套定理</option></select></label>
+  </div>
+  <button class="btn orange" type="button" id="bisect-check-interval">核对区间条件</button>
+  <button class="btn" type="button" id="bisect-reset">重置二分实验</button>
+  <p id="bisect-interval-feedback" class="bisect-feedback" role="status" aria-live="polite" hidden></p>
+  <p class="info-text">连续且端点异号是至少一根的充分保证，不保证唯一。端点为零可直接返回；同号不能推出无根。1/x 在跨过 0 的区间中不连续，即使异号也不能套用。</p>
+  <h3>用七个节点构造指定流程</h3>
+  <p class="info-text">用上移、下移排列：先核条件与端点、再核异号；循环中优先核零值，再核精度，最后保留一半。这是受限流程构造，其他正确算法可另写草稿说明。</p>
+  <ol id="bisect-flow-order"></ol>
+  <div class="bisect-fields">
+   <label for="bisect-bound">中点的最坏位置误差界<select id="bisect-bound"><option value="">先选择</option><option value="residual">|f(c)|</option><option value="half">(b−a)/2</option><option value="epsilon">总是等于 ε</option></select></label>
+   <label for="bisect-side">f(a) 与 f(c) 异号时<select id="bisect-side"><option value="">先选择</option><option value="left">保留 [a,c]</option><option value="right">保留 [c,b]</option></select></label>
+  </div>
+  <button class="btn orange" type="button" id="bisect-check-flow">核对并生成流程图</button>
+  <p id="bisect-flow-feedback" class="bisect-feedback" role="status" aria-live="polite" hidden></p>
+  <div id="bisect-flow-result" hidden>
+   <div class="bisect-scroll" tabindex="0" role="region" aria-label="二分程序框图，窄屏可滚动"><svg id="bisect-flow-svg" viewBox="0 0 550 720" role="img" aria-label="学习者构造的二分程序框图" aria-describedby="bisect-flow-description"></svg></div>
+   <p id="bisect-flow-description" class="info-text">依次核条件、端点、异号，再计算中点，检查零值和精度；未返回时按符号保留半区间，循环回到计算中点。</p>
+  </div>
+  <label for="bisect-draft">另写流程说明（仅供自检，不自动评分）<textarea id="bisect-draft"></textarea></label>
+  <h3>按自己核对过的流程逐步执行</h3>
+  <button class="btn orange" type="button" id="bisect-start">开始执行当前区间</button>
+  <p id="bisect-current" class="bisect-feedback" role="status" aria-live="polite">先核对区间条件和流程。</p>
+  <div class="bisect-fields">
+   <label for="bisect-mid">预测中点 c<input id="bisect-mid" type="number" step="any"></label>
+   <label for="bisect-sign">预测 f(c) 符号<select id="bisect-sign"><option value="">先判断</option><option value="negative">负</option><option value="zero">零</option><option value="positive">正</option></select></label>
+   <label for="bisect-action">当前应执行<select id="bisect-action"><option value="">先选择</option><option value="zero">零值返回 c</option><option value="precision">误差界已达标，返回 c</option><option value="left">保留 [a,c] 并循环</option><option value="right">保留 [c,b] 并循环</option></select></label>
+  </div>
+  <button class="btn orange" type="button" id="bisect-step">核对并执行一步</button>
+  <p class="info-text">中点输入允许绝对误差 10⁻⁹，实际推进使用公式值；函数值零判断按当前数值精度。ε 控制位置误差，不是 |f(c)|。</p>
+  <p id="bisect-step-feedback" class="bisect-feedback" role="status" aria-live="polite" hidden></p>
+  <div class="bisect-scroll" tabindex="0" role="region" aria-label="含根区间与函数图，窄屏可滚动"><svg id="bisect-graph" viewBox="0 0 500 280" role="img" aria-label="当前函数与已核对的区间"><g id="bisect-graph-layer"></g></svg></div>
+  <p class="info-text">横窗固定为本次输入区间，纵窗为 −5 到 5；超窗段不显示，曲线不跨越未定义点连接。黄色段标当前区间；只标已核中点和端点根。数值和误差以文字、表格为准。</p>
+  <div class="bisect-scroll" tabindex="0" role="region" aria-label="二分执行记录，窄屏可滚动"><table><caption>已核对步骤，区间和值均采用公式计算</caption><thead><tr><th>步</th><th>[a,b]</th><th>c</th><th>f(c)</th><th>半区间界</th><th>操作</th></tr></thead><tbody id="bisect-history"></tbody></table></div>
+ </section>
+</div>
+<script src="assets/bracket-bisection-model.js"></script>
+<script src="assets/bracket-bisection-lab.js"></script>
 <script src="../assets/js/common.js"></script>
 <script src="assets/correspondence-model.js"></script>
 <script src="assets/domain-equality-model.js"></script>
