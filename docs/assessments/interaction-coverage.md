@@ -170,6 +170,7 @@
   - 桌面与移动视口核对有限集合对应的漏配、一对多、合法多对一、陪域与值域、图文同步、320px 键盘、文件直开与发布子路径；开放实数定义域及真实学习者迁移未验收。 [high-function-correspondence-lab.spec.js](../../tests/browser/high-function-correspondence-lab.spec.js)
   - 桌面与移动视口核对根式、分式及组合式参数边界、等价定义域条件、数轴端点、同一函数三种比较、320px 键盘、文件直开与发布子路径；开放解析式和真实学习者迁移未验收。 [high-function-domain-equality-workbench.spec.js](../../tests/browser/high-function-domain-equality-workbench.spec.js)
   - 桌面与移动视口验证六个主题顶层模式的键盘顺序、Enter／空格、选中状态、内容与指针切换；页面内部控件、真实设备和整页无障碍尚未全面验收。 [high-math-mode-keyboard-access.spec.js](../../tests/browser/high-math-mode-keyboard-access.spec.js)
+  - 六个有限函数族的主动区间/连续性/端点/同号判断，七节点流程与分支构造，自算中点和位置误差停止、错误不推进及图表同步；桌面/移动、320px键盘、文件与发布路径。开放算法、一般函数证明及真实迁移未验收。 [high-bisection-bracket-flow-lab.spec.js](../../tests/browser/high-bisection-bracket-flow-lab.spec.js)
 - [不等式 · 性质、解集与均值不等式互动可视化](../../math/high/inequality.html)
   - 桌面与移动视口验证六个主题顶层模式的键盘顺序、Enter／空格、选中状态、内容与指针切换；页面内部控件、真实设备和整页无障碍尚未全面验收。 [high-math-mode-keyboard-access.spec.js](../../tests/browser/high-math-mode-keyboard-access.spec.js)
 - [必要、充分与充要条件 - 互动可视化](../../math/high/logic-conditions.html)

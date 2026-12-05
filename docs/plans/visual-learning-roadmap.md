@@ -136,3 +136,5 @@
 2026-12-05 学习增量：[周期情境建模](../assessments/high-trig-periodic-wheel-model-2026-12-05.md)用自编理想匀速轮补 TRIG-09 任务缺口，保持部分覆盖；后续核真实数据、开放模型解释与迁移。
 
 2026-12-05 准确性修复：[大学二分法条件与歧义题](../assessments/university-bisection-conditions-2026-12-05.md)补连续性、至少一根、端点根及同号反例，并校正一道题；其他数值模型与高中流程图等要求仍待核。
+
+2026-12-05 学习增量：[高中二分区间与流程图](../assessments/high-bisection-bracket-flow-lab-2026-12-05.md)为 APP-02 补主动判区间、受限框图、自算中点与位置误差停止；仍仅部分覆盖，开放算法和真实迁移待核。
