@@ -117,6 +117,28 @@
       feedback: `${wrong.length ? `请核对${wrong.join('、')}。` : '判断正确。'}${domain}${direction}当前折线仅连接有限采样点，不证明相邻点之间或全局的单调性。`};
   }
 
+  function checkInverse(familyId, rawBase, point, rawX, rawY, reason) {
+    try { setup(familyId, rawBase); }
+    catch (error) { return {status: 'invalid', feedback: error.message}; }
+    if (!point) return {status: 'incomplete', feedback: '请先在上方核对一个自选点。'};
+    if ([rawX, rawY].some(value => String(value).trim() === '') || !reason) {
+      return {status: 'incomplete', feedback: '请填写对应点的两个坐标，并判断定义域与值域的关系。'};
+    }
+    const x = Number(rawX), y = Number(rawY);
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return {status: 'invalid', feedback: '对应点坐标须为有限实数。'};
+    if ((familyId === 'exp' && x <= 0) || (familyId === 'log' && y <= 0)) {
+      return {status: 'wrong', feedback: '指数函数的值恒正，对数函数的输入必须为正；请核对交换后的正坐标。'};
+    }
+    // 使用核对函数值而非学习者原先容差内的近似值，避免把误差当作精确恒等式。
+    const close = (actual, expected) => Math.abs(actual - expected) <= (expected === 0 ? 1e-8 : 1e-6 * Math.abs(expected));
+    if (!close(x, point.expected) || !close(y, point.x)) {
+      return {status: 'wrong', feedback: '请交换原点的横、纵坐标。使用上方“函数值约”中的核对值，非零坐标允许相对误差 0.0001%，零坐标允许绝对误差 0.00000001。'};
+    }
+    if (reason !== 'swap') return {status: 'wrong', feedback: '反函数交换输入与输出，因此原函数的值域成为反函数的定义域；两者不必有相同定义域。'};
+    return {status: 'correct', source: {x: point.x, y: point.expected}, inverse: {x: point.expected, y: point.x},
+      feedback: `对应正确。核对点 (${format(point.x)}, ${format(point.expected)}) 对应 (${format(point.expected)}, ${format(point.x)})；同一底数 a>0 且 a≠1 时，y=a^x 等价于 x=logₐy。指数函数的定义域为实数、值域为正实数；对数函数恰好交换。图中两轴尺度相同，圆点 A 与方点 B 关于 y=x 对称；有限点对只作观察，互逆关系由上述等价式说明。`};
+  }
+
   return Object.freeze({bases, families, tolerance, minSpacing, resolveBase, setup, expectedY,
-    pointTolerance, checkPoint, checkTrend, format, axisFormat});
+    pointTolerance, checkPoint, checkTrend, checkInverse, format, axisFormat});
 });

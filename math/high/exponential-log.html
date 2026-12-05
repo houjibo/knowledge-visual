@@ -754,6 +754,23 @@
                     </div>
                     <button class="btn btn-primary" id="self-plot-trend-check" type="button">核对采样趋势</button>
                     <p class="prediction-feedback" id="self-plot-trend-feedback" role="status" aria-live="polite" hidden></p>
+                    <h4>把自选点变成同底数反函数的点</h4>
+                    <p>使用最近一次已核点的函数值，填写同底数反函数上的对应点。近似描点值与核对函数值可能略有差别，以“函数值约”为准。先完成坐标和关系判断，再显示对称图。</p>
+                    <p id="inverse-point-source" role="status" aria-live="polite">请先在上方核对一个自选点。</p>
+                    <div class="self-plot-grid">
+                        <label for="inverse-point-x">对应点横坐标<input id="inverse-point-x" type="number" step="any"></label>
+                        <label for="inverse-point-y">对应点纵坐标<input id="inverse-point-y" type="number" step="any"></label>
+                        <label for="inverse-point-reason">定义域与值域<select id="inverse-point-reason"><option value="">先判断</option><option value="same">互逆函数必有相同定义域</option><option value="swap">原函数值域成为反函数定义域</option></select></label>
+                    </div>
+                    <p>非零坐标允许相对误差 0.0001%；零坐标允许绝对误差 0.00000001。极端底数下某些点在图中很靠近坐标轴，可用文字坐标核对。</p>
+                    <button class="btn btn-primary" id="inverse-point-check" type="button">核对反函数点对</button>
+                    <p class="prediction-feedback" id="inverse-point-feedback" role="status" aria-live="polite" hidden></p>
+                    <div style="min-width:0;overflow-x:auto" tabindex="0" role="region" aria-label="反函数点对图，窄屏可横向滚动">
+                    <svg id="inverse-point-svg" viewBox="0 0 360 360" style="width:100%;min-width:360px;max-width:420px;height:auto" role="img" aria-label="同尺度反函数点对" aria-describedby="inverse-point-desc" hidden>
+                        <desc id="inverse-point-desc">完成核对后显示圆点 A 与方点 B，两轴使用相同线性尺度。</desc>
+                        <g id="inverse-point-layer"></g>
+                    </svg>
+                    </div>
                     <p style="margin-top: 12px;">至少描出特殊点及其左右各一点再判断。窄屏可在坐标图内横向滚动，文字点表列出全部坐标。图上折线只连接有限样本，不是完整函数曲线。下方自动图像使用独立滑块；只有滑块可设为同一底数时才可作同函数对照。</p>
                 </section>
 
@@ -1304,6 +1321,53 @@
             drawLearnerPoints();
         }
 
+        const inverseFeedback = document.getElementById('inverse-point-feedback');
+        function resetInversePoint() {
+            for (const name of ['x', 'y', 'reason']) document.getElementById(`inverse-point-${name}`).value = '';
+            inverseFeedback.hidden = true;
+            document.getElementById('inverse-point-svg').setAttribute('hidden', '');
+            document.getElementById('inverse-point-layer').replaceChildren();
+            const point = plotPoints.at(-1);
+            document.getElementById('inverse-point-source').textContent = point && plotConfig
+                ? `当前底数 ${plotConfig.base.label}，${plotConfig.family.label}的最近已核点：x=${plotModel.format(point.x)}，函数值约 ${plotModel.format(point.expected)}。请构造同底数${plotFamily.value === 'exp' ? '对数' : '指数'}函数的对应点。`
+                : '请先在上方核对一个自选点。';
+        }
+        for (const name of ['x', 'y', 'reason']) document.getElementById(`inverse-point-${name}`).addEventListener('input', () => {
+            inverseFeedback.hidden = true;
+            document.getElementById('inverse-point-svg').setAttribute('hidden', '');
+        });
+        document.getElementById('inverse-point-check').addEventListener('click', () => {
+            const result = plotModel.checkInverse(plotFamily.value, selectedPlotBase(), plotPoints.at(-1),
+                document.getElementById('inverse-point-x').value, document.getElementById('inverse-point-y').value,
+                document.getElementById('inverse-point-reason').value);
+            inverseFeedback.className = `prediction-feedback ${result.status}`;
+            inverseFeedback.textContent = result.feedback;
+            inverseFeedback.hidden = false;
+            const graphic = document.getElementById('inverse-point-svg');
+            graphic.toggleAttribute('hidden', result.status !== 'correct');
+            if (result.status !== 'correct') return;
+            const {source, inverse} = result;
+            const low = Math.min(0, source.x, source.y), high = Math.max(1, source.x, source.y);
+            const span = high - low, min = low - span * 0.1, max = high + span * 0.1;
+            const px = value => 45 + (value - min) / (max - min) * 270;
+            const py = value => 315 - (value - min) / (max - min) * 270;
+            const layer = document.getElementById('inverse-point-layer');
+            layer.replaceChildren();
+            for (const value of [min, 0, max]) {
+                layer.appendChild(svgElement('text', {x: px(value), y: 340, fill: 'white', 'font-size': 10, 'text-anchor': 'middle'}, plotModel.axisFormat(value)));
+                layer.appendChild(svgElement('text', {x: 40, y: py(value), fill: 'white', 'font-size': 10, 'text-anchor': 'end'}, plotModel.axisFormat(value)));
+            }
+            layer.appendChild(svgElement('line', {x1: 45, y1: py(0), x2: 315, y2: py(0), stroke: 'white'}));
+            layer.appendChild(svgElement('line', {x1: px(0), y1: 45, x2: px(0), y2: 315, stroke: 'white'}));
+            layer.appendChild(svgElement('line', {x1: 45, y1: 315, x2: 315, y2: 45, stroke: '#fbbf24', 'stroke-dasharray': '5 5'}));
+            layer.appendChild(svgElement('text', {x: 270, y: 35, fill: '#fbbf24'}, 'y=x'));
+            layer.appendChild(svgElement('text', {x: 324, y: py(0), fill: 'white'}, 'x'));
+            layer.appendChild(svgElement('text', {x: px(0), y: 30, fill: 'white'}, 'y'));
+            layer.appendChild(svgElement('circle', {cx: px(source.x), cy: py(source.y), r: 6, fill: '#00d4ff', 'data-point': 'source'}));
+            layer.appendChild(svgElement('rect', {x: px(inverse.x) - 5, y: py(inverse.y) - 5, width: 10, height: 10, fill: 'none', stroke: '#c89dff', 'stroke-width': 2, 'data-point': 'inverse'}));
+            document.getElementById('inverse-point-desc').textContent = `圆点 A (${plotModel.format(source.x)}, ${plotModel.format(source.y)})，方点 B (${plotModel.format(inverse.x)}, ${plotModel.format(inverse.y)})；两轴同为 ${plotModel.axisFormat(min)} 到 ${plotModel.axisFormat(max)} 的线性尺度。`;
+        });
+
         function resetLearnerPlot() {
             plotPoints = [];
             plotX.value = '';
@@ -1313,6 +1377,7 @@
             plotPointFeedback.hidden = true;
             plotTrendFeedback.hidden = true;
             updatePlotConfiguration();
+            resetInversePoint();
         }
 
         for (const field of [plotFamily, plotBase]) field.addEventListener('change', resetLearnerPlot);
@@ -1326,6 +1391,7 @@
             plotPointFeedback.hidden = false;
             if (result.status === 'correct') {
                 plotPoints.push(result.point);
+                resetInversePoint();
                 plotX.value = '';
                 plotY.value = '';
                 plotTrendFeedback.hidden = true;

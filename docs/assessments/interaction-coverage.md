@@ -154,6 +154,7 @@
   - 桌面与移动视口核对指数／对数两种代表底数下自选坐标、有限采样图与单调特殊点反馈、定义域和窗口、错误与近点、切换重置、320px 图形局部滚动和键盘、文件直开及发布子路径；一般底数与真实学习者迁移未验收。 [high-exp-log-self-plotting.spec.js](../../tests/browser/high-exp-log-self-plotting.spec.js)
   - 桌面与移动视口核对自填合法底数、指数动态横窗与对数动态纵窗、线性轴及文字点表、接近 1 和极端可表示正底数、非法底数、趋势、320px 键盘、文件直开与发布子路径；开放解释与真实学习者迁移未验收。 [high-exp-log-general-base-plotting.spec.js](../../tests/browser/high-exp-log-general-base-plotting.spec.js)
   - 桌面与移动视口核对三份模拟数据的固定倍率／差额辨认、初值和参数、实数时间假设或整数轮次、表外预测、错误与缺项、切换重置、320px 键盘、文件直开及发布子路径；真实数据、自主采集与真实学习者迁移未验收。 [high-exponential-rate-modeling.spec.js](../../tests/browser/high-exponential-rate-modeling.spec.js)
+  - 一般合法底数的自选点双向构造、错误坐标和定义域关系、同尺度反射、重置、320px 键盘及文件/发布子路径；真实设备和学习者迁移未验收。 [high-exp-log-inverse-point.spec.js](../../tests/browser/high-exp-log-inverse-point.spec.js)
 - [函数 - 互动可视化](../../math/high/function.html)
   - 桌面与移动视口验证定义域刻度与函数图像的网格、数字及二次函数代表点；真实设备与其他图形尚未全面验收。 [function-graph-coordinate-scale.spec.js](../../tests/browser/function-graph-coordinate-scale.spec.js)
   - 桌面与移动视口验证实际公式、零系数、指数底数 0.5、1、2、函数类型和参数控件名称；其他图形及真实设备尚未全面验收。 [function-graph-label-and-exponential-boundary.spec.js](../../tests/browser/function-graph-label-and-exponential-boundary.spec.js)
