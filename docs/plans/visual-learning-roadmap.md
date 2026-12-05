@@ -138,3 +138,5 @@
 2026-12-05 准确性修复：[大学二分法条件与歧义题](../assessments/university-bisection-conditions-2026-12-05.md)补连续性、至少一根、端点根及同号反例，并校正一道题；其他数值模型与高中流程图等要求仍待核。
 
 2026-12-05 学习增量：[高中二分区间与流程图](../assessments/high-bisection-bracket-flow-lab-2026-12-05.md)为 APP-02 补主动判区间、受限框图、自算中点与位置误差停止；仍仅部分覆盖，开放算法和真实迁移待核。
+
+2026-12-05 现实模型阅读增量：新增[NASA/OpenStax原文导读、解释核对与自主资料卡导出](../assessments/high-function-real-model-reading-2026-12-05.md)，APP-05由缺失转部分；函数应用5条均有部分任务，但0条verified。下一步核陌生来源的自主收集与解释，不能将结构检查当阅读达成。
