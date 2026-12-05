@@ -194,6 +194,7 @@
 - [三角函数 - 高中数学](../../math/high/trigfunc.html)
   - 桌面与移动视口核对五种函数与四种正平移的周期判断、最小正周期、函数值和定义域反例、参数化正切标签、320px 键盘、文件直开及发布子路径；开放证明和真实学习者迁移未验收。 [high-trig-period-shift-test.spec.js](../../tests/browser/high-trig-period-shift-test.spec.js)
   - 桌面与移动视口核对参数化三角函数的相位分数、周期与最小性、正切极点、零振幅、代数反馈、320px 键盘、文件直开及发布子路径；开放证明草稿只供自检，真实学习者迁移未验收。 [high-trig-period-general-proof.spec.js](../../tests/browser/high-trig-period-general-proof.spec.js)
+  - 负角、多圈、度/弧度/π系数互化，完整转角与终边代表角区分，双半径累计路径比值、无效输入、重置、320px键盘、文件直开及发布子路径；开放解释、真实迁移和整页无障碍未验收。 [high-trig-angle-radian-lab.spec.js](../../tests/browser/high-trig-angle-radian-lab.spec.js)
 - [代数推理实验室 · 初中数学](../../math/middle/algebraic-reasoning.html)
   - 桌面与移动视口验证例 66 的四位数整除和末位 5 平方两条推理链：构造、预测、位值或按比例面积图、错误修正、一般式理由、四类独立完成、示例不计、存储失败重试、目录进度、320px 键盘、文件直开与发布子路径；开放证明、真实学习者、实机及完整屏幕阅读器仍待核。 [middle-algebraic-reasoning.spec.js](../../tests/browser/middle-algebraic-reasoning.spec.js)
 - [平面直角坐标系 · 初中数学互动可视化](../../math/middle/coordinate-plane.html)

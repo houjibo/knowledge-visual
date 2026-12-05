@@ -88,3 +88,5 @@
 已知页面体验、质量和发布风险继续在[差距台账](../gaps.md)追踪；本计划只解决课程范围和优先级的可见性。下一步工作以[OpenSpec tasks](../../openspec/changes/curriculum-source-gap-baseline/tasks.md)为准。
 
 2026-12-05 增量：[同底数反函数自主点对任务](../assessments/high-exp-log-inverse-point-2026-12-05.md) 为 HS25-MATH-FUN-PEL-07 增加一般合法底数的双向坐标交换、定义域值域判断和同尺度对称观察；保持部分覆盖，下一步核开放代数解释与真实迁移。
+
+2026-12-05 学习增量：[角与弧度有向实验](../assessments/high-trig-angle-radian-lab-2026-12-05.md)为 TRIG-01 补负角、多圈、独立互化与双半径累计路径比值；仍为部分覆盖，周期情境建模继续待办。
