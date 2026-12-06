@@ -111,6 +111,21 @@
 
 ## 当前队列
 
+2026-12-06重排。先关闭已集成项的验证链，再在独立切片中增加学习任务。下表是当前行动顺序，后面的阶段记录保留历史来源和剩余边界。
+
+| 顺序 | 当前切片与证据 | 交付/退出条件 |
+| --- | --- | --- |
+| 进行中 | [统计数据一致性](../assessments/high-statistics-data-integrity-2026-12-06.md)：ecad08d已集成，隔离专项/静态通过；默认主线门禁、Actions、公网待核。 | 核实际主线完整结果、远端七任务、版本/字节与公网交互，全部通过才归档。 |
+| 下一学习任务 | [建模/探究成果缺口](../assessments/high-math-modeling-inquiry-hs25-2026-12-06.md)：先做一个可修订的开题与过程记录试点，连接现有来源卡和受限数据分析。 | 自选问题/总体、方法与计划、原始数据、检验修订、成果可回看/导出；只核结构和可计算项，教师指导/答辩与开放质量另留证据。先发独立OpenSpec，不一次做通用平台。 |
+| 已备方案 | [台体A片](high-solid-frustum-application-plan.md)：正四棱台及自主计算，再单列圆台/组合体。 | 同源真实几何、斜高/垂直高、面积体积、实际画布/展开与自算反馈及完整发布证据。 |
+| 基础几何缺失 | [SOL-03—07](curriculum-crosswalks/high-math-solid-geometry-hs25.json)：斜二测另片；点线面事实、性质、判定、简单证明分别拆。 | 轴/缩短规则主动构造；前提与结论、删前提反例和证明链；不能以旋转图形或坐标演示替代。 |
+| 概率/统计任务 | [概率5条](curriculum-crosswalks/high-math-probability-hs25.json)与[统计10条](curriculum-crosswalks/high-math-statistics-hs25.json)：有限样本空间/并交/独立性、数据来源、抽样设计、百分位数与总体估计。 | 每次只补一条有限可观察学习行为，保留版本/单位/方法约定与迁移边界；不把当前修复升为完整课程覆盖。 |
+| 长期来源校准 | [全站矩阵](curriculum-gap-map.md)与[基线任务](../../openspec/changes/curriculum-source-gap-baseline/tasks.md)：高中数学其余学业要求/质量/教材，初中物化、小学科学及大学来源继续分批。 | 分清版本、内容/学业/质量维度和教材例外；每项关联实际页面/任务/测试，未映射不计全局覆盖率。 |
+
+复数、向量点积及现有五图体准确性已完成本地、主线Actions与公网核验；相关单元仍有课程缺口。每片结束后依据新增证据重评顺序，以上不是固定日期承诺。
+
+### 阶段记录与来源线索
+
 **优先新增：**按[课程来源与全站差距矩阵](curriculum-gap-map.md)完成六学科四阶段的逐条标准映射和教材版本选择；先校准高中数学与初中计算机，再按差距和学习价值发起独立小变更。页面数不作为正式覆盖率。高中数学[“常用逻辑用语”6 条核查](../assessments/high-math-logic-language-hs25-2026-11-18.md)初始六条全缺，[条件关系工作台](../assessments/high-math-logic-conditions-workbench-2026-11-18.md)与[量词否定工作台](../assessments/high-math-quantifier-negation-workbench-2026-11-18.md)已分别为前三条和后三条增加局部证据；后续做开放表达、跨情境证明与真实学习者迁移。[相等关系与不等关系两条核查](../assessments/high-math-equality-inequality-hs25-2026-11-23.md)已补现行来源分母、固定与开放数值变换预测及差值通式；性质仍需自主证明与迁移；基本不等式已补零边界、可构造最值及受限等号可达性，后续做自主建模与真实学习者迁移。[下一单元三条核查](../assessments/high-math-quadratic-function-hs25-2026-11-23.md)已补根数／正值区间预测、菜地面积列式及精确根边界；三条仍为部分，后续做其他不等号和开放情境。[函数概念与性质七条核查](../assessments/high-math-function-concept-properties-hs25-2026-11-23.md)把必修分段函数由缺失补为部分，并用有限集合对应实验处理漏配、一对多、合法多对一及陪域/值域；[实数定义域与同一函数增量](../assessments/high-math-function-domain-equality-2026-12-02.md)已补参数化条件与约分式比较；[分段规则自主建模增量](../assessments/high-math-function-piecewise-model-builder-2026-12-02.md)已补车费和印刷两种新情境的定义域及两段一次式自填；[单调与最值符号表达增量](../assessments/high-math-function-monotonicity-extrema-symbols-2026-12-02.md)已补矩形面积在开闭域中的区间、全称关系及最值可达性；[定义域镜像与奇偶性增量](../assessments/high-math-function-parity-domain-symmetry-2026-12-02.md)已补左右区间与删点改变奇偶性的图像证据；[周期平移检验增量](../assessments/high-math-trig-period-shift-2026-12-02.md)已补正弦、余弦、正切、倍角正弦和非周期对照的有限预测；[表示方法选择增量](../assessments/high-math-function-representation-choice-2026-12-02.md)已补模拟实测、注水趋势与表外计费的表图式决策；[参数化周期论证增量](../assessments/high-math-trig-period-general-proof-2026-12-02.md)已补相位增量、零振幅和定义域反例的结构化论证；下一轮优先做周期的自主开放证明、开放规则推导、独立采集与转换表示及跨情境证明，选学函数史单独安排。
 
 高中数学下一单元[“幂函数、指数函数、对数函数”8 条映射](curriculum-crosswalks/high-math-power-exponential-log-hs25.json)已建立：7 条必修部分覆盖，1 条选学史料任务缺失。[图像边界增量](../assessments/high-math-power-exponential-log-hs25-2026-12-02.md)修正底数 1 的误导图像并加入单调与特殊点预测；[五图比较增量](../assessments/high-power-five-graph-comparison-2026-12-02.md)补五种幂函数同尺度图、性质预测及数值对照；[指数幂拓展增量](../assessments/high-exp-power-extension-2026-12-02.md)补正根构造、运算法则反馈及 √2 四级有理界；[对数换底增量](../assessments/high-log-change-of-base-2026-12-02.md)补合法条件、符号预测及 ln／lg 推导；[指数／对数自主描点增量](../assessments/high-exp-log-self-plotting-2026-12-03.md)补自选坐标、有限采样图与趋势反馈；[实际倍率建模增量](../assessments/high-exponential-rate-modeling-2026-12-03.md)补模拟数据的固定倍率／差额对照、参数、时间域与表外预测；[一般底数自主描点增量](../assessments/high-exp-log-general-base-plotting-2026-12-05.md)补自填合法底数和动态线性坐标窗。下一小步优先补指数幂一般化、对数法则开放运用和图象开放解释，再核真实数据建模及学习者迁移。其他函数单元及学业要求仍按来源继续拆解。
