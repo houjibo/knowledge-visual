@@ -19,7 +19,8 @@ F1/F2分别补SOL-05四性质中的两条平行性质。其余两条垂直性质
 
 ### Modified Capabilities
 
-无。原任务行为和进度不变。
+- `high-line-plane-parallel-property`: 就绪提示与共用依赖实际失败状态一致，区分正常路径隔离和资源回退。
+- `high-plane-parallel-sections`: 同步就绪文案及依赖失败契约；原作答、几何与进度语义保持。
 
 ## Impact
 
