@@ -1,6 +1,6 @@
 # 复数半步、跨模式控件与绘图视窗一致性
 
-2026-12-05在[复数来源基线](high-math-complex-hs25-2026-12-05.md)发现问题，2026-12-06实现与验证。本轮仅修数值/原生控件/图形一致性，已集成主线，默认完整门禁、主线Actions及公网待完成；COM-02/03/04继续部分覆盖，未新增代数四则或自主三角转换任务。
+2026-12-05在[复数来源基线](high-math-complex-hs25-2026-12-05.md)发现问题，2026-12-06实现与验证。本轮仅修数值/原生控件/图形一致性，已集成主线并完成默认完整门禁、主线Actions及公网核验；COM-02/03/04继续部分覆盖，未新增代数四则或自主三角转换任务。
 
 ## 根因与行为
 
@@ -20,4 +20,6 @@
 
 未验证真实设备、完整屏幕阅读器、所有可能重叠标签布局或所有任意数值输入；窗口限[-5,5]/0.5，缩放限0.5—3。其他代数四则、方程引入与真实学习迁移按原差距继续，不能把坐标修复当课程单元达成。
 
-契约见[本轮OpenSpec](../../openspec/changes/high-complex-coordinate-consistency/proposal.md)。
+契约见[本轮OpenSpec](../../openspec/changes/archive/2026-12-06-high-complex-coordinate-consistency/proposal.md)。
+
+主线 `91492ced24b4b4a31ac94b6e9f6eb54459231b16` 的默认 `CI=1 npm run check` 退出0：功能3218通过、8配置跳过，421页加载冒烟、22发布契约、421发布页加载及全部43组发布命令通过。[Actions 47631599956](https://github.com/houjibo/knowledge-visual/actions/runs/47631599956)七任务全部成功。公网清单指向该提交且`site_files_modified:false`，复数HTML及独立坐标模型与该提交逐字节一致。公网专项首次6通过、2因`net::ERR_CONNECTION_CLOSED`在导航时失败、2本地兼容情境按配置跳过；使用相同配置仅重跑原失败两项后2通过，未把首次网络失败记为一次全绿执行。
