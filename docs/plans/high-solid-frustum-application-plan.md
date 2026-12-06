@@ -41,3 +41,7 @@
 [圆台容量与开口面积OpenSpec](../../openspec/changes/high-circular-frustum-capacity-lab/proposal.md)已实现并通过新旧40项专项，完整门禁与发布待核。2026-12-06再次核[AMSI的More on cones](https://amsi.org.au/teacher_modules/Cones_Pyramids_and_Spheres.html)与[OpenStax §2.4图2.42—2.44](https://openstax.org/books/calculus-volume-2/pages/2-4-arc-length-of-a-curve-and-surface-area)，明确侧面积不含两底。拟采用上底大半径R、下底r=qR，实际开口盖/展开圆同步；长度比例10cm/模型单位，容量与面积分别乘1000和100。环形扇形须独立内洞路径、解析边界和两弧长核验，不直接复用实心扇形。上内半径10cm、下内半径5cm、内高15cm的自编例，满口容量875πmL，上开口几何面积25π+75π√10cm²；薄壁估计不含接缝、翻边及损耗。A片已核验归档，B独立验收仍待完整门禁与发布；此提案不提升任何课程状态。
 
 [圆台B片核查](../assessments/high-circular-frustum-capacity-2026-12-06.md)记录54个开口/封闭模型快照、真实反向内弧/内洞、上盖移除、内尺寸单位换算及八项自算；技术专项不提升课程状态。
+
+## C片预案（B验收后实施）
+
+[同轴组合结构OpenSpec](../../openspec/changes/high-composite-solid-application/proposal.md)准备圆柱身＋圆锥顶的公共半径、分段高度与主动结构/外露面任务，尚未实现。接合圆不作为外露面，体积只加非重叠区域；分件展开为矩形、扇形、下底圆，三者周界匹配。准备阶段核尺寸/单位与独立参考，B完整验收前不实施；一般组合体和真实测量仍另核。
