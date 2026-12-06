@@ -1,8 +1,6 @@
-(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory(require('./space-incidence-model.js'),require('./spatial-proof-model.js'));else root.KVCommonNormal=factory(root.KVSpaceIncidence,root.KVSpatialProof);})(typeof globalThis!=='undefined'?globalThis:this,function(G,P){
- 'use strict';if(!G||!P)return null;
- const sub=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],zero=v=>v.every(x=>x===0);
- const perpendicularToPlane=(l,f)=>!!l&&!!f&&!zero(l.d)&&!zero(f.n)&&zero(cross(l.d,f.n));
- function lineAngle(l,m){if(!l||!m||zero(l.d)||zero(m.d))return null;return Math.atan2(Math.hypot(...cross(l.d,m.d)),Math.abs(dot(l.d,m.d)))*180/Math.PI;}
+(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory(require('./space-incidence-model.js'),require('./spatial-proof-model.js'),require('./spatial-perpendicular-model.js'));else root.KVCommonNormal=factory(root.KVSpaceIncidence,root.KVSpatialProof,root.KVSpatialPerpendicular);})(typeof globalThis!=='undefined'?globalThis:this,function(G,P,N){
+ 'use strict';if(!G||!P||!N)return null;
+ const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),{perpendicularToPlane,lineAngle}=N;
  const cases=[['standard','底面α：AA1、BB1'],['middle','底面α：AA1、MM1'],['tilted','斜面ADE：AT、EU'],['reverse','底面α：AA1、B1B'],['coincident','底面α：AA1、A1A'],['first-fails','底面α：AB、BB1'],['second-fails','底面α：AA1、A1B1'],['skew','底面α：AA1、D1C1'],['both-oblique','底面α：AB1、DC1'],['different-planes','参考α与β：AA1、AD'],['line-only','参考线r：AB、AD'],['bad-line','底面α：AA、BB1']];
  const orientations=[['xy','构型一'],['yz','构型二'],['zx','构型三']];
  const conditionLabels={aNormal:'a垂直于所选α',bNormal:'b也垂直于同一个α',distinct:'a、b为有效且不同的两条直线'};
