@@ -121,7 +121,8 @@
 | B片已交付 | [圆台B预案](../../openspec/changes/archive/2026-12-06-high-circular-frustum-capacity-lab/proposal.md)：环形扇形、内尺寸容量与上开口几何面积。 | 两弧长/内洞/实际开口与展开同步，长度/面积/体积换算、主动计算与假设，独立专项及完整发布核验已通过，已归档。 |
 | C片已交付 | [组合储仓C预案](../../openspec/changes/archive/2026-12-06-high-composite-solid-application/proposal.md)：圆柱身＋圆锥顶的共用尺寸、非重叠体积与外露面。 | 接合圆不计外露面积、分件展开周界、自主结构/计算与单位、旧七图体/两台体回归及完整发布核验已通过，已归档。 |
 | D初片已交付 | [斜二测D预案](../../openspec/changes/archive/2026-12-06-high-oblique-construction-lab/proposal.md)：核轴角与缩短比，矩形/长方体逐点构造和连接。 | 实际尝试点/错误不推进/参考不完成，45°与135°独立遮挡边，同尺度/键盘及原八图体与三任务回归；专项、默认完整门禁及线上复查通过并归档；SOL-03仅partial，球/圆柱/圆锥/棱柱/简单组合作图仍缺。 |
-| E片待全量/发布 | [点线面基本事实](../../openspec/changes/high-space-incidence-facts/proposal.md)对应SOL-04；SOL-05—07性质、判定、证明后续分别拆。 | 专项已通过，完整门禁/发布待核；六类站内任务不增加来源分母，主动核无限对象、前提与结论、删前提反例和90°双重关系，不能以数值演示证明公理。 |
+| E片已交付 | [点线面基本事实](../../openspec/changes/archive/2026-12-06-high-space-incidence-facts/proposal.md)对应SOL-04；SOL-05—07性质、判定、证明后续分别拆。 | 专项、默认完整门禁及公网均通过并归档；SOL-04仅partial，六类站内任务不增加来源分母，主动核无限对象、前提与结论、删前提反例和90°双重关系，不能以数值演示证明公理。 |
+| F1已备，待实施 | [线面平行性质与证明](../../openspec/changes/high-line-plane-parallel-property/proposal.md)只对应SOL-05内第一条性质。 | 前提/实际关系、共面与无公共点反证；依赖允许三种合法顺序，剩余三性质、判定及一般应用证明继续留缺口。 |
 | 概率/统计任务 | [概率5条](curriculum-crosswalks/high-math-probability-hs25.json)与[统计10条](curriculum-crosswalks/high-math-statistics-hs25.json)：有限样本空间/并交/独立性、数据来源、抽样设计、百分位数与总体估计。 | 每次只补一条有限可观察学习行为，保留版本/单位/方法约定与迁移边界；不把当前修复升为完整课程覆盖。 |
 | 长期来源校准 | [全站矩阵](curriculum-gap-map.md)与[基线任务](../../openspec/changes/curriculum-source-gap-baseline/tasks.md)：高中数学其余学业要求/质量/教材，初中物化、小学科学及大学来源继续分批。 | 分清版本、内容/学业/质量维度和教材例外；每项关联实际页面/任务/测试，未映射不计全局覆盖率。 |
 
@@ -185,14 +186,13 @@
 
 ### 已映射内容中仍显式缺失的后续队列
 
-2026-12-06从当前HS25高中数学内容JSON逐条复核，显式`missing`共13个来源单位：10必修、3选学（D初片验收后SOL-03改为partial）。这里只是已拆范围的遗漏清单，不是全站缺口总数；未映射课程、`partial`内部的推导/应用差距、学业要求及站内诊断点均不混加。上文正四棱台、后续圆台/组合体补的是SOL-01/02的部分差距，未因此减少原14条；本次减少1条仅来自SOL-03初片由missing改为partial，其余具名图形缺口仍保留。
+2026-12-06从当前HS25高中数学内容JSON逐条复核，显式`missing`共12个来源单位：9必修、3选学（D初片与E片验收后SOL-03/04分别改为partial）。这里只是已拆范围的遗漏清单，不是全站缺口总数；未映射课程、`partial`内部的推导/应用差距、学业要求及站内诊断点均不混加。上文正四棱台、后续圆台/组合体补的是SOL-01/02的部分差距，未因此减少原14条；现减少2条仅来自SOL-03/04由missing改为partial，其余具名图形、一般表达与迁移缺口仍保留。
 
 | 来源与状态 | 下一项可交付任务 | 退出条件与依赖 |
 | --- | --- | --- |
 | [VEC-05，必修](curriculum-crosswalks/high-math-plane-vectors-hs25.json) | 两条几何构造路径比较线性运算性质；自主说明哪些前提保证同一结果。 | 实际向量端点及两路径同尺度，性质/错误前提反馈；不只展示一个可拖图。 |
 | [VEC-09，必修](curriculum-crosswalks/high-math-plane-vectors-hs25.json) | 不共线双基向量的系数构造，配对共线时不存在/不唯一反例。 | 独立解系数、退化与接近退化边界；学习者主动预测而非仅给结果。 |
 | [VEC-14，必修](curriculum-crosswalks/high-math-plane-vectors-hs25.json) | 位移或合力的有限自主建模。 | 分量、方向、单位与假设一致；承接线性性质/坐标，不把动画当现实采集。 |
-| [SOL-04，必修](curriculum-crosswalks/high-math-solid-geometry-hs25.json) | 从长方体抽象点线面定义、四基本事实和空间角关系。 | 子项只作诊断不增加来源分母；前提、结论与反例各自留证。 |
 | [SOL-05/06，两条必修](curriculum-crosswalks/high-math-solid-geometry-hs25.json) | 性质与判定方向对照，分小片补平行/垂直结论。 | 先有定义/事实；每条明确面内/面外、相交等条件与删条件反例，不用坐标演示冒充一般证明。 |
 | [SOL-07，必修](curriculum-crosswalks/high-math-solid-geometry-hs25.json) | 从有限命题选择依据、组织空间证明链。 | 承接已交付性质/判定，机器只核有限步骤；开放证明另人工核。 |
 | [STA-01，必修](curriculum-crosswalks/high-math-statistics-hs25.json) | 数据来源查找与适用范围/采集设计记录。 | 来源可回看、总体/变量/获取方式清楚；区分自编随机样本与实际调查，可接课题记录册。 |
@@ -206,6 +206,6 @@
 
 2026-12-06 [柱锥组合储仓C片](../assessments/high-composite-solid-application-2026-12-06.md)实现同轴共半径网格、无内部圆盘、三件展开、结构/外露面选择与容量面积自算，模型及新旧56项专项通过；默认完整门禁、Actions与公网均通过，已归档。SOL-01/02仍部分，总单元2部分6缺失；斜二测及一般结构/真实迁移继续独立推进。
 
-2026-12-06 [斜二测D初片](../assessments/high-oblique-construction-2026-12-06.md)已实现两轴角、矩形/长方体实际逐点输入与连接、共同比例和遮挡线；独立模型、新旧72项专项、默认完整门禁、Actions与公网复查均通过并归档。SOL-03仅从missing改为partial，当前立体几何8条来源为3部分5缺失；球、圆柱、圆锥、棱柱及简单组合的主动画法、开放作图与迁移仍缺。SOL-04点线面事实独立片已实现并通过专项，完整门禁/发布待核。
+2026-12-06 [斜二测D初片](../assessments/high-oblique-construction-2026-12-06.md)已实现两轴角、矩形/长方体实际逐点输入与连接、共同比例和遮挡线；独立模型、新旧72项专项、默认完整门禁、Actions与公网复查均通过并归档。SOL-03仅从missing改为partial，当前立体几何8条来源为3部分5缺失；球、圆柱、圆锥、棱柱及简单组合的主动画法、开放作图与迁移仍缺。后续SOL-04点线面E片已验收归档，当前局部状态见下条，不把本D初片当整个画法单元覆盖。
 
-2026-12-06 [点线面基本事实E片](../assessments/high-space-incidence-facts-2026-12-06.md)已实现六类有限前提/结论任务及真实图形，新旧92项专项通过；默认完整门禁、Actions与公网待核。SOL-04仍missing，整个来源保持3部分5缺失，性质/判定/一般证明与斜二测其余具名图形继续分片。
+2026-12-06 [点线面基本事实E片](../assessments/high-space-incidence-facts-2026-12-06.md)已实现六类有限前提/实际结论任务及真实图形，专项、默认完整门禁、Actions与公网均通过并归档。SOL-04仅从missing改partial，当前立体几何来源4部分4缺失；学业1个来源段落另核，六诊断4部分2缺失。F1性质证明已备契约，性质/判定/一般证明与斜二测其余具名图形仍继续分片。

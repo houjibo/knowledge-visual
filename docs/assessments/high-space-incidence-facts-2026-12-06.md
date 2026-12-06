@@ -1,6 +1,6 @@
 # 点线面基本事实：前提与实际结论分开判断
 
-2026-12-06，按[独立E契约](../../openspec/changes/high-space-incidence-facts/proposal.md)实现。当前仅模型、专项与隔离静态检查通过；默认完整门禁、Actions与公网待核，归档后再更新SOL-04。[立体几何8条映射](../plans/curriculum-crosswalks/high-math-solid-geometry-hs25.json)仍3部分5缺失，E的SOL-04保持missing。
+2026-12-06，按[独立E契约](../../openspec/changes/archive/2026-12-06-high-space-incidence-facts/proposal.md)实现。模型、专项、默认完整门禁、Actions与公网均已通过并归档，SOL-04仅升partial。[立体几何8条映射](../plans/curriculum-crosswalks/high-math-solid-geometry-hs25.json)当前4部分4缺失（7必修/1选学），不因有限任务提升任何条目为verified。
 
 ## 来源与学习边界
 
@@ -28,6 +28,20 @@
 
 新模型加入静态门禁，新专项加入唯一功能清单和第50组发布命令。收集桌面1677、移动1677，共3354项，指纹76d5e82664a97f6ab0c6d1b1ab02f7311a135f4fbc174829a3116373cece8d47；收集不等于运行通过。HTML仍421，不新增主题/进度分母。
 
-实现提交da4979e已推送分支；以斜二测归档cd9cedc为基线集成，无冲突。最终静态门禁与六组92项专项通过；主线将按固定运行版本执行默认完整门禁并核Actions、公网版本/资源字节及交互。此处不预先计完整验收，SOL-04仍missing。
+## 集成与修订阶段记录
+
+实现提交da4979e已推送分支；以斜二测归档cd9cedc为基线集成，无冲突。此阶段最终静态门禁与六组92项专项通过，默认完整门禁/线上验收尚未闭环，因此当时SOL-04仍missing；完成结果见后文。
 
 完整验收期间再次核提问范围：将事实块前提问题明确限定到“本例所选对象与核点”，并说明错误候选点C不满足所选前提，但另取公共点A可重新建立前提。这避免将“不能按当前选定前提套用”误读为不存在其他合法应用；增加实际浏览器断言。原1cc66bf完整回归因修订而主动停止，不计为完整通过，后续按修订版本重新跑默认入口。
+
+
+## 固定版本完整验收
+
+修订提交3402a12与主线3533ddb2ae2333324c27e2d23415aad8342c8243已推送，以下运行证据锚定3533ddb；归档及后续来源/契约只改文档，运行文件与测试/发布配置无差异。
+
+- 默认`CI=1 npm run check`退出0：功能3346通过、8既有配置跳过；421页加载、22发布契约、421发布页均通过，50组发布命令全部通过；整个入口共52次浏览器调用。收集3354与3346+8相符，旧1cc66bf中止轮次不混入本结果。
+- [Actions 47666290954](https://github.com/houjibo/knowledge-visual/actions/runs/47666290954)核心、desktop/mobile、checks、build-release、deploy、verify-deployment七任务全部成功。
+- [公网学习页](https://houjibo.github.io/knowledge-visual/math/high/solid-geometry.html#space-incidence)清单revision与3533ddb全哈希一致，site_files_modified为false；HTML、旧几何模型/控制器、圆台/组合控制器、斜二测模型/控制器及新点线面模型/控制器九文件逐字节一致，分别14797/16837/34428/7034/10083/5901/19021/14234/15066字节。
+- 六组公网首轮79通过、1项旧组合高亮用例在HTML导航阶段因net::ERR_CONNECTION_CLOSED失败、12个本地兼容场景跳过，未进入该项操作；源码、测试和超时不变，以相同范围及仅失败保留trace的配置完整复查80通过、同12项本地兼容跳过。这些文件直开/本地发布兼容场景已在本地专项及完整入口实际执行；首轮与复查分别记录，未启用自动重试。
+
+因此只把SOL-04登记为partial，内容8条为4部分4缺失；学业要求单独1个来源段落仍partial，六诊断点4部分2缺失。性质证明及性质应用仍缺，F1线面平行性质契约已备但未实现；其余斜二测具名图形、一般关系表达和真实迁移继续保留。
