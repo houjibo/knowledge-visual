@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>统计 - 高中数学互动可视化</title>
 <style>
+button, input { font: inherit; }
+button:focus-visible, input[type=range]:focus-visible, summary:focus-visible, a:focus-visible, .data-table-wrap:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
+.data-table-wrap { overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.data-table th, .data-table td { padding: 6px; border-bottom: 1px solid #45536a; text-align: right; white-space: nowrap; }
+.data-table caption { text-align: left; padding: 8px 0; }
+#histRaw { overflow-wrap: anywhere; line-height: 1.7; font-size: 12px; }
+.sampling-status { color: #dbeafe; line-height: 1.7; font-size: 13px; overflow-wrap: anywhere; }
+
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -102,6 +111,8 @@ body {
 }
 .btn-secondary:hover { background: rgba(255,255,255,0.18); }
 canvas {
+  max-width: 100%;
+  height: auto;
   display: block;
   margin: 12px auto;
   border-radius: 12px;
@@ -139,12 +150,13 @@ canvas {
 }
 .population-grid {
   display: grid;
-  grid-template-columns: repeat(8, 1fr);
+  grid-template-columns: repeat(8, minmax(0, 1fr));
   gap: 4px;
   margin: 8px 0;
 }
 .pop-item {
-  width: 28px;
+  width: 100%;
+  min-width: 0;
   height: 28px;
   border-radius: 6px;
   display: flex;
@@ -295,6 +307,7 @@ canvas {
   color: #1de9b6;
   margin: 16px 0;
 }
+.header p, .info-text, .slider-group label { color: #cbd5e1; }
 </style>
 <script src="../assets/js/common.js"></script>
 </head>
@@ -306,10 +319,10 @@ canvas {
 </div>
 
 <div class="tabs">
-  <div class="tab active" onclick="switchTab(0)">抽样方法</div>
-  <div class="tab" onclick="switchTab(1)">数据描述</div>
-  <div class="tab" onclick="switchTab(2)">回归分析</div>
-  <div class="tab" onclick="switchTab(3)">互动练习</div>
+  <button type="button" class="tab active" onclick="switchTab(0)" aria-pressed="true">抽样方法</button>
+  <button type="button" class="tab" onclick="switchTab(1)" aria-pressed="false">数据描述</button>
+  <button type="button" class="tab" onclick="switchTab(2)" aria-pressed="false">回归分析</button>
+  <button type="button" class="tab" onclick="switchTab(3)" aria-pressed="false">互动练习</button>
 </div>
 
 <!-- 面板0: 抽样方法 -->
@@ -317,8 +330,8 @@ canvas {
   <div class="card">
     <h3>🎯 三种抽样方法对比</h3>
     <p class="info-text">
-      从总体中抽取样本是统计的基础。<span class="highlight">简单随机抽样</span>每个个体等概率被选中；
-      <span class="highlight">系统抽样</span>按固定间隔抽取；<span class="highlight">分层抽样</span>按各层比例抽取。
+      从总体中抽取样本是统计的基础。<span class="highlight">简单随机抽样</span>同样大小的每个可能样本等概率被选中（本演示不放回）；
+      <span class="highlight">系统抽样</span>按固定间隔抽取；<span class="highlight">分层抽样</span>按各层比例计算配额，人数非整数时按明示规则取整。
     </p>
     <div class="formula-box">
       抽样核心：样本要能代表总体
@@ -330,7 +343,7 @@ canvas {
     <p class="info-text">点击"随机抽样"按钮，观察如何从40个个体中随机抽取8个样本。</p>
     <div class="sampling-box">
       <h4>总体 (N=40) → 样本 (n=8)</h4>
-      <div class="population-grid" id="srsGrid"></div>
+      <div class="population-grid" id="srsGrid"></div><p class="sampling-status" id="srsStatus" role="status">已选0/8人。</p>
       <div style="margin-top:12px">
         <button class="btn btn-primary" onclick="doSRS()">🎲 随机抽样</button>
         <button class="btn btn-secondary" onclick="resetSRS()">重置</button>
@@ -345,7 +358,7 @@ canvas {
     </p>
     <div class="sampling-box">
       <h4>系统抽样 (间隔 k=5)</h4>
-      <div class="population-grid" id="sysGrid"></div>
+      <div class="population-grid" id="sysGrid"></div><p class="sampling-status" id="sysStatus" role="status">已选0/8人。</p>
       <div style="margin-top:12px">
         <button class="btn btn-primary" onclick="doSystematic()">⏱️ 系统抽样</button>
         <button class="btn btn-secondary" onclick="resetSys()">重置</button>
@@ -356,11 +369,11 @@ canvas {
   <div class="card">
     <h3>📊 分层抽样</h3>
     <p class="info-text">
-      总体分为三层（红/黄/绿），各层按比例抽取样本，确保各层都有代表。
+      总体分为A/B/C三层（14/14/12人，对应红/黄/绿边框），先按比例计算8人样本的理想份额，再分配整数配额。层内随机不放回抽取。
     </p>
     <div class="sampling-box">
-      <h4>分层抽样（按比例）</h4>
-      <div class="population-grid" id="stratGrid"></div>
+      <h4>分层抽样（按比例计算、整数近似）</h4><p class="sampling-status" id="stratAllocation"></p>
+      <div class="population-grid" id="stratGrid"></div><p class="sampling-status" id="stratStatus" role="status">已选0/8人。</p>
       <div style="margin-top:12px">
         <button class="btn btn-primary" onclick="doStratified()">📊 分层抽样</button>
         <button class="btn btn-secondary" onclick="resetStrat()">重置</button>
@@ -375,21 +388,26 @@ canvas {
     <h3>📈 频率分布直方图</h3>
     <p class="info-text">
       拖动滑块调整<span class="highlight">组数</span>和<span class="highlight">数据量</span>，
-      观察直方图如何随分组变化。纵轴为 <span class="highlight-green">频率/组距</span>。
+      对同一批模拟数据比较分组；改变数据量或点击“换一批”才生成新数据。纵轴为 <span class="highlight-green">频率/组距</span>。
     </p>
     <div class="hist-controls">
       <div class="slider-group">
-        <label>组数:</label>
+        <label for="binSlider">组数:</label>
         <input type="range" id="binSlider" min="4" max="16" value="8" oninput="updateHistogram()">
         <span id="binCount">8</span>
       </div>
       <div class="slider-group">
-        <label>数据量:</label>
-        <input type="range" id="dataSlider" min="50" max="500" step="50" value="200" oninput="updateHistogram()">
+        <label for="dataSlider">数据量:</label>
+        <input type="range" id="dataSlider" min="50" max="500" step="50" value="200" oninput="replaceHistogramData()">
         <span id="dataCount">200</span>
       </div>
     </div>
-    <canvas id="histCanvas" width="780" height="340"></canvas>
+    <button type="button" class="btn btn-secondary" id="histNewData" onclick="replaceHistogramData()">换一批模拟数据</button>
+    <p class="sampling-status" id="histState" role="status"></p>
+    <p class="info-text">数据由程序模拟，非真实调查。组内左闭右开，最后一组含右端点；等宽矩形面积表示频率，总面积为1。统计量描述本批数据，方差采用分母n，不表示总体估计无误差。<a href="https://openstax.org/books/introductory-statistics-2e/pages/2-2-histograms-frequency-polygons-and-time-series-graphs" target="_blank" rel="noopener noreferrer" style="color:#a5f3fc">分组与频率参考</a></p>
+    <canvas id="histCanvas" width="780" height="340" role="img" aria-describedby="histState" aria-label="本批模拟数据的频率密度直方图，分组数值见下表"></canvas>
+    <p class="info-text">窄屏可左右滚动分组表；键盘可将焦点移到表区后用左右方向键。</p><div class="data-table-wrap" id="histTableRegion" role="region" aria-label="分组数据，可左右滚动查看" tabindex="0"><table class="data-table"><caption>同批数据分组（边界显示3位小数，归组使用未舍入值）</caption><thead><tr><th scope="col">区间</th><th scope="col">频数</th><th scope="col">频率</th><th scope="col">频率/组距</th></tr></thead><tbody id="histTable"></tbody></table></div>
+    <details><summary>查看本批原始模拟值</summary><p id="histRaw"></p></details>
     <div class="stats-display" id="statsDisplay"></div>
   </div>
 
@@ -468,10 +486,13 @@ canvas {
   </div>
 </div>
 
+<script src="assets/statistics-data-model.js"></script>
 <script>
+const StatisticsData = window.KVStatisticsData;
 // Tab 切换
 function switchTab(idx) {
-  document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', i===idx));
+  cancelSampling();
+  document.querySelectorAll('.tab').forEach((t,i) => { t.classList.toggle('active', i===idx); t.setAttribute('aria-pressed', String(i===idx)); });
   document.querySelectorAll('.panel').forEach((p,i) => p.classList.toggle('active', i===idx));
   if (idx === 1) updateHistogram();
 }
@@ -489,79 +510,48 @@ function initGrid(id, count) {
   }
 }
 
-function doSRS() {
-  resetSRS();
-  const items = document.querySelectorAll('#srsGrid .pop-item');
-  const indices = Array.from({length: 40}, (_, i) => i);
-  // Fisher-Yates shuffle
-  for (let i = indices.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [indices[i], indices[j]] = [indices[j], indices[i]];
+function samplingBatch(gridId, statusId, delay) {
+  const timers = new Set(); let generation = 0;
+  function status(message = '') {
+    const ids = Array.from(document.querySelectorAll('#' + gridId + ' .selected'), e => Number(e.textContent)).sort((a,b) => a-b);
+    document.getElementById(statusId).textContent = message + '已选' + ids.length + '/8人' + (ids.length ? '：' + ids.join('、') : '') + '。';
   }
-  const selected = indices.slice(0, 8).sort((a,b) => a-b);
-  let delay = 0;
-  selected.forEach(idx => {
-    setTimeout(() => {
-      items[idx].classList.add('selected');
-    }, delay);
-    delay += 150;
-  });
-}
-function resetSRS() {
-  document.querySelectorAll('#srsGrid .pop-item').forEach(i => i.classList.remove('selected'));
-}
-
-function doSystematic() {
-  resetSys();
-  const items = document.querySelectorAll('#sysGrid .pop-item');
-  const k = 5;
-  const start = Math.floor(Math.random() * k);
-  const selected = [];
-  for (let i = start; i < 40; i += k) selected.push(i);
-  let delay = 0;
-  selected.forEach(idx => {
-    setTimeout(() => {
-      items[idx].classList.add('selected');
-    }, delay);
-    delay += 200;
-  });
-}
-function resetSys() {
-  document.querySelectorAll('#sysGrid .pop-item').forEach(i => i.classList.remove('selected'));
-}
-
-function doStratified() {
-  resetStrat();
-  const items = document.querySelectorAll('#stratGrid .pop-item');
-  // 分层: 1-14 层A, 15-28 层B, 29-40 层C
-  // 按比例抽: 层A抽4个, 层B抽3个, 层C抽1个 (共8个)
-  const layers = [
-    {range: [0,14], count: 4, cls: 'layer-a'},
-    {range: [14,28], count: 3, cls: 'layer-b'},
-    {range: [28,40], count: 1, cls: 'layer-c'}
-  ];
-  let delay = 0;
-  layers.forEach(layer => {
-    const indices = [];
-    for (let i = layer.range[0]; i < layer.range[1]; i++) indices.push(i);
-    for (let i = indices.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [indices[i], indices[j]] = [indices[j], indices[i]];
-    }
-    const sel = indices.slice(0, layer.count);
-    sel.forEach(idx => {
-      setTimeout(() => {
-        items[idx].classList.add('selected', layer.cls);
-      }, delay);
-      delay += 180;
+  function cancel() {
+    const pending = timers.size > 0; generation++;
+    for (const id of timers) clearTimeout(id); timers.clear();
+    if (pending) status('已停止本次展示；');
+  }
+  function reset() { cancel(); document.querySelectorAll('#' + gridId + ' .pop-item').forEach(e => e.classList.remove('selected')); status(); }
+  function start(indices) {
+    reset(); const token = generation, items = document.querySelectorAll('#' + gridId + ' .pop-item');
+    indices.forEach((index, order) => {
+      const id = setTimeout(() => { timers.delete(id); if (token !== generation) return; items[index].classList.add('selected'); status(timers.size ? '展示中；' : '本次展示完成；'); }, order * delay);
+      timers.add(id);
     });
-  });
+  }
+  return {cancel, reset, start};
 }
-function resetStrat() {
-  document.querySelectorAll('#stratGrid .pop-item').forEach(i => {
-    i.classList.remove('selected', 'layer-a', 'layer-b', 'layer-c');
-  });
+const srsBatch = samplingBatch('srsGrid', 'srsStatus', 150);
+const sysBatch = samplingBatch('sysGrid', 'sysStatus', 200);
+const stratBatch = samplingBatch('stratGrid', 'stratStatus', 180);
+function cancelSampling() { for (const batch of [srsBatch, sysBatch, stratBatch]) batch.cancel(); }
+function doSRS() { srsBatch.start(StatisticsData.sample(40, 8)); }
+function resetSRS() { srsBatch.reset(); }
+function doSystematic() {
+  const start = Math.floor(Math.random() * 5);
+  sysBatch.start(Array.from({length:8}, (_,i) => start + 5*i));
 }
+function resetSys() { sysBatch.reset(); }
+const stratSizes = [14,14,12], stratQuota = StatisticsData.allocate(stratSizes, 8);
+document.getElementById('stratAllocation').textContent = '理想份额 ' + stratQuota.ideal.join(' / ') + ' 人 → 整数配额 ' + stratQuota.counts.join(' / ') + ' 人。先取整数部分，再按余数从大到小补足8人；同余数按A、B、C顺序。本例是整数近似，各层抽取率不完全相同。';
+function doStratified() {
+  let offset = 0; const indices = [];
+  stratSizes.forEach((size,i) => { indices.push(...StatisticsData.sample(size,stratQuota.counts[i]).map(x => x+offset)); offset += size; });
+  stratBatch.start(indices);
+}
+function resetStrat() { stratBatch.reset(); }
+document.addEventListener('visibilitychange', () => { if (document.hidden) cancelSampling(); });
+window.addEventListener('pagehide', cancelSampling);
 
 // 初始化抽样网格
 initGrid('srsGrid', 40);
@@ -583,46 +573,33 @@ initGrid('sysGrid', 40);
 })();
 
 // ===== 数据描述 =====
-let histData = [];
+let histData = [], histBatch = 0;
 function generateData(n) {
   // 正态分布 (Box-Muller)
   const data = [];
   for (let i = 0; i < n; i++) {
-    const u1 = Math.random(), u2 = Math.random();
+    const u1 = 1 - Math.random(), u2 = Math.random();
     const z = Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
     data.push(50 + z * 15); // 均值50, 标准差15
   }
   return data;
 }
 
+function replaceHistogramData() {
+  histData = generateData(Number(document.getElementById('dataSlider').value)); histBatch++;
+  updateHistogram();
+}
 function updateHistogram() {
-  const bins = parseInt(document.getElementById('binSlider').value);
-  const n = parseInt(document.getElementById('dataSlider').value);
+  if (!histData.length) { replaceHistogramData(); return; }
+  const bins = Number(document.getElementById('binSlider').value);
+  const snapshot = StatisticsData.summarize(histData, bins);
+  const {n, lower:min, upper:max, width:binWidth, counts, frequencies, density, mean, median, variance, std} = snapshot;
   document.getElementById('binCount').textContent = bins;
   document.getElementById('dataCount').textContent = n;
-
-  histData = generateData(n);
-  const min = Math.min(...histData), max = Math.max(...histData);
-  const range = max - min;
-  const binWidth = range / bins;
-
-  // 计算频率
-  const counts = new Array(bins).fill(0);
-  histData.forEach(v => {
-    let idx = Math.floor((v - min) / binWidth);
-    if (idx >= bins) idx = bins - 1;
-    counts[idx]++;
-  });
-  const frequencies = counts.map(c => c / n);
-  const density = frequencies.map(f => f / binWidth);
+  document.getElementById('histState').textContent = '模拟批次 ' + histBatch + ' · ' + n + ' 个值 · ' + bins + ' 组，组距约 ' + binWidth.toFixed(3) + '。' + (snapshot.constant ? '全部值相同，仅为显示将窗口向两侧各扩0.5。' : '调整组数保持本批数据不变。');
+  document.getElementById('histRaw').textContent = histData.map(x => String(x)).join('，');
+  document.getElementById('histTable').innerHTML = snapshot.intervals.map(part => '<tr><th scope="row">[' + part.lower.toFixed(3) + ', ' + part.upper.toFixed(3) + (part.closedRight ? ']' : ')') + '</th><td>' + part.count + '</td><td>' + part.frequency.toFixed(4) + '</td><td>' + part.density.toFixed(4) + '</td></tr>').join('');
   const maxDensity = Math.max(...density);
-
-  // 计算统计量
-  const mean = histData.reduce((a,b) => a+b, 0) / n;
-  const sorted = [...histData].sort((a,b) => a-b);
-  const median = n % 2 === 0 ? (sorted[n/2-1] + sorted[n/2]) / 2 : sorted[Math.floor(n/2)];
-  const variance = histData.reduce((s, v) => s + (v - mean) ** 2, 0) / n;
-  const std = Math.sqrt(variance);
 
   // 绘制直方图
   const canvas = document.getElementById('histCanvas');
@@ -654,10 +631,10 @@ function updateHistogram() {
     gradient.addColorStop(0, 'rgba(0, 229, 255, 0.8)');
     gradient.addColorStop(1, 'rgba(29, 233, 182, 0.4)');
     ctx.fillStyle = gradient;
-    ctx.fillRect(x + 1, y, barW - 2, barH);
+    ctx.fillRect(x, y, barW, barH);
 
     ctx.strokeStyle = 'rgba(0, 229, 255, 0.5)';
-    ctx.strokeRect(x + 1, y, barW - 2, barH);
+    ctx.strokeRect(x, y, barW, barH);
   }
 
   // X轴标签

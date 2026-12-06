@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：387；已登记部分交互证据：255；尚未登记：132。
+主题总数：387；已登记部分交互证据：256；尚未登记：131。
 
 ## 已登记部分交互证据
 
@@ -196,6 +196,8 @@
   - 桌面与移动视口验证六个主题顶层模式的键盘顺序、Enter／空格、选中状态、内容与指针切换；页面内部控件、真实设备和整页无障碍尚未全面验收。 [high-math-mode-keyboard-access.spec.js](../../tests/browser/high-math-mode-keyboard-access.spec.js)
 - [立体几何初步 · 空间几何体互动可视化](../../math/high/solid-geometry.html)
   - 桌面/移动核五形状参数/实际像素/解析量、共享轴向比例三视图、圆锥弧长和真实不变面片、球不可展开、停止/线框/复位、320px键盘、练习回看/跨轮/5与6门槛/失败重试、文件直开和发布子路径；真实设备及开放建模未验收。 [high-solid-parameter-geometry.spec.js](../../tests/browser/high-solid-parameter-geometry.spec.js)
+- [统计 - 高中数学互动可视化](../../math/high/statistics.html)
+  - 桌面/移动核14/14/12比例取整3/3/2及实际编号、三种抽样重置/重启/离开取消、真实时钟合成pagehide、同批数据改组数保持/显式换批/量改变、实际柱高与表频数/密度、零随机数常数样本、320px键盘/表区滚动/比例/原进度、文件直开/发布子路径；真实设备、后台标签页、回归和练习完整性、真实采集与开放估计未验收。 [high-statistics-data-integrity.spec.js](../../tests/browser/high-statistics-data-integrity.spec.js)
 - [三角函数 - 高中数学](../../math/high/trigfunc.html)
   - 桌面与移动视口核对五种函数与四种正平移的周期判断、最小正周期、函数值和定义域反例、参数化正切标签、320px 键盘、文件直开及发布子路径；开放证明和真实学习者迁移未验收。 [high-trig-period-shift-test.spec.js](../../tests/browser/high-trig-period-shift-test.spec.js)
   - 桌面与移动视口核对参数化三角函数的相位分数、周期与最小性、正切极点、零振幅、代数反馈、320px 键盘、文件直开及发布子路径；开放证明草稿只供自检，真实学习者迁移未验收。 [high-trig-period-general-proof.spec.js](../../tests/browser/high-trig-period-general-proof.spec.js)
@@ -683,7 +685,6 @@
 - [数列 - 高中数学](../../math/high/sequence.html)
 - [解三角形 - 高中数学](../../math/high/solve-triangle.html)
 - [空间向量与立体几何 - 高中数学](../../math/high/space-vectors.html)
-- [统计 - 高中数学互动可视化](../../math/high/statistics.html)
 - [三角恒等变换 - 高中数学](../../math/high/trig-identities.html)
 - [轴对称 - 初中数学八年级](../../math/middle/axial-symmetry.html)
 - [圆的进阶 - 互动可视化](../../math/middle/circle.html)
