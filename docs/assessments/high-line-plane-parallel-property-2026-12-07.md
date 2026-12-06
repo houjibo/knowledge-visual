@@ -1,6 +1,6 @@
 # 线面平行性质首片：选前提、看实际交线、组织证明
 
-2026-12-07，按[F1独立契约](../../openspec/changes/high-line-plane-parallel-property/proposal.md)实施。当前模型、七组浏览器专项和隔离静态门禁通过，默认完整门禁、Actions及公网待核。完整验收归档后再更新SOL-05；[8条内容映射](../plans/curriculum-crosswalks/high-math-solid-geometry-hs25.json)当前仍4部分4缺失，[学业段](../plans/curriculum-crosswalks/high-math-solid-geometry-hs25-academic.json)六诊断4部分2缺失，证明及应用暂仍missing。
+2026-12-07，按[F1独立契约](../../openspec/changes/archive/2026-12-07-high-line-plane-parallel-property/proposal.md)实施。模型、专项、默认完整门禁、Actions及公网均已验收归档，SOL-05仅升partial；[8条内容映射](../plans/curriculum-crosswalks/high-math-solid-geometry-hs25.json)当前5部分3缺失，[学业段](../plans/curriculum-crosswalks/high-math-solid-geometry-hs25-academic.json)仍1个来源段落partial；六诊断均partial，仍缺其余三性质证明、自主选依据和陌生应用，不等于学业达成。
 
 ## 来源与边界
 
@@ -30,4 +30,20 @@
 
 未核任意自由几何编辑、一般自然语言证明、其余三性质/判定、陌生空间命题、真实设备及学习迁移。形式结构通过不自动确认开放论证质量或真实学业达成。
 
+## 集成阶段记录
+
 实现提交ac4cf99已推送分支；以E归档42c4e36为基线集成，无冲突，原E运行版本3533ddb的验收链完整，42c4e36的七项Actions也已成功。本片最终静态门禁及七组112项专项通过；按新的固定主线运行版本执行默认完整门禁和线上验收，完成后才归档、更新来源局部状态。
+
+
+## 固定版本完整验收
+
+主线f96180011280e4030b37545c8b52d66081aaa400已推送，以下运行证据锚定该版本；归档及F2准备只改文档，不改变运行文件、测试或发布配置。
+
+- 默认`CI=1 npm run check`退出0：功能3366通过、8既有配置跳过；421页加载、22发布契约、421发布页及51组发布命令均通过，整个入口53次浏览器调用。3374项收集与3366+8执行相符。
+- [Actions 47671523008](https://github.com/houjibo/knowledge-visual/actions/runs/47671523008)核心、desktop/mobile、checks、build-release、deploy、verify-deployment七任务全部成功。
+- [公网任务](https://houjibo.github.io/knowledge-visual/math/high/solid-geometry.html#parallel-property)清单revision与f961800全哈希一致，site_files_modified为false；HTML及10个相关运行脚本共11文件逐字节一致，按HTML、旧几何模型/控制器、圆台/组合、斜二测模型/控制器、E模型/控制器、F1模型/控制器顺序为16240/16837/34428/7034/10083/5901/19021/14234/15066/8255/15476字节。
+- 七组公网首轮98通过，14个文件直开/本地发布兼容场景按配置跳过；这些兼容场景已在本地专项和默认完整入口实际执行。未增加超时或启用自动重试；启用了仅失败保留trace，首轮没有失败。
+
+仅SOL-05的第一条性质补局部材料，内容8来源单位为5部分3缺失；其余三性质/证明仍缺。学业证明诊断只核给定论断/理由的三顺序，应用诊断只核一条给定性质的前提、能否直接套用与实际关系；六诊断均partial不能当无差距。自主选定理、辅助构造、多步推断、开放证明及陌生应用另核，SOL-07仍missing。
+
+F2平行两面截线性质已备来源/数学/契约，未实现；它补SOL-05同一条内第二项，不再新增或减少一个来源单位。归档后静态门禁退出0，运行文件、测试和发布配置相对f961800无差异；F2合入仅来源/契约准备，不能由OpenSpec文档反推测试或发布通过。
