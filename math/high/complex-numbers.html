@@ -187,6 +187,10 @@
   .hidden { display: none; }
 .tab { font-family: inherit; color: inherit; }
 .tab:focus-visible { outline: 3px solid #ffdb70; outline-offset: 3px; }
+.coordinate-status { margin-top:12px; color:#e2e8f0; font-size:14px; line-height:1.8; overflow-wrap:anywhere; }
+  .slider-row input[type=range] { min-width:0; }
+  .slider-row :focus-visible { outline:3px solid #fbbf24; outline-offset:3px; }
+  @media (max-width:420px) { .slider-row { flex-wrap:wrap; } .slider-row label { flex-basis:100%; } .slider-row .val { flex-basis:65px; } .slider-row input[type=range] { width:0; } }
 </style>
 </head>
 <body>
@@ -204,12 +208,14 @@
 
   <div class="stage">
     <div class="canvas-wrap">
-      <canvas id="complexCanvas" width="700" height="500"></canvas>
+      <canvas id="complexCanvas" width="700" height="500" role="img" aria-describedby="complex-view-state complex-coordinate-readout" aria-label="复平面与运算图，坐标和结果另有文字"></canvas>
       <div class="controls">
         <button class="control-btn" id="btnReset">🔄 重置</button>
         <button class="control-btn" id="btnAnimate">▶️ 动画演示</button>
       </div>
       <div id="slider-area" style="margin-top:12px;"></div>
+      <p id="complex-view-state" class="coordinate-status"></p>
+      <p id="complex-coordinate-readout" class="coordinate-status"></p>
     </div>
 
     <div class="panel">
@@ -296,12 +302,14 @@
 </div>
 
 <script src="../assets/js/common.js"></script>
+<script src="assets/complex-coordinate-model.js"></script>
 <script>
+const coordinateModel = window.KVComplexCoordinates;
 const canvas = document.getElementById('complexCanvas');
 const ctx = canvas.getContext('2d');
 const W = canvas.width, H = canvas.height;
 const cx = W/2, cy = H/2;
-const scale = 50; // 每单位50像素
+let scale = 50, gridStep = 1; // 同一视窗供网格、点位与轨迹使用
 
 let currentMode = 'plane';
 let animProgress = 1;
@@ -316,39 +324,24 @@ let scaleFactor = 1.5;
 // 坐标转换
 function toScreen(a, b) { return [cx + a * scale, cy - b * scale]; }
 function toComplex(sx, sy) { return { a: (sx - cx) / scale, b: (cy - sy) / scale }; }
-function formatComplex(a, b, decimals = 0) {
-  const real = Number(a.toFixed(decimals)) || 0;
-  const imaginary = Number(b.toFixed(decimals)) || 0;
-  return `${real.toFixed(decimals)}${imaginary < 0 ? '−' : '+'}${Math.abs(imaginary).toFixed(decimals)}i`;
-}
+function formatComplex(a, b, decimals) { return coordinateModel.format(a,b,decimals); }
+function setCoordinateReadout(text) { const element=document.getElementById('complex-coordinate-readout'); if(element.textContent!==text)element.textContent=text; }
+function boundedLabel(text,x,y) { return [Math.max(12,Math.min(W-12-ctx.measureText(text).width,x)),Math.max(18,Math.min(H-14,y))]; }
 
 // 绘制网格和坐标轴
 function drawGrid() {
-  ctx.strokeStyle = 'rgba(148,163,184,0.15)';
-  ctx.lineWidth = 1;
-  for (let i = -6; i <= 6; i++) {
-    const x = cx + i * scale;
-    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
-    const y = cy + i * scale;
-    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
-  }
-  // 坐标轴
-  ctx.strokeStyle = 'rgba(148,163,184,0.5)';
-  ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(W, cy); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(cx, 0); ctx.lineTo(cx, H); ctx.stroke();
-  // 标签
-  ctx.fillStyle = '#94a3b8';
-  ctx.font = '12px sans-serif';
-  ctx.fillText('实轴 Re', W - 60, cy - 8);
-  ctx.fillText('虚轴 Im', cx + 8, 18);
-  for (let i = -5; i <= 5; i++) {
-    if (i !== 0) {
-      ctx.fillText(i, cx + i * scale - 4, cy + 16);
-      ctx.fillText(i + 'i', cx + 6, cy - i * scale + 4);
-    }
-  }
-  ctx.fillText('O', cx + 4, cy + 16);
+  ctx.strokeStyle = 'rgba(148,163,184,0.15)'; ctx.lineWidth = 1;
+  const countX=Math.ceil(cx/(scale*gridStep)),countY=Math.ceil(cy/(scale*gridStep));
+  for(let i=-countX;i<=countX;i++){const x=cx+i*gridStep*scale;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+  for(let i=-countY;i<=countY;i++){const y=cy+i*gridStep*scale;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+  ctx.strokeStyle='rgba(148,163,184,0.5)';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(0,cy);ctx.lineTo(W,cy);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(cx,0);ctx.lineTo(cx,H);ctx.stroke();
+  ctx.fillStyle='#94a3b8';ctx.font='12px sans-serif';
+  ctx.fillText('实轴 Re',W-60,cy-8);ctx.fillText('虚轴 Im',cx+8,18);
+  for(let i=-countX;i<=countX;i++){const value=i*gridStep,x=cx+value*scale;if(i&&x>=16&&x<=W-32)ctx.fillText(String(value),x-4,cy+16);}
+  for(let i=-countY;i<=countY;i++){const value=i*gridStep,y=cy-value*scale;if(i&&y>=30&&y<=H-14)ctx.fillText(value+'i',cx+6,y+4);}
+  ctx.fillText('O',cx+4,cy+16);
 }
 
 // 绘制向量
@@ -387,7 +380,8 @@ function drawVector(a, b, color, label, dashed) {
     ctx.font = 'bold 14px sans-serif';
     const lx = sx + (a >= 0 ? 10 : -ctx.measureText(label).width - 10);
     const ly = sy + (b >= 0 ? -10 : 18);
-    ctx.fillText(label, lx, ly);
+    const [labelX,labelY]=boundedLabel(label,lx,ly);
+    ctx.fillText(label,labelX,labelY);
   }
 }
 
@@ -461,7 +455,9 @@ function drawPlane() {
   const conjugateLabel = `z̄₁ = ${formatComplex(z1.a, -z1.b)}`;
   const conjugateLabelX = conjugateX + (z1.a >= 0 ? 10 : -ctx.measureText(conjugateLabel).width - 10);
   const conjugateLabelY = conjugateY + (-z1.b >= 0 ? -10 : 18);
-  ctx.fillText(conjugateLabel, conjugateLabelX, conjugateLabelY);
+  const [labelX,labelY]=boundedLabel(conjugateLabel,conjugateLabelX,conjugateLabelY);
+  ctx.fillText(conjugateLabel,labelX,labelY);
+  setCoordinateReadout(`z = ${formatComplex(z1.a,z1.b)}；共轭 = ${formatComplex(z1.a,-z1.b)}；模 ≈ ${mod}。`);
 }
 
 // 模式2：运算
@@ -473,13 +469,8 @@ function drawOps() {
   drawParallelogram(z1, z2, 'rgba(16,185,129,0.5)');
   const sum = { a: z1.a + z2.a, b: z1.b + z2.b };
   drawVector(sum.a, sum.b, '#10b981', 'z₁+z₂');
-  // 信息
-  ctx.fillStyle = '#e2e8f0';
-  ctx.font = '13px sans-serif';
-  ctx.fillText(`z₁ = ${formatComplex(z1.a, z1.b)}`, 20, 30);
-  ctx.fillText(`z₂ = ${formatComplex(z2.a, z2.b)}`, 20, 50);
-  ctx.fillStyle = '#10b981';
-  ctx.fillText(`z₁+z₂ = ${formatComplex(sum.a, sum.b)}`, 20, 70);
+  // 详细数值写在图外，避免边缘和标签与左上角数值互相遮挡。
+  setCoordinateReadout(`z₁ = ${formatComplex(z1.a,z1.b)}；z₂ = ${formatComplex(z2.a,z2.b)}；和 = ${formatComplex(sum.a,sum.b)}。本图当前操作为加法。`);
 }
 
 // 模式3：旋转
@@ -543,9 +534,13 @@ function drawRotate() {
   } else {
     ctx.fillText(`z' = ${formatComplex(current.a, current.b, 1)}`, 20, 70);
   }
+  setCoordinateReadout(modulus<=Number.EPSILON?'z = 0；旋转缩放后仍为0，辐角未定义。':`初始 z = ${formatComplex(z1.a,z1.b)}；当前旋转结果约为 ${formatComplex(current.a,current.b,1)}（保留1位小数）。`);
 }
 
 function draw() {
+  const view=coordinateModel.view(currentMode,z1,z2,scaleFactor);scale=view.scale;gridStep=view.gridStep;
+  const legend='每格'+gridStep+'单位；'+(currentMode==='rotate'?'视窗按本次完整旋转/缩放轨迹固定。':'视窗按当前点和结果自动适配。');
+  const status=document.getElementById('complex-view-state');if(status.textContent!==legend)status.textContent=legend;
   ctx.clearRect(0, 0, W, H);
   if (currentMode === 'plane') drawPlane();
   else if (currentMode === 'ops') drawOps();
@@ -566,17 +561,17 @@ function updateSliders() {
   const area = document.getElementById('slider-area');
   if (currentMode === 'plane') {
     area.innerHTML = `
-      <div class="slider-row"><label>实部 a</label><input type="range" min="-5" max="5" step="0.5" value="${z1.a}" id="sl-a"><span class="val" id="v-a">${z1.a}</span></div>
-      <div class="slider-row"><label>虚部 b</label><input type="range" min="-5" max="5" step="0.5" value="${z1.b}" id="sl-b"><span class="val" id="v-b">${z1.b}</span></div>
+      <div class="slider-row"><label for="sl-a">实部 a</label><input type="range" min="-5" max="5" step="0.5" value="${z1.a}" id="sl-a"><span class="val" id="v-a">${z1.a}</span></div>
+      <div class="slider-row"><label for="sl-b">虚部 b</label><input type="range" min="-5" max="5" step="0.5" value="${z1.b}" id="sl-b"><span class="val" id="v-b">${z1.b}</span></div>
     `;
     document.getElementById('sl-a').oninput = e => { z1.a = +e.target.value; document.getElementById('v-a').textContent = z1.a; };
     document.getElementById('sl-b').oninput = e => { z1.b = +e.target.value; document.getElementById('v-b').textContent = z1.b; };
   } else if (currentMode === 'ops') {
     area.innerHTML = `
-      <div class="slider-row"><label>z₁ 实部</label><input type="range" min="-4" max="4" step="1" value="${z1.a}" id="sl-z1a"><span class="val" id="v-z1a">${z1.a}</span></div>
-      <div class="slider-row"><label>z₁ 虚部</label><input type="range" min="-4" max="4" step="1" value="${z1.b}" id="sl-z1b"><span class="val" id="v-z1b">${z1.b}</span></div>
-      <div class="slider-row"><label>z₂ 实部</label><input type="range" min="-4" max="4" step="1" value="${z2.a}" id="sl-z2a"><span class="val" id="v-z2a">${z2.a}</span></div>
-      <div class="slider-row"><label>z₂ 虚部</label><input type="range" min="-4" max="4" step="1" value="${z2.b}" id="sl-z2b"><span class="val" id="v-z2b">${z2.b}</span></div>
+      <div class="slider-row"><label for="sl-z1a">z₁ 实部</label><input type="range" min="-5" max="5" step="0.5" value="${z1.a}" id="sl-z1a"><span class="val" id="v-z1a">${z1.a}</span></div>
+      <div class="slider-row"><label for="sl-z1b">z₁ 虚部</label><input type="range" min="-5" max="5" step="0.5" value="${z1.b}" id="sl-z1b"><span class="val" id="v-z1b">${z1.b}</span></div>
+      <div class="slider-row"><label for="sl-z2a">z₂ 实部</label><input type="range" min="-5" max="5" step="0.5" value="${z2.a}" id="sl-z2a"><span class="val" id="v-z2a">${z2.a}</span></div>
+      <div class="slider-row"><label for="sl-z2b">z₂ 虚部</label><input type="range" min="-5" max="5" step="0.5" value="${z2.b}" id="sl-z2b"><span class="val" id="v-z2b">${z2.b}</span></div>
     `;
     document.getElementById('sl-z1a').oninput = e => { z1.a = +e.target.value; document.getElementById('v-z1a').textContent = z1.a; };
     document.getElementById('sl-z1b').oninput = e => { z1.b = +e.target.value; document.getElementById('v-z1b').textContent = z1.b; };
