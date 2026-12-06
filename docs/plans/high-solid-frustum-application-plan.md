@@ -1,6 +1,6 @@
 # 台体与实际建模的小步计划
 
-状态：2026-12-06，A片正四棱台已完成专项、默认完整门禁及发布核验并归档；B片已实现并通过专项，完整门禁与发布待核；C/D仍是计划。本计划承接[立体几何8条来源映射](curriculum-crosswalks/high-math-solid-geometry-hs25.json)的SOL-01/02；[五种图体准确性修复](../assessments/high-solid-parameter-geometry-2026-12-06.md)已独立完成默认全量与发布核验。以下每片发起单独OpenSpec，完成内容、浏览器、完整门禁、推送、线上核验后再进入下一片；不把增加图体等同课程达成。
+状态：2026-12-06，A片正四棱台已完成专项、默认完整门禁及发布核验并归档；B片已完成专项、默认完整门禁、Actions与公网核验并归档；C/D仍是计划。本计划承接[立体几何8条来源映射](curriculum-crosswalks/high-math-solid-geometry-hs25.json)的SOL-01/02；[五种图体准确性修复](../assessments/high-solid-parameter-geometry-2026-12-06.md)已独立完成默认全量与发布核验。以下每片发起单独OpenSpec，完成内容、浏览器、完整门禁、推送、线上核验后再进入下一片；不把增加图体等同课程达成。
 
 ## 范围与顺序
 
@@ -36,8 +36,20 @@
 
 [正四棱台核查](../assessments/high-square-frustum-lab-2026-12-06.md)已实现B/q/h同源网格、三视图、六面展开、同尺度相似截面与六数自算。独立模型27组、原模型48组及新旧浏览器26项通过；默认完整门禁、Actions及公网均通过，已归档。有限参数与数值/选择反馈不验收一般证明和真实迁移，SOL-01/02仍为部分。
 
-## B片实现（完整门禁与发布待核）
+## B片实现（已验收归档）
 
-[圆台容量与开口面积OpenSpec](../../openspec/changes/high-circular-frustum-capacity-lab/proposal.md)已实现并通过新旧40项专项，完整门禁与发布待核。2026-12-06再次核[AMSI的More on cones](https://amsi.org.au/teacher_modules/Cones_Pyramids_and_Spheres.html)与[OpenStax §2.4图2.42—2.44](https://openstax.org/books/calculus-volume-2/pages/2-4-arc-length-of-a-curve-and-surface-area)，明确侧面积不含两底。拟采用上底大半径R、下底r=qR，实际开口盖/展开圆同步；长度比例10cm/模型单位，容量与面积分别乘1000和100。环形扇形须独立内洞路径、解析边界和两弧长核验，不直接复用实心扇形。上内半径10cm、下内半径5cm、内高15cm的自编例，满口容量875πmL，上开口几何面积25π+75π√10cm²；薄壁估计不含接缝、翻边及损耗。A片已核验归档，B独立验收仍待完整门禁与发布；此提案不提升任何课程状态。
+[圆台容量与开口面积OpenSpec](../../openspec/changes/archive/2026-12-06-high-circular-frustum-capacity-lab/proposal.md)已实现并通过新旧40项专项、默认完整门禁、Actions与公网核验，已归档。2026-12-06再次核[AMSI的More on cones](https://amsi.org.au/teacher_modules/Cones_Pyramids_and_Spheres.html)与[OpenStax §2.4图2.42—2.44](https://openstax.org/books/calculus-volume-2/pages/2-4-arc-length-of-a-curve-and-surface-area)，明确侧面积不含两底。拟采用上底大半径R、下底r=qR，实际开口盖/展开圆同步；长度比例10cm/模型单位，容量与面积分别乘1000和100。环形扇形须独立内洞路径、解析边界和两弧长核验，不直接复用实心扇形。上内半径10cm、下内半径5cm、内高15cm的自编例，满口容量875πmL，上开口几何面积25π+75π√10cm²；薄壁估计不含接缝、翻边及损耗。A片已核验归档，B已独立核验归档；此提案不提升任何课程状态。
 
 [圆台B片核查](../assessments/high-circular-frustum-capacity-2026-12-06.md)记录54个开口/封闭模型快照、真实反向内弧/内洞、上盖移除、内尺寸单位换算及八项自算；技术专项不提升课程状态。
+
+## C片预案（B已验收，C尚未实现）
+
+[同轴组合结构OpenSpec](../../openspec/changes/high-composite-solid-application/proposal.md)准备圆柱身＋圆锥顶的公共半径、分段高度与主动结构/外露面任务，尚未实现。接合圆不作为外露面，体积只加非重叠区域；分件展开为矩形、扇形、下底圆，三者周界匹配。准备阶段核尺寸/单位与独立参考，B已完整验收，C仍待实施；一般组合体和真实测量仍另核。
+
+## D片画法依据准备（仍未实现）
+
+2026-12-06视觉核[人教社《7.2 空间几何体的三视图与直观图》教学设计](https://www.pep.com.cn/zzggjc/sx2023/jcmkx/jxsj/202307/t20230725_1984520.shtml)及其[PDF附件](https://www.pep.com.cn/zzggjc/sx2023/jcmkx/jxsj/202307/P020230725378170724595.pdf)第7—9页（无印刷页码），含图12—14。该资源位于中职基础模块下册，**仅作画法的出版社依据，不冒充普通高中教材章次或替代HS25的SOL-03来源**。附件SHA-256为`cb136e1616a22861a76960bbdadbe4ef3bf627a471c54c052081eaeaa1154d7f`，未复制教材文件到仓库。
+
+该设计区分三视图与直观图：水平底面的x′/y′轴夹角取45°或135°，沿x方向保持长度，沿y方向减半；空间作图再将z′竖直并保持z方向长度，最后处理辅助线和遮挡线。未来任务须主动按各轴构造，不能沿用当前透视旋转或正投影当作斜二测。
+
+本站拟独立使用平面显示坐标u=x+(y/2)cosθ、v=z+(y/2)sinθ（v向上，θ=45°或135°）；由此核轴向长度/角度及矩形—平行四边形、再逐点升高成长方体。示例水平4×3矩形在45°时第四点为(3√2/4,3√2/4)，投影面积为3√2；一般长度和角度不保留，不能把所有线段统一减半。正式实现前另立OpenSpec，独立核点位、45°/135°对称、缩短比、非轴向反例、虚线及学习者逐点反馈。C与B发布验收先闭环，D的SOL-03仍为missing，此处不登记为交互证据。
