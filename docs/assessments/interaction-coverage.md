@@ -173,6 +173,7 @@
   - 桌面与移动视口验证六个主题顶层模式的键盘顺序、Enter／空格、选中状态、内容与指针切换；页面内部控件、真实设备和整页无障碍尚未全面验收。 [high-math-mode-keyboard-access.spec.js](../../tests/browser/high-math-mode-keyboard-access.spec.js)
   - 六个有限函数族的主动区间/连续性/端点/同号判断，七节点流程与分支构造，自算中点和位置误差停止、错误不推进及图表同步；桌面/移动、320px键盘、文件与发布路径。开放算法、一般函数证明及真实迁移未验收。 [high-bisection-bracket-flow-lab.spec.js](../../tests/browser/high-bisection-bracket-flow-lab.spec.js)
   - 桌面/移动核两份原始模型的分项解释、计算/单位/定义域、资料卡多卡/草稿保留、安全展示与真实下载、320px键盘/进度不变、文件直开与发布子路径；开放阅读内容、来源实时变化及真实迁移仍待核。 [high-function-real-model-reading.spec.js](../../tests/browser/high-function-real-model-reading.spec.js)
+  - 桌面/移动核两类型四步/原六模式/阅读直达及片段定位、结构反馈与原进度保持、Unicode/空白/换行原样持久化、真实JSON/TXT下载和恢复、非法/未知/过大/取消/并发导入保护、读写失败及旧备份显式替换、320px键盘/焦点/新建确认、脚本未就绪反馈、文件直开/发布子路径；开放内容、真实研究参与/教师指导/答辩、真实设备与屏幕阅读器未验收。 [high-math-research-notebook.spec.js](../../tests/browser/high-math-research-notebook.spec.js)
 - [不等式 · 性质、解集与均值不等式互动可视化](../../math/high/inequality.html)
   - 桌面与移动视口验证六个主题顶层模式的键盘顺序、Enter／空格、选中状态、内容与指针切换；页面内部控件、真实设备和整页无障碍尚未全面验收。 [high-math-mode-keyboard-access.spec.js](../../tests/browser/high-math-mode-keyboard-access.spec.js)
 - [必要、充分与充要条件 - 互动可视化](../../math/high/logic-conditions.html)
