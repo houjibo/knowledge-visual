@@ -1,6 +1,6 @@
 # 平面向量数量积：统一状态与夹角边界修复
 
-2026-12-05，来自[HS25平面向量16条映射及基线](high-math-plane-vectors-hs25-2026-12-05.md)。仅修数量积面板，课程VEC-06/07/08/12仍部分覆盖。已集成主线，默认完整门禁、主线Actions及公网上线验收待完成。
+2026-12-05，来自[HS25平面向量16条映射及基线](high-math-plane-vectors-hs25-2026-12-05.md)。仅修数量积面板，课程VEC-06/07/08/12仍部分覆盖。已集成主线，默认完整门禁、主线Actions及公网验收已完成（2026-12-06记录），真实学习迁移仍待核。
 
 ## 原因、依据与修复
 
@@ -22,8 +22,12 @@
 
 无零向量控件，本次不把非零窗推广到零向量的几何夹角；功的物理情境、自由坐标输入、主动预测、线性性质、基本定理与真实迁移继续待办。
 
-契约见[本轮OpenSpec](../../openspec/changes/high-vector-dot-accuracy/proposal.md)。
+契约见[本轮OpenSpec](../../openspec/changes/archive/2026-12-06-high-vector-dot-accuracy/proposal.md)。
 
 已同步主线d485748（现实模型阅读及来源盘点），在合并头9bd7286上与阅读、原函数练习、二分法及六页模式入口专项合计42项桌面/移动通过。主线运行行为中除本向量面板外的阅读文件未改，包清单和证据索引合并保留双方专项；默认全量与发布仍由后续主线集成头核验。
 
 代码组合头f688adf的[Actions 47495504277](https://github.com/houjibo/knowledge-visual/actions/runs/47495504277)core、desktop/mobile矩阵与checks全部成功，发布相关任务按分支规则跳过。后合入复数/立体几何来源文档的36ff05f与f688adf之间无math/assets/tests/package运行差异，静态门禁再次通过；正式上线仍按新的主线集成头独立核验。
+
+主线 `4bd8d5e204b5d720b007d432177574d8be97e4d5` 的默认 `CI=1 npm run check` 已退出0：功能3208通过、8配置跳过，全站421页冒烟、22发布契约、421发布页加载及全部42组发布命令通过。[Actions 47497341955](https://github.com/houjibo/knowledge-visual/actions/runs/47497341955)七任务全部成功。公网清单为4bd8d5e且`site_files_modified:false`，向量HTML和独立模型两个文件与该提交逐字节一致；公网专项8通过、2本地兼容情境按配置跳过。
+
+补充诊断中，headless Chromium的新页置前与CDP冻结/恢复均未产生document.hidden或visibilitychange，故没有用这些操作假称真实后台标签页已验收；生命周期处理的真实设备/浏览器后台行为仍保留上述边界。
