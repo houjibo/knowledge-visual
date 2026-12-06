@@ -35,3 +35,7 @@
 ## A片实施记录
 
 [正四棱台核查](../assessments/high-square-frustum-lab-2026-12-06.md)已实现B/q/h同源网格、三视图、六面展开、同尺度相似截面与六数自算。独立模型27组、原模型48组及新旧浏览器26项通过；完整门禁、Actions及公网待核。有限参数与数值/选择反馈不验收一般证明和真实迁移，SOL-01/02仍为部分。
+
+## B片预案（待A片验收闭环）
+
+[圆台容量与开口面积OpenSpec](../../openspec/changes/high-circular-frustum-capacity-lab/proposal.md)已准备范围/设计/场景，未实现。2026-12-06再次核[AMSI的More on cones](https://amsi.org.au/teacher_modules/Cones_Pyramids_and_Spheres.html)与[OpenStax §2.4图2.42—2.44](https://openstax.org/books/calculus-volume-2/pages/2-4-arc-length-of-a-curve-and-surface-area)，明确侧面积不含两底。拟采用上底大半径R、下底r=qR，实际开口盖/展开圆同步；长度比例10cm/模型单位，容量与面积分别乘1000和100。环形扇形须独立内洞路径、解析边界和两弧长核验，不直接复用实心扇形。上内半径10cm、下内半径5cm、内高15cm的自编例，满口容量875πmL，上开口几何面积25π+75π√10cm²；薄壁估计不含接缝、翻边及损耗。A片未关闭前不实施B；此提案不提升任何课程状态。
