@@ -117,7 +117,8 @@
 | --- | --- | --- |
 | 已关闭 | [统计数据一致性](../assessments/high-statistics-data-integrity-2026-12-06.md)：ecad08d完成隔离专项、默认全量、远端七任务及公网版本/字节/交互。 | 已记录验收并归档；真实来源采集、抽样设计与总体解释仍按课程缺口补。 |
 | 材料已交付 | [建模/探究成果缺口](../assessments/high-math-modeling-inquiry-hs25-2026-12-06.md)：[四步课题记录](../assessments/high-math-research-notebook-2026-12-06.md)已完成默认完整门禁及线上验收；真实研究过程、数据分析和成果评阅继续分片。 | 自选问题/总体、方法与计划、原始数据、检验修订、成果可回看/导出；只核结构和可计算项，教师指导/答辩与开放质量另留证据。[独立OpenSpec](../../openspec/changes/archive/2026-12-06-high-math-research-notebook/proposal.md)已完成材料支持与验收，实际研究和评阅另核；不一次做通用平台。 |
-| 实施待全量/发布核验 | [台体A片](high-solid-frustum-application-plan.md)：正四棱台及自主计算，再单列圆台/组合体。 | 同源真实几何、斜高/垂直高、面积体积、实际画布/展开与自算反馈及完整发布证据。 |
+| A片已交付 | [台体A片](high-solid-frustum-application-plan.md)：正四棱台及自主计算，再单列圆台/组合体。 | 同源真实几何、斜高/垂直高、面积体积、实际画布/展开与自算反馈及完整发布证据。 |
+| 下一片已备方案 | [圆台B预案](../../openspec/changes/high-circular-frustum-capacity-lab/proposal.md)：环形扇形、内尺寸容量与上开口几何面积。 | 两弧长/内洞/实际开口与展开同步，长度/面积/体积换算、主动计算与假设，独立专项及完整发布核验；尚未实现。 |
 | 基础几何缺失 | [SOL-03—07](curriculum-crosswalks/high-math-solid-geometry-hs25.json)：斜二测另片；点线面事实、性质、判定、简单证明分别拆。 | 轴/缩短规则主动构造；前提与结论、删前提反例和证明链；不能以旋转图形或坐标演示替代。 |
 | 概率/统计任务 | [概率5条](curriculum-crosswalks/high-math-probability-hs25.json)与[统计10条](curriculum-crosswalks/high-math-statistics-hs25.json)：有限样本空间/并交/独立性、数据来源、抽样设计、百分位数与总体估计。 | 每次只补一条有限可观察学习行为，保留版本/单位/方法约定与迁移边界；不把当前修复升为完整课程覆盖。 |
 | 长期来源校准 | [全站矩阵](curriculum-gap-map.md)与[基线任务](../../openspec/changes/curriculum-source-gap-baseline/tasks.md)：高中数学其余学业要求/质量/教材，初中物化、小学科学及大学来源继续分批。 | 分清版本、内容/学业/质量维度和教材例外；每项关联实际页面/任务/测试，未映射不计全局覆盖率。 |
@@ -178,4 +179,24 @@
 
 2026-12-06 [课题记录材料增量](../assessments/high-math-research-notebook-2026-12-06.md)支持两类课题、四步自主材料、检验前后/修订理由、独立草稿与真实导出/恢复，原六模式和进度保持；组合60项桌面/移动专项、默认全量、主线Actions及公网已核验。内容3个未编号来源段落均为部分；学业首段8个站内诊断点7部分1缺失，真实课题实施、质量和答辩继续另核。
 
-2026-12-06 [正四棱台A片](../assessments/high-square-frustum-lab-2026-12-06.md)已实现同源参数/网格/三视图/展开、相似截面及自主计算，专项26项通过；默认完整门禁与发布待核。SOL-01/02继续部分，整个来源仍2部分6缺失；圆台、组合体、实际建模和斜二测/点线面证明按独立切片推进。
+2026-12-06 [正四棱台A片](../assessments/high-square-frustum-lab-2026-12-06.md)已实现同源参数/网格/三视图/展开、相似截面及自主计算，专项26项、默认完整门禁、主线Actions及公网均通过，已归档。SOL-01/02继续部分，整个来源仍2部分6缺失；圆台、组合体、实际建模和斜二测/点线面证明按独立切片推进。
+
+### 已映射内容中仍显式缺失的后续队列
+
+2026-12-06从当前HS25高中数学内容JSON逐条复核，显式`missing`共14个来源单位：11必修、3选学。这里只是已拆范围的遗漏清单，不是全站缺口总数；未映射课程、`partial`内部的推导/应用差距、学业要求及站内诊断点均不混加。上文正四棱台、后续圆台/组合体补的是SOL-01/02的部分差距，不会因此减少这14条。
+
+| 来源与状态 | 下一项可交付任务 | 退出条件与依赖 |
+| --- | --- | --- |
+| [VEC-05，必修](curriculum-crosswalks/high-math-plane-vectors-hs25.json) | 两条几何构造路径比较线性运算性质；自主说明哪些前提保证同一结果。 | 实际向量端点及两路径同尺度，性质/错误前提反馈；不只展示一个可拖图。 |
+| [VEC-09，必修](curriculum-crosswalks/high-math-plane-vectors-hs25.json) | 不共线双基向量的系数构造，配对共线时不存在/不唯一反例。 | 独立解系数、退化与接近退化边界；学习者主动预测而非仅给结果。 |
+| [VEC-14，必修](curriculum-crosswalks/high-math-plane-vectors-hs25.json) | 位移或合力的有限自主建模。 | 分量、方向、单位与假设一致；承接线性性质/坐标，不把动画当现实采集。 |
+| [SOL-03，必修](curriculum-crosswalks/high-math-solid-geometry-hs25.json) | 按轴向夹角、缩短比逐点构造斜二测图。 | 与透视/三视图区别，实际点边可独立核；按台体计划D独立交付。 |
+| [SOL-04，必修](curriculum-crosswalks/high-math-solid-geometry-hs25.json) | 从长方体抽象点线面定义、四基本事实和空间角关系。 | 子项只作诊断不增加来源分母；前提、结论与反例各自留证。 |
+| [SOL-05/06，两条必修](curriculum-crosswalks/high-math-solid-geometry-hs25.json) | 性质与判定方向对照，分小片补平行/垂直结论。 | 先有定义/事实；每条明确面内/面外、相交等条件与删条件反例，不用坐标演示冒充一般证明。 |
+| [SOL-07，必修](curriculum-crosswalks/high-math-solid-geometry-hs25.json) | 从有限命题选择依据、组织空间证明链。 | 承接已交付性质/判定，机器只核有限步骤；开放证明另人工核。 |
+| [STA-01，必修](curriculum-crosswalks/high-math-statistics-hs25.json) | 数据来源查找与适用范围/采集设计记录。 | 来源可回看、总体/变量/获取方式清楚；区分自编随机样本与实际调查，可接课题记录册。 |
+| [STA-05，必修](curriculum-crosswalks/high-math-statistics-hs25.json) | 按总体和目标设计随机/分层抽样，辨析抽样框、执行及偏差。 | 主动选方法并说明理由，样本来自指定总体；承接来源任务，不能以点击“开始抽样”代替设计。 |
+| [STA-10，必修](curriculum-crosswalks/high-math-statistics-hs25.json) | 主动排序、求百分位数并解释位置和比例。 | 先核教材所用约定与边界，再核重复值/小样本/整数位置；不暗混不同软件插值算法。 |
+| [FUN-CP-07](curriculum-crosswalks/high-math-function-concept-properties-hs25.json)、[FUN-PEL-08](curriculum-crosswalks/high-math-power-exponential-log-hs25.json)、[SOL-08](curriculum-crosswalks/high-math-solid-geometry-hs25.json)，三条选学 | 函数史、对数史和几何史各自的史料比较/写作。 | 安排在必修核心之后；核原始来源、年代、人物贡献和引用，不用一段历史简介顶替阅读写作。 |
+
+这些任务均先独立发起OpenSpec、核来源与现页，再补学习任务、实际浏览器/模型证据、默认全量、提交推送和线上核验；表格只给顺序约束与验收，不预先宣称实现。跨学科/其他学段的未拆解范围仍按全站差距计划继续映射。
