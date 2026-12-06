@@ -43,3 +43,8 @@ test('文件直开与发布子路径首次片段能核判断和完整证明',asy
 test('模型/控制器/几何依赖未就绪禁假提交，旧观察和练习可用',async({page})=>{
  for(const resource of ['parallel-property-model.js','parallel-property-lab.js','space-incidence-model.js']){await page.route('**/assets/'+resource,r=>r.abort());await page.goto('about:blank');await page.goto(topic+'#parallel-property');await expect(page.locator('#parallel-property')).toHaveAttribute('open','');await expect(page.locator('#parallel-readiness')).toContainText('未就绪');await expect(page.locator('#parallel-check')).toBeDisabled();await page.locator('[data-shape="compositeSilo"]').click();await expect(page.locator('#composite-title')).toBeVisible();await page.locator('.tab[data-mode="quiz"]').click();await page.locator('[data-idx="2"]').click();await expect(page.locator('.quiz-score')).toContainText('1/10');await page.unroute('**/assets/'+resource);}
 });
+
+
+test('共用证明或绘图资源失败仅禁相关任务，E事实及原观察仍可用',async({page})=>{
+ for(const resource of ['spatial-proof-model.js','spatial-diagram.js']){await page.route('**/assets/'+resource,r=>r.abort());await page.goto('about:blank');await page.goto(topic+'#parallel-property');await expect(page.locator('#parallel-readiness')).toContainText('未就绪');await expect(page.locator('#parallel-check')).toBeDisabled();await page.locator('#space-incidence > summary').click();await expect(page.locator('#incidence-readiness')).toContainText('已就绪');await page.locator('[data-shape="sphere"]').click();await expect(page.locator('#solid-volume')).not.toHaveText('');await page.unroute('**/assets/'+resource);}
+});
