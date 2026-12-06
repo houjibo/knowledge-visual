@@ -1,5 +1,5 @@
-(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory(require('./space-incidence-model.js'));else root.KVParallelProperty=factory(root.KVSpaceIncidence);})(typeof globalThis!=='undefined'?globalThis:this,function(G){
- 'use strict';if(!G)return null;
+(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory(require('./space-incidence-model.js'),require('./spatial-proof-model.js'));else root.KVParallelProperty=factory(root.KVSpaceIncidence,root.KVSpatialProof);})(typeof globalThis!=='undefined'?globalThis:this,function(G,P){
+ 'use strict';if(!G||!P)return null;
  const cases=[['valid','标准合法实例'],['inclined-valid','斜截面中的合法实例'],['same-line','a落在α内且与b重合'],['cross','a穿过α'],['outside-parallel','a不在β内，但仍与b平行'],['outside-skew','a不在β内且与b异面'],['outside-cross','a穿出β并与b相交'],['parallel-planes','α、β平行，无交线'],['coincident-planes','α、β重合，无唯一交线'],['inclined-outside','斜截面：缺包含但仍平行']];
  const orientations=[['xy','构型一'],['yz','构型二'],['zx','构型三']];
  const conditionLabels={parallel:'a与α无公共点',contained:'整条a在β内',intersection:'α、β相交于唯一公共直线b'};
@@ -30,18 +30,5 @@
   return {config:c,signature:JSON.stringify(c),points,alpha,beta,a,b,conditions,canApply,relation,explanation:explanations[key]};
  }
  function judge(scene,raw={}){const keys=['parallel','contained','intersection','canApply'],parts=Object.fromEntries(keys.map(k=>[k,['yes','no'].includes(raw[k])&&((raw[k]==='yes')===(k==='canApply'?scene.canApply:scene.conditions[k]))]));parts.relation=Object.hasOwn(relations,raw.relation)&&raw.relation===scene.relation;const valid=keys.every(k=>['yes','no'].includes(raw[k]))&&Object.hasOwn(relations,raw.relation);return {valid,parts,passed:valid&&Object.values(parts).every(Boolean)};}
- function startProof(scene){return {signature:scene.signature,accepted:[],complete:false};}
- function submitProof(scene,state,key,reason){
-  const missing=Object.keys(conditionLabels).filter(k=>!scene.conditions[k]);
-  if(state.signature!==scene.signature)return {state:startProof(scene),passed:false,type:'stale',message:'几何对象已改变，原证明失效，请重新开始。'};
-  if(missing.length)return {state,passed:false,type:'premises',missing,message:'所选前提不满足：'+missing.map(k=>conditionLabels[k]).join('；')+'。不能按当前前提建立本证明。'};
-  if(state.complete)return {state,passed:false,type:'complete',message:'结构化证明链已组织完整；可回看或重作，不重复增加步骤。'};
-  if(!Object.hasOwn(steps,key)||!Object.hasOwn(reasons,reason))return {state,passed:false,type:'input',message:'请先选择下一条论断和它的依据。'};
-  if(state.accepted.some(s=>s.key===key))return {state,passed:false,type:'duplicate',message:'这条论断已经提交，不重复计步。'};
-  if(reason!==steps[key].reason){const detail=reason==='picture'?'投影上的表象不是一般空间证明。':reason==='target'||reason==='reverse'?'不能使用待证结论或倒转推理形成循环论证。':reason==='spatialNonintersection'?'异面线也不相交，还缺共面依据。':'所选依据不能推出这条论断。';return {state,passed:false,type:'reason',message:detail};}
-  const absent=steps[key].needs.filter(k=>!state.accepted.some(s=>s.key===k));if(absent.length)return {state,passed:false,type:'dependency',message:'先建立所需依据：'+absent.map(k=>steps[k].text).join(' ')};
-  const accepted=state.accepted.concat({key,reason});return {state:{signature:scene.signature,accepted,complete:accepted.length===4},passed:true,type:'accepted',message:accepted.length===4?'已组织完整的定义/反证链；适用于满足前提的任意对象。本结构化任务不记录主题完成。':'本步论断与依据相符。'};
- }
- function undoProof(scene,state){if(state.signature!==scene.signature)return startProof(scene);return {signature:scene.signature,accepted:state.accepted.slice(0,-1),complete:false};}
- return Object.freeze({cases,orientations,conditionLabels,relations,reasons,steps,config,build,judge,startProof,submitProof,undoProof});
+ return Object.freeze({cases,orientations,conditionLabels,relations,reasons,steps,config,build,judge,...P.create({conditionLabels,steps,reasons})});
 });
