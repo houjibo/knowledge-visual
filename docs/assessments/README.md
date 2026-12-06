@@ -137,3 +137,5 @@
 [大学正定性与二次型工作台核查](university-positive-definite-quadratic-forms-2026-11-17.md)记录 MIT 18.06SC 判据、精确六类符号模型、非对称和零方向反例、交互证据及剩余谱定理差距。
 
 [大学实对称矩阵谱分解工作台核查](university-symmetric-spectral-decomposition-2026-11-17.md)记录 MIT 18.06SC 依据、精确正交特征投影、标量重根、零向量和交互验收边界。
+
+[正四棱台相似与自主计算核查](high-square-frustum-lab-2026-12-06.md)记录真实网格、同尺度截面/三视图、六面展开、自算与量纲反馈及分阶段验证。

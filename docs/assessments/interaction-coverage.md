@@ -197,6 +197,7 @@
   - 桌面与移动视口验证六个主题顶层模式的键盘顺序、Enter／空格、选中状态、内容与指针切换；页面内部控件、真实设备和整页无障碍尚未全面验收。 [high-math-mode-keyboard-access.spec.js](../../tests/browser/high-math-mode-keyboard-access.spec.js)
 - [立体几何初步 · 空间几何体互动可视化](../../math/high/solid-geometry.html)
   - 桌面/移动核五形状参数/实际像素/解析量、共享轴向比例三视图、圆锥弧长和真实不变面片、球不可展开、停止/线框/复位、320px键盘、练习回看/跨轮/5与6门槛/失败重试、文件直开和发布子路径；真实设备及开放建模未验收。 [high-solid-parameter-geometry.spec.js](../../tests/browser/high-solid-parameter-geometry.spec.js)
+  - 桌面/移动核正四棱台三参数、实际8顶点/六面与同尺度三视图、俯视连接线、六面展开共享边和逐面透明度、补全锥同尺度截面、六数自算/体积差/量纲、参数修改失效与跨模式填值、320px键盘/焦点/比例/不写原进度、片段直达、文件直开及发布子路径；一般棱台/圆台/组合体、开放推导、现实迁移与完整无障碍未验收。 [high-square-frustum-lab.spec.js](../../tests/browser/high-square-frustum-lab.spec.js)
 - [统计 - 高中数学互动可视化](../../math/high/statistics.html)
   - 桌面/移动核14/14/12比例取整3/3/2及实际编号、三种抽样重置/重启/离开取消、真实时钟合成pagehide、同批数据改组数保持/显式换批/量改变、实际柱高与表频数/密度、零随机数常数样本、320px键盘/表区滚动/比例/原进度、文件直开/发布子路径；真实设备、后台标签页、回归和练习完整性、真实采集与开放估计未验收。 [high-statistics-data-integrity.spec.js](../../tests/browser/high-statistics-data-integrity.spec.js)
 - [三角函数 - 高中数学](../../math/high/trigfunc.html)
