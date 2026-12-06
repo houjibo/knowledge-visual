@@ -4,7 +4,7 @@
 > 仅扫描仓库内 HTML 的静态 div 标签和内联脚本；以下是调查线索，不能证明存在缺陷或功能已验收。
 > div 可能已有键盘处理；while 可能有确定终止条件。脚本字符串、注释可能产生误报；外部脚本、其他标签及 for 循环未覆盖。
 
-含候选 div 控件的页面：67；含内联 while 的页面：23。同一页面可能出现在两类中。
+含候选 div 控件的页面：66；含内联 while 的页面：22。同一页面可能出现在两类中。
 
 核查时先确认控件是否响应键盘，或循环是否有有限候选与退出条件；复现后再按问题解决工作流建立变更。
 
@@ -28,7 +28,6 @@
 - [chemistry/uni/quantum-chemistry.html](../../chemistry/uni/quantum-chemistry.html)：97 行（tab）、98 行（tab）、99 行（tab）、100 行（tab）
 - [chemistry/uni/stereochemistry.html](../../chemistry/uni/stereochemistry.html)：94 行（tab）、95 行（tab）、96 行（tab）、97 行（tab）、125 行（mode-btn）、126 行（mode-btn）、127 行（mode-btn）、160 行（mode-btn）、161 行（mode-btn）、162 行（mode-btn）、195 行（mode-btn）、196 行（mode-btn）、197 行（mode-btn）、198 行（mode-btn）
 - [chemistry/uni/thermodynamics.html](../../chemistry/uni/thermodynamics.html)：97 行（tab）、98 行（tab）、99 行（tab）、100 行（tab）、163 行（mode-btn）、164 行（mode-btn）、165 行（mode-btn）、166 行（mode-btn）
-- [math/high/solid-geometry.html](../../math/high/solid-geometry.html)：129 行（tab）、130 行（tab）、131 行（tab）、132 行（tab）
 - [math/high/statistics.html](../../math/high/statistics.html)：309 行（tab）、310 行（tab）、311 行（tab）、312 行（tab）
 - [math/middle/circle.html](../../math/middle/circle.html)：95 行（tab）、96 行（tab）、97 行（tab）、98 行（tab）
 - [math/middle/pythagorean-theorem.html](../../math/middle/pythagorean-theorem.html)：197 行（tab）、198 行（tab）、199 行（tab）、200 行（tab）
@@ -81,7 +80,6 @@
 ## 内联 while 循环
 
 - [chemistry/uni/polymer.html](../../chemistry/uni/polymer.html)：699 行
-- [math/high/solid-geometry.html](../../math/high/solid-geometry.html)：512 行、518 行
 - [math/middle/quadratic-equation.html](../../math/middle/quadratic-equation.html)：599 行
 - [math/topics/area-units/index.html](../../math/topics/area-units/index.html)：632 行
 - [math/topics/bar-charts/index.html](../../math/topics/bar-charts/index.html)：406 行、417 行

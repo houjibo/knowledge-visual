@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：387；已登记部分交互证据：254；尚未登记：133。
+主题总数：387；已登记部分交互证据：255；尚未登记：132。
 
 ## 已登记部分交互证据
 
@@ -194,6 +194,8 @@
   - 桌面与移动验证可编辑 U/A、补集预测、A=U 与 A=∅、错误反馈、U 收缩、SVG 数字位置、320px 键盘、直接文件与发布子路径；真实情境、实机与完整屏幕阅读器待核。 [sets-variable-universe-complement.spec.js](../../tests/browser/sets-variable-universe-complement.spec.js)
   - 桌面与移动验证可构造 A/B、关系与双向见证、交并预测及分项反馈、四区 SVG 几何、空集、320px 键盘、直接文件与发布子路径；开放集合、实机与完整屏幕阅读器待核。 [sets-relations-operations-prediction.spec.js](../../tests/browser/sets-relations-operations-prediction.spec.js)
   - 桌面与移动视口验证六个主题顶层模式的键盘顺序、Enter／空格、选中状态、内容与指针切换；页面内部控件、真实设备和整页无障碍尚未全面验收。 [high-math-mode-keyboard-access.spec.js](../../tests/browser/high-math-mode-keyboard-access.spec.js)
+- [立体几何初步 · 空间几何体互动可视化](../../math/high/solid-geometry.html)
+  - 桌面/移动核五形状参数/实际像素/解析量、共享轴向比例三视图、圆锥弧长和真实不变面片、球不可展开、停止/线框/复位、320px键盘、练习回看/跨轮/5与6门槛/失败重试、文件直开和发布子路径；真实设备及开放建模未验收。 [high-solid-parameter-geometry.spec.js](../../tests/browser/high-solid-parameter-geometry.spec.js)
 - [三角函数 - 高中数学](../../math/high/trigfunc.html)
   - 桌面与移动视口核对五种函数与四种正平移的周期判断、最小正周期、函数值和定义域反例、参数化正切标签、320px 键盘、文件直开及发布子路径；开放证明和真实学习者迁移未验收。 [high-trig-period-shift-test.spec.js](../../tests/browser/high-trig-period-shift-test.spec.js)
   - 桌面与移动视口核对参数化三角函数的相位分数、周期与最小性、正切极点、零振幅、代数反馈、320px 键盘、文件直开及发布子路径；开放证明草稿只供自检，真实学习者迁移未验收。 [high-trig-period-general-proof.spec.js](../../tests/browser/high-trig-period-general-proof.spec.js)
@@ -679,7 +681,6 @@
 - [化学热力学 · 大学化学互动可视化](../../chemistry/uni/thermodynamics.html)
 - [直线与圆 - 高中数学](../../math/high/line-circle.html)
 - [数列 - 高中数学](../../math/high/sequence.html)
-- [立体几何初步 · 空间几何体互动可视化](../../math/high/solid-geometry.html)
 - [解三角形 - 高中数学](../../math/high/solve-triangle.html)
 - [空间向量与立体几何 - 高中数学](../../math/high/space-vectors.html)
 - [统计 - 高中数学互动可视化](../../math/high/statistics.html)
