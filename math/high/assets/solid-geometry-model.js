@@ -4,6 +4,7 @@ const PI=Math.PI,N=32,LAT=16;
 const edge={key:'a',name:'底边长 a',min:.5,max:2,value:1.2},height={key:'h',name:'垂直高 h',min:.5,max:3,value:1.8},radius={key:'r',name:'半径 r',min:.3,max:1.5,value:.8};
 const definitions=Object.freeze({
  prism:{name:'正三棱柱',params:[edge,{...height,value:1.6}],areaFormula:'S = 2×(√3/4)a² + 3ah',volumeFormula:'V = (√3/4)a²h'},
+ compositeSilo:{name:'柱锥组合储仓',params:[{...radius,max:1.2,value:1},{key:'hc',name:'柱身高 hc',min:.5,max:1.5,value:1},{key:'hk',name:'锥顶高 hk',min:.5,max:1.5,value:1}],areaFormula:'S外=2πrhc+πrℓ+πr²；ℓ²=r²+hk²，不加接合圆',volumeFormula:'V=πr²hc+πr²hk/3；总高=hc+hk'},
  circularFrustum:{name:'直圆台',params:[{key:'R',name:'上底大半径 R',min:.5,max:1.5,value:1},{key:'q',name:'下/上半径比 q=r/R',min:.1,max:.9,value:.5},{...height,value:1.5}],areaFormula:'S侧=π(R+r)s；封闭加πR²+πr²，上开口只加πr²',volumeFormula:'V=πh(R²+Rr+r²)/3；r=qR，s²=h²+(R−r)²'},
  squareFrustum:{name:'正四棱台',params:[{key:'B',name:'下底边长 B',min:.5,max:2,value:2},{key:'q',name:'上/下底边比 q=b/B',min:.1,max:.9,value:.5},{...height,value:3}],areaFormula:'S = B²+b²+2(B+b)s；s²=h²+(B−b)²/4',volumeFormula:'V = h(B²+Bb+b²)/3，b=qB'},
  pyramid:{name:'正四棱锥',params:[edge,height],areaFormula:'S = a² + 2a√(h²+a²/4)',volumeFormula:'V = a²h/3'},
@@ -17,7 +18,7 @@ const polygon=(points,label)=>({kind:'polygon',points,label});const circle=(x,y,
 function bounds(part){let points=[];if(part.kind==='polygon')points=part.points;else if(part.kind==='circle')points=[[part.center[0]-part.r,part.center[1]-part.r],[part.center[0]+part.r,part.center[1]+part.r]];else if(part.kind==='annular-sector'){for(const radius of [part.innerR,part.r])for(const a of [part.start,part.start+part.angle,...Array.from({length:Math.floor((part.start+part.angle)/(PI/2))-Math.ceil(part.start/(PI/2))+1},(_,i)=>(Math.ceil(part.start/(PI/2))+i)*PI/2)])points.push([part.center[0]+radius*Math.cos(a),part.center[1]+radius*Math.sin(a)]);}else{points=[part.center];for(const a of [part.start,part.start+part.angle,...Array.from({length:9},(_,i)=>(i-4)*PI/2).filter(a=>a>=part.start&&a<=part.start+part.angle)])points.push([part.center[0]+part.r*Math.cos(a),part.center[1]+part.r*Math.sin(a)]);}return{minX:Math.min(...points.map(p=>p[0])),maxX:Math.max(...points.map(p=>p[0])),minY:Math.min(...points.map(p=>p[1])),maxY:Math.max(...points.map(p=>p[1]))};}
 function combinedBounds(parts){const boxes=parts.map(bounds);return{minX:Math.min(...boxes.map(b=>b.minX)),maxX:Math.max(...boxes.map(b=>b.maxX)),minY:Math.min(...boxes.map(b=>b.minY)),maxY:Math.max(...boxes.map(b=>b.maxY))};}
 function compute(key,raw={},options={}){
- const p=normalize(key,raw),a=p.a,r=p.r,h=p.h,vertices=[],faces=[];let area,volume,parts=[],slant=null,frustum=null,circular=null;
+ const p=normalize(key,raw),a=p.a,r=p.r,h=p.h,vertices=[],faces=[];let area,volume,parts=[],slant=null,frustum=null,circular=null,composite=null;
  if(key==='prism'){
   const tri=[[0,a/Math.sqrt(3)],[-a/2,-a/(2*Math.sqrt(3))],[a/2,-a/(2*Math.sqrt(3))]];
   for(const z of [-h/2,h/2])for(const [x,y]of tri)vertices.push([x,y,z]);faces.push([2,1,0],[3,4,5],[0,1,4,3],[1,2,5,4],[2,0,3,5]);
@@ -37,6 +38,19 @@ function compute(key,raw={},options={}){
    polygon([[-B/2,B/2],[B/2,B/2],[b/2,B/2+slant],[-b/2,B/2+slant]],'侧面3'),
    polygon([[-B/2,-B/2],[-B/2,B/2],[-B/2-slant,b/2],[-B/2-slant,-b/2]],'侧面4'),
    polygon([[-b/2,-B/2-slant],[b/2,-B/2-slant],[b/2,-B/2-slant-b],[-b/2,-B/2-slant-b]],'上底面')];
+ }else if(key==='compositeSilo'){
+  const hc=p.hc,hk=p.hk,totalHeight=hc+hk,jointZ=(hc-hk)/2;
+  for(const z of [-totalHeight/2,jointZ])for(let i=0;i<N;i++)vertices.push([r*Math.cos(i*2*PI/N),r*Math.sin(i*2*PI/N),z]);
+  const apex=vertices.push([0,0,totalHeight/2])-1;
+  faces.push(Array.from({length:N},(_,i)=>N-1-i));
+  for(let i=0;i<N;i++)faces.push([i,(i+1)%N,N+(i+1)%N,N+i]);
+  for(let i=0;i<N;i++)faces.push([N+i,N+(i+1)%N,apex]);
+  slant=Math.hypot(r,hk);const bodyArea=2*PI*r*hc,roofArea=PI*r*slant,bottomArea=PI*r*r,bodyVolume=PI*r*r*hc,roofVolume=PI*r*r*hk/3;
+  area=bodyArea+roofArea+bottomArea;volume=bodyVolume+roofVolume;
+  const body={...polygon([[0,0],[2*PI*r,0],[2*PI*r,hc],[0,hc]],'A 柱侧面'),component:'body'},roof={kind:'sector',center:[0,0],r:slant,start:-PI/2-PI*r/slant,angle:2*PI*r/slant,label:'B 锥侧面',component:'roof'};
+  const box=bounds(roof);roof.center=[2*PI*r+.3-box.minX,hc/2-(box.minY+box.maxY)/2];
+  parts=[body,roof,{...circle(PI*r,hc+r+.2,r,'C 柱下底'),component:'bottom'}];
+  composite={r,hc,hk,totalHeight,jointZ,slant,bodyArea,roofArea,bottomArea,bodyVolume,roofVolume,capacityML:volume*1000,areaCM2:area*100,faceKinds:['bottom',...Array(N).fill('body'),...Array(N).fill('roof')]};
  }else if(key==='circularFrustum'){
   if(options.openTop!==undefined&&typeof options.openTop!=='boolean')throw new RangeError('上开口状态须为布尔值。');
   const R=p.R,r=R*p.q,openTop=options.openTop===true;
@@ -66,8 +80,8 @@ function compute(key,raw={},options={}){
   area=4*PI*r*r;volume=4*PI*r*r*r/3;
  }
  const descriptors=[['front',0,2,'主视图（横x / 纵z）'],['side',1,2,'左视图（横y / 纵z）'],['top',0,1,'俯视图（横x / 纵y）']];const views={};
- for(const [name,x,y,label]of descriptors){const part=(key==='sphere'||(name==='top'&&(key==='cylinder'||key==='cone'||key==='circularFrustum')))?circle(0,0,key==='circularFrustum'?p.R:r,label):polygon(hull(vertices.map(v=>[v[x],v[y]])),label);if(key==='circularFrustum'&&name==='top'&&circular.openTop)part.referenceCircle={r:circular.r};if(key==='pyramid'&&name==='top')part.diagonals=vertices.slice(0,4).map(v=>[[0,0],[v[0],v[1]]]);if(key==='squareFrustum'&&name==='top')part.segments=[...vertices.slice(0,4).map((v,i)=>[[v[0],v[1]],[vertices[i+4][0],vertices[i+4][1]]]),...vertices.slice(4).map((v,i)=>[[v[0],v[1]],[vertices[4+(i+1)%4][0],vertices[4+(i+1)%4][1]]])];views[name]={...part,bounds:bounds(part)};}
- return{key,name:definitions[key].name,params:p,vertices,faces,area,volume,slant,...(frustum?{frustum}:{}),...(circular?{circular}:{}),views,net:{parts,bounds:parts.length?combinedBounds(parts):null},radius:Math.max(...vertices.map(v=>Math.hypot(...v)))};
+ for(const [name,x,y,label]of descriptors){const part=(key==='sphere'||(name==='top'&&(key==='cylinder'||key==='cone'||key==='circularFrustum'||key==='compositeSilo')))?circle(0,0,key==='circularFrustum'?p.R:r,label):polygon(hull(vertices.map(v=>[v[x],v[y]])),label);if(key==='compositeSilo'&&name!=='top')part.segments=[[[-r,composite.jointZ],[r,composite.jointZ]]];if(key==='compositeSilo'&&name==='top')part.apexPoint=[0,0];if(key==='circularFrustum'&&name==='top'&&circular.openTop)part.referenceCircle={r:circular.r};if(key==='pyramid'&&name==='top')part.diagonals=vertices.slice(0,4).map(v=>[[0,0],[v[0],v[1]]]);if(key==='squareFrustum'&&name==='top')part.segments=[...vertices.slice(0,4).map((v,i)=>[[v[0],v[1]],[vertices[i+4][0],vertices[i+4][1]]]),...vertices.slice(4).map((v,i)=>[[v[0],v[1]],[vertices[4+(i+1)%4][0],vertices[4+(i+1)%4][1]]])];views[name]={...part,bounds:bounds(part)};}
+ return{key,name:definitions[key].name,params:p,vertices,faces,area,volume,slant,...(frustum?{frustum}:{}),...(circular?{circular}:{}),...(composite?{composite}:{}),views,net:{parts,bounds:parts.length?combinedBounds(parts):null},radius:Math.max(...vertices.map(v=>Math.hypot(...v)))};
 }
 const frustumFields=Object.freeze({largeHeight:'补全大锥高 H',smallHeight:'截去小锥高 H−h',slant:'侧面梯形高 s',volume:'棱台体积 V',lateral:'四侧面总面积',area:'封闭表面积 S'});
 function checkFrustum(params,raw={}){
@@ -87,5 +101,17 @@ function checkCircular(params,openTop,raw={}){
  const parts={capacity:Math.abs(Number(raw.capacity)-expected.capacity)<=.001+1e-10,area:Math.abs(Number(raw.area)-expected.area)<=.001+1e-10,dimensions:raw.dimensions==='inner',method:raw.method==='difference',areaBasis:raw.areaBasis===(openTop?'lateral-small':'lateral-both'),volumeUnit:raw.volumeUnit==='mL',areaUnit:raw.areaUnit==='cm2',assumption:raw.assumption==='thin-wall'};
  return{valid:true,parts,passed:Object.values(parts).every(Boolean),expected};
 }
-return Object.freeze({definitions,normalize,compute,bounds,frustumFields,checkFrustum,circularFields,checkCircular});
+const compositeFields=Object.freeze({capacity:'组合容量（mL）',area:'外露几何面积（cm²）',structure:'储仓的组成',radius:'两个部件的接合尺寸',volumeMethod:'体积叠加的依据',dimensions:'容量采用的尺寸',volumeUnit:'容量单位',areaUnit:'面积单位',assumption:'面积估计的假设'});
+const compositeSurfaces=Object.freeze({body:'A 柱侧面',roof:'B 锥侧面',bottom:'C 柱下底',joint:'D 内部接合圆'});
+const compositeChoices=Object.freeze({structure:['cylinder-cone','cylinder','cylinder-sphere'],radius:['shared','independent'],volumeMethod:['nonoverlap','total-cylinder','difference'],dimensions:['inner','outer'],volumeUnit:['mL','cm2'],areaUnit:['cm2','cm3'],assumption:['thin-wall','exact']});
+function checkComposite(params,raw={}){
+ const s=compute('compositeSilo',params),f=s.composite,expected={capacity:f.capacityML,area:f.areaCM2},invalid=[];
+ for(const key of ['capacity','area'])if(typeof raw[key]!=='string'||!/^\+?(?:\d+(?:\.\d*)?|\.\d+)$/.test(raw[key].trim())||!Number.isFinite(Number(raw[key]))||Number(raw[key])<=0)invalid.push(key);
+ for(const [key,choices]of Object.entries(compositeChoices))if(!choices.includes(raw[key]))invalid.push(key);
+ for(const key of Object.keys(compositeSurfaces))if(typeof raw[key]!=='boolean')invalid.push(key);
+ if(invalid.length)return{valid:false,invalid,message:'请填有效正十进制数并完成结构、尺寸、依据、单位和假设选择；外露面可多选。'};
+ const parts={capacity:Math.abs(Number(raw.capacity)-expected.capacity)<=.001+1e-10,area:Math.abs(Number(raw.area)-expected.area)<=.001+1e-10,structure:raw.structure==='cylinder-cone',radius:raw.radius==='shared',volumeMethod:raw.volumeMethod==='nonoverlap',dimensions:raw.dimensions==='inner',volumeUnit:raw.volumeUnit==='mL',areaUnit:raw.areaUnit==='cm2',assumption:raw.assumption==='thin-wall',body:raw.body,roof:raw.roof,bottom:raw.bottom,joint:!raw.joint};
+ return{valid:true,parts,passed:Object.values(parts).every(Boolean),expected};
+}
+return Object.freeze({definitions,normalize,compute,bounds,frustumFields,checkFrustum,circularFields,checkCircular,compositeFields,compositeSurfaces,checkComposite});
 });
