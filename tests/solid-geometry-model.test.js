@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict');const M=require('../math/high/assets/solid-geometry-model');const near=(a,b,t=1e-9)=>assert.ok(Math.abs(a-b)<t,`${a} != ${b}`);
 const sub=(a,b)=>a.map((v,i)=>v-b[i]),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
 function meshMeasures(s){let area=0,volume=0;for(const f of s.faces)for(let i=1;i<f.length-1;i++){const [a,b,c]=[s.vertices[f[0]],s.vertices[f[i]],s.vertices[f[i+1]]];area+=Math.hypot(...cross(sub(b,a),sub(c,a)))/2;volume+=dot(a,cross(b,c))/6;}return{area,volume};}
-function partArea(p){if(p.kind==='circle')return Math.PI*p.r*p.r;if(p.kind==='sector')return p.r*p.r*p.angle/2;let sum=0;for(let i=0;i<p.points.length;i++){const a=p.points[i],b=p.points[(i+1)%p.points.length];sum+=a[0]*b[1]-a[1]*b[0];}return Math.abs(sum)/2;}
+function partArea(p){if(p.kind==='circle')return Math.PI*p.r*p.r;if(p.kind==='annular-sector')return (p.r*p.r-p.innerR*p.innerR)*p.angle/2;if(p.kind==='sector')return p.r*p.r*p.angle/2;let sum=0;for(let i=0;i<p.points.length;i++){const a=p.points[i],b=p.points[(i+1)%p.points.length];sum+=a[0]*b[1]-a[1]*b[0];}return Math.abs(sum)/2;}
 for(const [key,p,area,volume]of [['prism',{a:1,h:2},6+Math.sqrt(3)/2,Math.sqrt(3)/2],['pyramid',{a:2,h:Math.sqrt(3)},12,4*Math.sqrt(3)/3],['cylinder',{r:1,h:2},6*Math.PI,2*Math.PI],['cone',{r:1,h:Math.sqrt(3)},3*Math.PI,Math.PI*Math.sqrt(3)/3],['sphere',{r:1},4*Math.PI,4*Math.PI/3]]){const s=M.compute(key,p);near(s.area,area);near(s.volume,volume);}
 let snapshots=0,projected=0;
 for(const [key,def]of Object.entries(M.definitions)){
