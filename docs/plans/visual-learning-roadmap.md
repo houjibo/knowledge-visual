@@ -118,7 +118,7 @@
 | 已关闭 | [统计数据一致性](../assessments/high-statistics-data-integrity-2026-12-06.md)：ecad08d完成隔离专项、默认全量、远端七任务及公网版本/字节/交互。 | 已记录验收并归档；真实来源采集、抽样设计与总体解释仍按课程缺口补。 |
 | 材料已交付 | [建模/探究成果缺口](../assessments/high-math-modeling-inquiry-hs25-2026-12-06.md)：[四步课题记录](../assessments/high-math-research-notebook-2026-12-06.md)已完成默认完整门禁及线上验收；真实研究过程、数据分析和成果评阅继续分片。 | 自选问题/总体、方法与计划、原始数据、检验修订、成果可回看/导出；只核结构和可计算项，教师指导/答辩与开放质量另留证据。[独立OpenSpec](../../openspec/changes/archive/2026-12-06-high-math-research-notebook/proposal.md)已完成材料支持与验收，实际研究和评阅另核；不一次做通用平台。 |
 | A片已交付 | [台体A片](high-solid-frustum-application-plan.md)：正四棱台及自主计算，再单列圆台/组合体。 | 同源真实几何、斜高/垂直高、面积体积、实际画布/展开与自算反馈及完整发布证据。 |
-| 下一片已备方案 | [圆台B预案](../../openspec/changes/high-circular-frustum-capacity-lab/proposal.md)：环形扇形、内尺寸容量与上开口几何面积。 | 两弧长/内洞/实际开口与展开同步，长度/面积/体积换算、主动计算与假设，独立专项及完整发布核验；尚未实现。 |
+| B片待全量/发布 | [圆台B预案](../../openspec/changes/high-circular-frustum-capacity-lab/proposal.md)：环形扇形、内尺寸容量与上开口几何面积。 | 两弧长/内洞/实际开口与展开同步，长度/面积/体积换算、主动计算与假设，独立专项已通过，完整发布核验待核。 |
 | 基础几何缺失 | [SOL-03—07](curriculum-crosswalks/high-math-solid-geometry-hs25.json)：斜二测另片；点线面事实、性质、判定、简单证明分别拆。 | 轴/缩短规则主动构造；前提与结论、删前提反例和证明链；不能以旋转图形或坐标演示替代。 |
 | 概率/统计任务 | [概率5条](curriculum-crosswalks/high-math-probability-hs25.json)与[统计10条](curriculum-crosswalks/high-math-statistics-hs25.json)：有限样本空间/并交/独立性、数据来源、抽样设计、百分位数与总体估计。 | 每次只补一条有限可观察学习行为，保留版本/单位/方法约定与迁移边界；不把当前修复升为完整课程覆盖。 |
 | 长期来源校准 | [全站矩阵](curriculum-gap-map.md)与[基线任务](../../openspec/changes/curriculum-source-gap-baseline/tasks.md)：高中数学其余学业要求/质量/教材，初中物化、小学科学及大学来源继续分批。 | 分清版本、内容/学业/质量维度和教材例外；每项关联实际页面/任务/测试，未映射不计全局覆盖率。 |
@@ -200,3 +200,5 @@
 | [FUN-CP-07](curriculum-crosswalks/high-math-function-concept-properties-hs25.json)、[FUN-PEL-08](curriculum-crosswalks/high-math-power-exponential-log-hs25.json)、[SOL-08](curriculum-crosswalks/high-math-solid-geometry-hs25.json)，三条选学 | 函数史、对数史和几何史各自的史料比较/写作。 | 安排在必修核心之后；核原始来源、年代、人物贡献和引用，不用一段历史简介顶替阅读写作。 |
 
 这些任务均先独立发起OpenSpec、核来源与现页，再补学习任务、实际浏览器/模型证据、默认全量、提交推送和线上核验；表格只给顺序约束与验收，不预先宣称实现。跨学科/其他学段的未拆解范围仍按全站差距计划继续映射。
+
+2026-12-06 [圆台B片](../assessments/high-circular-frustum-capacity-2026-12-06.md)已实现真实环形扇形、实际上开口与内尺寸容量/面积自算，独立模型及新旧40项专项通过；默认完整门禁、Actions与公网待核。SOL-01/02仍部分，总单元2部分6缺失；组合体和真实情境另片补，不把薄壁估计当真实采购量。

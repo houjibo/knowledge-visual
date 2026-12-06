@@ -139,3 +139,5 @@
 [大学实对称矩阵谱分解工作台核查](university-symmetric-spectral-decomposition-2026-11-17.md)记录 MIT 18.06SC 依据、精确正交特征投影、标量重根、零向量和交互验收边界。
 
 [正四棱台相似与自主计算核查](high-square-frustum-lab-2026-12-06.md)记录真实网格、同尺度截面/三视图、六面展开、自算与量纲反馈及分阶段验证。
+
+[圆台容量与开口面积核查](high-circular-frustum-capacity-2026-12-06.md)记录环形扇形内洞、两弧长、实际封口、自算量纲和薄壁假设及验证边界。
