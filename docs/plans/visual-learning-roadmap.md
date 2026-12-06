@@ -124,7 +124,7 @@
 | E片已交付 | [点线面基本事实](../../openspec/changes/archive/2026-12-06-high-space-incidence-facts/proposal.md)对应SOL-04；SOL-05—07性质、判定、证明后续分别拆。 | 专项、默认完整门禁及公网均通过并归档；SOL-04仅partial，六类站内任务不增加来源分母，主动核无限对象、前提与结论、删前提反例和90°双重关系，不能以数值演示证明公理。 |
 | F1首片已交付 | [线面平行性质与证明](../../openspec/changes/archive/2026-12-07-high-line-plane-parallel-property/proposal.md)只对应SOL-05内第一条性质。 | 默认完整门禁及线上验收已通过并归档；只补第一条性质，前提/实际关系、共面与无公共点反证，依赖允许三种合法顺序，剩余三性质、判定及一般应用证明继续留缺口。 |
 | F2已交付 | [平行两面截线性质](../../openspec/changes/archive/2026-12-07-high-plane-parallel-sections/proposal.md)补SOL-05内第二项。 | 默认完整门禁、Actions及公网已通过并归档；三平面真实双截线、无唯一交线、三顺序反证与旧状态隔离，剩余两垂直性质和一般应用继续留缺口。 |
-| F3已备，待实施 | [共同法线性质](../../openspec/changes/high-common-plane-normal-property/proposal.md)补SOL-05第三项。 | 先补空间垂直/垂足定义，含辅助方向线与截面的无循环反证；972精确配置及两种依赖顺序仅作准备。 |
+| F3已实现，待完整验收 | [共同法线性质](../../openspec/changes/high-common-plane-normal-property/proposal.md)补SOL-05第三项。 | 已补空间垂直/垂足定义、实际辅助线与七步无循环反证；972模型配置及新旧160项专项通过，默认完整及线上待核，不先追加课程证据。 |
 | G3前置已备 | [线面垂直判定](../../openspec/changes/high-line-plane-perpendicular-criterion/proposal.md)补SOL-06四判定之一，再承接F4。 | 两条相交面内线的五项条件、去相交前提但结论仍真/失败成对核；972配置仅作准备，未实施不计覆盖。 |
 | 概率/统计任务 | [概率5条](curriculum-crosswalks/high-math-probability-hs25.json)与[统计10条](curriculum-crosswalks/high-math-statistics-hs25.json)：有限样本空间/并交/独立性、数据来源、抽样设计、百分位数与总体估计。 | 每次只补一条有限可观察学习行为，保留版本/单位/方法约定与迁移边界；不把当前修复升为完整课程覆盖。 |
 | 长期来源校准 | [全站矩阵](curriculum-gap-map.md)与[基线任务](../../openspec/changes/curriculum-source-gap-baseline/tasks.md)：高中数学其余学业要求/质量/教材，初中物化、小学科学及大学来源继续分批。 | 分清版本、内容/学业/质量维度和教材例外；每项关联实际页面/任务/测试，未映射不计全局覆盖率。 |
