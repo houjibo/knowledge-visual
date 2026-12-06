@@ -151,3 +151,5 @@
 [立体几何学业要求基线](high-solid-geometry-academic-hs25-2026-12-06.md)单列1个学业来源段落与6个站内诊断点；内容覆盖、实际关系表达、性质证明和应用不混计。
 
 [线面平行性质与证明首片](high-line-plane-parallel-property-2026-12-07.md)记录五项前提/实际关系、真实交线/斜截面、三种合法证明顺序及状态与旧路径核查。
+
+[线面垂直判定与归纳核查](high-line-plane-perpendicular-criterion-2026-12-07.md)记录五前提、实际交点/角平面、主动一般陈述与局部/发布验收边界。
