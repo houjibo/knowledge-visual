@@ -2,7 +2,7 @@
  'use strict';
  const M=window.KVParallelProperty,D=window.KVSpatialDiagram,root=document.getElementById('parallel-property'),controls=document.getElementById('parallel-controls'),ready=document.getElementById('parallel-readiness');
  if(!root||!controls||!ready)return;
- if(!M||!D){ready.textContent='线面平行性质模型或绘图资源未就绪，请重新加载；原观察、作图、点线面任务和练习仍可使用。';return;}
+ if(!M||!D){ready.textContent='线面平行性质模型或绘图资源未就绪，请重新加载；原观察、作图和练习仍可使用；其他任务请查看各自的就绪提示。';return;}
  const $=id=>document.getElementById('parallel-'+id);let scene,proof,judged=false;
  const options=rows=>rows.map(([key,text])=>'<option value="'+key+'">'+text+'</option>').join('');
  const choice=(key,title,rows)=>'<label>'+title+'<select id="parallel-'+key+'"><option value="">请选择</option>'+options(rows)+'</select></label>';
