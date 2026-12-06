@@ -1,6 +1,6 @@
 # 台体与实际建模的小步计划
 
-状态：2026-12-06来源与验收准备，尚未实现。本计划承接[立体几何8条来源映射](curriculum-crosswalks/high-math-solid-geometry-hs25.json)的SOL-01/02；五种图体准确性修复仍需独立完成默认全量和发布核验。以下每片发起单独OpenSpec，完成内容、浏览器、完整门禁、推送、线上核验后再进入下一片；不把增加图体等同课程达成。
+状态：2026-12-06来源与验收准备，尚未实现。本计划承接[立体几何8条来源映射](curriculum-crosswalks/high-math-solid-geometry-hs25.json)的SOL-01/02；[五种图体准确性修复](../assessments/high-solid-parameter-geometry-2026-12-06.md)已独立完成默认全量与发布核验。以下每片发起单独OpenSpec，完成内容、浏览器、完整门禁、推送、线上核验后再进入下一片；不把增加图体等同课程达成。
 
 ## 范围与顺序
 
