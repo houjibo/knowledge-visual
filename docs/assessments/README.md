@@ -155,3 +155,5 @@
 [线面垂直判定与归纳核查](high-line-plane-perpendicular-criterion-2026-12-07.md)记录五前提、实际交点/角平面、主动一般陈述与局部/发布验收边界。
 
 [面面垂直性质与证明核查](high-perpendicular-planes-property-2026-12-07.md)记录二面角/平面角、真实c/O/m、五步两顺序、显示改进及兼容和完整发布验收边界。
+
+[平面向量学业要求基线](high-math-plane-vectors-academic-hs25-2026-12-07.md)单列1来源段与4站内诊断，保概念/基本定理/应用/推理及内容分母边界。

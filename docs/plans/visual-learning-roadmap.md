@@ -222,3 +222,5 @@
 2026-12-07 [加法性质准备](../../openspec/changes/high-vector-addition-laws/proposal.md)视觉核HS25印刷25与HS20印刷26，先拆交换/结合两路径，再保数乘性质内部差距。HTTP发现旧线性入口320px虽无横滚但右侧裁切，已列必要兼容修复；4802/235298有理数路径仅数学准备，待G3/F4依赖验收后实施，不改VEC-05覆盖。
 
 2026-12-07 [G3判定核查](../assessments/high-line-plane-perpendicular-criterion-2026-12-07.md)完成默认3438通过/8配置跳过、421/22/421及54发布组、七项Actions与公网164通过/20本地兼容跳过；仅SOL-06 missing→partial，内容6部分2缺失，显式已映射missing降10（7必修/3选学），余三判定及一般应用继续缺。下一片F4已备来源，再按向量/统计队列推进。
+
+2026-12-07 [向量学业基线](../assessments/high-math-plane-vectors-academic-hs25-2026-12-07.md)视觉核HS25印刷29/HS20印刷30首段，1来源partial、4诊断1部分3缺失；基本定理、向量情境方法、运算/推理联系分别排任务，不把已备加法预案、内部计算或相邻空间证明卡记作材料。不增加16条内容分母，也不减少内容missing10。
