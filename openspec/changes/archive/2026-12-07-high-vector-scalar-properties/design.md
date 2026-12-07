@@ -1,6 +1,6 @@
 # 来源与真实差距
 
-对应HS25印刷25/PDF28内容（2）②③；HS20印刷26/PDF34。标准版本、指纹和来源见[向量基线](../../../docs/assessments/high-math-plane-vectors-hs25-2026-12-05.md)，不把B版教学方法冒充A版目录或标准原文。已有[加法核查](../../../docs/assessments/high-vector-addition-laws-2026-12-07.md)在旧线性加法模式下对λ=1、0、−2分别播放动画至结束，canvas.toDataURL字符串SHA256均为6708f05dfec271200b125d5af22605770cc9b68d01ab47cacaf61dfa72024908，标签变而λa未呈现；源码读取s却未使用。此缺陷不能因控件可拖而算数乘几何已有接受证据。
+对应HS25印刷25/PDF28内容（2）②③；HS20印刷26/PDF34。标准版本、指纹和来源见[向量基线](../../../../docs/assessments/high-math-plane-vectors-hs25-2026-12-05.md)，不把B版教学方法冒充A版目录或标准原文。已有[加法核查](../../../../docs/assessments/high-vector-addition-laws-2026-12-07.md)在旧线性加法模式下对λ=1、0、−2分别播放动画至结束，canvas.toDataURL字符串SHA256均为6708f05dfec271200b125d5af22605770cc9b68d01ab47cacaf61dfa72024908，标签变而λa未呈现；源码读取s却未使用。此缺陷不能因控件可拖而算数乘几何已有接受证据。
 
 2026-12-07另读人教社[6.1.4数乘](https://www.pep.com.cn/gzsxb/xrjbgzsxb/xrjgsbwd/202106/t20210618_1968162.html)和[6.1.5线性运算](https://www.pep.com.cn/gzsxb/xrjbgzsxb/xrjgsbwd/202106/t20210618_1968164.html)。已视觉核19张定义/结合公式，以及两分配图W020210618419149471393.jpg。注意该教研页条件图W020210618385105208763.jpg（SHA256 3827cb5ebd99ce060071bf634c0e78a87ad42fd87c1288902d66bc1eb28df072）实际写a=0，和同页λ=0或a=0则零的分支冲突，不能照搬。结合图SHA256 b683d3cc3188380e17df7c52e6d17bf05261ae187e5d8eba3e749beaa9c7e38e，两分配图b358fbeb0bb6dd59bb6c2ef1020985c4cab0b5befb14f75f0da4903ae4906f45。原图/正文不入仓库。
 

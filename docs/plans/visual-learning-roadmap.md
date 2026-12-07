@@ -194,7 +194,7 @@
 
 | 来源与状态 | 下一项可交付任务 | 退出条件与依赖 |
 | --- | --- | --- |
-| [VEC-04/05，必修partial内部](curriculum-crosswalks/high-math-plane-vectors-hs25.json) | 加法已验收，接续数乘控件准确性、结合与两分配性质。 | 真实伸缩/合成共单位，正负/零和特殊相等分判；自主一般说明继续留证。 |
+| [VEC-04/05，必修partial内部](curriculum-crosswalks/high-math-plane-vectors-hs25.json) | 加法及数乘三性质/旧λ准确性已有限验收，继续自主一般说明与迁移；当前主片转VEC-14。 | 真实伸缩/合成共单位，正负/零和特殊相等分判；自主一般说明继续留证。 |
 | [VEC-09，必修partial内部](curriculum-crosswalks/high-math-plane-vectors-hs25.json) | 自由精确表示、退化见证与一般结构化依据已验收，继续自主一般证明和陌生情境迁移。 | 有限选择不能顶替开放证明和真实学习者证据；后续片不能重复减少missing。 |
 | [VEC-14，必修](curriculum-crosswalks/high-math-plane-vectors-hs25.json) | 位移或合力的有限自主建模。 | 分量、方向、单位与假设一致；承接线性性质/坐标，不把动画当现实采集。 |
 | [SOL-07，必修](curriculum-crosswalks/high-math-solid-geometry-hs25.json) | 从有限命题选择依据、组织空间证明链。 | 承接已交付性质/判定，机器只核有限步骤；开放证明另人工核。 |
@@ -230,4 +230,7 @@
 2026-12-07 [向量加法双路径](../assessments/high-vector-addition-laws-2026-12-07.md)完成480200产品模型场景、44项新旧专项（补强后新22项复跑、整体折叠后44项再跑）、默认3484功能通过/8配置跳过、421/22/421和56发布组、七项Actions及公网28通过/4本地兼容跳过。VEC-05仅missing→partial，向量内容14部分2缺失；学业首段四诊断2部分2缺失，不是达成。显式映射内容missing现9（6必修/3选学），数乘性质仍留内部缺口；接续[基本定理](../../openspec/changes/archive/2026-12-07-high-vector-basis-theorem/proposal.md)，再做向量情境与统计，原页面其余准确性继续审查。
 
 
-2026-12-07 [基本定理验收](../assessments/high-vector-basis-theorem-2026-12-07.md)完成194481组产品分类、自由精确系数/实际端点与退化、默认3508功能通过/8配置跳过、421/22/421和57发布组、七项Actions及公网首轮48通过/2导航超时/6本地兼容跳过（保留轨迹后同头同超时2项复核通过，50用例均有通过证据）。仅VEC-09 missing→partial，向量内容15部分1缺失；学业四诊断3部分1缺失。显式映射内容missing现8（5必修/3选学），不等于全项目余量；接续[数乘准确性/三性质](../../openspec/changes/high-vector-scalar-properties/proposal.md)，再做有单位向量建模、统计、空间一般应用和其他学段/学科来源映射。结构化唯一性选择不算自主证明达成。
+2026-12-07 [基本定理验收](../assessments/high-vector-basis-theorem-2026-12-07.md)完成194481组产品分类、自由精确系数/实际端点与退化、默认3508功能通过/8配置跳过、421/22/421和57发布组、七项Actions及公网首轮48通过/2导航超时/6本地兼容跳过（保留轨迹后同头同超时2项复核通过，50用例均有通过证据）。仅VEC-09 missing→partial，向量内容15部分1缺失；学业四诊断3部分1缺失。显式映射内容missing现8（5必修/3选学），不等于全项目余量；接续[数乘准确性/三性质](../../openspec/changes/archive/2026-12-07-high-vector-scalar-properties/proposal.md)，再做有单位向量建模、统计、空间一般应用和其他学段/学科来源映射。结构化唯一性选择不算自主证明达成。
+
+
+2026-12-07 [数乘准确性/三性质验收](../assessments/high-vector-scalar-properties-2026-12-07.md)完成旧λ实际图值/固定模/可取消演示、157976组性质与88084组旧模型、新旧84专项、默认3536功能通过/8配置跳过、421/22/421和58发布组、七项Actions及最终76个公网用例有通过证据/8本地兼容跳过（首轮74通过2导航阶段失败，保留轨迹并诊断后两项复核通过，不称首轮全绿）。仅向原partial的VEC-04/05/11和学业概念/运算及推理联系追加有限材料，向量15部分1缺失、学业诊断3部分1缺失及显式内容missing8（5必修/3选学）不变。接续[位移/共点力/几何情境建模](../../openspec/changes/high-vector-context-modeling/proposal.md)，再做统计、空间一般应用及其他学段/学科来源映射；计划与数学准备不算覆盖，自由证明和真实迁移仍待核。
