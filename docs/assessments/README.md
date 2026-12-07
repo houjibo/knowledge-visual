@@ -153,3 +153,5 @@
 [线面平行性质与证明首片](high-line-plane-parallel-property-2026-12-07.md)记录五项前提/实际关系、真实交线/斜截面、三种合法证明顺序及状态与旧路径核查。
 
 [线面垂直判定与归纳核查](high-line-plane-perpendicular-criterion-2026-12-07.md)记录五前提、实际交点/角平面、主动一般陈述与局部/发布验收边界。
+
+[面面垂直性质与证明核查](high-perpendicular-planes-property-2026-12-07.md)记录二面角/平面角、真实c/O/m、五步两顺序、显示改进及兼容和完整发布验收边界。
