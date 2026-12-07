@@ -43,4 +43,4 @@
 
 [Actions 47738587263](https://github.com/houjibo/knowledge-visual/actions/runs/47738587263)七任务全部成功。公网清单同一完整提交且`site_files_modified:false`，向量HTML/新模型/控制器/样式、原数量积模型、common.js与nav.js共7文件逐字节一致。新旧向量公网专项首轮28通过、4仅本地兼容情境按配置跳过；file/发布子路径已在完整本地门禁执行，不将公网跳过当通过。实际公网320px路径/特殊相等操作另经截图复核。
 
-课程仅VEC-05 missing→partial，原VEC-01/02/03/11和学业概念/运算条目追加局部证据而不升级状态；学业“运算与推理联系”由missing改有限partial，仍无自由证明达成证据。显式已映射高中数学内容missing由10减为9（6必修、3选学），不等于全项目剩余缺口；基本定理、向量建模、统计三项、空间一般应用及未映射范围继续推进。下一片[基本定理预案](../../openspec/changes/high-vector-basis-theorem/proposal.md)只作规划，不算覆盖。
+课程仅VEC-05 missing→partial，原VEC-01/02/03/11和学业概念/运算条目追加局部证据而不升级状态；学业“运算与推理联系”由missing改有限partial，仍无自由证明达成证据。显式已映射高中数学内容missing由10减为9（6必修、3选学），不等于全项目剩余缺口；基本定理、向量建模、统计三项、空间一般应用及未映射范围继续推进。下一片[基本定理预案](../../openspec/changes/archive/2026-12-07-high-vector-basis-theorem/proposal.md)只作规划，不算覆盖。
