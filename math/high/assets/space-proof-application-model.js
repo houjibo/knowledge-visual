@@ -165,7 +165,10 @@
       steps.intersection={text:'AC与'+aux+'是相交于'+at+'的两条不同直线',reason:'nondegenerate',needs:[]};
       steps.finish={text:'BD⊥平面ACC1A1',reason:'g3',needs:['diagonals',aux==='OO1'?'auxPerp':'basePerp','contained','intersection']};
     }
-    return freeze({route:g.route,steps,reasons,signature:scene.signature+'|'+g.signature});
+    const routeReasons={...reasons,nondegenerate:g.route==='tetra'
+      ?'四面体非退化且O∈BC，故A、D、O不共线；AO、DO不同且交于O'
+      :'AC在底面内，相应竖线不在底面内，二者不同；按构造交于'+(g.route==='AA1'?'A':g.route==='CC1'?'C':'O')};
+    return freeze({route:g.route,steps,reasons:routeReasons,signature:scene.signature+'|'+g.signature});
   }
   function start(scene,raw){
     const d=definition(scene,raw);return d?freeze({signature:d.signature,accepted:[],complete:false}):null;
