@@ -197,7 +197,7 @@
 | [VEC-04/05，必修partial内部](curriculum-crosswalks/high-math-plane-vectors-hs25.json) | 加法及数乘三性质/旧λ准确性已有限验收，继续自主一般说明与迁移；VEC-14有限片也已验收，当前主片转统计来源。 | 真实伸缩/合成共单位，正负/零和特殊相等分判；自主一般说明继续留证。 |
 | [VEC-09，必修partial内部](curriculum-crosswalks/high-math-plane-vectors-hs25.json) | 自由精确表示、退化见证与一般结构化依据已验收，继续自主一般证明和陌生情境迁移。 | 有限选择不能顶替开放证明和真实学习者证据；后续片不能重复减少missing。 |
 | [VEC-14，必修partial](curriculum-crosswalks/high-math-plane-vectors-hs25.json) | 位移/共点力/中位线有限主动建模已验收，继续开放应用与迁移。 | 分量、方向、单位与假设一致；承接线性性质/坐标，不把动画当现实采集。 |
-| [SOL-07，必修](curriculum-crosswalks/high-math-solid-geometry-hs25.json) | 从有限命题选择依据、组织空间证明链。 | 承接已交付性质/判定，机器只核有限步骤；开放证明另人工核。 |
+| [SOL-07，必修](curriculum-crosswalks/high-math-solid-geometry-hs25.json) | 按[应用证明计划](../../openspec/changes/high-space-proof-application/proposal.md)主动选辅助点线、组合已获结论；当前仅来源与数学准备。 | 承接已交付性质/判定，机器只核有限步骤；开放证明另人工核。 |
 | [STA-01，必修](curriculum-crosswalks/high-math-statistics-hs25.json) | 数据来源查找与适用范围/采集设计记录。 | 来源可回看、总体/变量/获取方式清楚；区分自编随机样本与实际调查，可接课题记录册。 |
 | [STA-05，必修](curriculum-crosswalks/high-math-statistics-hs25.json) | 按总体和目标设计随机/分层抽样，辨析抽样框、执行及偏差。 | 主动选方法并说明理由，样本来自指定总体；承接来源任务，不能以点击“开始抽样”代替设计。 |
 | [STA-10，必修](curriculum-crosswalks/high-math-statistics-hs25.json) | 主动排序、求百分位数并解释位置和比例。 | 先核教材所用约定与边界，再核重复值/小样本/整数位置；不暗混不同软件插值算法。 |
