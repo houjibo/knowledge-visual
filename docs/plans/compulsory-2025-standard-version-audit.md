@@ -9,7 +9,7 @@
 | 本站适用学科 | 2025 版附件页 | 当前迁移判断 |
 | --- | --- | --- |
 | 小学、初中数学 | [数学标准及 PDF](https://fxzx.qpedu.cn/jhzx/kcjs/kcbz/511597.htm) | [有理数五条内容要求](../assessments/middle-ce25-content-recheck-2026-11-13.md)与[一段学业要求及阶段质量视角](../assessments/middle-math-ce25-academic-quality-2026-11-13.md)已核到 `CE25`；小学各学段及其余初中范围仍待重核。 |
-| 初中物理 | [物理标准及 PDF](https://fxzx.qpedu.cn/jhzx/kcjs/kcbz/511641.htm) | 从新版的内容要求、实验探究及学业质量拆解；旧版只作差异对照。 |
+| 初中物理 | [物理标准及 PDF](https://fxzx.qpedu.cn/jhzx/kcjs/kcbz/511641.htm) | 从新版的内容要求、实验探究及学业质量拆解；[物理原文准备](../assessments/middle-physics-source-preparation-2026-12-07.md)实读CE22实验编号与学业段，CE25直连本次504、原文尚待取得，不用旧版替代。 |
 | 初中化学 | [化学标准及 PDF](https://fxzx.qpedu.cn/jhzx/kcjs/kcbz/511628.htm) | 从新版的物质、变化、实验、安全及学业质量拆解。 |
 | 小学科学 | [科学标准及 PDF](https://fxzx.qpedu.cn/jhzx/kcjs/kcbz/511667.htm) | 核对物质、生命、地球宇宙、技术工程与探究要求及学段划分。 |
 | 小学、初中计算机 | [信息科技标准及 PDF](https://fxzx.qpedu.cn/jhzx/kcjs/kcbz/511631.htm) | [第四学段三个模块 19 条内容要求](../assessments/middle-ce25-content-recheck-2026-11-13.md)、[三段学业要求与五个跨学科场景](../assessments/middle-information-technology-ce25-academic-themes-2026-11-13.md)已核到 `CE25`；完整阶段质量、主题实施边界、教材版本及小学阶段仍待核。 |
