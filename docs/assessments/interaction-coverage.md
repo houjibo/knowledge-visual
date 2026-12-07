@@ -217,6 +217,7 @@
 - [平面向量 - 高中数学](../../math/high/vectors.html)
   - 桌面/移动核数量积面板初始化/重置统一、同向/反向/垂直/小模判角、有符号投影、实际画布端点与跨0°短弧、暂停/手动/退出停止、320px键盘/比例/原进度、文件直开/发布子路径；其他模式、真实隐藏事件/设备与真实学习迁移未验收。 [high-vector-dot-accuracy.spec.js](../../tests/browser/high-vector-dot-accuracy.spec.js)
   - 桌面/移动核向量加法交换与结合两路径、公共单位和实际源端点/分组/零段、减法特殊相等与一般律分判、主动分量/理由/状态失效、整体键盘折叠/参考、320px旧线性控件/画布裁切修复、原五入口/数量积旋转/8题及完成阈值、file/发布子路径及模型/控制器失败。有限任务不代表数乘性质、自由解释、迁移或全页内容已验收。 [high-vector-addition-laws.spec.js](../../tests/browser/high-vector-addition-laws.spec.js)
+  - 桌面/移动核任意非正交/非单位基的主动系数与一般存在/唯一依据、当前唯一/无解/无穷多及两组不同见证（等值分数不算不同）、零/单零/双零与负/分数系数、实际SVG源端点/共同比例/残差/零无假方向/短箭头、草稿/参考/观察/整体折叠和改答失效、320px旧坐标入口必要适配及完整理由回看、五入口/数量积/加法/进度独立、file/发布子路径和新资源失败。有限窗与结构化选择不代表自由证明、情境应用或整页达标。 [high-vector-basis-theorem.spec.js](../../tests/browser/high-vector-basis-theorem.spec.js)
 - [代数推理实验室 · 初中数学](../../math/middle/algebraic-reasoning.html)
   - 桌面与移动视口验证例 66 的四位数整除和末位 5 平方两条推理链：构造、预测、位值或按比例面积图、错误修正、一般式理由、四类独立完成、示例不计、存储失败重试、目录进度、320px 键盘、文件直开与发布子路径；开放证明、真实学习者、实机及完整屏幕阅读器仍待核。 [middle-algebraic-reasoning.spec.js](../../tests/browser/middle-algebraic-reasoning.spec.js)
 - [平面直角坐标系 · 初中数学互动可视化](../../math/middle/coordinate-plane.html)
