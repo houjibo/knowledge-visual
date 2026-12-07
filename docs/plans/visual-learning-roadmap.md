@@ -198,8 +198,8 @@
 | [VEC-09，必修partial内部](curriculum-crosswalks/high-math-plane-vectors-hs25.json) | 自由精确表示、退化见证与一般结构化依据已验收，继续自主一般证明和陌生情境迁移。 | 有限选择不能顶替开放证明和真实学习者证据；后续片不能重复减少missing。 |
 | [VEC-14，必修partial](curriculum-crosswalks/high-math-plane-vectors-hs25.json) | 位移/共点力/中位线有限主动建模已验收，继续开放应用与迁移。 | 分量、方向、单位与假设一致；承接线性性质/坐标，不把动画当现实采集。 |
 | [SOL-07，必修](curriculum-crosswalks/high-math-solid-geometry-hs25.json) | 按[应用证明计划](../../openspec/changes/high-space-proof-application/proposal.md)主动选辅助点线、组合已获结论；当前仅来源与数学准备。 | 承接已交付性质/判定，机器只核有限步骤；开放证明另人工核。 |
-| [STA-01，必修](curriculum-crosswalks/high-math-statistics-hs25.json) | 数据来源查找与适用范围/采集设计记录。 | 来源可回看、总体/变量/获取方式清楚；区分自编随机样本与实际调查，可接课题记录册。 |
-| [STA-05，必修](curriculum-crosswalks/high-math-statistics-hs25.json) | 按总体和目标设计随机/分层抽样，辨析抽样框、执行及偏差。 | 主动选方法并说明理由，样本来自指定总体；承接来源任务，不能以点击“开始抽样”代替设计。 |
+| [STA-01，必修partial内部](curriculum-crosswalks/high-math-statistics-hs25.json) | 数据来源查找与适用范围/采集设计记录。 | 来源可回看、总体/变量/获取方式清楚；区分自编随机样本与实际调查，可接课题记录册。 |
+| [STA-05，必修partial内部](curriculum-crosswalks/high-math-statistics-hs25.json) | 按总体和目标设计随机/分层抽样，辨析抽样框、执行及偏差。 | 主动选方法并说明理由，样本来自指定总体；承接来源任务，不能以点击“开始抽样”代替设计。 |
 | [STA-10，必修](curriculum-crosswalks/high-math-statistics-hs25.json) | 主动排序、求百分位数并解释位置和比例。 | 先核教材所用约定与边界，再核重复值/小样本/整数位置；不暗混不同软件插值算法。 |
 | [FUN-CP-07](curriculum-crosswalks/high-math-function-concept-properties-hs25.json)、[FUN-PEL-08](curriculum-crosswalks/high-math-power-exponential-log-hs25.json)、[SOL-08](curriculum-crosswalks/high-math-solid-geometry-hs25.json)，三条选学 | 函数史、对数史和几何史各自的史料比较/写作。 | 安排在必修核心之后；核原始来源、年代、人物贡献和引用，不用一段历史简介顶替阅读写作。 |
 
@@ -239,3 +239,5 @@
 2026-12-07 [向量情境建模验收](../assessments/high-vector-context-modeling-2026-12-07.md)补路线/共点力/中位线的主动对象、单位/假设、模型、求解和结果解释。独立模型、实际SVG与110专项/最终26、新固定提交默认3562通过/8配置跳过、421/22/421及59发布组、七项Actions、公网100通过/10本地兼容跳过和17文件字节均已核；首次全量3561通过/1旧SVG面片测试失败/8跳过保留，原子读取修复经60压力/50专项及新头全量。仅VEC-14与对应学业诊断missing→partial，向量16条/四诊断均部分，来源段仍部分，verified为0；显式已映射高中数学内容missing现7（4必修/3选学），不等于全项目余量。下一主片统计来源→抽样方案→百分位数；自由建模/证明、真实迁移、其他学科阶段及未完整映射19格仍待做。
 
 2026-12-07 [统计数据来源与采集条件验收](../assessments/high-statistics-data-sources-2026-12-07.md)完成9种独立有效记录/协议、433逐字段拒错、42项本地专项、默认3590功能通过/8配置跳过、421/22/421及60发布组、主线七项Actions与公网36通过/6本地情境跳过，7文件字节和16张公网实际操作截图已核。仅STA-01 missing→有限partial，统计8部分2缺失；显式已映射高中数学内容missing现6（3必修/3选学），不是全项目余量。接续抽样方案与百分位数估计，后者完整教材算法仍待核；自主检索、真实采集/迁移、其他partial内部差距和19个尚未完整映射的学科×阶段继续待做。
+
+2026-12-07 [抽样方案、执行与机制对照验收](../assessments/high-statistics-sampling-design-2026-12-07.md)完成3类有限问题、7种实际协议，独立938项拒错/837次完成执行；固定提交`26f334a`默认3626功能通过/8配置跳过、421/22/421及61发布组通过，主线[七项Actions](https://github.com/houjibo/knowledge-visual/actions/runs/47810040699)成功，公网68通过/10本地情境跳过、10文件字节和18张实际操作截图已核。仅STA-05 missing→有限partial，统计9部分1缺失，概率加统计15条为14部分1缺失；显式已映射高中数学内容missing现5（2必修/3选学）。STA-02/03/04/07仅补已有partial的有限证据，不再减missing；样本方差、原变量分布、真实调查和开放解释仍缺。STA-10完整教材算法尚待核；19个尚未完整映射的学科×阶段及其他partial内部差距继续推进。

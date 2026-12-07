@@ -116,10 +116,12 @@
 | 已交付有限片 | VEC-09现partial，自主一般证明和迁移仍缺 | [基本定理验收](../assessments/high-vector-basis-theorem-2026-12-07.md)核194481组产品分类、实际双路径、自由系数和退化见证及完整线上链；该任务不等于自由证明达成。 |
 | 已交付有限片 | VEC-04/05/11仍partial；旧λ实际图值/固定模与三性质已核 | [数乘验收](../assessments/high-vector-scalar-properties-2026-12-07.md)补真实伸缩/合成、正负零/分数和漏乘特殊相等；自由一般说明、迁移及原坐标计算器边界仍缺。 |
 | 已交付有限片 | VEC-14现partial，开放建模和真实迁移仍缺 | [情境建模验收](../assessments/high-vector-context-modeling-2026-12-07.md)核三类主动对象/单位/假设及模型→求解→解释；真实采集、多力/刚体、其他几何与自由表达继续留差距。 |
-| 1 | STA-01有限片已交付，STA-05/10仍缺 | 按[统计来源基线](../assessments/high-math-probability-statistics-hs25-2026-12-06.md)依次查看已交付的[获取数据途径](../../openspec/changes/archive/2026-12-07-high-statistics-data-sources/proposal.md)、[按实际问题设计抽样](../../openspec/changes/high-statistics-sampling-design/proposal.md)、[百分位数估计](../../openspec/changes/high-statistics-percentile-estimation/proposal.md)。STA-01仅部分，后两片的来源/数学准备及OpenSpec不算实现，百分位数所选教材完整定义仍待核。先查口径与边界，不把分层配额修复当方案设计，也不把均值/排序代替百分位含义。 |
+| 1 | STA-01/05有限片已交付，STA-10仍缺 | 按[统计来源基线](../assessments/high-math-probability-statistics-hs25-2026-12-06.md)查看获取数据与抽样方案验收；[百分位数估计](../../openspec/changes/high-statistics-percentile-estimation/proposal.md)的所选教材完整定义仍待核，不实施未确认算法。出版方训练材料仅支持来源准备，不代替定义/版次；真实调查和开放方案继续留差距。 |
 | 2 | SOL-06其余三判定及G3有效P≠Q位置、SOL-07一般位置应用 | 按[立体几何队列](high-solid-frustum-application-plan.md)及[主动辅助构造/应用证明计划](../../openspec/changes/high-space-proof-application/proposal.md)分片。已学四性质和第三判定仅有限材料；有效判定不要求待证线过参考交点，需补真实错开位置；一般应用要主动选用/构造，不只重放给定卡。 |
 | 3 | FUN-CP-07、FUN-PEL-08、SOL-08三项选学历史写作 | 另核可引用史料和版本、构造可视时间关系及有来源的写作任务；不把站内人物卡或自动选择题当小论文与自主质量已达成。 |
 
 上表是已映射高中数学的接续局部队列，不限制全项目范围。其他学段/学科的来源映射、教学准确性、开放解释、真实设备/辅助技术及运营差距继续按原长期计划推进；页面数和内部诊断数不作为全站覆盖率。
 
 2026-12-07 [统计数据来源与采集条件验收](../assessments/high-statistics-data-sources-2026-12-07.md)完成9种独立有效记录/协议、433逐字段拒错、42项本地专项、默认3590功能通过/8配置跳过、421/22/421及60发布组、主线七项Actions与公网36通过/6本地情境跳过，7文件字节和16张公网实际操作截图已核。仅STA-01 missing→有限partial，统计8部分2缺失；显式已映射高中数学内容missing现6（3必修/3选学），不是全项目余量。接续抽样方案与百分位数估计，后者完整教材算法仍待核；自主检索、真实采集/迁移、其他partial内部差距和19个尚未完整映射的学科×阶段继续待做。
+
+2026-12-07 [抽样方案、执行与机制对照验收](../assessments/high-statistics-sampling-design-2026-12-07.md)完成3类有限问题、7种实际协议，独立938项拒错/837次完成执行；固定提交`26f334a`默认3626功能通过/8配置跳过、421/22/421及61发布组通过，主线[七项Actions](https://github.com/houjibo/knowledge-visual/actions/runs/47810040699)成功，公网68通过/10本地情境跳过、10文件字节和18张实际操作截图已核。仅STA-05 missing→有限partial，统计9部分1缺失，概率加统计15条为14部分1缺失；显式已映射高中数学内容missing现5（2必修/3选学）。STA-02/03/04/07仅补已有partial的有限证据，不再减missing；样本方差、原变量分布、真实调查和开放解释仍缺。STA-10完整教材算法尚待核；19个尚未完整映射的学科×阶段及其他partial内部差距继续推进。
