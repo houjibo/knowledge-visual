@@ -1,6 +1,6 @@
 # 来源与依赖
 
-2026-12-07视觉核HS25印刷28/PDF31及HS20印刷28/PDF36完整页：SOL-05②第四性质是α⊥β时，α内垂直于交线的直线垂直β；③第四判定“平面经过另一平面的垂线则两面垂直”属于SOL-06，不能把两者互当未证依据。来源版本和SHA见[来源计划](../../../docs/plans/high-solid-frustum-application-plan.md)。本片承接F3及[G3线面垂直判定](../high-line-plane-perpendicular-criterion/proposal.md)，两者验收后才实施，不先追加任何课程证据。
+2026-12-07视觉核HS25印刷28/PDF31及HS20印刷28/PDF36完整页：SOL-05②第四性质是α⊥β时，α内垂直于交线的直线垂直β；③第四判定“平面经过另一平面的垂线则两面垂直”属于SOL-06，不能把两者互当未证依据。来源版本和SHA见[来源计划](../../../docs/plans/high-solid-frustum-application-plan.md)。本片承接F3及[G3线面垂直判定](../archive/2026-12-07-high-line-plane-perpendicular-criterion/proposal.md)，两者验收后才实施，不先追加任何课程证据。
 
 同次核人教社中职拓展模块一5.4.2的[第1课时](https://www.pep.com.cn/zzggjc/sx2023/tzmk1/jxsj/202511/t20251112_2004291.shtml)/[PDF](https://www.pep.com.cn/zzggjc/sx2023/tzmk1/jxsj/202511/P020251112357315161351.pdf)第2—3页、[第2课时](https://www.pep.com.cn/zzggjc/sx2023/tzmk1/jxsj/202511/t20251112_2004290.shtml)/[PDF](https://www.pep.com.cn/zzggjc/sx2023/tzmk1/jxsj/202511/P020251112355952924219.pdf)第1—2页，均已Poppler渲染并视觉核。前者SHA-256为72674678d9ea40ceb6db863d9ff72752f07df98e3dbc312c7f1b88a318e07942，后者为e8140410875fefcdba322d142e6db001bbdb84e19eb361e6b8639ef5214ed6c8。只取出版社定义/证明方法参照，不冒充普通高中教材章次或替代HS25。
 
