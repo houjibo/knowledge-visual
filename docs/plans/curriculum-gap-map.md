@@ -67,8 +67,8 @@
 | 高中数学必修“幂函数、指数函数、对数函数”内容要求 | [8 个独立条目](curriculum-crosswalks/high-math-power-exponential-log-hs25.json)：幂函数 1、指数函数 3、对数函数 4（含标星选学 1） | 0 已验证、7 部分、1 选学缺失 | [底数边界局部核查](../assessments/high-math-power-exponential-log-hs25-2026-12-02.md)修正底数 1 的图像错误；[五图比较增量](../assessments/high-power-five-graph-comparison-2026-12-02.md)补同尺度图与性质预测；[指数幂拓展增量](../assessments/high-exp-power-extension-2026-12-02.md)补有理指数构造及 √2 四级有理界；[对数换底增量](../assessments/high-log-change-of-base-2026-12-02.md)补条件核验与换底推导；[指数／对数自主描点增量](../assessments/high-exp-log-self-plotting-2026-12-03.md)补两种底数下自选坐标和有限采样图；[实际倍率建模增量](../assessments/high-exponential-rate-modeling-2026-12-03.md)补三份模拟数据的倍率／差额判断和离散／连续模型条件；[一般底数自主描点增量](../assessments/high-exp-log-general-base-plotting-2026-12-05.md)补自填合法底数与动态线性坐标窗。一般实数指数严格构造、开放图象解释、对数法则开放运用及史料写作仍缺。学业要求另计。 |
 | 高中数学必修“三角函数”内容要求 | [9 条独立要求](curriculum-crosswalks/high-math-trigonometric-hs25.json)：1+3+1+3+1 | 0 已验证、9 部分、0 缺失 | [来源及静态核查](../assessments/high-math-trigonometric-hs25-2026-12-05.md)；角与弧度和周期情境已有局部任务，开放解释与真实迁移仍待核，学业要求与函数应用另计。 |
 | 高中数学必修“函数应用”内容要求 | [5 条要求](curriculum-crosswalks/high-math-function-applications-hs25.json)：二分法 2、模型 3 | 0 已验证、5 部分、0 缺失 | [来源核查](../assessments/high-math-function-applications-hs25-2026-12-05.md)；大学条件修复、高中受限二分法及[现实模型阅读/收集](../assessments/high-function-real-model-reading-2026-12-05.md)已有局部证据，开放阅读质量和迁移仍待核。 |
-| 高中数学必修“平面向量及其应用”内容要求 | [16条独立要求](curriculum-crosswalks/high-math-plane-vectors-hs25.json)：2+6+5+3，全部必修 | 0已验证、15部分、1缺失 | [数量积修复验收](../assessments/high-vector-dot-accuracy-2026-12-05.md)已核初始真值、边界判角与投影；[加法双路径](../assessments/high-vector-addition-laws-2026-12-07.md)已补线性性质的局部任务；[基本定理](../assessments/high-vector-basis-theorem-2026-12-07.md)已补有限主动表示与存在/唯一依据；[数乘三性质](../assessments/high-vector-scalar-properties-2026-12-07.md)已补有限主动判断和旧λ图值；向量情境建模、自由证明和迁移仍待补。 |
-| 高中数学必修平面向量学业要求首段 | [1个来源段落](curriculum-crosswalks/high-math-plane-vectors-hs25-academic.json)，另拆4个站内诊断点 | 来源段部分；诊断3部分1缺失（非达成） | [学业基线](../assessments/high-math-plane-vectors-academic-hs25-2026-12-07.md)区分多角度概念/运算、基本定理、向量几何/物理应用与运算/推理联系；数量积/加法/数乘/基本定理仅局部，情境方法诊断仍缺任务，推理联系和唯一性仅结构化选择，不与16内容要求相加。 |
+| 高中数学必修“平面向量及其应用”内容要求 | [16条独立要求](curriculum-crosswalks/high-math-plane-vectors-hs25.json)：2+6+5+3，全部必修 | 0已验证、16部分、0缺失 | [数量积修复验收](../assessments/high-vector-dot-accuracy-2026-12-05.md)已核初始真值、边界判角与投影；[加法双路径](../assessments/high-vector-addition-laws-2026-12-07.md)已补线性性质的局部任务；[基本定理](../assessments/high-vector-basis-theorem-2026-12-07.md)已补有限主动表示与存在/唯一依据；[数乘三性质](../assessments/high-vector-scalar-properties-2026-12-07.md)已补有限主动判断和旧λ图值；[三类情境建模](../assessments/high-vector-context-modeling-2026-12-07.md)已有限验收；自由证明、开放应用和迁移仍待补。 |
+| 高中数学必修平面向量学业要求首段 | [1个来源段落](curriculum-crosswalks/high-math-plane-vectors-hs25-academic.json)，另拆4个站内诊断点 | 来源段部分；四诊断均部分（非达成） | [学业基线](../assessments/high-math-plane-vectors-academic-hs25-2026-12-07.md)区分多角度概念/运算、基本定理、向量几何/物理应用与运算/推理联系；数量积/加法/数乘/基本定理仅局部，情境方法有位移/共点力/中位线有限主动任务，推理联系和唯一性仅结构化选择，不与16内容要求相加。 |
 | 高中数学必修主题“复数”内容要求 | [4条内容单位](curriculum-crosswalks/high-math-complex-hs25.json)：概念2、四则1、三角表示选学1 | 0已验证、4部分（3必修/1选学） | [坐标一致性修复](../assessments/high-complex-coordinate-consistency-2026-12-06.md)已核半步、跨模式与完整视窗；运算图仍仅加法，方程引入、代数四则与自主转换待补。 |
 | 高中数学必修主题“立体几何初步”内容要求 | [8条来源单位](curriculum-crosswalks/high-math-solid-geometry-hs25.json)：基本图体3、位置关系4、几何史选学1 | 0已验证、6部分、2缺失（7必修/1选学） | 图体/三类自算、矩形长方体斜二测、E基本事实、[四条性质局部证明](../assessments/high-perpendicular-planes-property-2026-12-07.md)与[G3判定归纳](../assessments/high-line-plane-perpendicular-criterion-2026-12-07.md)已完成完整/线上验收；其余具名画法、自主性质证明/构造、其他三判定、一般应用证明/自由表达与迁移及选学史料仍缺。 |
 | 高中数学必修立体几何学业要求段 | [1个来源段落](curriculum-crosswalks/high-math-solid-geometry-hs25-academic.json)，另拆6个站内诊断点 | 来源段部分；六诊断均部分（非达成） | [学业基线](../assessments/high-solid-geometry-academic-hs25-2026-12-06.md)把直观理解、结构、实际问题、关系描述、性质证明/应用分开留证；E/G3关系与四条性质结构化证明/直接套用已有有限材料，开放证明/自主构造及陌生应用仍缺，不由数值/图形推断学业达成，不与8条内容分母相加。 |
@@ -109,15 +109,15 @@
 
 ## 2026-12-07 接续队列
 
-以下是本次数乘完整验收后的接续状态和实施顺序，不是新增官方来源单位或完成清单。每片仍需先核来源、独立模型和真实图形/操作，固定版本完整门禁、七项Actions与公网验收后才更新对应证据；没有任务即不能因相邻页面或数值计算器而补覆盖。
+以下是本次向量情境完整验收后的接续状态和实施顺序，不是新增官方来源单位或完成清单。每片仍需先核来源、独立模型和真实图形/操作，固定版本完整门禁、七项Actions与公网验收后才更新对应证据；没有任务即不能因相邻页面或数值计算器而补覆盖。
 
 | 顺序 | 对应来源与实际差距 | 下一份可验收交付与边界 |
 | --- | --- | --- |
 | 已交付有限片 | VEC-09现partial，自主一般证明和迁移仍缺 | [基本定理验收](../assessments/high-vector-basis-theorem-2026-12-07.md)核194481组产品分类、实际双路径、自由系数和退化见证及完整线上链；该任务不等于自由证明达成。 |
 | 已交付有限片 | VEC-04/05/11仍partial；旧λ实际图值/固定模与三性质已核 | [数乘验收](../assessments/high-vector-scalar-properties-2026-12-07.md)补真实伸缩/合成、正负零/分数和漏乘特殊相等；自由一般说明、迁移及原坐标计算器边界仍缺。 |
-| 1 | VEC-14；几何/物理情境的向量方法仍缺 | 按[情境建模计划](../../openspec/changes/high-vector-context-modeling/proposal.md)，位移/共点力/中位线先由学习者确定向量、方向/单位与约束再求解；三角形公式、河宽示例、内部向量算法不自动算学习者向量建模，先有限结构化，再另核自主迁移。 |
-| 2 | STA-01、STA-05、STA-10三条内容仍缺 | 按[统计来源基线](../assessments/high-math-probability-statistics-hs25-2026-12-06.md)分别做获取数据途径、按实际问题设计抽样、百分位数。先查口径与边界，不把分层配额修复当方案设计，也不把均值/排序代替百分位含义。 |
-| 3 | SOL-06其余三判定及G3有效P≠Q位置、SOL-07一般位置应用 | 按[立体几何队列](high-solid-frustum-application-plan.md)分片。已学四性质和第三判定仅有限材料；有效判定不要求待证线过参考交点，需补真实错开位置；一般应用要主动选用/构造，不只重放给定卡。 |
-| 4 | FUN-CP-07、FUN-PEL-08、SOL-08三项选学历史写作 | 另核可引用史料和版本、构造可视时间关系及有来源的写作任务；不把站内人物卡或自动选择题当小论文与自主质量已达成。 |
+| 已交付有限片 | VEC-14现partial，开放建模和真实迁移仍缺 | [情境建模验收](../assessments/high-vector-context-modeling-2026-12-07.md)核三类主动对象/单位/假设及模型→求解→解释；真实采集、多力/刚体、其他几何与自由表达继续留差距。 |
+| 1 | STA-01、STA-05、STA-10三条内容仍缺 | 按[统计来源基线](../assessments/high-math-probability-statistics-hs25-2026-12-06.md)依次做[获取数据途径](../../openspec/changes/high-statistics-data-sources/proposal.md)、[按实际问题设计抽样](../../openspec/changes/high-statistics-sampling-design/proposal.md)、百分位数。来源/数学准备及OpenSpec不算实现，百分位数所选教材完整定义仍待核。先查口径与边界，不把分层配额修复当方案设计，也不把均值/排序代替百分位含义。 |
+| 2 | SOL-06其余三判定及G3有效P≠Q位置、SOL-07一般位置应用 | 按[立体几何队列](high-solid-frustum-application-plan.md)分片。已学四性质和第三判定仅有限材料；有效判定不要求待证线过参考交点，需补真实错开位置；一般应用要主动选用/构造，不只重放给定卡。 |
+| 3 | FUN-CP-07、FUN-PEL-08、SOL-08三项选学历史写作 | 另核可引用史料和版本、构造可视时间关系及有来源的写作任务；不把站内人物卡或自动选择题当小论文与自主质量已达成。 |
 
 上表是已映射高中数学的接续局部队列，不限制全项目范围。其他学段/学科的来源映射、教学准确性、开放解释、真实设备/辅助技术及运营差距继续按原长期计划推进；页面数和内部诊断数不作为全站覆盖率。

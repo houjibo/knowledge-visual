@@ -1,6 +1,6 @@
 # 来源、差距与边界
 
-HS25印刷25/PDF28内容（4）①和印刷29/PDF32学业首段，版本和指纹见[向量内容基线](../../../docs/assessments/high-math-plane-vectors-hs25-2026-12-05.md)与[学业基线](../../../docs/assessments/high-math-plane-vectors-academic-hs25-2026-12-07.md)。VEC-14和情境诊断当前均missing；四份运算任务不自动变成情境建模证据。
+HS25印刷25/PDF28内容（4）①和印刷29/PDF32学业首段，版本和指纹见[向量内容基线](../../../../docs/assessments/high-math-plane-vectors-hs25-2026-12-05.md)与[学业基线](../../../../docs/assessments/high-math-plane-vectors-academic-hs25-2026-12-07.md)。VEC-14和情境诊断当前均missing；四份运算任务不自动变成情境建模证据。
 
 2026-12-07读[人教B版6.3作者教学设计](https://www.pep.com.cn/gzsxb/xrjbgzsxb/xrjgsbwd/202106/t20210628_1968529.html)，视觉核12张公式。取其建模、向量运算、解释回原问题的方法边界，不复制原题。中位线图W020210628372929443311.jpg（SHA256 `e75d7bf1c1a236d14a608cc5feda08876f10abe37fffa18a0b19f1d4e25ee09d`）实际为平行及无箭头长度式MN=BC/2；不是已给定有向向量式。下述有向式先自定M在AB、N在AC，再独立推导。坐标共线图指纹`489e9c804eb76476ec3102ad5c91b6da79cef1a141b36e86fedcfa44a5fec9c0`，不把线段/直线语境套给零向量。B版教研法不冒充A版目录、纸书版次或标准原文，图片/课件不入仓库。
 
@@ -35,4 +35,4 @@ A/B/C局部分量为±3整数，允许整体平移；先核三点不共线，拒
 [独立数学准备](math-preparation.md)只为查错。实施后另建独立产品模型、主动建模和解释拒错、单位/零/退化、实际绘图端点/公共尺度/图例、跨任务状态、资源失败和真实截图证据。固定版本默认完整门禁、七项Actions、公开版本/相关字节/实际交互均通过后才归档并记有限partial，不将内部算出正确向量或green CI单独当情境覆盖。
 
 
-旧坐标计算器的[补充实测基线](../../../docs/assessments/high-math-plane-vectors-hs25-2026-12-05.md)确认静默空值0和大坐标端点越画布；本片模型应独立于旧calcCoord，不以调用该计算器替代建模或顺带宣称旧入口已修。
+旧坐标计算器的[补充实测基线](../../../../docs/assessments/high-math-plane-vectors-hs25-2026-12-05.md)确认静默空值0和大坐标端点越画布；本片模型应独立于旧calcCoord，不以调用该计算器替代建模或顺带宣称旧入口已修。
