@@ -126,7 +126,7 @@
 | F2已交付 | [平行两面截线性质](../../openspec/changes/archive/2026-12-07-high-plane-parallel-sections/proposal.md)补SOL-05内第二项。 | 默认完整门禁、Actions及公网已通过并归档；三平面真实双截线、无唯一交线、三顺序反证与旧状态隔离，剩余两垂直性质和一般应用继续留缺口。 |
 | F3已交付 | [共同法线性质](../../openspec/changes/archive/2026-12-07-high-common-plane-normal-property/proposal.md)补SOL-05第三项。 | 空间垂直/垂足定义、实际辅助线与七步无循环反证已完成默认完整及线上验收；只追加第三性质，余一性质/证明和一般迁移仍缺。 |
 | G3已交付 | [线面垂直判定](../../openspec/changes/archive/2026-12-07-high-line-plane-perpendicular-criterion/proposal.md)补SOL-06四判定之一，再承接F4。 | 五前提/实际关系、去相交前提结论真/假及主动一般归纳已完成完整与线上验收；SOL-06仅第三判定partial，余三判定与一般应用仍缺。 |
-| F4来源已备 | [面面垂直性质](../../openspec/changes/high-perpendicular-planes-property/proposal.md)承接G3，只补SOL-05第四项。 | 先核二面角/平面角、实际交线/O/m，再用G3组织五步两顺序；972精确配置仅作准备，未实施不计覆盖。 |
+| F4已实现，待完整验收 | [面面垂直性质](../../openspec/changes/high-perpendicular-planes-property/proposal.md)承接G3，只补SOL-05第四项。 | 已补二面角/平面角、实际交线/O/m及G3五步两顺序；972模型、208项新旧专项及静态通过，默认完整与线上待核，暂不追加课程证据。 |
 | 概率/统计任务 | [概率5条](curriculum-crosswalks/high-math-probability-hs25.json)与[统计10条](curriculum-crosswalks/high-math-statistics-hs25.json)：有限样本空间/并交/独立性、数据来源、抽样设计、百分位数与总体估计。 | 每次只补一条有限可观察学习行为，保留版本/单位/方法约定与迁移边界；不把当前修复升为完整课程覆盖。 |
 | 长期来源校准 | [全站矩阵](curriculum-gap-map.md)与[基线任务](../../openspec/changes/curriculum-source-gap-baseline/tasks.md)：高中数学其余学业要求/质量/教材，初中物化、小学科学及大学来源继续分批。 | 分清版本、内容/学业/质量维度和教材例外；每项关联实际页面/任务/测试，未映射不计全局覆盖率。 |
 
