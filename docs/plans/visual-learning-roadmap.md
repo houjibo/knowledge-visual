@@ -219,10 +219,12 @@
 
 2026-12-07 [共同法线F3核查](../assessments/high-common-plane-normal-property-2026-12-07.md)已完成修正版26c46da的默认3414通过/8配置跳过、421/22/421及53发布命令、七项Actions和公网142通过/18本地兼容跳过。SOL-05仍partial，现有前三性质局部材料；G3→F4已备契约，自主构造、开放证明和陌生应用继续缺。
 
-2026-12-07 [加法性质准备](../../openspec/changes/high-vector-addition-laws/proposal.md)视觉核HS25印刷25与HS20印刷26，先拆交换/结合两路径，再保数乘性质内部差距。HTTP发现旧线性入口320px虽无横滚但右侧裁切，已列必要兼容修复；4802/235298有理数路径仅数学准备，待G3/F4依赖验收后实施，不改VEC-05覆盖。
+2026-12-07 [加法性质准备](../../openspec/changes/archive/2026-12-07-high-vector-addition-laws/proposal.md)视觉核HS25印刷25与HS20印刷26，先拆交换/结合两路径，再保数乘性质内部差距。HTTP发现旧线性入口320px虽无横滚但右侧裁切，已列必要兼容修复；4802/235298有理数路径仅数学准备，待G3/F4依赖验收后实施，不改VEC-05覆盖。
 
 2026-12-07 [G3判定核查](../assessments/high-line-plane-perpendicular-criterion-2026-12-07.md)完成默认3438通过/8配置跳过、421/22/421及54发布组、七项Actions与公网164通过/20本地兼容跳过；仅SOL-06 missing→partial，内容6部分2缺失，显式已映射missing降10（7必修/3选学），余三判定及一般应用继续缺。下一片F4已备来源，再按向量/统计队列推进。
 
 2026-12-07 [向量学业基线](../assessments/high-math-plane-vectors-academic-hs25-2026-12-07.md)视觉核HS25印刷29/HS20印刷30首段，1来源partial、4诊断1部分3缺失；基本定理、向量情境方法、运算/推理联系分别排任务，不把已备加法预案、内部计算或相邻空间证明卡记作材料。不增加16条内容分母，也不减少内容missing10。
 
 2026-12-07 [F4性质核查](../assessments/high-perpendicular-planes-property-2026-12-07.md)完成3462功能通过/8配置跳过、421/22/421及55发布组、七项Actions和公网186通过/22本地兼容跳过；SOL-05四性质已有有限结构化材料仍partial，显式内容missing10保持。向量学业首段新增1来源partial/4诊断1部分3缺失，来源不混计；下一片转加法双路径及旧线性入口320px裁切。
+
+2026-12-07 [向量加法双路径](../assessments/high-vector-addition-laws-2026-12-07.md)完成480200产品模型场景、44项新旧专项（补强后新22项复跑、整体折叠后44项再跑）、默认3484功能通过/8配置跳过、421/22/421和56发布组、七项Actions及公网28通过/4本地兼容跳过。VEC-05仅missing→partial，向量内容14部分2缺失；学业首段四诊断2部分2缺失，不是达成。显式映射内容missing现9（6必修/3选学），数乘性质仍留内部缺口；接续[基本定理](../../openspec/changes/high-vector-basis-theorem/proposal.md)，再做向量情境与统计，原页面其余准确性继续审查。

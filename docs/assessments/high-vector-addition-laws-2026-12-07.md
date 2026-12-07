@@ -1,10 +1,10 @@
 # 向量加法性质：双路径、主动判断与窄屏修复
 
-2026-12-07，针对[HS25平面向量内容映射](../plans/curriculum-crosswalks/high-math-plane-vectors-hs25.json) VEC-05和[学业首段基线](high-math-plane-vectors-academic-hs25-2026-12-07.md)，实施加法交换律、结合律两路径任务。当前为隔离分支实现与专项验证，默认完整门禁、主线Actions和公网验收尚待执行；在完整链完成前，课程状态不变。
+2026-12-07，针对[HS25平面向量内容映射](../plans/curriculum-crosswalks/high-math-plane-vectors-hs25.json) VEC-05和[学业首段基线](high-math-plane-vectors-academic-hs25-2026-12-07.md)，实施加法交换律、结合律两路径任务。已完成固定主线默认完整门禁、主线七项Actions和公网验收，VEC-05仅由missing改partial；向量16条内容现为14部分2缺失，学业四诊断为2部分2缺失，均不是掌握率。
 
 ## 内容依据与范围
 
-来源为HS25印刷25/PDF28的（2）③、HS20印刷26/PDF34的对应条款，原文版本、PDF指纹及16条分母见[来源基线](high-math-plane-vectors-hs25-2026-12-05.md)。教材方法另核[人教高中B版6.1.2加法作者教研页](https://www.pep.com.cn/gzsxb/xrjbgzsxb/xrjgsbwd/202107/t20210714_1969420.html)及两张原公式图，来源性质和SHA-256见[设计](../../openspec/changes/high-vector-addition-laws/design.md)；该页不是A版教材或HS25全文，不复制其情境全文。
+来源为HS25印刷25/PDF28的（2）③、HS20印刷26/PDF34的对应条款，原文版本、PDF指纹及16条分母见[来源基线](high-math-plane-vectors-hs25-2026-12-05.md)。教材方法另核[人教高中B版6.1.2加法作者教研页](https://www.pep.com.cn/gzsxb/xrjbgzsxb/xrjgsbwd/202107/t20210714_1969420.html)及两张原公式图，来源性质和SHA-256见[设计](../../openspec/changes/archive/2026-12-07-high-vector-addition-laws/design.md)；该页不是A版教材或HS25全文，不复制其情境全文。
 
 本片只补加法两律及减法错误类比。数乘的结合/两分配律仍是VEC-05内部缺口，VEC-09基本定理、VEC-14情境建模、自由说明与迁移未完成。学业诊断和内容要求不相加。
 
@@ -36,3 +36,11 @@
 ## 后续准确性发现（不扩大本片覆盖）
 
 在最终版同代码HTTP/Chromium另核旧线性加法模式：λ=1、0、−2三次各播放动画至结束，标签分别1.0/0.0/−2.0，而实际canvas.toDataURL字符串SHA-256三次均`6708f05dfec271200b125d5af22605770cc9b68d01ab47cacaf61dfa72024908`，仍画原a+b，未呈现数乘结果。源码的λ输入只改标签，drawLinear读取s却未使用，静态“有数乘滑块/动画”不能算数乘几何已实现。后续数乘性质/准确性片应修此项，含λ=0、负λ、零向量和共同尺度；本轮加法功能及原数量积不因此扩大声明，VEC-04继续partial。
+
+## 完整交付验收
+
+主线 `7705ed95bfbd05b45d97e411edf940671614182d` 的默认 `CI=1 npm run check` 已观察退出0：功能3484通过、8配置跳过，全站421页加载、22发布契约、421发布页及全部56组发布命令通过；默认共58次浏览器执行。清单3492=每项目1746，指纹 `4209151cc8eba4ec34362983809f49ac2aa0482d488444729d1bc20a02be15f6`。
+
+[Actions 47738587263](https://github.com/houjibo/knowledge-visual/actions/runs/47738587263)七任务全部成功。公网清单同一完整提交且`site_files_modified:false`，向量HTML/新模型/控制器/样式、原数量积模型、common.js与nav.js共7文件逐字节一致。新旧向量公网专项首轮28通过、4仅本地兼容情境按配置跳过；file/发布子路径已在完整本地门禁执行，不将公网跳过当通过。实际公网320px路径/特殊相等操作另经截图复核。
+
+课程仅VEC-05 missing→partial，原VEC-01/02/03/11和学业概念/运算条目追加局部证据而不升级状态；学业“运算与推理联系”由missing改有限partial，仍无自由证明达成证据。显式已映射高中数学内容missing由10减为9（6必修、3选学），不等于全项目剩余缺口；基本定理、向量建模、统计三项、空间一般应用及未映射范围继续推进。下一片[基本定理预案](../../openspec/changes/high-vector-basis-theorem/proposal.md)只作规划，不算覆盖。

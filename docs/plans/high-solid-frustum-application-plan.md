@@ -105,4 +105,4 @@ E已完整验收归档；F1首片已完成默认完整门禁及线上验收并�
 
 2026-12-07 [F4局部核查](../assessments/high-perpendicular-planes-property-2026-12-07.md)已核972模型/324合法、648完整证明与120排列中的2合法，新旧208项及静态通过；参考平面的二面角与当前a/O分开，斜面显示和真实重合段已复核。默认完整与发布链现已通过归档，SOL-05仅追加第四项，仍partial。
 
-F4完整验收后，四条性质局部材料仍不等于自主构造或一般应用证明；SOL-06余三判定、SOL-07及其余斜二测画法继续保留。接续[向量加法性质](../../openspec/changes/high-vector-addition-laws/proposal.md)与[学业基线](../assessments/high-math-plane-vectors-academic-hs25-2026-12-07.md)，先双路径/一般依据及旧320px裁切，再按基本定理、向量情境和统计队列小步补，不持续仅在一个partial单元扩展示例。
+F4完整验收后，四条性质局部材料仍不等于自主构造或一般应用证明；SOL-06余三判定、SOL-07及其余斜二测画法继续保留。接续[向量加法性质](../../openspec/changes/archive/2026-12-07-high-vector-addition-laws/proposal.md)与[学业基线](../assessments/high-math-plane-vectors-academic-hs25-2026-12-07.md)，先双路径/一般依据及旧320px裁切，再按基本定理、数乘准确性与性质、向量情境和统计队列小步补，不持续仅在一个partial单元扩展示例。
