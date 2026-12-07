@@ -1,6 +1,6 @@
 ## Context
 
-STA-01位置为HS25印刷31/PDF34，客观分母与HS20对照见[概率统计基线](../../../docs/assessments/high-math-probability-statistics-hs25-2026-12-06.md)和[十条映射](../../../docs/plans/curriculum-crosswalks/high-math-statistics-hs25.json)。当前7partial/3missing；统计一致性已验收，仍不能代表来源、采集或自主抽样设计。完整读取原统计数据一致性、统计图解释、高中课题记录和初中AI来源覆盖契约及统计实际源码；本片不改变其要求。
+STA-01位置为HS25印刷31/PDF34，客观分母与HS20对照见[概率统计基线](../../../../docs/assessments/high-math-probability-statistics-hs25-2026-12-06.md)和[十条映射](../../../../docs/plans/curriculum-crosswalks/high-math-statistics-hs25.json)。当前7partial/3missing；统计一致性已验收，仍不能代表来源、采集或自主抽样设计。完整读取原统计数据一致性、统计图解释、高中课题记录和初中AI来源覆盖契约及统计实际源码；本片不改变其要求。
 
 ## Goals / Non-Goals
 

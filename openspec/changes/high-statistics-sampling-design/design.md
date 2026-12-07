@@ -1,6 +1,6 @@
 ## Context
 
-STA-05为HS25印刷31/PDF34的统计（2）③，分母与版本见[基线](../../../docs/assessments/high-math-probability-statistics-hs25-2026-12-06.md)。现统计7partial/3missing；原[统计一致性契约](../../specs/high-statistics-data-integrity/spec.md)及实际代码已读，分层取整、无放回与取消旧任务已验收，但没有自主方案。前置[数据来源片](../high-statistics-data-sources/proposal.md)仍未实现；本片也只是计划。
+STA-05为HS25印刷31/PDF34的统计（2）③，分母与版本见[基线](../../../docs/assessments/high-math-probability-statistics-hs25-2026-12-06.md)。现统计8partial/2missing；原[统计一致性契约](../../specs/high-statistics-data-integrity/spec.md)及实际代码已读，分层取整、无放回与取消旧任务已验收，但没有自主方案。前置[数据来源片](../archive/2026-12-07-high-statistics-data-sources/proposal.md)已完成固定版本本地完整、主线七项Actions和公开版本/字节/主动操作验收并归档；本片仍是计划，未开始实施。
 
 2026-12-07实读国家统计局[简单随机](https://www.stats.gov.cn/zs/tjll/tjxjbgn/202310/t20231012_1943522.html)、[系统抽样](https://www.stats.gov.cn/zs/tjll/tjxjbgn/202310/t20231012_1943525.html)、[概率抽样](https://www.stats.gov.cn/zs/tjll/tjxjbgn/202310/t20231012_1943521.html)正文，并读[Statistics Canada概率抽样教学页](https://www150.statcan.gc.ca/n1/edu/power-pouvoir/ch13/prob/5214899-eng.htm)的简单随机、系统和分层段。核完整抽样框、随机起点与间隔、系统样本集合不同于SRS及名单周期风险。国外科普仅交叉核方法，不替代中国课程来源，不复制原题或表图。
 
