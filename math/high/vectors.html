@@ -7,6 +7,7 @@
     <script src="../assets/js/common.js"></script>
     <link rel="stylesheet" href="assets/vector-addition-laws.css">
     <link rel="stylesheet" href="assets/vector-basis.css">
+    <link rel="stylesheet" href="assets/vector-scalar.css">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -132,23 +133,26 @@
 
         <!-- Tab 1: 线性运算 -->
         <div class="tab-content linear-lab" id="tab1">
-            <div class="section-title">➕ 向量加减法 <span class="mode-indicator mode-add" id="modeLabel">当前：加法</span></div>
+            <div class="section-title">➕ 向量加减与数乘 <span class="mode-indicator mode-add" id="modeLabel">当前：加法</span></div>
             <div class="section-desc">向量加法遵循<strong>三角形法则</strong>或<strong>平行四边形法则</strong>。减法是加上相反向量。</div>
             <div class="grid-2">
                 <div>
-                    <div class="canvas-wrap"><canvas id="cvLinear" width="420" height="400"></canvas></div>
+                    <div class="canvas-wrap"><canvas id="cvLinear" width="420" height="400" role="img" aria-label="当前向量加减或数乘的实际构造；端点可从回看展开读取"></canvas></div><p class="info-box" style="font-size:.9em">蓝/红细虚线是原a/b，粗蓝/红线为构造段，绿虚线为最终结果；数乘模式只画a和λa，粗紫线为λa，b不参与。零段只画圆点，不给方向。两轴采用相同单位，范围按当前构造适配。</p>
                 </div>
                 <div>
                     <div class="vec-display">
-                        <div class="vec-card" style="background:#e3f2fd"><div class="name">a</div><div class="value" id="linA">(3, 2)</div></div>
-                        <div class="vec-card" style="background:#fce4ec"><div class="name">b</div><div class="value" id="linB">(1, 3)</div></div>
-                        <div class="vec-card" style="background:#e8f5e9"><div class="name">a + b</div><div class="value" id="linAdd">(4, 5)</div></div>
-                        <div class="vec-card" style="background:#fff3e0"><div class="name">a - b</div><div class="value" id="linSub">(2, -1)</div></div>
+                        <div class="vec-card" style="background:#e3f2fd"><div class="name">a</div><div class="value" id="linA">由控件计算</div></div>
+                        <div class="vec-card" style="background:#fce4ec"><div class="name">b</div><div class="value" id="linB">由控件计算</div></div>
+                        <div class="vec-card" style="background:#e8f5e9"><div class="name">a + b</div><div class="value" id="linAdd">由控件计算</div></div>
+                        <div class="vec-card" style="background:#fff3e0"><div class="name">a - b</div><div class="value" id="linSub">由控件计算</div></div>
                     </div>
+                    <div id="linearControls">
+                    <div class="vec-display"><div class="vec-card"><div class="name">λa（最终值）</div><div class="value" id="linScaled">由控件计算</div></div><div class="vec-card"><div class="name">|λa|（最终值）</div><div class="value" id="linScaledNorm">由控件计算</div><p id="linDirection"></p></div></div>
                     <div class="controls">
-                        <button class="btn btn-secondary active" id="btnAdd" onclick="setLinearMode('add')">加法</button>
-                        <button class="btn btn-secondary" id="btnSub" onclick="setLinearMode('sub')">减法</button>
-                        <button class="btn btn-secondary" id="btnPara" onclick="setLinearMode('para')">平行四边形</button>
+                        <button type="button" aria-pressed="true" class="btn btn-secondary active" id="btnAdd" onclick="setLinearMode('add')">加法</button>
+                        <button class="btn btn-secondary" id="btnSub" aria-pressed="false" onclick="setLinearMode('sub')">减法</button>
+                        <button class="btn btn-secondary" id="btnPara" aria-pressed="false" onclick="setLinearMode('para')">平行四边形</button>
+                        <button type="button" class="btn btn-secondary" id="btnScale" aria-pressed="false" onclick="setLinearMode('scale')">数乘λa</button>
                     </div>
                     <div class="slider-group">
                         <label for="linAngleA">a 方向</label>
@@ -166,12 +170,13 @@
                         <span class="val" id="linScaleVal">1.0</span>
                     </div>
                     <div class="controls">
-                        <button class="btn btn-primary" onclick="animateLinear()">▶ 动画演示</button>
+                        <button type="button" class="btn btn-primary" id="linearAnimation" aria-pressed="false" onclick="animateLinear()">▶ 动画演示</button>
                         <button class="btn btn-secondary" onclick="resetLinear()">🔄 重置</button>
                     </div>
                     <div class="info-box" id="linearInfo">
                         <strong>三角形法则：</strong>将 b 的起点移到 a 的终点，从 a 起点到 b 终点的向量就是 a + b。
                     </div>
+                    </div><p id="linearStatus" class="info-box" role="status">线性演示尚未就绪；显示值以模型加载后为准。</p><details><summary>当前构造端点回看（近似坐标）</summary><pre id="linearCoordinates" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></details>
                 </div>
             </div>
 
@@ -220,6 +225,38 @@
                 <p id="laws-feedback" role="status" data-confirmed="false">先完成预测和两层判断，再选择依据。本任务不记录主题完成。</p>
                 <details id="laws-reference"><summary>观察参考与坐标回看（不填答案）</summary><div class="laws-reference" id="laws-reference-text">任务就绪后提供参考。</div></details>
                 <details><summary>从实例走向一般规律</summary><p>自由向量平移不改变大小、方向和分量。任意 a、b 作为同起点的邻边，两种首尾相接路径到达同一平行四边形对角顶点，所以 a+b=b+a；共线、相反或零向量时可直接合并同一直线上的有向位移，结论仍成立。</p><p>任意 a、b、c 按顺序首尾相接，设中间点 P=O+a、Q=P+b、E=Q+c。OP+PQ=OQ，PQ+QE=PE。因此 (a+b)+c 与 a+(b+c) 都是 OE，括号只改变分组，不改变顺序。公共起点同为 O 才能直接用同终点判断合向量相等；不同起点时要比较位移。</p><p>这些构造关系适用于任意向量。一次或多次数值相等只能帮助观察，不能独自证明一般规律。数乘的结合与分配性质、自主证明及情境应用仍需后续学习。</p></details>
+            </details>
+
+            <details id="vector-scalar-properties" open aria-labelledby="scalar-heading">
+                <summary><h2 id="scalar-heading">伸缩、相加与数乘三性质</h2></summary>
+                <p>λ、μ是实数，a、b是平面向量。先预测两侧结果，再分别判断当前相等与一般规律，并选择依据；零向量也可参与。图形观察不代替作答。</p>
+                <p id="scalar-status" role="status">数乘任务尚未就绪；资源未加载时不能核对。上方线性演示及其他独立任务仍可使用。</p>
+                <fieldset id="scalar-geometry" disabled><legend>1 · 选择比较并应用输入</legend>
+                    <label for="scalar-preset">情形预设</label><select id="scalar-preset"><option value="">自定输入</option></select>
+                    <label for="scalar-task">所比较的等式</label><select id="scalar-task"><option value="associative">结合：λ(μa) = (λμ)a</option><option value="scalarSum">系数和：(λ+μ)a = λa+μa</option><option value="vectorSum">向量和：λ(a+b) = λa+λb</option><option value="missingTerm">漏乘一项：λ(a+b) = λa+b？</option></select>
+                    <label for="scalar-origin">两图公共起点 O</label><select id="scalar-origin"><option value="zero">O = (0, 0)</option><option value="shift">O = (1.5, −0.5)</option></select>
+                    <div class="scalar-fields"><div><h3>向量 a</h3><div class="scalar-pair"><label for="scalar-ax">a 的 x 分量<input id="scalar-ax" type="number" min="-3" max="3" step="1" value="2"></label><label for="scalar-ay">a 的 y 分量<input id="scalar-ay" type="number" min="-3" max="3" step="1" value="1"></label></div></div><div><h3>向量 b</h3><div class="scalar-pair"><label for="scalar-bx">b 的 x 分量<input id="scalar-bx" type="number" min="-3" max="3" step="1" value="-1"></label><label for="scalar-by">b 的 y 分量<input id="scalar-by" type="number" min="-3" max="3" step="1" value="2"></label></div></div></div>
+                    <div class="scalar-pair"><label for="scalar-lambda">实数 λ<input id="scalar-lambda" type="number" min="-3" max="3" step="0.5" value="1.5"></label><label for="scalar-mu">实数 μ<input id="scalar-mu" type="number" min="-3" max="3" step="0.5" value="-0.5"></label></div>
+                    <p class="scalar-note">分量限±3整数，系数限±3、步长1/2；一般性质适用于任意实数系数和平面向量，不以此输入窗为前提。结合/系数和不使用b，向量和/漏乘不使用μ；未参与的输入可保留原值。</p>
+                    <button type="button" class="btn btn-primary" id="scalar-apply">应用输入</button>
+                </fieldset>
+                <div id="scalar-observation" hidden><p id="scalar-source"></p><p id="scalar-construction"></p>
+                    <p class="scalar-note">两图共享坐标范围和单位。细虚线是原向量/中间构造，粗蓝红实线是本侧运算段，绿虚线为结果；伸缩从公共起点出发，首尾合成从上一段终点出发。零段只画圆点，没有确定方向；重合线段按实际位置叠绘。</p>
+                    <label><input id="scalar-show-reference" type="checkbox" checked style="width:auto"> 显示原向量与中间层（只观察）</label>
+                    <div class="scalar-paths"><div class="scalar-path"><h3 id="scalar-left-title"></h3><svg id="scalar-left" viewBox="0 0 360 300" role="img" aria-label="左侧真实伸缩或合成"></svg></div><div class="scalar-path"><h3 id="scalar-right-title"></h3><svg id="scalar-right" viewBox="0 0 360 300" role="img" aria-label="右侧真实伸缩或合成"></svg></div></div>
+                    <details><summary>实际端点与位移回看（不填答）</summary><div id="scalar-coordinates"></div></details>
+                </div>
+                <fieldset id="scalar-answers" disabled><legend>2 · 预测、判断和一般依据</legend>
+                    <p>填写运算结果向量的分量，即终点−O，不是终点坐标。可用整数、至多4位小数或分数（如−3/4，分母1—9999），绝对值≤100；本窗所有结果分量绝对值≤27。空白不是零。</p>
+                    <div class="scalar-result-inputs"><div><h3>左侧结果</h3><div class="scalar-pair"><label for="scalar-lx">左侧 x<input id="scalar-lx" type="text" inputmode="text" maxlength="24" autocomplete="off"></label><label for="scalar-ly">左侧 y<input id="scalar-ly" type="text" inputmode="text" maxlength="24" autocomplete="off"></label></div></div><div><h3>右侧结果</h3><div class="scalar-pair"><label for="scalar-rx">右侧 x<input id="scalar-rx" type="text" inputmode="text" maxlength="24" autocomplete="off"></label><label for="scalar-ry">右侧 y<input id="scalar-ry" type="text" inputmode="text" maxlength="24" autocomplete="off"></label></div></div></div>
+                    <label for="scalar-equal">当前两侧结果相等吗？</label><select id="scalar-equal"><option value="">请选择</option><option value="yes">相等</option><option value="no">不相等</option></select>
+                    <label for="scalar-law">所比较的等式，对任意实数系数和平面向量都成立吗？</label><select id="scalar-law"><option value="">请选择</option><option value="yes">对所有都成立</option><option value="no">不对所有成立</option></select>
+                    <label for="scalar-reason">支持一般判断的依据</label><select id="scalar-reason"><option value="">请选择</option></select><p id="scalar-choice-reason">请选择</p>
+                    <button type="button" class="btn btn-primary" id="scalar-check" disabled>核对结果、两层判断与依据</button>
+                </fieldset>
+                <p id="scalar-feedback" role="status" data-confirmed="false">请先预测；本任务不记录主题完成。</p>
+                <details id="scalar-reference"><summary>参考与一般解释（不填答）</summary><div class="scalar-reference" id="scalar-reference-text">任务就绪后提供参考。</div></details>
+                <details><summary>为什么这些性质对任意实数成立？</summary><p>设a=(ax,ay)、b=(bx,by)。数乘逐分量进行，λ(μa)的两分量是λμax、λμay，与(λμ)a相同；(λ+μ)a的两分量展开后分别为λax+μax、λay+μay，正是λa+μa；λ(a+b)逐分量展开分别为λax+λbx、λay+λby，所以a和b都要乘λ。</p><p>几何上，两次有符号伸缩的倍率相乘；同一方向的有向倍数相加可合并系数；把整条首尾路径作同倍率伸缩，每一段都应伸缩。负倍率反向，零倍率变为零向量，性质仍适用；零向量没有确定方向，不需假设向量非零、正交或单位长度。</p><p>漏乘式左减右为(λ−1)b，当前相等恰在λ=1或b=0；这些特殊相等不改变它一般不成立的结论。有限实例帮助观察，不能独自证明一般规律；以上结构化选择也不代表学习者已经自主证明或迁移。</p></details>
             </details>
         </div>
 
@@ -377,12 +414,14 @@
     </div>
 </div>
 
+<script src="assets/vector-linear-model.js"></script>
 <script src="assets/vector-dot-model.js"></script>
 <script>
 // ===== Tab Switching =====
 function switchTab(idx) {
     document.querySelectorAll('.tab').forEach((t,i) => { t.classList.toggle('active', i===idx); t.setAttribute('aria-pressed',String(i===idx)); });
     if(idx!==2) stopDotAnimation();
+    if(idx!==1) stopLinearAnimation();
     document.querySelectorAll('.tab-content').forEach((c,i) => c.classList.toggle('active', i===idx));
     if(idx===0) drawConcept();
     if(idx===1) drawLinear();
@@ -478,125 +517,47 @@ function toggleConceptAnim(){
 function resetConcept(){if(conceptAnim){clearInterval(conceptAnim);conceptAnim=null;}conceptVec={x:3,y:2};drawConcept();}
 
 // ===== Tab 1: Linear Operations =====
-let linearMode = 'add';
-let vecA = {x:3,y:2}, vecB = {x:1,y:3};
-let linAnimProgress = 1;
-let linAnimId = null;
-
+const linearModel=window.KVVectorLinear;
+let linearMode='add',linAnimProgress=1,linAnimId=null,linearState=null;
+let vecA={x:0,y:0},vecB={x:0,y:0};
+const linearNames={add:'加法',sub:'减法',para:'平行四边形',scale:'数乘λa'};
+const linNumber=n=>{const s=n.toFixed(4);return Number(s)===0?'0':String(Number(s));};
+function stopLinearAnimation(finish=false){if(linAnimId!==null){cancelAnimationFrame(linAnimId);linAnimId=null;}if(finish)linAnimProgress=1;const b=document.getElementById('linearAnimation');b.textContent='▶ 动画演示';b.setAttribute('aria-pressed','false');}
 function setLinearMode(m){
-    linearMode=m;
-    document.getElementById('btnAdd').classList.toggle('active',m==='add');
-    document.getElementById('btnSub').classList.toggle('active',m==='sub');
-    document.getElementById('btnPara').classList.toggle('active',m==='para');
-    const ml=document.getElementById('modeLabel');
-    if(m==='add'){ml.textContent='当前：加法';ml.className='mode-indicator mode-add';}
-    else if(m==='sub'){ml.textContent='当前：减法';ml.className='mode-indicator mode-sub';}
-    else{ml.textContent='当前：平行四边形';ml.className='mode-indicator mode-scale';}
-    const info=document.getElementById('linearInfo');
-    if(m==='add') info.innerHTML='<strong>三角形法则：</strong>将 b 的起点移到 a 的终点，从 a 起点到 b 终点的向量就是 a + b。';
-    else if(m==='sub') info.innerHTML='<strong>减法法则：</strong>a - b = a + (-b)，将 -b 的起点接到 a 终点。';
-    else info.innerHTML='<strong>平行四边形法则：</strong>以 a、b 为邻边作平行四边形，对角线即为 a + b。';
-    drawLinear();
+ if(!Object.prototype.hasOwnProperty.call(linearNames,m))return;
+ stopLinearAnimation(true);linearMode=m;
+ for(const[id,name]of [['btnAdd','add'],['btnSub','sub'],['btnPara','para'],['btnScale','scale']]){const b=document.getElementById(id);b.classList.toggle('active',m===name);b.setAttribute('aria-pressed',String(m===name));}
+ document.getElementById('modeLabel').textContent='当前：'+linearNames[m];
+ document.getElementById('modeLabel').className='mode-indicator '+(m==='sub'?'mode-sub':m==='scale'?'mode-scale':'mode-add');
+ const info={add:'三角形法则：先走a，再从a终点走b，结果是起点到终点的a+b。',sub:'减法法则：a−b=a+(−b)，从a终点走与b反向等长的−b。',para:'平行四边形法则：以a、b为同起点的邻边，平移边后对角线为a+b。',scale:'数乘λa：以公共起点为中心伸缩a，长度乘|λ|；λ>0同向、λ<0反向；λ=0为零向量，没有确定方向。'};
+ document.getElementById('linearInfo').textContent=info[m];drawLinear();
 }
-
 function drawLinear(){
-    const cv=document.getElementById('cvLinear');
-    const ctx=cv.getContext('2d');
-    const W=cv.width,H=cv.height,cx=W/2,cy=H/2,sc=40;
-    ctx.clearRect(0,0,W,H);
-    // Grid
-    ctx.strokeStyle='#e8e8e8';ctx.lineWidth=1;
-    for(let i=-5;i<=5;i++){ctx.beginPath();ctx.moveTo(cx+i*sc,0);ctx.lineTo(cx+i*sc,H);ctx.stroke();ctx.beginPath();ctx.moveTo(0,cy+i*sc);ctx.lineTo(W,cy+i*sc);ctx.stroke();}
-    ctx.strokeStyle='#bbb';ctx.lineWidth=2;
-    ctx.beginPath();ctx.moveTo(0,cy);ctx.lineTo(W,cy);ctx.stroke();
-    ctx.beginPath();ctx.moveTo(cx,0);ctx.lineTo(cx,H);ctx.stroke();
-
-    const t = linAnimProgress;
-    const Ax=vecA.x*sc, Ay=-vecA.y*sc, Bx=vecB.x*sc, By=-vecB.y*sc;
-
-    if(linearMode==='add'){
-        // a from origin
-        drawArrow(ctx,cx,cy,cx+Ax*t,cy+Ay*t,'#1565C0',3);
-        // b from a end
-        if(t>0.5){
-            const t2=(t-0.5)*2;
-            drawArrow(ctx,cx+Ax,cy+Ay,cx+Ax+Bx*t2,cy+Ay+By*t2,'#E53935',3);
-        }
-        // Result
-        if(t>=1){
-            drawArrow(ctx,cx,cy,cx+Ax+Bx,cy+Ay+By,'#4CAF50',4);
-            ctx.setLineDash([5,5]);
-            drawArrow(ctx,cx,cy,cx+Bx,cy+By,'#E5393588',2);
-            ctx.setLineDash([]);
-        }
-    } else if(linearMode==='sub'){
-        const nBx=-Bx, nBy=-By;
-        drawArrow(ctx,cx,cy,cx+Ax*t,cy+Ay*t,'#1565C0',3);
-        if(t>0.5){
-            const t2=(t-0.5)*2;
-            drawArrow(ctx,cx+Ax,cy+Ay,cx+Ax+nBx*t2,cy+Ay+nBy*t2,'#FF9800',3);
-        }
-        if(t>=1){
-            drawArrow(ctx,cx,cy,cx+Ax+nBx,cy+Ay+nBy,'#4CAF50',4);
-        }
-    } else { // parallelogram
-        drawArrow(ctx,cx,cy,cx+Ax,cy+Ay,'#1565C0',3);
-        drawArrow(ctx,cx,cy,cx+Bx,cy+By,'#E53935',3);
-        if(t>=0.5){
-            ctx.setLineDash([6,4]);
-            drawArrow(ctx,cx+Ax,cy+Ay,cx+Ax+Bx,cy+Ay+By,'#E5393588',2);
-            drawArrow(ctx,cx+Bx,cy+By,cx+Ax+Bx,cy+Ay+By,'#1565C088',2);
-            ctx.setLineDash([]);
-        }
-        if(t>=1){
-            drawArrow(ctx,cx,cy,cx+Ax+Bx,cy+Ay+By,'#4CAF50',4);
-        }
-    }
-    // Labels
-    ctx.font='bold 13px sans-serif'; ctx.textAlign='center';
-    ctx.fillStyle='#1565C0'; ctx.fillText('a',cx+Ax/2+12,cy+Ay/2-8);
-    ctx.fillStyle='#E53935'; ctx.fillText(linearMode==='sub'?'-b':'b',cx+(linearMode==='sub'?Ax-Bx:Bx)/2+12,cy+(linearMode==='sub'?Ay-By:By)/2-8);
-    if(t>=1){ctx.fillStyle='#4CAF50';ctx.fillText(linearMode==='sub'?'a-b':'a+b',cx+(linearMode==='sub'?Ax-Bx:Ax+Bx)/2+15,cy+(linearMode==='sub'?Ay-By:Ay+By)/2+18);}
-
-    // Update values
-    const s=parseFloat(document.getElementById('linScale').value)/10;
-    document.getElementById('linA').textContent=`(${vecA.x}, ${vecA.y})`;
-    document.getElementById('linB').textContent=`(${vecB.x}, ${vecB.y})`;
-    document.getElementById('linAdd').textContent=`(${vecA.x+vecB.x}, ${vecA.y+vecB.y})`;
-    document.getElementById('linSub').textContent=`(${vecA.x-vecB.x}, ${vecA.y-vecB.y})`;
+ const $=id=>document.getElementById(id),cv=$('cvLinear'),ctx=cv.getContext('2d');
+ if(!linearModel){$('linearStatus').textContent='线性演示模型未能加载，暂不能演示或核对图值。下方加法/数乘任务、其他入口仍可独立使用。';for(const e of document.querySelectorAll('#linearControls input,#linearControls button'))e.disabled=true;return;}
+ const s=linearModel.snapshot({angleA:$('linAngleA').value,angleB:$('linAngleB').value,tick:$('linScale').value,mode:linearMode,progress:linAnimProgress});if(!s)return;linearState=s;vecA={x:s.a[0],y:s.a[1]};vecB={x:s.b[0],y:s.b[1]};
+ const {cx,cy,unit}=s.fit,xy=v=>[210+(v[0]-cx)*unit,200-(v[1]-cy)*unit];ctx.clearRect(0,0,420,400);ctx.lineWidth=1;const fontPx=Math.max(13,Math.ceil(12*420/(cv.clientWidth||420)));cv.dataset.fontPx=fontPx;ctx.font=fontPx+'px sans-serif';
+ const span=Math.max(320/unit,300/unit),raw=span/7,power=10**Math.floor(Math.log10(raw)),step=[1,2,5,10].find(n=>n*power>=raw)*power;
+ for(let v=Math.ceil((cx-160/unit)/step)*step;v<=cx+160/unit;v+=step){const x=xy([v,0])[0];ctx.strokeStyle=v===0?'#718198':'#e2e8f0';ctx.beginPath();ctx.moveTo(x,45);ctx.lineTo(x,355);ctx.stroke();ctx.fillStyle='#44546a';ctx.textAlign='center';ctx.fillText(linNumber(v),x,377);}
+ for(let v=Math.ceil((cy-150/unit)/step)*step;v<=cy+150/unit;v+=step){const y=xy([0,v])[1];ctx.strokeStyle=v===0?'#718198':'#e2e8f0';ctx.beginPath();ctx.moveTo(45,y);ctx.lineTo(375,y);ctx.stroke();ctx.fillStyle='#44546a';ctx.textAlign='right';ctx.fillText(linNumber(v),42,y+fontPx/3);}
+ for(const seg of s.segments){const a=xy(seg.a),b=xy(seg.b),length=Math.hypot(b[0]-a[0],b[1]-a[1]);ctx.strokeStyle=seg.color;ctx.fillStyle=seg.color;ctx.lineWidth=seg.kind==='given'?1.5:3;ctx.setLineDash(seg.dashed?[5,5]:[]);ctx.beginPath();if(length===0){ctx.arc(a[0],a[1],4,0,Math.PI*2);ctx.stroke();}else{ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke();ctx.setLineDash([]);const angle=Math.atan2(b[1]-a[1],b[0]-a[0]),head=Math.min(9,length/3);ctx.beginPath();ctx.moveTo(...b);ctx.lineTo(b[0]-head*Math.cos(angle-.4),b[1]-head*Math.sin(angle-.4));ctx.lineTo(b[0]-head*Math.cos(angle+.4),b[1]-head*Math.sin(angle+.4));ctx.closePath();ctx.fill();}ctx.setLineDash([]);}
+ const O=xy([0,0]);ctx.textAlign='left';ctx.fillStyle='#24354a';ctx.fillText('O',O[0]+6,O[1]+16);ctx.fillText('x',395,377);ctx.fillText('y',14,28);
+ cv.dataset.scene=JSON.stringify({fit:s.fit,segments:s.segments,progress:s.progress,mode:s.mode});
+ for(const[id,v]of [['linA',s.a],['linB',s.b],['linAdd',linearModel.add(s.a,s.b)],['linSub',linearModel.add(s.a,linearModel.scale(s.b,-1))],['linScaled',s.scaled]])$(id).textContent='≈ ('+v.map(linNumber).join(', ')+')';
+ $('linScaledNorm').textContent='≈ '+linNumber(s.normScaled);$('linDirection').textContent=s.direction==='zero'?'零向量：没有确定方向':s.direction==='same'?'与a同向':'与a反向';
+ $('linAngleAVal').textContent=s.angleA+'°';$('linAngleBVal').textContent=s.angleB+'°';$('linScaleVal').textContent=s.k.toFixed(1);
+ $('linearStatus').textContent=(s.progress<1?'演示暂停或进行中（'+Math.round(s.progress*100)+'%）：生长线段只是构造阶段，结果卡仍为给定向量的最终值。':'完整构造：图和值均对应当前控件。')+' a的模固定√13，b的模固定√10；分量/模显示约数（4位小数），不从显示的近似分量反算。';
+ $('linearCoordinates').textContent=s.segments.map(q=>q.name+'：('+q.a.map(linNumber).join(', ')+') → ('+q.b.map(linNumber).join(', ')+')').join('\n');
 }
-
 function animateLinear(){
-    if(linAnimId){cancelAnimationFrame(linAnimId);linAnimId=null;}
-    linAnimProgress=0;
-    function step(){
-        linAnimProgress=Math.min(1,linAnimProgress+0.02);
-        drawLinear();
-        if(linAnimProgress<1) linAnimId=requestAnimationFrame(step);
-    }
-    step();
+ if(!linearModel)return;if(linAnimId!==null){stopLinearAnimation();drawLinear();return;}if(linAnimProgress>=1)linAnimProgress=0;
+ const b=document.getElementById('linearAnimation');b.textContent='⏸ 暂停演示';b.setAttribute('aria-pressed','true');let previous=null;
+ function step(time){if(previous!==null)linAnimProgress=Math.min(1,linAnimProgress+(time-previous)/1800);previous=time;drawLinear();if(linAnimProgress<1)linAnimId=requestAnimationFrame(step);else stopLinearAnimation();}
+ linAnimId=requestAnimationFrame(step);
 }
-function resetLinear(){vecA={x:3,y:2};vecB={x:1,y:3};linAnimProgress=1;
-    document.getElementById('linAngleA').value=34;document.getElementById('linAngleB').value=72;
-    document.getElementById('linAngleAVal').textContent='34°';document.getElementById('linAngleBVal').textContent='72°';
-    document.getElementById('linScale').value=10;document.getElementById('linScaleVal').textContent='1.0';
-    drawLinear();
-}
-
-document.getElementById('linAngleA').addEventListener('input',function(){
-    const a=parseFloat(this.value)*DEG, m=vmag(vecA);
-    vecA.x=Math.round(m*Math.cos(a)*2)/2;vecA.y=Math.round(m*Math.sin(a)*2)/2;
-    document.getElementById('linAngleAVal').textContent=this.value+'°';drawLinear();
-});
-document.getElementById('linAngleB').addEventListener('input',function(){
-    const a=parseFloat(this.value)*DEG, m=vmag(vecB);
-    vecB.x=Math.round(m*Math.cos(a)*2)/2;vecB.y=Math.round(m*Math.sin(a)*2)/2;
-    document.getElementById('linAngleBVal').textContent=this.value+'°';drawLinear();
-});
-document.getElementById('linScale').addEventListener('input',function(){
-    const s=parseFloat(this.value)/10;
-    document.getElementById('linScaleVal').textContent=s.toFixed(1);
-});
+function resetLinear(){stopLinearAnimation(true);document.getElementById('linAngleA').value=34;document.getElementById('linAngleB').value=72;document.getElementById('linScale').value=10;drawLinear();}
+for(const id of ['linAngleA','linAngleB','linScale'])document.getElementById(id).addEventListener('input',()=>{stopLinearAnimation(true);if(id==='linScale')setLinearMode('scale');else drawLinear();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopLinearAnimation();});window.addEventListener('pagehide',()=>stopLinearAnimation());window.addEventListener('resize',drawLinear);
 
 // ===== Tab 2: Dot Product =====
 const dotModel=window.KVVectorDotModel;
@@ -708,7 +669,7 @@ const quizBank = [
     {q:'若 a⃗=(1,2), b⃗=(3,1)，则 a⃗·b⃗ = ?', opts:['5','7','11','3'], ans:0},
     {q:'a⃗=(2,3) + b⃗=(-1,4) = ?', opts:['(1,7)','(3,-1)','(-2,12)','(1,-1)'], ans:0},
     {q:'两向量垂直的条件是？', opts:['点积=0','点积>0','模相等','方向相同'], ans:0},
-    {q:'λ·a⃗ 中 λ<0 时，结果向量？', opts:['与a⃗反向','与a⃗同向','垂直于a⃗','为零向量'], ans:0},
+    {q:'已知非零向量 a⃗，λ·a⃗ 中 λ<0 时，结果向量？', opts:['与a⃗反向','与a⃗同向','垂直于a⃗','为零向量'], ans:0},
     {q:'a⃗=(1,0)·b⃗=(0,1) = ?', opts:['0','1','-1','2'], ans:0},
     {q:'|a⃗·b⃗| 的最大值等于？', opts:['|a⃗|·|b⃗|','|a⃗|+|b⃗|','|a⃗|-|b⃗|','1'], ans:0},
     {q:'向量 (3,4) 的单位向量是？', opts:['(3/5, 4/5)','(3,4)','(4/5, 3/5)','(1,1)'], ans:0},
@@ -781,7 +742,15 @@ function openBasisFragment(){
 }
 window.addEventListener('hashchange',openBasisFragment);
 openBasisFragment();
+function openScalarFragment(){
+    if(location.hash!=='#vector-scalar-properties')return;
+    switchTab(1);document.getElementById('vector-scalar-properties').open=true;
+    requestAnimationFrame(()=>document.getElementById('vector-scalar-properties').scrollIntoView({block:'start'}));
+}
+window.addEventListener('hashchange',openScalarFragment);openScalarFragment();
 </script>
+<script src="assets/vector-scalar-model.js"></script>
+<script src="assets/vector-scalar-lab.js"></script>
 <script src="assets/vector-addition-laws-model.js"></script>
 <script src="assets/vector-addition-laws-lab.js"></script>
 <script src="assets/vector-basis-model.js"></script>
