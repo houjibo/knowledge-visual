@@ -1,6 +1,6 @@
 ## Why
 
-[SOL-07](../../../docs/plans/curriculum-crosswalks/high-math-solid-geometry-hs25.json)仍missing。已有性质证明链和G3判定任务，不等于学习者为新命题选择辅助对象、组合平面几何结论与空间判定；百分位数完整教材算法尚待核，可在保留其来源前置的同时推进另一必修缺口。
+[SOL-07](../../../../docs/plans/curriculum-crosswalks/high-math-solid-geometry-hs25.json)仍missing。已有性质证明链和G3判定任务，不等于学习者为新命题选择辅助对象、组合平面几何结论与空间判定；百分位数完整教材算法尚待核，可在保留其来源前置的同时推进另一必修缺口。
 
 ## What Changes
 

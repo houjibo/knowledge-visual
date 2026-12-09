@@ -2,7 +2,7 @@
 
 2026-12-07使用PDF技能重新目视HS25印刷28/PDF31及HS20印刷29/PDF37，SOL-07均要求运用已获结论证明简单空间位置命题；不是逐字复述性质或坐标验算即达成。原文件SHA仍分别为`fc9258bb37ed2e052a4b1be608865a5481f770ae7e28ce536e835d2354353f86`和`cc4d3a20daa09f5185037e93fbacd58f7df1147392e3dae4bf261c3700ba4195`；[HS25来源页](https://www.scmlzx.cn/news/202511/497838942620618752.html)、[HS20出版方原文](https://www.pep.com.cn/xw/zt/rjwy/gzkb2020/202205/P020220517519489596282.pdf)，只记录定位/指纹，不复制原页或教材题。
 
-已读[基本事实](../../specs/high-space-incidence-facts/spec.md)、[G3判定](../../specs/high-line-plane-perpendicular-criterion/spec.md)、[F1](../../specs/high-line-plane-parallel-property/spec.md)及[F4](../../specs/high-perpendicular-planes-property/spec.md)完整契约；原`spatial-proof-model.js`按固定步骤集合/依赖核验。新应用不能把现成步骤换标题：需先让学习者选辅助对象，允许多路线，并核当前对象与前提。
+已读[基本事实](../../../specs/high-space-incidence-facts/spec.md)、[G3判定](../../../specs/high-line-plane-perpendicular-criterion/spec.md)、[F1](../../../specs/high-line-plane-parallel-property/spec.md)及[F4](../../../specs/high-perpendicular-planes-property/spec.md)完整契约；原`spatial-proof-model.js`按固定步骤集合/依赖核验。新应用不能把现成步骤换标题：需先让学习者选辅助对象，允许多路线，并核当前对象与前提。
 
 ## Goals / Non-Goals
 
@@ -52,4 +52,4 @@
 
 AA1/CC1路线不必构造O，允许主动选“不需构造O”；也可选择正确对角交点作观察。OO1路线必须确定O为对角交点并过O平行AA1，实际辅助线分别生成。已确认构造中的平行事实可直接作依据，不再要求为了排序重复陈述一次；因此OO1为7步、5040排列中120合法，而不是准备阶段另加重复构造陈述的8步候选链。正当的两参考线角色交换均接受。
 
-当前模型、页面与独立回归已实现，核查见[实施记录](../../../docs/assessments/high-space-proof-application-2026-12-07.md)；实际点线面、状态、新旧240项浏览器和19张当前局部截图已核；固定完整及线上交付仍待完成，SOL-07仍missing。
+当前模型、页面与独立回归已实现，核查见[实施记录](../../../../docs/assessments/high-space-proof-application-2026-12-07.md)；实际点线面、状态、新旧240项浏览器和19张当前局部截图已核；2026-12-09固定完整及线上链已另验收，实际归档后仅SOL-07有限partial，保开放构造/自由证明及其余差距。

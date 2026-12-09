@@ -1,6 +1,6 @@
 ## Context
 
-2026-12-07重新目视HS25印刷28/PDF31与HS20印刷29/PDF37：SOL-06的第一条判定使用平面内参考平行线，另三条判定仍属同一内容来源单位。两原文指纹沿用[来源基线](../../../docs/assessments/high-math-solid-geometry-hs25-2026-12-05.md)；本轮不新增官方分母。已读[F1完整契约](../../specs/high-line-plane-parallel-property/spec.md)、[G3完整契约](../../specs/high-line-plane-perpendicular-criterion/spec.md)及[应用证明计划](../high-space-proof-application/proposal.md)，判定不能以F1的逆推为一般依据。
+2026-12-07重新目视HS25印刷28/PDF31与HS20印刷29/PDF37：SOL-06的第一条判定使用平面内参考平行线，另三条判定仍属同一内容来源单位。两原文指纹沿用[来源基线](../../../docs/assessments/high-math-solid-geometry-hs25-2026-12-05.md)；本轮不新增官方分母。已读[F1完整契约](../../specs/high-line-plane-parallel-property/spec.md)、[G3完整契约](../../specs/high-line-plane-perpendicular-criterion/spec.md)及[应用证明计划](../archive/2026-12-09-high-space-proof-application/proposal.md)，判定不能以F1的逆推为一般依据。
 
 ## Goals / Non-Goals
 
