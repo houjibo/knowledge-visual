@@ -9,3 +9,5 @@
 - `changes/` 是当前变更和历史，`specs/` 是已归档的当前契约。定期复核 [差距](../docs/gaps.md)，将有证据且有价值的工作切成新的变更；这是一种人工或代理执行的流程，不代表后台服务已自动运行。
 
 统计数据来源与[抽样方案](changes/archive/2026-12-07-high-statistics-sampling-design/proposal.md)均已完成完整/主线七项/公开验收并归档，见[来源核查](../docs/assessments/high-statistics-data-sources-2026-12-07.md)与[抽样方案核查](../docs/assessments/high-statistics-sampling-design-2026-12-07.md)。[空间应用证明](changes/archive/2026-12-09-high-space-proof-application/proposal.md)现已完成完整/线上验收并实际归档，仅SOL-07有限partial；[百分位数估计](changes/high-statistics-percentile-estimation/proposal.md)及[G1线面平行判定](changes/high-line-plane-parallel-criterion/proposal.md)保持活跃，前者完整教材算法仍待核，后者仅来源/数学/设计准备，均未算产品或新增覆盖。
+
+2026-12-10 [机械运动练习证据修复](changes/archive/2026-12-10-middle-motion-quiz-integrity/proposal.md)已完成固定完整、新主线七项和独立公网验收并实际归档；[G1判定](changes/high-line-plane-parallel-criterion/proposal.md)仍仅准备，下一片须从干净主线实施，不以规划或练习修复升级课程覆盖。
