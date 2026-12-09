@@ -3,6 +3,7 @@
 import json
 from collections import Counter
 from pathlib import Path
+from check_reference_topic_evidence import check_reference_registry, check_reference_topic_map
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,6 +37,9 @@ def check_crosswalk(path: Path) -> None:
     assert data.get("review_date") and data.get("review_level"), path
     assert data.get("baseline_status") in {"current", "historical"}, f"{path}: invalid baseline_status"
     dimension = data.get("dimension", "content-requirement")
+    if dimension == "reference-topic-evidence":
+        check_reference_topic_map(path, data, ROOT)
+        return
     assert dimension in {"content-requirement", "academic-requirement"}, f"{path}: invalid dimension"
     if data["baseline_status"] == "historical":
         assert data.get("successor_source_id"), f"{path}: historical map needs successor_source_id"
@@ -247,6 +251,7 @@ def check_equation_baseline(data: dict) -> None:
 def main() -> None:
     paths = sorted(MAPS.glob("*.json"))
     assert paths, f"No curriculum crosswalks in {MAPS}"
+    check_reference_registry(paths)
     for path in paths:
         check_crosswalk(path)
     check_canonical_subsets()

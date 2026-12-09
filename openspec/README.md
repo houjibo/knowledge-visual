@@ -13,3 +13,5 @@
 2026-12-10 [机械运动练习证据修复](changes/archive/2026-12-10-middle-motion-quiz-integrity/proposal.md)、[G1线面平行](changes/archive/2026-12-10-high-line-plane-parallel-criterion/proposal.md)、[G2面面平行](changes/archive/2026-12-10-high-plane-parallel-criterion/proposal.md)及[G4面面垂直判定](changes/archive/2026-12-10-high-plane-perpendicular-criterion/proposal.md)均已完成各自固定完整、新七项与独立公网验收并真实归档。加上既有G3，四判定都有有限材料；SOL-06仍partial，开放归纳/构造/证明、迁移及其余学科阶段差距继续留待。
 
 [百分位数估计](changes/archive/2026-12-10-high-statistics-percentile-estimation/proposal.md)已完成来源核定、固定默认完整、主线七项及公网13文件/22通过6本地情境/26张新实际截图并真实归档，见[验收记录](../docs/assessments/high-statistics-percentile-estimation-2026-12-10.md)。官方数字资源ID/核查日/六页指纹标识实际所用版本，纸书版次及馆方ISBN对应仍未知。仅STA-10由missing转有限partial，真实调查/开放推断与其余partial内部差距不变；长期[来源基线](changes/curriculum-source-gap-baseline/tasks.md)仍活跃，19个学科阶段完整映射未完成。
+
+[CS2023基础算法证据映射](changes/university-cs2023-topic-evidence-audit/proposal.md)已实施独立参考主题维度、有限材料/来源守卫与15项拒错回归，相关旧路径93通过/3既有配置跳过、默认静态通过。固定提交与新七项/公网验收仍待；49个父子定位不能作可加总必修分母，19学科阶段完整映射状态不变。
