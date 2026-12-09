@@ -76,16 +76,22 @@
   .data-item.dist .value { color: var(--distance); }
   .data-item.time .value { color: var(--time); }
 
+  body:has(#sec-quiz.active) > .kv-nav { position: absolute !important; }
+  .panel:has(#sec-quiz.active) { max-height: none; overflow: visible; }
+  #quizStatus, #quizHistory { margin-top: 12px; font-size: 14px; line-height: 1.65; }
+  #quizHistory { color: #cbd5e1; }
   .quiz { margin-top: 16px; padding: 18px; background: rgba(59,130,246,0.1); border-radius: 14px; border: 2px solid rgba(59,130,246,0.3); }
   .quiz-q { font-size: 15px; margin-bottom: 14px; line-height: 1.7; font-weight: 500; }
   .quiz-opts { display: grid; gap: 10px; }
-  .quiz-opt { padding: 12px 16px; background: rgba(255,255,255,0.06); border-radius: 10px; cursor: pointer; font-size: 14px; transition: all .2s; border: 2px solid transparent; }
+  .quiz-opt { display: block; width: 100%; text-align: left; color: inherit; font-family: inherit; line-height: 1.6; padding: 12px 16px; background: rgba(255,255,255,0.06); border-radius: 10px; cursor: pointer; font-size: 14px; transition: all .2s; border: 2px solid transparent; }
+  .quiz-opt:focus-visible, #quizRetrySave:focus-visible, #quizRestart:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
+  .quiz-opt:disabled { cursor: default; opacity: 1; }
   .quiz-opt:hover { background: rgba(255,255,255,0.12); }
   .quiz-opt.correct { background: rgba(16,185,129,0.3); border-color: #10b981; }
   .quiz-opt.wrong { background: rgba(239,68,68,0.3); border-color: #ef4444; }
   .quiz-feedback { margin-top: 12px; font-size: 14px; color: #fbbf24; min-height: 22px; line-height: 1.6; }
-  .quiz-nav { display: flex; gap: 10px; margin-top: 14px; }
-  .quiz-nav button { padding: 8px 18px; border-radius: 10px; border: none; cursor: pointer; font-size: 14px; background: var(--primary); color: white; transition: all .2s; font-weight: 500; }
+  .quiz-nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .quiz-nav button { flex: 1 1 100px; white-space: nowrap; padding: 8px 18px; border-radius: 10px; border: none; cursor: pointer; font-size: 14px; background: var(--primary); color: white; transition: all .2s; font-weight: 500; }
   .quiz-nav button:disabled { opacity: .4; cursor: not-allowed; }
   .quiz-progress { font-size: 13px; color: #94a3b8; margin-top: 10px; }
 
@@ -278,7 +284,13 @@
         <div class="quiz" id="quizBox">
           <div class="quiz-q" id="quizQ">加载中...</div>
           <div class="quiz-opts" id="quizOpts"></div>
-          <div class="quiz-feedback" id="quizFb"></div>
+          <div class="quiz-feedback" id="quizFb" aria-live="polite"></div>
+          <p id="quizStatus" role="status" aria-live="polite"></p>
+          <p id="quizHistory"></p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-outline" id="quizRestart">重做本轮</button>
+            <button type="button" class="btn btn-primary" id="quizRetrySave" hidden>重试保存本轮</button>
+          </div>
           <div class="quiz-nav">
             <button id="btnPrevQ">← 上一题</button>
             <button id="btnNextQ">下一题 →</button>
@@ -909,7 +921,7 @@ const quizData = [
     explain: 's-t 图水平线表示路程不变化，即物体静止'
   },
   {
-    q: '两辆车同时出发，甲车速度 15 m/s，乙车速度 10 m/s，5 秒后两车相距多远？',
+    q: '两辆车从同一地点同时出发，沿同一直线同向匀速运动，甲车速度 15 m/s，乙车速度 10 m/s，5 秒后两车相距多远？',
     opts: ['15 m', '20 m', '25 m', '50 m'],
     ans: 2,
     explain: '距离差 = (15-10) × 5 = 25 m'
@@ -935,52 +947,84 @@ const quizData = [
 ];
 
 let quizIdx = 0;
-let quizAnswered = false;
-let quizScore = 0;
-let quizFinished = false;
+let quizAnswers = Array(quizData.length).fill(null);
+let quizSaved = false;
+let quizSaveMessage = '';
+
+function quizResult() {
+  const answered = quizAnswers.filter(value => value !== null).length;
+  const score = quizAnswers.reduce((sum, value, i) => sum + (value === quizData[i].ans ? 1 : 0), 0);
+  return {answered, score, eligible: answered === quizData.length && score >= Math.ceil(quizData.length * .6)};
+}
+
+function updateQuizHistory() {
+  let text = '尚无可读取的本机历史完成记录。';
+  try {
+    const raw = localStorage.getItem('kv-physics-middle-progress');
+    if (raw !== null) {
+      const data = JSON.parse(raw);
+      if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('invalid progress');
+      if (typeof data.motion === 'number' && Number.isFinite(data.motion) && data.motion > 0)
+        text = '存在本机完成记录，可能按旧规则保存；本轮是否通过由本轮作答单独计算。';
+    }
+  } catch (_) {
+    text = '本机历史数据暂不可读取；本轮仍可作答，不覆盖异常原文。';
+  }
+  document.getElementById('quizHistory').textContent = text;
+}
+
+function updateQuizStatus() {
+  const {answered, score, eligible} = quizResult();
+  let text = `本轮已答 ${answered}/${quizData.length}；不同题得分 ${score}/${quizData.length}。`;
+  if (answered < quizData.length) text += ' 八题全部作答后结算，至少五题正确才通过；每题首次答案固定，可回看或重做本轮。';
+  else if (!eligible) text += ' 本轮未通过（至少五题正确）；可回看解析或重做本轮。';
+  else text += ' 本轮练习通过。' + quizSaveMessage;
+  document.getElementById('quizStatus').textContent = text;
+  document.getElementById('quizRetrySave').hidden = !eligible || quizSaved;
+}
+
+function saveQuizProgress() {
+  if (!quizResult().eligible || quizSaved) return;
+  let saved = false;
+  try {
+    saved = typeof PageProgress !== 'undefined' && typeof PageProgress.markDone === 'function' && PageProgress.markDone('motion') === true;
+  } catch (_) { saved = false; }
+  quizSaved = saved;
+  updateQuizHistory();
+  quizSaveMessage = saved ? ' 本轮完成记录已保存到本机。' : ' 本轮完成记录未保存；保留作答，可重试保存。';
+  updateQuizStatus();
+}
 
 function loadQuiz() {
-  const q = quizData[quizIdx];
+  const q = quizData[quizIdx], answer = quizAnswers[quizIdx];
   document.getElementById('quizQ').textContent = (quizIdx + 1) + '. ' + q.q;
   const optsEl = document.getElementById('quizOpts');
-  optsEl.innerHTML = '';
+  optsEl.replaceChildren();
   q.opts.forEach((opt, i) => {
-    const div = document.createElement('div');
-    div.className = 'quiz-opt';
-    div.textContent = String.fromCharCode(65 + i) + '. ' + opt;
-    div.addEventListener('click', () => selectAnswer(i));
-    optsEl.appendChild(div);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'quiz-opt';
+    button.textContent = String.fromCharCode(65 + i) + '. ' + opt + (answer === i ? '（本轮所选）' : '');
+    button.setAttribute('aria-pressed', String(answer === i));
+    button.disabled = answer !== null;
+    if (answer !== null && i === q.ans) button.classList.add('correct');
+    else if (answer === i) button.classList.add('wrong');
+    button.addEventListener('click', () => selectAnswer(i));
+    optsEl.appendChild(button);
   });
-  document.getElementById('quizFb').textContent = '';
-  quizAnswered = false;
-  document.getElementById('quizProgress').textContent = `${quizIdx + 1} / ${quizData.length}`;
+  document.getElementById('quizFb').textContent = answer === null ? '本题尚未作答。' :
+    `${answer === q.ans ? '✅ 正确！' : '❌ 本题答错。'} 本轮选择${String.fromCharCode(65 + answer)}，正确选项${String.fromCharCode(65 + q.ans)}。${q.explain}`;
+  document.getElementById('quizProgress').textContent = `第 ${quizIdx + 1} / ${quizData.length} 题`;
   document.getElementById('btnPrevQ').disabled = quizIdx === 0;
   document.getElementById('btnNextQ').disabled = quizIdx === quizData.length - 1;
+  updateQuizStatus();
 }
 
 function selectAnswer(idx) {
-  if (quizAnswered || quizFinished) return;
-  quizAnswered = true;
-  const q = quizData[quizIdx];
-  const opts = document.querySelectorAll('.quiz-opt');
-  opts.forEach((o, i) => {
-    if (i === q.ans) o.classList.add('correct');
-    else if (i === idx && idx !== q.ans) o.classList.add('wrong');
-  });
-  const correct = idx === q.ans;
-  if (correct) quizScore++;
-  let fb = correct ? '✅ 正确！' + q.explain : '❌ 错误。' + q.explain;
-  // 最后一题答完 → 结算
-  if (quizIdx === quizData.length - 1) {
-    quizFinished = true;
-    const pass = quizScore >= Math.ceil(quizData.length * 0.6);
-    fb += `\n\n🎯 完成！得分：${quizScore} / ${quizData.length}`;
-    if (pass && typeof PageProgress !== 'undefined') {
-      PageProgress.markDone('motion');
-      fb += ' · 已记录完成 ✓';
-    }
-  }
-  document.getElementById('quizFb').textContent = fb;
+  if (quizAnswers[quizIdx] !== null || !Number.isInteger(idx) || idx < 0 || idx >= quizData[quizIdx].opts.length) return;
+  quizAnswers[quizIdx] = idx;
+  if (quizResult().eligible) saveQuizProgress();
+  loadQuiz();
 }
 
 document.getElementById('btnPrevQ').addEventListener('click', () => {
@@ -989,6 +1033,16 @@ document.getElementById('btnPrevQ').addEventListener('click', () => {
 document.getElementById('btnNextQ').addEventListener('click', () => {
   if (quizIdx < quizData.length - 1) { quizIdx++; loadQuiz(); }
 });
+document.getElementById('quizRetrySave').addEventListener('click', saveQuizProgress);
+document.getElementById('quizRestart').addEventListener('click', () => {
+  quizIdx = 0;
+  quizAnswers = Array(quizData.length).fill(null);
+  quizSaved = false;
+  quizSaveMessage = '';
+  updateQuizHistory();
+  loadQuiz();
+});
+updateQuizHistory();
 
 // ========== 初始化 ==========
 loadQuiz();
