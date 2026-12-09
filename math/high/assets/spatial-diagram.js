@@ -2,10 +2,10 @@
  'use strict';
  const NS='http://www.w3.org/2000/svg';
  function el(tag,attrs,text){const n=document.createElementNS(NS,tag);for(const [k,v]of Object.entries(attrs||{}))n.setAttribute(k,v);if(text!==undefined)n.textContent=text;return n;}
- function draw(svg,{prefix,points,planes,lines,view}){
+ function draw(svg,{prefix,points,planes,lines,view,camera}){
   svg.replaceChildren();const actual=svg.getBoundingClientRect().width||600,font=Math.max(14,13*600/Math.max(160,actual));
   const active=lines.filter(([,line])=>line),defs=el('defs');for(const [key,,color]of active){const marker=el('marker',{id:prefix+'-arrow-'+key,viewBox:'0 0 10 10',refX:5,refY:5,markerWidth:5,markerHeight:5,orient:'auto-start-reverse'});marker.append(el('path',{d:'M0 0L10 5L0 10Z',fill:color}));defs.append(marker);}svg.append(defs);
-  const projectRaw=p=>view==='first'?[p[0]+.5*p[1],p[2]+.5*p[1]]:[-.7*p[0]+.7*p[1],p[2]+.3*(p[0]+p[1])];
+  const projectRaw=p=>camera?camera.map(row=>row.reduce((sum,v,i)=>sum+v*p[i],0)):view==='first'?[p[0]+.5*p[1],p[2]+.5*p[1]]:[-.7*p[0]+.7*p[1],p[2]+.3*(p[0]+p[1])];
   const ends=l=>[l.p.map((v,i)=>v-.4*(l.q[i]-v)),l.q.map((v,i)=>v+.4*(v-l.p[i]))];
   const all=Object.values(points).concat(planes.flatMap(([,f])=>f.patch),active.flatMap(([,l])=>ends(l))).map(projectRaw),xs=all.map(p=>p[0]),ys=all.map(p=>p[1]),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys),scale=Math.min(440/Math.max(1,maxX-minX),280/Math.max(1,maxY-minY));
   const project=p=>{const q=projectRaw(p);return[300+(q[0]-(minX+maxX)/2)*scale,220-(q[1]-(minY+maxY)/2)*scale];};
