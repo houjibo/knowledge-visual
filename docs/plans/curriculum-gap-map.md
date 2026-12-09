@@ -117,7 +117,7 @@
 | 已交付有限片 | VEC-04/05/11仍partial；旧λ实际图值/固定模与三性质已核 | [数乘验收](../assessments/high-vector-scalar-properties-2026-12-07.md)补真实伸缩/合成、正负零/分数和漏乘特殊相等；自由一般说明、迁移及原坐标计算器边界仍缺。 |
 | 已交付有限片 | VEC-14现partial，开放建模和真实迁移仍缺 | [情境建模验收](../assessments/high-vector-context-modeling-2026-12-07.md)核三类主动对象/单位/假设及模型→求解→解释；真实采集、多力/刚体、其他几何与自由表达继续留差距。 |
 | 1 | STA-01/05有限片已交付，STA-10仍缺 | [百分位数估计](../../openspec/changes/high-statistics-percentile-estimation/proposal.md)已据出版社直接正文和[所用数字页指纹](../../openspec/changes/high-statistics-percentile-estimation/digital-source-snapshot.json)固定实际算法版本，来源1.2完成；纸书版次对应仍独立待核。G4实际验收归档后实施同一总体/真实样本编号/主动计算/多样本与总体参照的完整有限任务，真实调查和开放估计继续留差距。 |
-| 2 | SOL-06余下面面垂直判定、SOL-07开放构造与自由证明；均仍partial内部差距 | [G1验收](../assessments/high-line-plane-parallel-criterion-2026-12-10.md)已补第一判定，[空间应用验收](../assessments/high-space-proof-application-2026-12-07.md)已补四路线和有效参考交点≠垂足；[G2验收](../assessments/high-plane-parallel-criterion-2026-12-10.md)另补第二判定，接续[G4面面垂直计划](../../openspec/changes/high-plane-perpendicular-criterion/proposal.md)。四性质开放应用/陌生迁移仍缺，不由有限判定或应用推定达成。 |
+| 2 | SOL-06四判定的自主归纳/构造、自由证明与陌生构型，SOL-07开放应用；均仍partial内部差距 | G1/G2/G3及[G4验收](../assessments/high-plane-perpendicular-criterion-2026-12-10.md)已补四判定各自的有限材料和一般结构化论证，[空间应用](../assessments/high-space-proof-application-2026-12-07.md)另补四路线及参考交点≠垂足。后续做自主选对象、辅助构造、开放表达/评阅与陌生任务迁移，不由有限选择或运行通过推定达成。 |
 | 3 | FUN-CP-07、FUN-PEL-08、SOL-08三项选学历史写作 | 另核可引用史料和版本、构造可视时间关系及有来源的写作任务；不把站内人物卡或自动选择题当小论文与自主质量已达成。 |
 
 上表是已映射高中数学的接续局部队列，不限制全项目范围。其他学段/学科的来源映射、教学准确性、开放解释、真实设备/辅助技术及运营差距继续按原长期计划推进；页面数和内部诊断数不作为全站覆盖率。

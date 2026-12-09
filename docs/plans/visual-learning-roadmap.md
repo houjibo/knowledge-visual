@@ -116,8 +116,9 @@
 | 顺序 | 当前切片与证据 | 交付/退出条件 |
 | --- | --- | --- |
 | P0已关闭 | [初中机械运动练习证据](../assessments/middle-motion-quiz-integrity-2026-12-10.md)：同题往返不刷分、八题全答/五题门槛、键盘及诚实保存已验收。 | 固定3680功能、新七项、公网新18通过/4本地情境与旧4次独立观测、3文件字节/10张实际图片均通过并归档；接续G1计划，物理现行映射和学习达成不升级。 |
-| G1已交付 | [线面平行第一判定](../assessments/high-line-plane-parallel-criterion-2026-12-10.md)：十二对照、主动陈述和七步四顺序一般反证。 | 固定3704通过/8既有配置跳过、421/22/421及64发布组、新七项、公网18通过/6本地情境、32文件字节与20张新实际截图均通过并归档；SOL-06只追加第一项，G2另补第二项有限材料，第四项及自由归纳/证明仍缺。 |
-| G2已交付 | [面面平行第二判定](../assessments/high-plane-parallel-criterion-2026-12-10.md)：同面两相交线、主动陈述和八步四顺序F1反证。 | 固定3730通过/8既有跳过、421/22/421及65发布组、新七项、公网20通过/6本地情境、36字节文件与29张新截图均核并实际归档；SOL-06只追加第二项，第四G4已有独立来源/1377构型数学与八步六顺序计划，产品尚未开始，自由归纳/证明和迁移仍缺。 |
+| G1已交付 | [线面平行第一判定](../assessments/high-line-plane-parallel-criterion-2026-12-10.md)：十二对照、主动陈述和七步四顺序一般反证。 | 固定3704通过/8既有配置跳过、421/22/421及64发布组、新七项、公网18通过/6本地情境、32文件字节与20张新实际截图均通过并归档；SOL-06只追加第一项，G2/G4另补第二/第四项有限材料，自由归纳/证明仍缺。 |
+| G2已交付 | [面面平行第二判定](../assessments/high-plane-parallel-criterion-2026-12-10.md)：同面两相交线、主动陈述和八步四顺序F1反证。 | 固定3730通过/8既有跳过、421/22/421及65发布组、新七项、公网20通过/6本地情境、36字节文件与29张新截图均核并实际归档；SOL-06只追加第二项，G4另补第四项有限材料，自由归纳/证明和迁移仍缺。 |
+| G4已交付 | [面面垂直第四判定](../assessments/high-plane-perpendicular-criterion-2026-12-10.md)：包含垂线、实际O/c/m、有效/伪平面角与八步六顺序定义证明。 | 固定3758通过/8既有跳过、421/22/421及66发布组、新七项、公网22通过/6本地情境、40字节文件与33张新截图均核并实际归档；只追加第四项，SOL-06仍partial，自主归纳/构造、自由证明和迁移继续缺。百分位数字来源已核，完整估计任务接续；19个学科阶段完整映射仍待。 |
 | 已关闭 | [统计数据一致性](../assessments/high-statistics-data-integrity-2026-12-06.md)：ecad08d完成隔离专项、默认全量、远端七任务及公网版本/字节/交互。 | 已记录验收并归档；真实来源采集、抽样设计与总体解释仍按课程缺口补。 |
 | 材料已交付 | [建模/探究成果缺口](../assessments/high-math-modeling-inquiry-hs25-2026-12-06.md)：[四步课题记录](../assessments/high-math-research-notebook-2026-12-06.md)已完成默认完整门禁及线上验收；真实研究过程、数据分析和成果评阅继续分片。 | 自选问题/总体、方法与计划、原始数据、检验修订、成果可回看/导出；只核结构和可计算项，教师指导/答辩与开放质量另留证据。[独立OpenSpec](../../openspec/changes/archive/2026-12-06-high-math-research-notebook/proposal.md)已完成材料支持与验收，实际研究和评阅另核；不一次做通用平台。 |
 | A片已交付 | [台体A片](high-solid-frustum-application-plan.md)：正四棱台及自主计算，再单列圆台/组合体。 | 同源真实几何、斜高/垂直高、面积体积、实际画布/展开与自算反馈及完整发布证据。 |
@@ -128,7 +129,7 @@
 | F1首片已交付 | [线面平行性质与证明](../../openspec/changes/archive/2026-12-07-high-line-plane-parallel-property/proposal.md)只对应SOL-05内第一条性质。 | 默认完整门禁及线上验收已通过并归档；只补第一条性质，前提/实际关系、共面与无公共点反证，依赖允许三种合法顺序，剩余三性质、判定及一般应用证明继续留缺口。 |
 | F2已交付 | [平行两面截线性质](../../openspec/changes/archive/2026-12-07-high-plane-parallel-sections/proposal.md)补SOL-05内第二项。 | 默认完整门禁、Actions及公网已通过并归档；三平面真实双截线、无唯一交线、三顺序反证与旧状态隔离，剩余两垂直性质和一般应用继续留缺口。 |
 | F3已交付 | [共同法线性质](../../openspec/changes/archive/2026-12-07-high-common-plane-normal-property/proposal.md)补SOL-05第三项。 | 空间垂直/垂足定义、实际辅助线与七步无循环反证已完成默认完整及线上验收；只追加第三性质，余一性质/证明和一般迁移仍缺。 |
-| G3已交付 | [线面垂直判定](../../openspec/changes/archive/2026-12-07-high-line-plane-perpendicular-criterion/proposal.md)补SOL-06四判定之一，再承接F4。 | 五前提/实际关系、去相交前提结论真/假及主动一般归纳已完成完整与线上验收；SOL-06第三判定已有有限材料，新G1另补第一项；G2另补第二项，第四判定及一般应用仍缺。 |
+| G3已交付 | [线面垂直判定](../../openspec/changes/archive/2026-12-07-high-line-plane-perpendicular-criterion/proposal.md)补SOL-06四判定之一，再承接F4。 | 五前提/实际关系、去相交前提结论真/假及主动一般归纳已完成完整与线上验收；SOL-06第三判定已有有限材料，新G1另补第一项；G2/G4另补第二/第四项，开放应用仍缺。 |
 | F4已交付 | [面面垂直性质](../../openspec/changes/archive/2026-12-07-high-perpendicular-planes-property/proposal.md)承接G3，只补SOL-05第四项。 | 二面角/平面角、真实c/O/m与五步两顺序证明已完成完整/线上验收；只追加SOL-05第四项partial，保自主构造、自由证明与陌生迁移缺口。 |
 | 概率/统计任务 | [概率5条](curriculum-crosswalks/high-math-probability-hs25.json)与[统计10条](curriculum-crosswalks/high-math-statistics-hs25.json)：有限样本空间/并交/独立性、数据来源、抽样设计、百分位数与总体估计。 | 每次只补一条有限可观察学习行为，保留版本/单位/方法约定与迁移边界；不把当前修复升为完整课程覆盖。 |
 | 长期来源校准 | [全站矩阵](curriculum-gap-map.md)与[基线任务](../../openspec/changes/curriculum-source-gap-baseline/tasks.md)：高中数学其余学业要求/质量/教材，初中物化、小学科学及大学来源继续分批。 | 分清版本、内容/学业/质量维度和教材例外；每项关联实际页面/任务/测试，未映射不计全局覆盖率。 |
@@ -249,6 +250,8 @@
 
 2026-12-10 [G1第一判定验收](../assessments/high-line-plane-parallel-criterion-2026-12-10.md)完成独立972几何/5040排列4合法、140新旧专项及最终24、固定c7e93be默认3704功能通过/8配置跳过、421/22/421和64发布组，新七项、公网18通过/6本地情境跳过、32文件字节和20张新截图均核并实际归档。仅追加SOL-06第一项及有限关系表达材料；内容7部分1选学缺失、学业六诊断均partial及高中已映射显式missing4（STA-10必修/3选学）不变，不等于全站剩余量。G2按独立计划接续；百分位数已直接核出版社电子版印刷203算法，纸书版次对应仍待，19个未完整映射学科×阶段和所有partial内部差距继续保留。
 
-2026-12-10 [G2第二判定验收](../assessments/high-plane-parallel-criterion-2026-12-10.md)完成固定d20cf86默认3730通过/8既有跳过、421/22/421及65发布组，新七项、公网20通过/6本地情境、36字节文件和29张新实际截图并实际归档。只追加SOL-06第二项及关系表达有限证据，内容7partial/1选学missing、学业六诊断partial及高中显式missing4均不变；[G4面面垂直计划](../../openspec/changes/high-plane-perpendicular-criterion/proposal.md)承接，不倒用F4。真实学习者、开放证明与19个未完整学科阶段映射仍缺。
+2026-12-10 [G2第二判定验收](../assessments/high-plane-parallel-criterion-2026-12-10.md)完成固定d20cf86默认3730通过/8既有跳过、421/22/421及65发布组，新七项、公网20通过/6本地情境、36字节文件和29张新实际截图并实际归档。只追加SOL-06第二项及关系表达有限证据，内容7partial/1选学missing、学业六诊断partial及高中显式missing4均不变；[G4面面垂直计划](../../openspec/changes/archive/2026-12-10-high-plane-perpendicular-criterion/proposal.md)承接，不倒用F4。真实学习者、开放证明与19个未完整学科阶段映射仍缺。
 
 2026-12-10 [百分位来源前置复审](../../openspec/changes/high-statistics-percentile-estimation/source-preparation.md)完成出版社数字版封面/题名/编者和印刷202—204六张原始图实读及内容指纹，以资源ID/核查日/所用页SHA标识实际数字版本；不将2019审定或2022例证推成纸书版次。完整算法来源1.2现已核定，纸书编目对应仍未知；STA-10仍missing，产品须等G4实际验收归档，从新干净主线实施，仍含样本—总体估计和全部原验收，不缩为排序计算器。
+
+2026-12-10 [G4第四判定验收](../assessments/high-plane-perpendicular-criterion-2026-12-10.md)完成固定fb7da74默认3758通过/8既有跳过、421/22/421及66发布组、同代码纯文档6da152d独立新七项（保留首次安装失败）、公网22通过/6本地情境、40文件字节及33张新实际截图并归档。四判定现均有有限材料，SOL-06、学业六诊断仍partial，立体几何7partial/1选学missing及高中显式missing4不变；完整样本—总体百分位估计按已固定出版社数字快照接续，纸书版次未知不冒认。所有partial内部差距和19个未完整映射学科阶段继续按长期目标推进。

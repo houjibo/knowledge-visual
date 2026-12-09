@@ -1,6 +1,6 @@
 ## Context
 
-2026-12-10实际重看HS25印刷28/PDF31和HS20印刷29/PDF37：[来源基线](../../../docs/assessments/high-math-solid-geometry-hs25-2026-12-05.md)。原PDF SHA-256沿用基线：HS25为`fc9258bb37ed2e052a4b1be608865a5481f770ae7e28ce536e835d2354353f86`，HS20为`cc4d3a20daa09f5185037e93fbacd58f7df1147392e3dae4bf261c3700ba4195`。第四判定要求整个平面经过垂线，即a⊂α且a⊥β；“只过垂足”或“与β内一条线垂直”不足。F4性质不能倒用。
+2026-12-10实际重看HS25印刷28/PDF31和HS20印刷29/PDF37：[来源基线](../../../../docs/assessments/high-math-solid-geometry-hs25-2026-12-05.md)。原PDF SHA-256沿用基线：HS25为`fc9258bb37ed2e052a4b1be608865a5481f770ae7e28ce536e835d2354353f86`，HS20为`cc4d3a20daa09f5185037e93fbacd58f7df1147392e3dae4bf261c3700ba4195`。第四判定要求整个平面经过垂线，即a⊂α且a⊥β；“只过垂足”或“与β内一条线垂直”不足。F4性质不能倒用。
 
 ## Goals / Non-Goals
 
