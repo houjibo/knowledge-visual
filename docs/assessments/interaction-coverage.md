@@ -212,6 +212,7 @@
   - 桌面/移动模拟视口核17对照两前提/套用/实际面关系、主动一般陈述、八步六合法顺序与错误/依赖撤销/改动失效；204组三换轴两视向/射线反向的真实点线面/射线弧同源投影与量角示意、72组尺寸边界及实测标签；垂足与斜交点、有效非直角/伪平面角直角/无定义不填0分别解释。320/500/900px原生键盘与完整选项、草稿/参考/观察独立、旧任务含G1/G2及进度、file/子路径/首片段、新/共享依赖故障均核；有限结构化材料不代表自由证明、迁移、真实手机或完整屏幕阅读器达标。 [high-plane-perpendicular-criterion.spec.js](../../tests/browser/high-plane-perpendicular-criterion.spec.js)
 - [统计 - 高中数学互动可视化](../../math/high/statistics.html)
   - 桌面/移动核14/14/12比例取整3/3/2及实际编号、三种抽样重置/重启/离开取消、真实时钟合成pagehide、同批数据改组数保持/显式换批/量改变、实际柱高与表频数/密度、零随机数常数样本、320px键盘/表区滚动/比例/原进度、文件直开/发布子路径；真实设备、后台标签页、回归和练习完整性、真实采集与开放估计未验收。 [high-statistics-data-integrity.spec.js](../../tests/browser/high-statistics-data-integrity.spec.js)
+  - 桌面/移动核五固定案例与n4/n1完整洗牌、主动排序/精确位置/取项/阈值和实际计数、同值异编号/正确数掩盖错位置及其他计数有效阈值；同一虚构总体的70/8种样本表与真实概率柱/当前标记独立对应，主动总体估计/计数/局限。草稿取消/只改p保样本、前层失效/程序改值复核、暂停/重置/折叠/离开/合成隐藏取消过期回调，320/500/900px有效字号/全文选项和键盘、原四入口/同批分组/进度、file/发布子路径/首片段与新旧资源故障均核；真实设备/后台页、完整屏幕阅读器、随机源质量、真实调查及开放推断/迁移未验证。 [high-statistics-percentile.spec.js](../../tests/browser/high-statistics-percentile.spec.js)
 - [三角函数 - 高中数学](../../math/high/trigfunc.html)
   - 桌面与移动视口核对五种函数与四种正平移的周期判断、最小正周期、函数值和定义域反例、参数化正切标签、320px 键盘、文件直开及发布子路径；开放证明和真实学习者迁移未验收。 [high-trig-period-shift-test.spec.js](../../tests/browser/high-trig-period-shift-test.spec.js)
   - 桌面与移动视口核对参数化三角函数的相位分数、周期与最小性、正切极点、零振幅、代数反馈、320px 键盘、文件直开及发布子路径；开放证明草稿只供自检，真实学习者迁移未验收。 [high-trig-period-general-proof.spec.js](../../tests/browser/high-trig-period-general-proof.spec.js)
