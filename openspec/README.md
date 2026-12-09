@@ -12,4 +12,4 @@
 
 2026-12-10 [机械运动练习证据修复](changes/archive/2026-12-10-middle-motion-quiz-integrity/proposal.md)、[G1线面平行判定](changes/archive/2026-12-10-high-line-plane-parallel-criterion/proposal.md)和[G2面面平行判定](changes/archive/2026-12-10-high-plane-parallel-criterion/proposal.md)均已完成各自固定完整、新七项和独立公网验收并实际归档；G1/G2分别只追加SOL-06第一/第二项有限材料。[G4面面垂直判定](changes/high-plane-perpendicular-criterion/proposal.md)已核来源、1377构型/40320排列6合法并写计划，产品未开始，仍核G2文档收口和新的干净主线；自由归纳/证明、迁移及其他学科阶段差距继续留待。
 
-[百分位数估计](changes/high-statistics-percentile-estimation/proposal.md)保持活跃：[直接来源补核](changes/high-statistics-percentile-estimation/source-preparation.md)已读出版社电子版印刷203的完整定义和整数/非整数计算步骤，候选纸书ISBN已由馆方实际编目核到，版月及其与数字资源的对应仍待，来源任务1.2未完成、不实施。所有准备与计划都不算产品或课程覆盖，其他学科阶段和partial内部缺口继续按长期目标推进。
+[百分位数估计](changes/high-statistics-percentile-estimation/proposal.md)保持活跃：[直接来源补核](changes/high-statistics-percentile-estimation/source-preparation.md)已实读完整算法并以官方资源1421001122191、2026-12-10快照和六张所用原始页图指纹固定数字版本，来源1.2完成。纸书版月/印次及与馆方ISBN对应仍未知，未以审定年份猜填。完整样本—总体估计任务待G4实际验收归档及新干净主线后实施；来源准备不算产品或覆盖，其他学科阶段和partial内部缺口继续按长期目标推进。
