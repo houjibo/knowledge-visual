@@ -1,6 +1,6 @@
 ## Context
 
-来源为已固定的[CS2023知识体系](https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf)正文26—28及核心表257—258，[知识模型导言](https://csed.acm.org/wp-content/uploads/2024/04/1.3-Introduction-to-Knowledge-Model.pdf)5—6说明主题编号和示例结果性质。PDF指纹和[来源树](../curriculum-source-gap-baseline/cs2023-al-foundational-source-tree.json)沿用实际核查记录；不是中国高校统一必修课标。
+来源为已固定的[CS2023知识体系](https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf)正文26—28及核心表257—258，[知识模型导言](https://csed.acm.org/wp-content/uploads/2024/04/1.3-Introduction-to-Knowledge-Model.pdf)5—6说明主题编号和示例结果性质。PDF指纹和[来源树](../../curriculum-source-gap-baseline/cs2023-al-foundational-source-tree.json)沿用实际核查记录；不是中国高校统一必修课标。
 
 ## Goals / Non-Goals
 
