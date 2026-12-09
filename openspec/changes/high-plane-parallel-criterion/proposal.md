@@ -1,6 +1,6 @@
 ## Why
 
-[SOL-06](../../../docs/plans/curriculum-crosswalks/high-math-solid-geometry-hs25.json)的四项判定只已有G3局部材料，G1正在独立交付。本片准备第二项面面平行判定：同一平面内的两条相交线均平行另一平面。F2是平行面的截线性质，不能倒用；只有两条平行参考线也不够。
+[SOL-06](../../../docs/plans/curriculum-crosswalks/high-math-solid-geometry-hs25.json)的四项判定已有G3第三项和新验收G1第一项的有限材料。本片准备第二项面面平行判定：同一平面内的两条相交线均平行另一平面。F2是平行面的截线性质，不能倒用；只有两条平行参考线也不够。
 
 ## What Changes
 

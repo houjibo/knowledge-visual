@@ -1,6 +1,6 @@
 ## Why
 
-[SOL-06](../../../docs/plans/curriculum-crosswalks/high-math-solid-geometry-hs25.json)仍有三条判定未补。已有F1是从线面平行推出截线平行的性质，不能倒用为判定；本片补面内参考平行线的充分判定，明确“未整条包含于平面”与“已知不相交”的区别。
+[SOL-06](../../../../docs/plans/curriculum-crosswalks/high-math-solid-geometry-hs25.json)仍有三条判定未补。已有F1是从线面平行推出截线平行的性质，不能倒用为判定；本片补面内参考平行线的充分判定，明确“未整条包含于平面”与“已知不相交”的区别。
 
 ## What Changes
 

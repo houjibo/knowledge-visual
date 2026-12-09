@@ -8,6 +8,8 @@
 - 归档会使变更目录加深一层；工件内相对链接须按新位置逐条解析，尤其到 `docs/`、`math/`、`tests/` 和 `openspec/specs/` 的链接。只修本次新归档及引用它的路径，避免对历史目录全局增前缀；归档后运行 `python3 scripts/check_markdown_links.py`。
 - `changes/` 是当前变更和历史，`specs/` 是已归档的当前契约。定期复核 [差距](../docs/gaps.md)，将有证据且有价值的工作切成新的变更；这是一种人工或代理执行的流程，不代表后台服务已自动运行。
 
-统计数据来源与[抽样方案](changes/archive/2026-12-07-high-statistics-sampling-design/proposal.md)均已完成完整/主线七项/公开验收并归档，见[来源核查](../docs/assessments/high-statistics-data-sources-2026-12-07.md)与[抽样方案核查](../docs/assessments/high-statistics-sampling-design-2026-12-07.md)。[空间应用证明](changes/archive/2026-12-09-high-space-proof-application/proposal.md)现已完成完整/线上验收并实际归档，仅SOL-07有限partial；[百分位数估计](changes/high-statistics-percentile-estimation/proposal.md)及[G1线面平行判定](changes/high-line-plane-parallel-criterion/proposal.md)保持活跃，前者完整教材算法仍待核，后者仅来源/数学/设计准备，均未算产品或新增覆盖。
+统计数据来源与[抽样方案](changes/archive/2026-12-07-high-statistics-sampling-design/proposal.md)均已完成完整/主线七项/公开验收并归档，见[来源核查](../docs/assessments/high-statistics-data-sources-2026-12-07.md)与[抽样方案核查](../docs/assessments/high-statistics-sampling-design-2026-12-07.md)。[空间应用证明](changes/archive/2026-12-09-high-space-proof-application/proposal.md)已完成完整/线上验收并实际归档，仅SOL-07有限partial。
 
-2026-12-10 [机械运动练习证据修复](changes/archive/2026-12-10-middle-motion-quiz-integrity/proposal.md)已完成固定完整、新主线七项和独立公网验收并实际归档；[G1判定](changes/high-line-plane-parallel-criterion/proposal.md)仍仅准备，下一片须从干净主线实施，不以规划或练习修复升级课程覆盖。
+2026-12-10 [机械运动练习证据修复](changes/archive/2026-12-10-middle-motion-quiz-integrity/proposal.md)与[G1线面平行判定](changes/archive/2026-12-10-high-line-plane-parallel-criterion/proposal.md)均已完成各自固定完整、新主线七项和独立公网验收并实际归档；G1仅追加SOL-06第一项有限材料，第二/第四判定及自由归纳/证明继续缺。[G2面面平行判定](changes/high-plane-parallel-criterion/proposal.md)为下一片独立准备，未开始实施；实际开始仍核新的干净主线。
+
+[百分位数估计](changes/high-statistics-percentile-estimation/proposal.md)保持活跃：[直接来源补核](changes/high-statistics-percentile-estimation/source-preparation.md)已读出版社电子版印刷203的完整定义和整数/非整数计算步骤，纸书版月/ISBN及资源对应仍待，来源任务1.2未完成、不实施。所有准备与计划都不算产品或课程覆盖，其他学科阶段和partial内部缺口继续按长期目标推进。

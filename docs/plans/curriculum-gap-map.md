@@ -116,8 +116,8 @@
 | 已交付有限片 | VEC-09现partial，自主一般证明和迁移仍缺 | [基本定理验收](../assessments/high-vector-basis-theorem-2026-12-07.md)核194481组产品分类、实际双路径、自由系数和退化见证及完整线上链；该任务不等于自由证明达成。 |
 | 已交付有限片 | VEC-04/05/11仍partial；旧λ实际图值/固定模与三性质已核 | [数乘验收](../assessments/high-vector-scalar-properties-2026-12-07.md)补真实伸缩/合成、正负零/分数和漏乘特殊相等；自由一般说明、迁移及原坐标计算器边界仍缺。 |
 | 已交付有限片 | VEC-14现partial，开放建模和真实迁移仍缺 | [情境建模验收](../assessments/high-vector-context-modeling-2026-12-07.md)核三类主动对象/单位/假设及模型→求解→解释；真实采集、多力/刚体、其他几何与自由表达继续留差距。 |
-| 1 | STA-01/05有限片已交付，STA-10仍缺 | 按[统计来源基线](../assessments/high-math-probability-statistics-hs25-2026-12-06.md)查看获取数据与抽样方案验收；[百分位数估计](../../openspec/changes/high-statistics-percentile-estimation/proposal.md)的所选教材完整定义仍待核，不实施未确认算法。出版方训练材料仅支持来源准备，不代替定义/版次；真实调查和开放方案继续留差距。 |
-| 2 | SOL-06其余三判定、SOL-07开放构造与自由证明；均仍partial内部差距 | [应用证明验收](../assessments/high-space-proof-application-2026-12-07.md)已补四路线和有效参考交点≠垂足；接续[G1线面平行判定](../../openspec/changes/high-line-plane-parallel-criterion/proposal.md)，再分片补面面判定。四性质开放应用/陌生迁移仍缺，不由有限G3应用推定达成。 |
+| 1 | STA-01/05有限片已交付，STA-10仍缺 | [百分位数估计](../../openspec/changes/high-statistics-percentile-estimation/proposal.md)已直接核出版社电子版印刷203的定义/整数与非整数取项，纸书版次及资源对应仍待[来源门槛](../../openspec/changes/high-statistics-percentile-estimation/source-preparation.md)，不实施未完成来源核验的片。真实调查、总体估计和开放方案继续留差距。 |
+| 2 | SOL-06余下面面平行/面面垂直两判定、SOL-07开放构造与自由证明；均仍partial内部差距 | [G1验收](../assessments/high-line-plane-parallel-criterion-2026-12-10.md)已补第一判定，[空间应用验收](../assessments/high-space-proof-application-2026-12-07.md)已补四路线和有效参考交点≠垂足；接续[G2面面平行判定准备](../../openspec/changes/high-plane-parallel-criterion/proposal.md)，再分片补面面垂直判定。四性质开放应用/陌生迁移仍缺，不由有限判定或应用推定达成。 |
 | 3 | FUN-CP-07、FUN-PEL-08、SOL-08三项选学历史写作 | 另核可引用史料和版本、构造可视时间关系及有来源的写作任务；不把站内人物卡或自动选择题当小论文与自主质量已达成。 |
 
 上表是已映射高中数学的接续局部队列，不限制全项目范围。其他学段/学科的来源映射、教学准确性、开放解释、真实设备/辅助技术及运营差距继续按原长期计划推进；页面数和内部诊断数不作为全站覆盖率。
