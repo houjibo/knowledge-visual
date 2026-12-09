@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>离散数学 · 图论互动可视化</title>
 <script src="assets/common.js"></script>
+<script src="assets/spanning-tree-model.js"></script>
 <link rel="stylesheet" href="assets/common.css" />
 <style>
   :root {
@@ -26,7 +27,17 @@
   .tab { padding: 10px 18px; border-radius: 999px; background: rgba(255,255,255,0.06); cursor: pointer; transition: all .25s; border: 1px solid rgba(255,255,255,0.1); font-size: 14px; }
   .tab.active { background: var(--primary); border-color: var(--primary); box-shadow: 0 4px 20px rgba(139,92,246,.4); }
   .tab:hover:not(.active) { background: rgba(255,255,255,0.12); }
+  button.tab { color: inherit; font-family: inherit; }
+  button.tab:focus-visible, .tree-controls button:focus-visible, #treeChoices input:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
+  #treeChoices { min-width: 0; margin: 12px 0; padding: 10px; border: 1px solid #64748b; border-radius: 8px; }
+  .tree-edge-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 6px; }
+  .tree-edge-list label { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 13px; }
+  #treeVerdict { color: #fbbf24; }
+  #treeVerdict[data-valid="true"] { color: #6ee7b7; }
+  #treeDiagnostics { padding-left: 20px; font-size: 13px; line-height: 1.7; overflow-wrap: anywhere; }
   .stage { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; }
+  .stage[data-tree-mode="true"] { align-items: start; }
+  .stage[data-tree-mode="true"] .panel { max-height: none; overflow: visible; }
   @media (max-width: 900px) { .stage { grid-template-columns: 1fr; } }
   .canvas-wrap { background: rgba(15,23,42,0.6); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 14px; backdrop-filter: blur(10px); position: relative; }
   canvas { width: 100%; height: auto; display: block; border-radius: 10px; background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%); cursor: crosshair; }
@@ -56,6 +67,7 @@
   .legend .l-edge::before { background: var(--edge); }
   .legend .l-path::before { background: var(--path); }
   .legend .l-highlight::before { background: var(--highlight); }
+  .legend .l-tree::before { background: var(--tree); }
   .info-bar { display: flex; gap: 12px; justify-content: center; font-size: 12px; color: #94a3b8; margin: 8px 0; flex-wrap: wrap; }
   .info-bar b { color: #fbbf24; }
   footer { text-align: center; color: #64748b; font-size: 12px; margin-top: 20px; }
@@ -73,7 +85,7 @@
     <div class="tab active" data-mode="explore">🖱️ 自由建图</div>
     <div class="tab" data-mode="euler">🔗 欧拉路径</div>
     <div class="tab" data-mode="hamilton">🔄 哈密顿回路</div>
-    <div class="tab" data-mode="tree">🌲 树与生成树</div>
+    <button type="button" class="tab" data-mode="tree">🌲 树与生成树</button>
     <div class="tab" data-mode="bfs">🔍 遍历算法</div>
     <div class="tab" data-mode="quiz">🎯 互动练习</div>
   </div>
@@ -223,7 +235,7 @@ function presetKoenigsberg() {
 // ============ Drawing ============
 function clearCanvas() { ctx.clearRect(0, 0, W, H); }
 
-function drawEdge(e, color='rgba(16,185,129,0.5)', width=2, g) {
+function drawEdge(e, color='rgba(16,185,129,0.5)', width=2, g, labelScale=1) {
   const na = g.nodes[e.a], nb = g.nodes[e.b];
   ctx.strokeStyle = color;
   ctx.lineWidth = width;
@@ -237,16 +249,16 @@ function drawEdge(e, color='rgba(16,185,129,0.5)', width=2, g) {
     const mx = (na.x + nb.x) / 2;
     const my = (na.y + nb.y) / 2;
     ctx.fillStyle = 'rgba(15,23,42,0.8)';
-    ctx.fillRect(mx - 10, my - 8, 20, 16);
+    ctx.fillRect(mx - 10*labelScale, my - 8*labelScale, 20*labelScale, 16*labelScale);
     ctx.fillStyle = '#fbbf24';
-    ctx.font = '11px monospace';
+    ctx.font = `${11*labelScale}px monospace`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(e.w, mx, my);
   }
 }
 
-function drawNode(n, color='#3b82f6', radius=20, highlight=false) {
+function drawNode(n, color='#3b82f6', radius=20, highlight=false, fontSize=14) {
   if (highlight) {
     ctx.fillStyle = 'rgba(245,158,11,0.2)';
     ctx.beginPath(); ctx.arc(n.x, n.y, radius + 10, 0, 2*Math.PI); ctx.fill();
@@ -264,7 +276,7 @@ function drawNode(n, color='#3b82f6', radius=20, highlight=false) {
 
   // label
   ctx.fillStyle = '#fff';
-  ctx.font = 'bold 14px -apple-system, "PingFang SC", sans-serif';
+  ctx.font = `bold ${fontSize}px -apple-system, "PingFang SC", sans-serif`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(n.label, n.x, n.y);
@@ -486,30 +498,71 @@ function drawHamilton() {
 let treeEdges = [];
 let mstMode = false;
 
+function treeAnalysis() {
+  return SpanningTreeModel.analyze(graph.nodes, graph.edges, treeEdges);
+}
+
+function treeMessage(result) {
+  if (!result.valid) return '选边已失效，请清除后重新选择。';
+  if (!result.nodeCount) return '请先在自由建图中创建至少一个顶点。';
+  if (result.isSpanningTree) return '构成生成树：全部顶点连通且无环。';
+  return '尚未构成生成树：' + [
+    result.hasCycle ? '存在环' : '当前无环',
+    result.connected ? '全部顶点连通' : `${result.componentCount} 个连通分量，尚未连通`,
+    `已选 ${result.edgeCount} / ${result.expectedEdges} 条边` + (result.edgeCount === result.expectedEdges ? '，边数相等仍需检查连通与无环' : '')
+  ].join('；') + '。';
+}
+
+function refreshTreeFeedback() {
+  const result = treeAnalysis();
+  const verdict = document.getElementById('treeVerdict');
+  if (!verdict) return;
+  verdict.textContent = treeMessage(result);
+  verdict.dataset.valid = String(result.isSpanningTree);
+  const diagnostics = document.getElementById('treeDiagnostics');
+  diagnostics.replaceChildren();
+  if (result.valid) {
+    const labels = new Map(graph.nodes.map(node => [node.id, node.label]));
+    for (const [index, component] of result.components.entries()) {
+      const row = document.createElement('li');
+      row.textContent = `分量 ${index + 1}：${component.map(id => labels.get(id)).join('、')}`;
+      diagnostics.append(row);
+    }
+  }
+  document.querySelectorAll('#treeChoices input').forEach(input => {
+    const edge = graph.edges[Number(input.dataset.edgeIndex)];
+    input.checked = treeEdges.some(selected => (selected.a === edge.a && selected.b === edge.b) || (selected.a === edge.b && selected.b === edge.a));
+  });
+}
+
+function toggleTreeEdge(edge) {
+  const index = treeEdges.findIndex(selected => (selected.a === edge.a && selected.b === edge.b) || (selected.a === edge.b && selected.b === edge.a));
+  if (index >= 0) treeEdges.splice(index, 1);
+  else treeEdges.push({a: edge.a, b: edge.b});
+  draw();
+  refreshTreeFeedback();
+}
+
 function drawTree() {
   clearCanvas();
   const g = graph;
+  // Keep labels legible in CSS pixels when the fixed-size canvas is narrowed.
+  const scale = matchMedia('(max-width: 900px)').matches ? Math.max(1, W / cv.getBoundingClientRect().width) : 1;
 
   // Draw all edges
   g.edges.forEach(e => {
     const inTree = treeEdges.some(te => (te.a===e.a&&te.b===e.b)||(te.a===e.b&&te.b===e.a));
-    drawEdge(e, inTree ? '#06b6d4' : 'rgba(255,255,255,0.1)', inTree ? 3 : 1.5, g);
+    drawEdge(e, inTree ? '#06b6d4' : 'rgba(255,255,255,0.1)', (inTree ? 3 : 1.5)*scale, g, scale);
   });
 
   // Draw nodes
-  g.nodes.forEach(n => drawNode(n, '#3b82f6', 20));
+  g.nodes.forEach(n => drawNode(n, '#3b82f6', 20*scale, false, 14*scale));
 
-  // Tree edge count
-  const isTree = g.nodes.length > 0 && treeEdges.length === g.nodes.length - 1;
-  const totalW = treeEdges.reduce((s, te) => {
-    const e = g.edges.find(ee => (ee.a===te.a&&ee.b===te.b)||(ee.a===te.b&&ee.b===te.a));
-    return s + (e ? e.w : 1);
-  }, 0);
-
-  document.getElementById('infoBar').innerHTML =
-    `节点: <b>${g.nodes.length}</b> | 树边: <b>${treeEdges.length}/${g.nodes.length > 0 ? g.nodes.length - 1 : 0}</b> | ` +
-    `总权重: <b>${totalW}</b> | ${isTree ? '<b style="color:#10b981">✅ 是生成树</b>' : ''}`;
-  document.getElementById('legend').innerHTML = '<span class="l-edge">非树边</span><span class="l-node">树边</span>';
+  const result = treeAnalysis();
+  document.getElementById('infoBar').textContent = result.valid
+    ? `顶点 ${result.nodeCount} · 已选边 ${result.edgeCount}/${result.expectedEdges} · 总权重 ${result.totalWeight} · ${treeMessage(result)}`
+    : treeMessage(result);
+  document.getElementById('legend').innerHTML = '<span class="l-node">顶点</span><span class="l-tree">已选边</span>';
 }
 
 // ============ BFS MODE ============
@@ -684,6 +737,7 @@ function renderQuizQuestion() {
 function updatePanel() {
   const title = document.getElementById('panelTitle');
   const content = document.getElementById('panelContent');
+  content.closest('.stage').dataset.treeMode = String(currentMode === 'tree');
 
   switch (currentMode) {
     case 'explore':
@@ -810,7 +864,6 @@ function updatePanel() {
 
     case 'tree':
       title.textContent = '🌲 树与生成树';
-      const isTree = graph.nodes.length > 0 && treeEdges.length === graph.nodes.length - 1;
       content.innerHTML = `
         <div class="equation">树：连通无环图，n 个节点 n-1 条边</div>
         <div class="prop-card">
@@ -820,17 +873,32 @@ function updatePanel() {
           • 删除任一边则不连通<br>
           • n 个节点的树恰好有 <b>n-1</b> 条边
         </div>
-        <p style="font-size:13px;color:#cbd5e1;margin:8px 0">点击边加入/移出生成树：</p>
-        <div style="margin:10px 0">
-          <div class="mode-btn" id="treePreset">加载带权图</div>
-          <div class="mode-btn" id="treeClear">清除树边</div>
+        <p style="font-size:13px;color:#cbd5e1;margin:8px 0">在画布点击边，或使用下方复选框选边；两者同步。需要保留原图全部顶点，不能忽略孤立点。</p>
+        <div class="tree-controls" style="margin:10px 0">
+          <button type="button" class="mode-btn" id="treePreset">加载带权图</button>
+          <button type="button" class="mode-btn" id="treeClear">清除树边</button>
         </div>
         <div class="prop-card">
           <div class="prop-title">当前状态</div>
-          树边: <b>${treeEdges.length}</b> / ${graph.nodes.length > 0 ? graph.nodes.length - 1 : 0}<br>
-          ${isTree ? '<b style="color:#10b981">✅ 构成生成树</b>' : ''}
+          <p id="treeVerdict" role="status" aria-live="polite"></p>
+          <ul id="treeDiagnostics" aria-label="所选子图的连通分量"></ul>
         </div>
+        <fieldset id="treeChoices"><legend>选择原图中的边</legend><div class="tree-edge-list"></div></fieldset>
+        <p style="font-size:13px;color:#cbd5e1">这里只判断生成树并显示总权重，没有求最小权生成树。单个顶点、零条边是树；没有顶点时须先建图。定义参考 <a href="https://www.cs.toronto.edu/~david/course-notes/csc110-111/17-graphs/06-cycles-and-trees.html" style="color:#c4b5fd">多伦多大学图论讲义 17.6</a>。</p>
       `;
+      const edgeList = document.querySelector('#treeChoices .tree-edge-list');
+      graph.edges.forEach((edge, index) => {
+        const label = document.createElement('label');
+        const input = document.createElement('input');
+        input.type = 'checkbox';
+        input.dataset.edgeIndex = String(index);
+        const a = graph.nodes.find(node => node.id === edge.a).label;
+        const b = graph.nodes.find(node => node.id === edge.b).label;
+        label.append(input, document.createTextNode(`${a}—${b}（权重 ${edge.w}）`));
+        input.addEventListener('change', () => toggleTreeEdge(edge));
+        edgeList.append(label);
+      });
+      refreshTreeFeedback();
       document.getElementById('treePreset')?.addEventListener('click', () => {
         graph = new Graph();
         const positions = [[180,120],[540,120],[120,300],[360,280],[600,300],[200,480],[520,480]];
@@ -839,8 +907,9 @@ function updatePanel() {
         weights.forEach(w => graph.addEdge(w[0], w[1], w[2]));
         treeEdges = [];
         draw(); updatePanel();
+        document.getElementById('treePreset').focus({preventScroll: true});
       });
-      document.getElementById('treeClear')?.addEventListener('click', () => { treeEdges = []; draw(); updatePanel(); });
+      document.getElementById('treeClear')?.addEventListener('click', () => { treeEdges = []; draw(); refreshTreeFeedback(); });
       break;
 
     case 'bfs':
@@ -935,11 +1004,7 @@ cv.addEventListener('mousedown', e => {
       if (dist < closestDist) { closestDist = dist; closestEdge = e; }
     });
     if (closestEdge) {
-      const idx = treeEdges.findIndex(te => (te.a===closestEdge.a&&te.b===closestEdge.b)||(te.a===closestEdge.b&&te.b===closestEdge.a));
-      if (idx >= 0) treeEdges.splice(idx, 1);
-      else treeEdges.push({ a: closestEdge.a, b: closestEdge.b });
-      draw();
-      updatePanel();
+      toggleTreeEdge(closestEdge);
     }
   }
 });
@@ -981,6 +1046,8 @@ function draw() {
     case 'quiz': drawQuiz(); break;
   }
 }
+
+window.addEventListener('resize', () => { if (currentMode === 'tree') draw(); });
 
 function animate() {
   animT++;

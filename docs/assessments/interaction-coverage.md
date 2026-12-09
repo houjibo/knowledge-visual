@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：387；已登记部分交互证据：256；尚未登记：131。
+主题总数：387；已登记部分交互证据：257；尚未登记：130。
 
 ## 已登记部分交互证据
 
@@ -487,6 +487,8 @@
   - 按测试名称覆盖部分初始化或特定题目边界；不代表主题完整交互。 [primary-initialization.spec.js](../../tests/browser/primary-initialization.spec.js)
 - [导数与微分 · 大学数学互动可视化](../../math/uni/derivative.html)
   - 初中、高中、大学目录的跨标签徽章、存储异常及同名主题隔离；不代表全部主题的完成条件已核验。 [math-stage-directory-progress.spec.js](../../tests/browser/math-stage-directory-progress.spec.js)、[math-progress.spec.js](../../tests/browser/math-progress.spec.js)
+- [离散数学 · 图论互动可视化](../../math/uni/discrete-math.html)
+  - 桌面/移动模拟视口核生成树模式的有环孤立反例、连通真树/添环/删断边、空/单点、失效选择、画布与复选框同步、键盘焦点、移动实际tap、320px、文件直开及单次桌面发布包；仅修该模式的有限反馈，最小生成树、其余模式准确性、真实设备和整页无障碍未全面验收。 [university-spanning-tree-validity.spec.js](../../tests/browser/university-spanning-tree-validity.spec.js)
 - [特征值与特征向量 · 大学数学互动可视化](../../math/uni/eigenvalues.html)
   - 几何面板正负零特征值的最终反馈、反射动画过零点与画布零像、320px、键盘及发布路径；不覆盖重根、缺陷矩阵、对角化、全部习题或真实设备。 [university-eigenvector-sign-direction.spec.js](../../tests/browser/university-eigenvector-sign-direction.spec.js)
   - 对角化面板不同实根、标量重根、缺陷与复根、近重根、零根、输入重置、三段动画端点、键盘及发布路径；不覆盖一般复对角化、矩阵幂、全部习题或真实设备。 [university-eigen-diagonalization-validity.spec.js](../../tests/browser/university-eigen-diagonalization-validity.spec.js)
@@ -756,7 +758,6 @@
 - [非正交基的坐标与相似变换 · 大学数学互动可视化](../../math/uni/change-of-basis.html)
 - [组合数学 · 互动可视化](../../math/uni/combinatorics.html)
 - [复变函数 · 大学数学互动可视化](../../math/uni/complex-analysis.html)
-- [离散数学 · 图论互动可视化](../../math/uni/discrete-math.html)
 - [傅里叶级数 · 频谱可视化互动学习](../../math/uni/fourier-analysis.html)
 - [博弈论入门 · 互动可视化](../../math/uni/game-theory.html)
 - [群论入门 · 互动可视化](../../math/uni/group-theory.html)
