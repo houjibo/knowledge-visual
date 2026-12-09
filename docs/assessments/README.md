@@ -180,3 +180,5 @@
 - [大学计算机CS2023来源准备](university-computer-source-preparation-2026-12-10.md)：区分正式报告/草案、知识单元/课时与本站六件栈队列规则；正式PDF指纹与20页相关页面已核，逐项/跨导航映射未完成，不增加覆盖。
 
 - [线面平行第一判定实施记录](high-line-plane-parallel-criterion-2026-12-10.md)：十二对照、实际β/交线、主动一般陈述与七步反证；模型及局部浏览器已核，完整/线上/归档仍待验收，不调整课程计数。
+
+- [CS2023算法逐项映射准备](university-computer-algorithm-mapping-preparation-2026-12-10.md)：正文主题/示例结果/推荐技能分离，八组跨导航候选和来源表差异；无正式覆盖计数增量。
