@@ -117,4 +117,4 @@ F4完整验收后，四条性质局部材料仍不等于自主构造或一般应
 
 2026-12-07复核HS25印刷28/PDF31和HS20印刷29/PDF37，发起[G1判定计划](../../openspec/changes/archive/2026-12-10-high-line-plane-parallel-criterion/proposal.md)。主动核a不整条落在α内、b包含于α及两线平行；独立准备972组/243合法与5040证明排列中的4合法，区分β重合/平行/实际交线不等于b，反证假设点不当真实交点。当前仅数学/设计准备，不是产品或覆盖，须等应用证明片完整线上验收归档后从干净主线实施；SOL-06仍partial，余两判定、开放证明与其他学科映射继续保留。
 
-2026-12-10上列G1准备已推进至实际交付，见[运行验收与实际归档记录](../assessments/high-line-plane-parallel-criterion-2026-12-10.md)：固定完整、新七项、公网32文件字节/18通过及20张新截图均已核。SOL-06仍partial，第一/第三判定有局部材料；第二/第四、开放证明与迁移继续保留，[G2独立准备](../../openspec/changes/high-plane-parallel-criterion/proposal.md)不计产品。
+2026-12-10上列G1准备已推进至实际交付，见[第一判定验收与归档](../assessments/high-line-plane-parallel-criterion-2026-12-10.md)。随后[G2第二判定](../assessments/high-plane-parallel-criterion-2026-12-10.md)也完成固定3730功能通过/8既有跳过、65发布组、新七项、公网36字节文件/20通过和29张新实际截图并归档；不能再把G2当前状态列为仅准备。SOL-06仍partial，第一/第二/第三判定有有限材料；第四G4仅来源和数学计划，开放证明与迁移继续保留。

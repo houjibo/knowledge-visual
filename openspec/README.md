@@ -10,6 +10,6 @@
 
 统计数据来源与[抽样方案](changes/archive/2026-12-07-high-statistics-sampling-design/proposal.md)均已完成完整/主线七项/公开验收并归档，见[来源核查](../docs/assessments/high-statistics-data-sources-2026-12-07.md)与[抽样方案核查](../docs/assessments/high-statistics-sampling-design-2026-12-07.md)。[空间应用证明](changes/archive/2026-12-09-high-space-proof-application/proposal.md)已完成完整/线上验收并实际归档，仅SOL-07有限partial。
 
-2026-12-10 [机械运动练习证据修复](changes/archive/2026-12-10-middle-motion-quiz-integrity/proposal.md)与[G1线面平行判定](changes/archive/2026-12-10-high-line-plane-parallel-criterion/proposal.md)均已完成各自固定完整、新主线七项和独立公网验收并实际归档；G1仅追加SOL-06第一项有限材料，第二/第四判定及自由归纳/证明继续缺。[G2面面平行判定](changes/high-plane-parallel-criterion/proposal.md)为下一片独立准备，未开始实施；实际开始仍核新的干净主线。
+2026-12-10 [机械运动练习证据修复](changes/archive/2026-12-10-middle-motion-quiz-integrity/proposal.md)、[G1线面平行判定](changes/archive/2026-12-10-high-line-plane-parallel-criterion/proposal.md)和[G2面面平行判定](changes/archive/2026-12-10-high-plane-parallel-criterion/proposal.md)均已完成各自固定完整、新七项和独立公网验收并实际归档；G1/G2分别只追加SOL-06第一/第二项有限材料。[G4面面垂直判定](changes/high-plane-perpendicular-criterion/proposal.md)已核来源、1377构型/40320排列6合法并写计划，产品未开始，仍核G2文档收口和新的干净主线；自由归纳/证明、迁移及其他学科阶段差距继续留待。
 
-[百分位数估计](changes/high-statistics-percentile-estimation/proposal.md)保持活跃：[直接来源补核](changes/high-statistics-percentile-estimation/source-preparation.md)已读出版社电子版印刷203的完整定义和整数/非整数计算步骤，纸书版月/ISBN及资源对应仍待，来源任务1.2未完成、不实施。所有准备与计划都不算产品或课程覆盖，其他学科阶段和partial内部缺口继续按长期目标推进。
+[百分位数估计](changes/high-statistics-percentile-estimation/proposal.md)保持活跃：[直接来源补核](changes/high-statistics-percentile-estimation/source-preparation.md)已读出版社电子版印刷203的完整定义和整数/非整数计算步骤，候选纸书ISBN已由馆方实际编目核到，版月及其与数字资源的对应仍待，来源任务1.2未完成、不实施。所有准备与计划都不算产品或课程覆盖，其他学科阶段和partial内部缺口继续按长期目标推进。

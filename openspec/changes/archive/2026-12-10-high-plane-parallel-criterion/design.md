@@ -1,6 +1,6 @@
 ## Context
 
-2026-12-10实际重看HS25印刷28/PDF31、HS20印刷29/PDF37，第二条判定均使用同一面内两条相交线与另一面平行。原文件指纹沿用[HS25基线](../../../docs/assessments/high-math-solid-geometry-hs25-2026-12-05.md)。[F1](../../specs/high-line-plane-parallel-property/spec.md)可用于本反证；[F2](../../specs/high-plane-parallel-sections/spec.md)不能倒用。本片不依赖先假定待证的α∥β。
+2026-12-10实际重看HS25印刷28/PDF31、HS20印刷29/PDF37，第二条判定均使用同一面内两条相交线与另一面平行。原文件指纹沿用[HS25基线](../../../../docs/assessments/high-math-solid-geometry-hs25-2026-12-05.md)。[F1](../../../specs/high-line-plane-parallel-property/spec.md)可用于本反证；[F2](../../../specs/high-plane-parallel-sections/spec.md)不能倒用。本片不依赖先假定待证的α∥β。
 
 ## Goals / Non-Goals
 
