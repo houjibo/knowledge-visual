@@ -1,6 +1,6 @@
 ## Context
 
-STA-10为HS25统计（3）④，见[十条统计映射](../../../docs/plans/curriculum-crosswalks/high-math-statistics-hs25.json)。目前仍missing；同页相邻均值或频率图不补百分位学习。本片先排在数据来源与抽样方案完成交付之后；所选教材来源按官方数字版2026-12-10快照核定，详见[来源准备](source-preparation.md)及[逐页指纹](digital-source-snapshot.json)。完整读统计一致性、来源任务和采样方案的实际或拟定契约，分别保其边界，不把本片当它们的替代。
+STA-10为HS25统计（3）④，见[十条统计映射](../../../../docs/plans/curriculum-crosswalks/high-math-statistics-hs25.json)。目前仍missing；同页相邻均值或频率图不补百分位学习。本片先排在数据来源与抽样方案完成交付之后；所选教材来源按官方数字版2026-12-10快照核定，详见[来源准备](source-preparation.md)及[逐页指纹](digital-source-snapshot.json)。完整读统计一致性、来源任务和采样方案的实际或拟定契约，分别保其边界，不把本片当它们的替代。
 
 ## Goals / Non-Goals
 
@@ -41,7 +41,7 @@ STA-10为HS25统计（3）④，见[十条统计映射](../../../docs/plans/curr
 
 ## Migration Plan
 
-先核来源与两片前置验收，再实施；每步同步独立模型/实际浏览器与边界记录。固定提交默认完整、主线七项Actions、公开版本/字节/主动操作通过后归档，只将STA-10记有限partial；保统计其他partial内部差距及全项目未映射范围。当前已从G4验收归档后的干净d52fb73主线实施模型、主动交互与同总体分布；局部模型/专项与26张实际截图已核，见[实施记录](../../../docs/assessments/high-statistics-percentile-estimation-2026-12-10.md)。固定提交默认完整与线上、实际归档仍待，不提前提升覆盖。
+先核来源与两片前置验收，再实施；每步同步独立模型/实际浏览器与边界记录。固定提交默认完整、主线七项Actions、公开版本/字节/主动操作通过后归档，只将STA-10记有限partial；保统计其他partial内部差距及全项目未映射范围。当前已从G4验收归档后的干净d52fb73主线实施模型、主动交互与同总体分布；局部模型/专项与26张实际截图已核，见[实施记录](../../../../docs/assessments/high-statistics-percentile-estimation-2026-12-10.md)。固定提交默认完整与线上、实际归档仍待，不提前提升覆盖。
 
 ### 来源前置的证据更新
 

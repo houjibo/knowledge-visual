@@ -59,11 +59,11 @@
 
 ## 2026-12-07 数据来源片验收后的当前状态
 
-本段保留数据来源验收时点、抽样方案尚未实施的状态；最新抽样方案验收和映射见后文。[数据来源任务验收](high-statistics-data-sources-2026-12-07.md)已完成固定版本完整、主线七项Actions与公网版本/字节/主动操作，仅将STA-01更新为有限partial；统计现0已验证、8部分、2缺失，仍缺STA-05抽样方案与STA-10百分位数。百分位数的[来源与估计任务计划](../../openspec/changes/high-statistics-percentile-estimation/proposal.md)另列所选教材完整算法前置、同总体多样本与重复值边界，尚未实现；[抽样方案计划](../../openspec/changes/archive/2026-12-07-high-statistics-sampling-design/proposal.md)也仍未实现。固定摘记、虚构计划、数学准备和有效发布不等于真实调查或学习迁移。
+本段保留数据来源验收时点、抽样方案尚未实施的状态；最新抽样方案验收和映射见后文。[数据来源任务验收](high-statistics-data-sources-2026-12-07.md)已完成固定版本完整、主线七项Actions与公网版本/字节/主动操作，仅将STA-01更新为有限partial；统计现0已验证、8部分、2缺失，仍缺STA-05抽样方案与STA-10百分位数。百分位数的[来源与估计任务计划](../../openspec/changes/archive/2026-12-10-high-statistics-percentile-estimation/proposal.md)另列所选教材完整算法前置、同总体多样本与重复值边界，尚未实现；[抽样方案计划](../../openspec/changes/archive/2026-12-07-high-statistics-sampling-design/proposal.md)也仍未实现。固定摘记、虚构计划、数学准备和有效发布不等于真实调查或学习迁移。
 
 ## 2026-12-07 出版社统计讲义补核
 
-[百分位来源准备](../../openspec/changes/high-statistics-percentile-estimation/source-preparation.md)补核人教社2019统计培训页的原始SWF，静态读取并实际查看全部37张原内容图，不执行Flash或将原图入仓。已确认张唯一的出版社教材介绍及样本—总体估计思路，但该讲义未给完整百分位取项规则，不据其水量阈值案例补猜非整数或端点定义；所选教材完整算法仍待核，STA-10仍missing。该阅读不算当前产品模型、真实调查或课程覆盖。
+[百分位来源准备](../../openspec/changes/archive/2026-12-10-high-statistics-percentile-estimation/source-preparation.md)补核人教社2019统计培训页的原始SWF，静态读取并实际查看全部37张原内容图，不执行Flash或将原图入仓。已确认张唯一的出版社教材介绍及样本—总体估计思路，但该讲义未给完整百分位取项规则，不据其水量阈值案例补猜非整数或端点定义；所选教材完整算法仍待核，STA-10仍missing。该阅读不算当前产品模型、真实调查或课程覆盖。
 
 ## 抽样方案验收后增量
 

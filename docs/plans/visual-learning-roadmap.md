@@ -194,7 +194,7 @@
 
 ### 已映射内容的显式缺失与partial内部接续队列
 
-2026-12-07在G3验收时点复核HS25高中数学内容JSON，显式`missing`当时共10个来源单位：7必修、3选学（D/E/F1/G3后SOL-03/04/05/06分别改为partial）；后续各片至本次空间应用证明验收后当前为4个：1必修STA-10、3选学。这里只是已拆范围的遗漏清单，不是全站缺口总数；未映射课程、`partial`内部的推导/应用差距、学业要求及站内诊断点均不混加。上文正四棱台、后续圆台/组合体补的是SOL-01/02的部分差距，未因此减少原14条；该G3时点减少4条仅来自SOL-03/04/05/06由missing改为partial，之后加法/基本定理再各减1条，其余具名图形、其余性质证明、一般表达与迁移缺口仍保留；F2继续补partial内部，不再另减1条。
+2026-12-07在G3验收时点复核HS25高中数学内容JSON，显式`missing`当时共10个来源单位：7必修、3选学（D/E/F1/G3后SOL-03/04/05/06分别改为partial）；后续各片至空间应用证明验收后为4个：1必修STA-10、3选学；本次百分位数完整验收后只余3个选学显式missing，STA-10仅转有限partial。这里只是已拆范围的遗漏清单，不是全站缺口总数；未映射课程、`partial`内部的推导/应用差距、学业要求及站内诊断点均不混加。上文正四棱台、后续圆台/组合体补的是SOL-01/02的部分差距，未因此减少原14条；该G3时点减少4条仅来自SOL-03/04/05/06由missing改为partial，之后加法/基本定理再各减1条，其余具名图形、其余性质证明、一般表达与迁移缺口仍保留；F2继续补partial内部，不再另减1条。
 
 | 来源与状态 | 下一项可交付任务 | 退出条件与依赖 |
 | --- | --- | --- |
@@ -204,7 +204,7 @@
 | [SOL-07，必修partial内部](curriculum-crosswalks/high-math-solid-geometry-hs25.json) | [应用证明验收](../assessments/high-space-proof-application-2026-12-07.md)已补主动选辅助点线与四条有限路线；接续不同判定/性质组合、开放构造及自由论证。 | 机器只核预设对象/理由；开放证明和真实学习迁移另人工核，不视为四性质开放应用达成。 |
 | [STA-01，必修partial内部](curriculum-crosswalks/high-math-statistics-hs25.json) | 数据来源查找与适用范围/采集设计记录。 | 来源可回看、总体/变量/获取方式清楚；区分自编随机样本与实际调查，可接课题记录册。 |
 | [STA-05，必修partial内部](curriculum-crosswalks/high-math-statistics-hs25.json) | 按总体和目标设计随机/分层抽样，辨析抽样框、执行及偏差。 | 主动选方法并说明理由，样本来自指定总体；承接来源任务，不能以点击“开始抽样”代替设计。 |
-| [STA-10，必修](curriculum-crosswalks/high-math-statistics-hs25.json) | 主动排序、求百分位数并解释位置和比例。 | 先核教材所用约定与边界，再核重复值/小样本/整数位置；不暗混不同软件插值算法。 |
+| [STA-10，必修partial内部](curriculum-crosswalks/high-math-statistics-hs25.json) | [百分位数估计验收](../assessments/high-statistics-percentile-estimation-2026-12-10.md)已补主动排序/位置/取项/阈值与计数、真实完整抽样及同总体分布和估计解释。 | 继续真实数据、自主总体/算法选择与开放解释，不据有限虚构样本推一般无偏、真实调查或完整课程达成。 |
 | [FUN-CP-07](curriculum-crosswalks/high-math-function-concept-properties-hs25.json)、[FUN-PEL-08](curriculum-crosswalks/high-math-power-exponential-log-hs25.json)、[SOL-08](curriculum-crosswalks/high-math-solid-geometry-hs25.json)，三条选学 | 函数史、对数史和几何史各自的史料比较/写作。 | 安排在必修核心之后；核原始来源、年代、人物贡献和引用，不用一段历史简介顶替阅读写作。 |
 
 这些任务均先独立发起OpenSpec、核来源与现页，再补学习任务、实际浏览器/模型证据、默认全量、提交推送和线上核验；表格只给顺序约束与验收，不预先宣称实现。跨学科/其他学段的未拆解范围仍按全站差距计划继续映射。
@@ -252,6 +252,8 @@
 
 2026-12-10 [G2第二判定验收](../assessments/high-plane-parallel-criterion-2026-12-10.md)完成固定d20cf86默认3730通过/8既有跳过、421/22/421及65发布组，新七项、公网20通过/6本地情境、36字节文件和29张新实际截图并实际归档。只追加SOL-06第二项及关系表达有限证据，内容7partial/1选学missing、学业六诊断partial及高中显式missing4均不变；[G4面面垂直计划](../../openspec/changes/archive/2026-12-10-high-plane-perpendicular-criterion/proposal.md)承接，不倒用F4。真实学习者、开放证明与19个未完整学科阶段映射仍缺。
 
-2026-12-10 [百分位来源前置复审](../../openspec/changes/high-statistics-percentile-estimation/source-preparation.md)完成出版社数字版封面/题名/编者和印刷202—204六张原始图实读及内容指纹，以资源ID/核查日/所用页SHA标识实际数字版本；不将2019审定或2022例证推成纸书版次。完整算法来源1.2现已核定，纸书编目对应仍未知；STA-10仍missing，产品须等G4实际验收归档，从新干净主线实施，仍含样本—总体估计和全部原验收，不缩为排序计算器。
+2026-12-10 [百分位来源前置复审](../../openspec/changes/archive/2026-12-10-high-statistics-percentile-estimation/source-preparation.md)完成出版社数字版封面/题名/编者和印刷202—204六张原始图实读及内容指纹，以资源ID/核查日/所用页SHA标识实际数字版本；不将2019审定或2022例证推成纸书版次。完整算法来源1.2现已核定，纸书编目对应仍未知；STA-10仍missing，产品须等G4实际验收归档，从新干净主线实施，仍含样本—总体估计和全部原验收，不缩为排序计算器。
 
 2026-12-10 [G4第四判定验收](../assessments/high-plane-perpendicular-criterion-2026-12-10.md)完成固定fb7da74默认3758通过/8既有跳过、421/22/421及66发布组、同代码纯文档6da152d独立新七项（保留首次安装失败）、公网22通过/6本地情境、40文件字节及33张新实际截图并归档。四判定现均有有限材料，SOL-06、学业六诊断仍partial，立体几何7partial/1选学missing及高中显式missing4不变；完整样本—总体百分位估计按已固定出版社数字快照接续，纸书版次未知不冒认。所有partial内部差距和19个未完整映射学科阶段继续按长期目标推进。
+
+2026-12-10 [百分位数样本—总体估计](../assessments/high-statistics-percentile-estimation-2026-12-10.md)完成固定默认3786通过/8既有跳过、421/22/421和67发布组、新七项、公网13文件/22通过6本地情境及26张新实际截图并真实归档。仅STA-10转有限partial，统计10/概率统计15条均partial，显式已映射高中数学missing只余三选学；所有partial内部差距、学业要求及19个未完整映射学科阶段继续保留。接续先把大学计算机CS2023算法五单元的主题/子项、示例学习结果和技能层级分别列清，核跨导航证据与缺口，再选择下一交互片；其余16领域仍未完整审计，不由局部算法领域推大学计算机整体覆盖。
