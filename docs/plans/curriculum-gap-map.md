@@ -135,3 +135,5 @@
 [图与树跨导航复核](../assessments/university-cs2023-graph-tree-evidence-2026-12-10.md)已按固定原件26—27页和真实页面核对：树父项由连通无环/全顶点选边的直接材料列为有限partial，当前49非可加总主题定位为9partial/40unmapped；13示例结果仍6partial/7unmapped，技能及19阶段整体状态不变。邻接表示、二叉/查找/平衡树、Dijkstra/Floyd和Prim/Kruskal均保待补。下一内容片限定同一无向简单图的边、邻接表及0/1矩阵对应与主动转换，完成后转向其余AL单元来源审计；本次发布验收状态见记录。
 
 [邻接表示有限增量](../assessments/university-graph-adjacency-representations-2026-12-10.md)为AL8.a补1—5点无向简单图的边集合、主动矩阵/邻接表填写及单边变化。当前49非可加总定位10partial/39unmapped、0verified；示例结果仍6partial/7unmapped，技能/疑点/19阶段整体状态不变。本地九组229通过/7既有配置跳过与16新图已核，固定完整与新发布仍待。本片完成后转向AL-Strategies/AL-Complexity的正式来源树、技能行及跨导航审计，表示自主重构/其他图型/具体实现成本另留边界。
+
+[哈密顿路线准确性修复](../assessments/university-hamilton-route-integrity-2026-12-11.md)已在固定aceaf6a完成默认完整、新七项、公网27文件/146操作及16新图并实际归档。仅修给定顺序与原图的一致性，42材料重审，主题/示例结果/技能均不晋级；归档后文档发布另核，下一片查找成本、其余AL/16领域及19阶段完整映射继续待办。

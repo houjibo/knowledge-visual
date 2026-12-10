@@ -27,3 +27,5 @@
 [AL8.a邻接表示有限材料](changes/archive/2026-12-10-university-graph-adjacency-representations/proposal.md)已完成固定6a3d47e默认完整3922通过/12配置跳过、71发布组、独立七项CI及公网26文件/106操作/34本地情境和16新图验收并真实归档。仅8.a有限partial，来源定位10partial/39unmapped，无课程覆盖率或达成率；归档后检查和文档发布单列，随后转向其他AL单元。
 
 [算法策略与复杂度来源组织](changes/archive/2026-12-11-university-cs2023-analysis-source-trees/proposal.md)已完成21/32主题与9/20分列示例、原样技能分组/疑点、14新回归和固定ac35a31独立新七项/公网26文件验收并真实归档。708运行文件及现有材料映射不变，无课程覆盖率或达成声明；归档后检查和文档新发布单独记录，随后先修已复现的哈密顿路径结构失效，再推进有限查找成本任务。
+
+[哈密顿路线一致性](changes/archive/2026-12-11-university-hamilton-route-integrity/proposal.md)已在固定aceaf6a完成默认完整3969通过/13配置跳过、72发布组、新七项和公网27文件/146操作/42本地情境及16新图验收并实际归档；42材料字节绑定，课程状态不升级，归档后静态与文档发布单列。
