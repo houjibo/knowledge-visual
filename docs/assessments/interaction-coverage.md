@@ -490,6 +490,7 @@
 - [离散数学 · 图论互动可视化](../../math/uni/discrete-math.html)
   - 桌面/移动模拟视口核生成树模式的有环孤立反例、连通真树/添环/删断边、空/单点、失效选择、画布与复选框同步、键盘焦点、移动实际tap、320px、文件直开及单次桌面发布包；仅修该模式的有限反馈，最小生成树、其余模式准确性、真实设备和整页无障碍未全面验收。 [university-spanning-tree-validity.spec.js](../../tests/browser/university-spanning-tree-validity.spec.js)
   - 桌面/移动模拟视口核原生构图从A连边、断开全偶图拒绝、孤立首点/开放迹/回路/零边、原图边数和完整路线、暂停恢复及重置/换图/切模式/隐藏/pagehide后的过期回调、原生键盘与移动tap、320px、欧拉脚本失败诚实降级、欧拉题的有边连通条件/反馈保留/主动下一题及七题原生键盘进度与重练保留记录、文件直开及单次桌面发布包；仅有限简单图反馈，无多重/有向图、开放证明、真实设备、整页无障碍或完整课程达成结论。 [university-euler-trail-integrity.spec.js](../../tests/browser/university-euler-trail-integrity.spec.js)
+  - 桌面/移动模拟视口核原生E起点换小图、真实FIFO队列/发现与处理/层数父点、菱形去重/有环/单源断开不可达/孤立及空图、各载图与结构编辑失效/移动保状态、原生键盘tap与320px、BFS脚本失败诚实降级及欧拉生成树保留、演示不写进度、文件直开及单次桌面发布包；仅有限无向简单图单源搜索，无有向/多重图、权重最短路、一般复杂度证明、真实设备/整页无障碍或完整课程达成结论。 [university-bfs-queue-integrity.spec.js](../../tests/browser/university-bfs-queue-integrity.spec.js)
 - [特征值与特征向量 · 大学数学互动可视化](../../math/uni/eigenvalues.html)
   - 几何面板正负零特征值的最终反馈、反射动画过零点与画布零像、320px、键盘及发布路径；不覆盖重根、缺陷矩阵、对角化、全部习题或真实设备。 [university-eigenvector-sign-direction.spec.js](../../tests/browser/university-eigenvector-sign-direction.spec.js)
   - 对角化面板不同实根、标量重根、缺陷与复根、近重根、零根、输入重置、三段动画端点、键盘及发布路径；不覆盖一般复对角化、矩阵幂、全部习题或真实设备。 [university-eigen-diagonalization-validity.spec.js](../../tests/browser/university-eigen-diagonalization-validity.spec.js)

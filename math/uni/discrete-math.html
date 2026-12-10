@@ -7,6 +7,7 @@
 <script src="assets/common.js"></script>
 <script src="assets/spanning-tree-model.js"></script>
 <script src="assets/euler-trail-model.js"></script>
+<script src="assets/bfs-queue-model.js"></script>
 <link rel="stylesheet" href="assets/common.css" />
 <style>
   :root {
@@ -45,12 +46,32 @@
   #eulerAnalysisStatus[data-exists="true"] { color: #6ee7b7; }
   #eulerFactsList { padding-left: 20px; line-height: 1.7; }
   #eulerRoute { overflow-wrap: anywhere; }
+  .bfs-controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .bfs-controls button, #bfsStart, #bfsExample { min-height: 44px; max-width: 100%; }
+  .bfs-controls button:focus-visible, #bfsStart:focus-visible, #bfsExample:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
+  .bfs-controls button:disabled { opacity: .45; cursor: default; }
+  #bfsStart, #bfsExample { width: 100%; padding: 8px; margin: 6px 0; color: #e2e8f0; background: #1e293b; border: 1px solid #94a3b8; border-radius: 8px; }
+  #bfsStatus, #bfsStepDetails, .bfs-facts { overflow-wrap: anywhere; line-height: 1.7; }
+  #bfsStatus { color: #fbbf24; }
+  #bfsStatus[data-phase="complete"] { color: #6ee7b7; }
+  .stage[data-bfs-mode="true"] .prop-card a { color: #c4b5fd; }
+  .bfs-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .bfs-table th, .bfs-table td { padding: 8px 3px; border-bottom: 1px solid #475569; text-align: left; overflow-wrap: anywhere; }
+  .legend .l-queued::before { background: #8b5cf6; }
+  .legend .l-processed::before { background: #10b981; }
+  .stage[data-bfs-mode="true"] { align-items: start; }
+  .stage[data-bfs-mode="true"] .panel { max-height: none; overflow: visible; }
   .stage { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; }
   .stage[data-tree-mode="true"] { align-items: start; }
   .stage[data-tree-mode="true"] .panel { max-height: none; overflow: visible; }
   .stage[data-euler-mode="true"] { align-items: start; }
   .stage[data-euler-mode="true"] .panel { max-height: none; overflow: visible; }
-  @media (max-width: 900px) { .stage { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) {
+    .stage { grid-template-columns: 1fr; }
+    .container { padding-top: 52px; }
+    /* Keep return links at the document top, away from scrolled canvas taps. */
+    .kv-nav { position: absolute !important; }
+  }
   .canvas-wrap { background: rgba(15,23,42,0.6); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 14px; backdrop-filter: blur(10px); position: relative; }
   canvas { width: 100%; height: auto; display: block; border-radius: 10px; background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%); cursor: crosshair; }
   .panel { background: rgba(15,23,42,0.6); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 18px; backdrop-filter: blur(10px); max-height: 640px; overflow-y: auto; }
@@ -102,7 +123,7 @@
     <button type="button" class="tab" data-mode="euler">🔗 欧拉路径</button>
     <div class="tab" data-mode="hamilton">🔄 哈密顿回路</div>
     <button type="button" class="tab" data-mode="tree">🌲 树与生成树</button>
-    <div class="tab" data-mode="bfs">🔍 遍历算法</div>
+    <button type="button" class="tab" data-mode="bfs">🔍 遍历算法</button>
     <button type="button" class="tab" data-mode="quiz">🎯 互动练习</button>
   </div>
 
@@ -316,7 +337,7 @@ function handleExploreClick(x, y) {
     case 'add':
       if (!hit) {
         graph.addNode(x, y);
-        resetEulerTraversal();
+        resetEulerTraversal(); resetBFSTraversal(true);
         graphActionStatus = '已添加顶点，旧欧拉路线已清除。';
         draw();
         updatePanel();
@@ -331,7 +352,7 @@ function handleExploreClick(x, y) {
           graph.addEdge(linkStart, hit.id);
           linkStart = null;
           if (graph.edges.length !== previous) {
-            resetEulerTraversal();
+            resetEulerTraversal(); resetBFSTraversal(true);
             graphActionStatus = `已连接 ${eulerLabel(from)}—${hit.label}。`;
           } else graphActionStatus = '未添加：只支持两个不同顶点之间的一条边。';
           draw();
@@ -347,7 +368,7 @@ function handleExploreClick(x, y) {
         const oldToNew = {};
         graph.nodes.forEach((n, i) => { oldToNew[n.id] = i; n.id = i; n.label = String.fromCharCode(65 + i); });
         graph.edges = graph.edges.map(e => ({ ...e, a: oldToNew[e.a], b: oldToNew[e.b] }));
-        resetEulerTraversal();
+        resetEulerTraversal(); resetBFSTraversal(true);
         graphActionStatus = '已删除顶点及相关边，旧欧拉路线已清除。';
         draw();
         updatePanel();
@@ -672,67 +693,168 @@ function drawTree() {
 }
 
 // ============ BFS MODE ============
-let bfsOrder = [];
-let bfsStep = 0;
-let bfsVisited = new Set();
-let bfsQueue = [];
-let bfsStart = 0;
-
-function runBFS() {
-  if (graph.nodes.length === 0) return;
-  bfsOrder = [];
-  bfsVisited = new Set();
-  bfsQueue = [bfsStart];
-  bfsVisited.add(bfsStart);
-  const order = [];
-
-  while (bfsQueue.length > 0) {
-    const v = bfsQueue.shift();
-    order.push(v);
-    graph.neighbors(v).forEach(n => {
-      if (!bfsVisited.has(n)) {
-        bfsVisited.add(n);
-        bfsQueue.push(n);
-      }
-    });
-  }
-  bfsOrder = order;
-  bfsStep = 0;
+let bfsState = null;
+let bfsStart = null;
+let bfsGraphRef = null;
+let bfsGraphKey = null;
+let bfsNotice = '尚未初始化；请选择起点。';
+let bfsExampleChoice = 'diamond';
+const BFS_EXAMPLES = [
+  ['diamond', '菱形：两条发现路线汇合'], ['cycle', '有环图：不重复入队'],
+  ['disconnected', '断开图：只搜索起点可达部分'], ['isolated', '孤立的 A 与三角形'],
+  ['chain', '一条链'], ['single', '单个顶点'], ['empty', '没有顶点的空图']
+];
+function bfsFacts() {
+  if (typeof BFSQueueModel === 'undefined') return {valid: false, reason: 'unavailable'};
+  try { return BFSQueueModel.inspect(graph.nodes, graph.edges); }
+  catch { return {valid: false, reason: 'invalid-graph'}; }
 }
-
-function drawBFS() {
-  clearCanvas();
-  const g = graph;
-
-  // Draw edges
-  g.edges.forEach(e => drawEdge(e, 'rgba(16,185,129,0.3)', 2, g));
-
-  // Draw nodes with BFS state
-  g.nodes.forEach(n => {
-    const visitedIdx = bfsOrder.indexOf(n.id);
-    let color = '#3b82f6';
-    let r = 20;
-
-    if (visitedIdx >= 0 && visitedIdx < bfsStep) {
-      color = '#10b981'; // visited
-    } else if (visitedIdx === bfsStep) {
-      color = '#f59e0b'; // current
-      r = 26;
-    } else if (bfsQueue.map(String).includes(String(n.id)) && bfsVisited.has(n.id)) {
-      color = '#8b5cf6'; // in queue
-    }
-
-    drawNode(n, color, r, visitedIdx === bfsStep);
-
-    // BFS order number
-    if (visitedIdx >= 0 && visitedIdx < bfsStep) {
-      drawLabel(`${visitedIdx + 1}`, n.x, n.y + 32, '#10b981', 11);
-    }
+function resetBFSTraversal(resetStart = false, notice = '已重置；请初始化搜索。') {
+  bfsState = null;
+  if (resetStart) bfsStart = graph.nodes[0]?.id ?? null;
+  bfsGraphRef = graph;
+  const info = bfsFacts(); bfsGraphKey = info.valid ? info.graphKey : null;
+  bfsNotice = notice;
+}
+function syncBFSTraversal() {
+  const info = bfsFacts();
+  if (bfsGraphRef !== graph || (info.valid && bfsGraphKey !== info.graphKey)) {
+    resetBFSTraversal(true, '图已改变，旧搜索已清除；请初始化当前起点。');
+  }
+  if (info.valid && !info.ids.includes(bfsStart)) {
+    bfsStart = info.ids[0] ?? null;
+    resetBFSTraversal(false, '起点已更新；请初始化搜索。');
+  }
+  if (!info.valid) bfsState = null;
+  else if (bfsState && !BFSQueueModel.verify(graph.nodes, graph.edges, bfsState).valid) {
+    resetBFSTraversal(false, '旧搜索已失效；请重新初始化。');
+  }
+  return info;
+}
+function bfsLabels(ids, separator = ' → ') { return ids.map(eulerLabel).join(separator) || '空'; }
+function makeBFSExample(kind) {
+  if (kind === 'isolated') return makeEulerExample('isolated-first');
+  if (kind === 'cycle') return makeEulerExample('cycle');
+  if (kind === 'single') return makeEulerExample('single');
+  if (kind === 'empty') return new Graph();
+  if (kind === 'chain') return makeEulerExample('open');
+  const g = new Graph();
+  if (kind === 'disconnected') {
+    [[120,180],[280,180],[200,350],[500,180],[600,350]].forEach(([x,y])=>g.addNode(x,y));
+    [[0,1],[1,2],[3,4]].forEach(([a,b])=>g.addEdge(a,b));
+  } else {
+    [[360,110],[180,280],[540,280],[360,450]].forEach(([x,y])=>g.addNode(x,y));
+    [[0,1],[0,2],[1,3],[2,3]].forEach(([a,b])=>g.addEdge(a,b));
+  }
+  return g;
+}
+function refreshBFSFeedback(info = syncBFSTraversal()) {
+  const status = document.getElementById('bfsStatus');
+  if (!status) return;
+  const select = document.getElementById('bfsStart');
+  const optionIds = [...select.options].map(option=>Number(option.value));
+  const ids = info.valid ? info.ids : graph.nodes.map(node=>node.id);
+  if (JSON.stringify(optionIds) !== JSON.stringify(ids)) {
+    select.replaceChildren(...ids.map(id=>{const option=document.createElement('option');option.value=id;option.textContent=eulerLabel(id);return option;}));
+  }
+  select.value = bfsStart === null ? '' : String(bfsStart);
+  select.disabled = !info.valid || !ids.length;
+  status.dataset.phase = !info.valid ? 'unavailable' : !bfsState ? 'idle' : bfsState.complete ? 'complete' : 'running';
+  if (!info.valid) status.textContent = 'BFS模型尚未准备好，搜索暂不可用；原图和说明仍可查看。';
+  else if (!ids.length) status.textContent = '没有顶点，请先建图或载入示例。';
+  else if (!bfsState) status.textContent = bfsNotice + ' 当前起点：' + eulerLabel(bfsStart) + '。';
+  else if (!bfsState.complete) status.textContent = `搜索中：已发现 ${bfsState.discovered.length}/${ids.length}，已处理 ${bfsState.processed.length}/${ids.length}；队列有 ${bfsState.queue.length} 个顶点。`;
+  else {
+    const outside = ids.filter(id=>!bfsState.discovered.includes(id));
+    status.textContent = `起点 ${eulerLabel(bfsStart)} 的可达部分已处理完：${bfsState.processed.length}/${ids.length} 个顶点，队列为空。` + (outside.length ? `另有 ${outside.length} 个顶点不可达：${bfsLabels(outside, '、')}。` : '全部顶点均从该起点可达。');
+  }
+  document.getElementById('bfsQueue').textContent = bfsState ? bfsLabels(bfsState.queue) : '尚未初始化';
+  document.getElementById('bfsDiscovered').textContent = bfsState ? bfsLabels(bfsState.discovered) : '空';
+  document.getElementById('bfsProcessed').textContent = bfsState ? bfsLabels(bfsState.processed) : '空';
+  const remaining = ids.filter(id=>!bfsState?.discovered.includes(id));
+  document.getElementById('bfsRemaining').textContent = (bfsState?.complete ? '不可达：' : '未发现：') + bfsLabels(remaining, '、');
+  const details = document.getElementById('bfsStepDetails');
+  details.textContent = !bfsState ? '初始化只发现起点并入队；单步先取队首，再发现未入队的邻居。'
+    : bfsState.current === null ? `初始化：发现 ${eulerLabel(bfsStart)} 并入队，尚未处理任何顶点。`
+    : `本步前队列：${bfsLabels(bfsState.last.before)}。取出 ${eulerLabel(bfsState.current)}；邻居：${bfsLabels(bfsState.last.neighbors, '、')}；新发现并入队：${bfsLabels(bfsState.last.added)}。本步后队列：${bfsLabels(bfsState.queue)}。`;
+  const rows = ids.map(id=>{
+    const vertex=bfsState?.vertices.find(vertex=>vertex.id===id);
+    const processed=bfsState?.processed.includes(id), queued=bfsState?.queue.includes(id);
+    const values=[eulerLabel(id),vertex?.distance ?? '—',vertex?.parent === null || vertex?.parent === undefined ? '—' : eulerLabel(vertex.parent),
+      processed ? (bfsState.current===id?'刚处理':'已处理') : queued ? '排队' : bfsState?.complete ? '不可达' : '未发现'];
+    const row=document.createElement('tr');row.dataset.nodeId=id;
+    for(const value of values){const cell=document.createElement('td');cell.textContent=value;row.append(cell);}return row;
   });
-
-  document.getElementById('infoBar').innerHTML =
-    `起点: <b>${graph.nodes[bfsStart]?.label || '-'}</b> | 已访问: <b>${bfsStep}/${bfsOrder.length}</b> | 队列: <b>${bfsStep < bfsOrder.length ? '处理中' : '完成'}`;
-  document.getElementById('legend').innerHTML = '<span class="l-highlight">当前</span><span class="l-node">已访问</span>';
+  document.getElementById('bfsRows').replaceChildren(...rows);
+  document.getElementById('bfsRun').disabled = !info.valid || !ids.length;
+  document.getElementById('bfsStepBtn').disabled = !bfsState || bfsState.complete;
+}
+function mountBFSPanel(content) {
+  syncBFSTraversal();
+  content.innerHTML = `
+    <div class="equation">先进先出：发现入队 ≠ 出队处理</div>
+    <div class="prop-card"><div class="prop-title">单源 BFS</div>
+      初始化只把起点标为已发现并入队。每一步取出队首，把未发现邻居先标记、再放入队尾，最后结束本点处理。每个顶点的邻居按编号升序检查，遇到已发现点不重复入队。</div>
+    <label for="bfsExample">选择示例（载入会替换当前图）</label>
+    <select id="bfsExample">${BFS_EXAMPLES.map(([key,label])=>`<option value="${key}">${label}</option>`).join('')}</select>
+    <div class="bfs-controls"><button type="button" class="mode-btn" id="bfsLoad">载入示例</button></div>
+    <label for="bfsStart">起始顶点（改变会清除当前搜索）</label><select id="bfsStart"></select>
+    <div class="bfs-controls">
+      <button type="button" class="mode-btn" id="bfsRun">初始化搜索</button>
+      <button type="button" class="mode-btn" id="bfsStepBtn">单步处理队首</button>
+      <button type="button" class="mode-btn" id="bfsReset">重置搜索</button>
+    </div>
+    <p id="bfsStatus" role="status" aria-live="polite"></p>
+    <div class="prop-card bfs-facts"><div class="prop-title">当前搜索状态</div>
+      <p>队首 → 队尾：<strong id="bfsQueue"></strong></p>
+      <p>已发现顺序：<span id="bfsDiscovered"></span></p>
+      <p>已处理顺序：<span id="bfsProcessed"></span></p>
+      <p id="bfsRemaining"></p><p id="bfsStepDetails"></p>
+    </div>
+    <table class="bfs-table"><caption>层数按经过的边计，起点为 0</caption><thead><tr><th scope="col">顶点</th><th scope="col">层数</th><th scope="col">父点</th><th scope="col">状态</th></tr></thead><tbody id="bfsRows"></tbody></table>
+    <div class="prop-card"><div class="prop-title">范围与来源</div>
+      本次只搜索起点可达部分；运行中“未发现”不等于不可达，结束后才列不可达点。仅无向简单图，忽略边权，不求加权最短路。移动顶点只改图形；结构改变或载入新图须重新初始化。本模式不写课程完成记录。
+      依据：<a href="https://opendsa-server.cs.vt.edu/ODSA/Books/pubbook/odsa-all-0013bb43-a12f-4ab3-9b86-73b317f1e37e/fall-2024/Public_OpenDSA_F24/html/GraphTraversal.html#breadth-first-search" target="_blank" rel="noopener">OpenDSA 图遍历 19.3.2</a>。
+    </div>`;
+  const example=document.getElementById('bfsExample');example.value=bfsExampleChoice;
+  example.addEventListener('change',()=>{bfsExampleChoice=example.value;});
+  document.getElementById('bfsLoad').addEventListener('click',()=>{
+    graph=makeBFSExample(bfsExampleChoice);resetEulerTraversal();hamUserPath=[];treeEdges=[];linkStart=null;
+    resetBFSTraversal(true,'已载入新图，旧搜索已清除；请初始化。');draw();document.getElementById('bfsLoad').focus({preventScroll:true});
+  });
+  document.getElementById('bfsStart').addEventListener('change',event=>{
+    bfsStart=Number(event.target.value);resetBFSTraversal(false,'起点已改变，旧搜索已清除；请初始化。');draw();
+  });
+  document.getElementById('bfsRun').addEventListener('click',()=>{
+    const info=syncBFSTraversal();if(!info.valid||!info.ids.includes(bfsStart))return;
+    const state=BFSQueueModel.create(graph.nodes,graph.edges,bfsStart);
+    if(state.valid)bfsState=state;else resetBFSTraversal(false,'搜索未能初始化，请检查当前图。');draw();
+  });
+  document.getElementById('bfsStepBtn').addEventListener('click',()=>{
+    const info=syncBFSTraversal();if(!info.valid||!bfsState||bfsState.complete)return;
+    const state=BFSQueueModel.advance(graph.nodes,graph.edges,bfsState);
+    if(state.valid)bfsState=state;else resetBFSTraversal(false,'旧搜索已失效；请重新初始化。');draw();
+  });
+  document.getElementById('bfsReset').addEventListener('click',()=>{resetBFSTraversal();draw();});
+  refreshBFSFeedback();
+}
+function drawBFS() {
+  const info=syncBFSTraversal();
+  clearCanvas();const scale=canvasLabelScale();
+  graph.edges.forEach(edge=>{
+    const isParent=bfsState?.vertices.some(vertex=>vertex.parent!==null&&((vertex.id===edge.a&&vertex.parent===edge.b)||(vertex.id===edge.b&&vertex.parent===edge.a)));
+    drawEdge(edge,isParent?'#06b6d4':'rgba(16,185,129,0.3)',(isParent?3:1.5)*scale,graph,scale);
+  });
+  graph.nodes.forEach(node=>{
+    const vertex=bfsState?.vertices.find(vertex=>vertex.id===node.id);
+    const current=bfsState?.current===node.id,processed=bfsState?.processed.includes(node.id),queued=bfsState?.queue.includes(node.id);
+    const radius=Math.max(20,16*scale);
+    drawNode(node,current?'#f59e0b':processed?'#10b981':queued?'#8b5cf6':'#3b82f6',radius,current,14*scale);
+    drawLabel(vertex?.distance === null || vertex?.distance === undefined ? (bfsState?.complete ? '不可达' : '未发现') : '层 '+vertex.distance,node.x,node.y+radius+14*scale,'#e2e8f0',11*scale);
+  });
+  document.getElementById('infoBar').textContent=!info.valid?'BFS模型不可用，尚未搜索。':!graph.nodes.length?'没有顶点，尚未搜索。':!bfsState?`起点：${eulerLabel(bfsStart)}；尚未初始化。`:`起点：${eulerLabel(bfsStart)}；已处理 ${bfsState.processed.length}/${graph.nodes.length}；队列：${bfsLabels(bfsState.queue)}。`;
+  document.getElementById('legend').innerHTML=`<span class="l-highlight">刚处理</span><span class="l-queued">排队</span><span class="l-processed">已处理</span><span class="l-node">${bfsState?.complete ? '不可达' : '未发现'}</span><span class="l-tree">发现边</span>`;
+  refreshBFSFeedback(info);
 }
 
 // ============ QUIZ ============
@@ -857,6 +979,7 @@ function updatePanel() {
   const content = document.getElementById('panelContent');
   content.closest('.stage').dataset.treeMode = String(currentMode === 'tree');
   content.closest('.stage').dataset.eulerMode = String(currentMode === 'euler');
+  content.closest('.stage').dataset.bfsMode = String(currentMode === 'bfs');
 
   switch (currentMode) {
     case 'explore':
@@ -905,7 +1028,7 @@ function updatePanel() {
             case 'tree': graph = presetTree(); break;
             case 'clear': graph = new Graph(); break;
           }
-          resetEulerTraversal(); hamUserPath = []; treeEdges = [];
+          resetEulerTraversal(); resetBFSTraversal(true); hamUserPath = []; treeEdges = [];
           graphActionStatus = '已替换当前图，旧欧拉路线已清除。';
           updatePanel(); draw();
         });
@@ -950,6 +1073,7 @@ function updatePanel() {
         if (!replacement) return;
         resetEulerTraversal();
         graph = replacement;
+        resetBFSTraversal(true);
         treeEdges = [];
         linkStart = null;
         updatePanel(); draw();
@@ -984,8 +1108,8 @@ function updatePanel() {
         </div>
       `;
       document.getElementById('hamReset')?.addEventListener('click', () => { hamUserPath = []; draw(); });
-      document.getElementById('hamPresetK5')?.addEventListener('click', () => { resetEulerTraversal(); graph = presetComplete(5); hamUserPath = []; draw(); updatePanel(); });
-      document.getElementById('hamPresetPetersen')?.addEventListener('click', () => { resetEulerTraversal(); graph = presetPetersen(); hamUserPath = []; draw(); updatePanel(); });
+      document.getElementById('hamPresetK5')?.addEventListener('click', () => { resetEulerTraversal(); graph = presetComplete(5); resetBFSTraversal(true); hamUserPath = []; draw(); updatePanel(); });
+      document.getElementById('hamPresetPetersen')?.addEventListener('click', () => { resetEulerTraversal(); graph = presetPetersen(); resetBFSTraversal(true); hamUserPath = []; draw(); updatePanel(); });
       break;
 
     case 'tree':
@@ -1032,6 +1156,7 @@ function updatePanel() {
         positions.forEach((p,i) => graph.addNode(p[0], p[1], String.fromCharCode(65+i)));
         const weights = [[0,1,4],[0,2,3],[0,3,5],[1,3,2],[1,4,6],[2,3,4],[2,5,3],[3,4,3],[3,5,5],[3,6,4],[4,6,2],[5,6,3]];
         weights.forEach(w => graph.addEdge(w[0], w[1], w[2]));
+        resetBFSTraversal(true);
         treeEdges = [];
         draw(); updatePanel();
         document.getElementById('treePreset').focus({preventScroll: true});
@@ -1041,43 +1166,7 @@ function updatePanel() {
 
     case 'bfs':
       title.textContent = '🔍 广度优先搜索';
-      content.innerHTML = `
-        <div class="equation">BFS：逐层扩展，使用队列</div>
-        <div class="prop-card">
-          <div class="prop-title">算法步骤</div>
-          1. 将起点入队，标记已访问<br>
-          2. 取出队首节点 v<br>
-          3. 将 v 的所有未访问邻居入队<br>
-          4. 重复 2-3 直到队列为空
-        </div>
-        <div style="margin:10px 0">
-          <div class="mode-btn" id="bfsRun">▶️ 开始 BFS</div>
-          <div class="mode-btn" id="bfsStepBtn">⏭️ 单步</div>
-          <div class="mode-btn" id="bfsReset">🔄 重置</div>
-        </div>
-        <div class="slider-row">
-          <label>起始节点</label>
-          <input type="range" min="0" max="${Math.max(0, graph.nodes.length - 1)}" value="${bfsStart}" id="bfsStartSlider">
-          <span class="val">${graph.nodes[bfsStart]?.label || '-'}</span>
-        </div>
-        <div class="prop-card">
-          <div class="prop-title">应用</div>
-          最短路径（无权图）、连通分量检测、社交网络分析、网络爬虫。
-        </div>
-      `;
-      document.getElementById('bfsRun')?.addEventListener('click', () => { runBFS(); bfsStep = bfsOrder.length; draw(); });
-      document.getElementById('bfsStepBtn')?.addEventListener('click', () => {
-        if (bfsOrder.length === 0) runBFS();
-        if (bfsStep < bfsOrder.length) { bfsStep++; draw(); }
-      });
-      document.getElementById('bfsReset')?.addEventListener('click', () => { bfsOrder = []; bfsStep = 0; draw(); });
-      const slider = document.getElementById('bfsStartSlider');
-      if (slider) slider.addEventListener('input', e => {
-        bfsStart = parseInt(e.target.value);
-        e.target.nextElementSibling.textContent = graph.nodes[bfsStart]?.label || '-';
-        bfsOrder = []; bfsStep = 0;
-        draw();
-      });
+      mountBFSPanel(content);
       break;
 
     case 'quiz':
@@ -1166,7 +1255,7 @@ function draw() {
   }
 }
 
-window.addEventListener('resize', () => { if (currentMode === 'tree' || currentMode === 'euler') draw(); });
+window.addEventListener('resize', () => { if (currentMode === 'tree' || currentMode === 'euler' || currentMode === 'bfs') draw(); });
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { cancelEulerPlayback(); if (currentMode === 'euler') draw(); }
 });
