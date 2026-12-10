@@ -29,14 +29,15 @@ class ReferenceEvidenceTest(unittest.TestCase):
     def test_current_bounded_map_and_original_entry(self):
         self.check()
         check_crosswalk(MAP)
-        self.assertEqual(self.data['topic_audit_counts']['partial'], 9)
-        self.assertEqual(self.data['topic_audit_counts']['unmapped'], 40)
+        self.assertEqual(self.data['topic_audit_counts']['partial'], 10)
+        self.assertEqual(self.data['topic_audit_counts']['unmapped'], 39)
         self.assertEqual(self.data['illustrative_outcome_audit_counts']['partial'], 6)
         self.assertEqual(self.row('6')['status'], 'partial')
         self.assertEqual(self.row('6.a')['status'], 'unmapped')
         self.assertEqual(self.row('13.a')['status'], 'unmapped')
         self.assertEqual(self.row('9')['status'], 'partial')
-        for key in ('8.a', '9.a', '9.b', '11.c', '13', '13.b'):
+        self.assertEqual(self.row('8.a')['status'], 'partial')
+        for key in ('9.a', '9.b', '11.c', '13', '13.b'):
             self.assertEqual(self.row(key)['status'], 'unmapped')
 
     def test_shared_source_unit_cannot_be_duplicated_across_files(self):

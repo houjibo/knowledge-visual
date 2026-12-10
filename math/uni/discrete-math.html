@@ -8,6 +8,8 @@
 <script src="assets/spanning-tree-model.js"></script>
 <script src="assets/euler-trail-model.js"></script>
 <script src="assets/bfs-queue-model.js"></script>
+<script src="assets/graph-adjacency-model.js"></script>
+<script src="assets/graph-adjacency-panel.js"></script>
 <link rel="stylesheet" href="assets/common.css" />
 <style>
   :root {
@@ -61,6 +63,34 @@
   .legend .l-processed::before { background: #10b981; }
   .stage[data-bfs-mode="true"] { align-items: start; }
   .stage[data-bfs-mode="true"] .panel { max-height: none; overflow: visible; }
+  .stage[data-adjacency-mode="true"] { align-items: start; }
+  .stage[data-adjacency-mode="true"] .panel { max-height: none; overflow: visible; min-width: 0; }
+  .stage[data-adjacency-mode="true"] .prop-card a { color: #c4b5fd; }
+  .stage[data-adjacency-mode="true"] select { width: 100%; min-width: 0; max-width: 100%; min-height: 44px; padding: 8px; margin: 6px 0; color: #e2e8f0; background: #1e293b; border: 1px solid #94a3b8; border-radius: 8px; }
+  .stage[data-adjacency-mode="true"] button { min-height: 44px; }
+  .stage[data-adjacency-mode="true"] :is(button, select, input, [tabindex]):focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
+  .stage[data-adjacency-mode="true"] button:disabled { opacity: .45; cursor: default; }
+  .adj-controls { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+  .adj-table-region { max-width: 100%; overflow-x: auto; margin: 12px 0; border: 1px solid #64748b; border-radius: 8px; }
+  .adj-matrix { border-collapse: collapse; width: 100%; font-size: 13px; text-align: center; }
+  .adj-matrix caption { text-align: left; padding: 8px; line-height: 1.6; }
+  .adj-matrix th, .adj-matrix td { border: 1px solid #475569; padding: 3px; }
+  .adj-matrix th[scope="row"], .adj-matrix thead th:first-child { position: sticky; left: 0; z-index: 1; background: #1e293b; }
+  .adj-matrix td button { min-width: 44px; min-height: 44px; margin: 0; padding: 5px; }
+  .adj-matrix td button:focus-visible { outline-offset: -3px; }
+  .stage[data-adjacency-mode="true"] h4 { margin: 18px 0 8px; }
+  .adj-help, #adjOrder, #adjEdges, #adjStatus { margin: 10px 0; }
+  .adj-row-status { margin: 8px 0; }
+  #adjEdgeDetails { margin: 12px 0; }
+  #adjReferenceLists { padding-left: 22px; margin: 12px 0; }
+  .adj-list-row { min-width: 0; border: 1px solid #64748b; border-radius: 8px; margin: 10px 0; padding: 8px; }
+  .adj-neighbor-options { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .adj-neighbor-options label { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+  .adj-neighbor-options input { width: 18px; height: 18px; }
+  .adj-endpoints { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 12px; }
+  .adj-row-status, .adj-help, #adjOrder, #adjEdges, #adjStatus, #adjEdgeDetails, #adjReference { line-height: 1.7; overflow-wrap: anywhere; }
+  #adjStatus { color: #fbbf24; }
+  #adjStatus[data-outcome="correct"] { color: #6ee7b7; }
   .stage { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; }
   .stage[data-tree-mode="true"] { align-items: start; }
   .stage[data-tree-mode="true"] .panel { max-height: none; overflow: visible; }
@@ -123,6 +153,7 @@
     <button type="button" class="tab" data-mode="euler">🔗 欧拉路径</button>
     <div class="tab" data-mode="hamilton">🔄 哈密顿回路</div>
     <button type="button" class="tab" data-mode="tree">🌲 树与生成树</button>
+    <button type="button" class="tab" data-mode="adjacency">▦ 图的表示</button>
     <button type="button" class="tab" data-mode="bfs">🔍 遍历算法</button>
     <button type="button" class="tab" data-mode="quiz">🎯 互动练习</button>
   </div>
@@ -183,6 +214,7 @@ class Graph {
 }
 
 let graph = new Graph();
+let adjacencyPanel = null;
 let dragNode = null;
 let selectedNode = null;
 let linkStart = null;
@@ -337,7 +369,7 @@ function handleExploreClick(x, y) {
     case 'add':
       if (!hit) {
         graph.addNode(x, y);
-        resetEulerTraversal(); resetBFSTraversal(true);
+        resetEulerTraversal(); resetBFSTraversal(true); invalidateAdjacency();
         graphActionStatus = '已添加顶点，旧欧拉路线已清除。';
         draw();
         updatePanel();
@@ -352,7 +384,7 @@ function handleExploreClick(x, y) {
           graph.addEdge(linkStart, hit.id);
           linkStart = null;
           if (graph.edges.length !== previous) {
-            resetEulerTraversal(); resetBFSTraversal(true);
+            resetEulerTraversal(); resetBFSTraversal(true); invalidateAdjacency();
             graphActionStatus = `已连接 ${eulerLabel(from)}—${hit.label}。`;
           } else graphActionStatus = '未添加：只支持两个不同顶点之间的一条边。';
           draw();
@@ -368,7 +400,7 @@ function handleExploreClick(x, y) {
         const oldToNew = {};
         graph.nodes.forEach((n, i) => { oldToNew[n.id] = i; n.id = i; n.label = String.fromCharCode(65 + i); });
         graph.edges = graph.edges.map(e => ({ ...e, a: oldToNew[e.a], b: oldToNew[e.b] }));
-        resetEulerTraversal(); resetBFSTraversal(true);
+        resetEulerTraversal(); resetBFSTraversal(true); invalidateAdjacency();
         graphActionStatus = '已删除顶点及相关边，旧欧拉路线已清除。';
         draw();
         updatePanel();
@@ -820,7 +852,7 @@ function mountBFSPanel(content) {
   example.addEventListener('change',()=>{bfsExampleChoice=example.value;});
   document.getElementById('bfsLoad').addEventListener('click',()=>{
     graph=makeBFSExample(bfsExampleChoice);resetEulerTraversal();hamUserPath=[];treeEdges=[];linkStart=null;
-    resetBFSTraversal(true,'已载入新图，旧搜索已清除；请初始化。');draw();document.getElementById('bfsLoad').focus({preventScroll:true});
+    resetBFSTraversal(true,'已载入新图，旧搜索已清除；请初始化。');invalidateAdjacency();draw();document.getElementById('bfsLoad').focus({preventScroll:true});
   });
   document.getElementById('bfsStart').addEventListener('change',event=>{
     bfsStart=Number(event.target.value);resetBFSTraversal(false,'起点已改变，旧搜索已清除；请初始化。');draw();
@@ -855,6 +887,38 @@ function drawBFS() {
   document.getElementById('infoBar').textContent=!info.valid?'BFS模型不可用，尚未搜索。':!graph.nodes.length?'没有顶点，尚未搜索。':!bfsState?`起点：${eulerLabel(bfsStart)}；尚未初始化。`:`起点：${eulerLabel(bfsStart)}；已处理 ${bfsState.processed.length}/${graph.nodes.length}；队列：${bfsLabels(bfsState.queue)}。`;
   document.getElementById('legend').innerHTML=`<span class="l-highlight">刚处理</span><span class="l-queued">排队</span><span class="l-processed">已处理</span><span class="l-node">${bfsState?.complete ? '不可达' : '未发现'}</span><span class="l-tree">发现边</span>`;
   refreshBFSFeedback(info);
+}
+
+// ============ ADJACENCY REPRESENTATIONS ============
+function invalidateAdjacency() {
+  adjacencyPanel?.invalidate('图已改变，旧答案已清除；请填写当前图。');
+}
+function resetForAdjacencyEdit() {
+  resetEulerTraversal(); hamUserPath = []; treeEdges = []; linkStart = null;
+  resetBFSTraversal(true); invalidateAdjacency();
+}
+function makeAdjacencyExample(kind) {
+  const next = new Graph();
+  if (kind === 'empty') return next;
+  if (kind === 'single') { next.addNode(360, 280); return next; }
+  const positions = kind === 'chain' ? [[100,300],[230,200],[360,300],[490,200],[620,300]]
+    : kind === 'diamond' ? [[360,110],[180,280],[540,280],[360,470]] : [[200,160],[520,160],[360,400],[100,460]];
+  positions.forEach(([x, y]) => next.addNode(x, y));
+  const edges = kind === 'chain' ? [[0,1],[1,2],[2,3],[3,4]] : kind === 'diamond' ? [[0,1],[0,2],[1,3],[2,3]] : [[0,1],[1,2],[2,0]];
+  edges.forEach(([a, b]) => next.addEdge(a, b));
+  return next;
+}
+function drawAdjacency() {
+  clearCanvas();
+  const scale = canvasLabelScale();
+  graph.edges.forEach(edge => drawEdge({...edge, w: 1}, '#10b981', 1.5 * scale, graph, scale));
+  graph.nodes.forEach(node => drawNode(node, '#3b82f6', Math.max(20, 16 * scale), false, 14 * scale));
+  const info = adjacencyPanel?.info();
+  document.getElementById('infoBar').textContent = info?.valid
+    ? `顶点 ${info.ids.length} · 边 ${info.edgeCount} · 两向邻接记录 ${info.adjacencyEntries}；忽略权重。`
+    : '表示资源未就绪，尚不能核验；原图仍可查看。';
+  document.getElementById('legend').innerHTML = '<span class="l-node">顶点</span><span class="l-edge">无向边（存在性）</span>';
+  adjacencyPanel?.refresh();
 }
 
 // ============ QUIZ ============
@@ -980,6 +1044,7 @@ function updatePanel() {
   content.closest('.stage').dataset.treeMode = String(currentMode === 'tree');
   content.closest('.stage').dataset.eulerMode = String(currentMode === 'euler');
   content.closest('.stage').dataset.bfsMode = String(currentMode === 'bfs');
+  content.closest('.stage').dataset.adjacencyMode = String(currentMode === 'adjacency');
 
   switch (currentMode) {
     case 'explore':
@@ -1028,7 +1093,7 @@ function updatePanel() {
             case 'tree': graph = presetTree(); break;
             case 'clear': graph = new Graph(); break;
           }
-          resetEulerTraversal(); resetBFSTraversal(true); hamUserPath = []; treeEdges = [];
+          resetEulerTraversal(); resetBFSTraversal(true); invalidateAdjacency(); hamUserPath = []; treeEdges = [];
           graphActionStatus = '已替换当前图，旧欧拉路线已清除。';
           updatePanel(); draw();
         });
@@ -1073,7 +1138,7 @@ function updatePanel() {
         if (!replacement) return;
         resetEulerTraversal();
         graph = replacement;
-        resetBFSTraversal(true);
+        resetBFSTraversal(true); invalidateAdjacency();
         treeEdges = [];
         linkStart = null;
         updatePanel(); draw();
@@ -1108,8 +1173,8 @@ function updatePanel() {
         </div>
       `;
       document.getElementById('hamReset')?.addEventListener('click', () => { hamUserPath = []; draw(); });
-      document.getElementById('hamPresetK5')?.addEventListener('click', () => { resetEulerTraversal(); graph = presetComplete(5); resetBFSTraversal(true); hamUserPath = []; draw(); updatePanel(); });
-      document.getElementById('hamPresetPetersen')?.addEventListener('click', () => { resetEulerTraversal(); graph = presetPetersen(); resetBFSTraversal(true); hamUserPath = []; draw(); updatePanel(); });
+      document.getElementById('hamPresetK5')?.addEventListener('click', () => { resetEulerTraversal(); graph = presetComplete(5); resetBFSTraversal(true); invalidateAdjacency(); hamUserPath = []; draw(); updatePanel(); });
+      document.getElementById('hamPresetPetersen')?.addEventListener('click', () => { resetEulerTraversal(); graph = presetPetersen(); resetBFSTraversal(true); invalidateAdjacency(); hamUserPath = []; draw(); updatePanel(); });
       break;
 
     case 'tree':
@@ -1156,7 +1221,7 @@ function updatePanel() {
         positions.forEach((p,i) => graph.addNode(p[0], p[1], String.fromCharCode(65+i)));
         const weights = [[0,1,4],[0,2,3],[0,3,5],[1,3,2],[1,4,6],[2,3,4],[2,5,3],[3,4,3],[3,5,5],[3,6,4],[4,6,2],[5,6,3]];
         weights.forEach(w => graph.addEdge(w[0], w[1], w[2]));
-        resetBFSTraversal(true);
+        resetBFSTraversal(true); invalidateAdjacency();
         treeEdges = [];
         draw(); updatePanel();
         document.getElementById('treePreset').focus({preventScroll: true});
@@ -1167,6 +1232,12 @@ function updatePanel() {
     case 'bfs':
       title.textContent = '🔍 广度优先搜索';
       mountBFSPanel(content);
+      break;
+
+    case 'adjacency':
+      title.textContent = '▦ 图的表示';
+      if (adjacencyPanel) adjacencyPanel.mount(content);
+      else content.textContent = '表示资源尚未准备好，填写核验暂不可用；原图和其他模式仍可查看。';
       break;
 
     case 'quiz':
@@ -1251,11 +1322,12 @@ function draw() {
     case 'hamilton': drawHamilton(); break;
     case 'tree': drawTree(); break;
     case 'bfs': drawBFS(); break;
+    case 'adjacency': drawAdjacency(); break;
     case 'quiz': drawQuiz(); break;
   }
 }
 
-window.addEventListener('resize', () => { if (currentMode === 'tree' || currentMode === 'euler' || currentMode === 'bfs') draw(); });
+window.addEventListener('resize', () => { if (currentMode === 'tree' || currentMode === 'euler' || currentMode === 'bfs' || currentMode === 'adjacency') draw(); });
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { cancelEulerPlayback(); if (currentMode === 'euler') draw(); }
 });
@@ -1284,6 +1356,18 @@ document.querySelectorAll('.tab').forEach(tab => {
 });
 
 // Init with a default graph
+if (typeof GraphAdjacencyPanel !== 'undefined') adjacencyPanel = GraphAdjacencyPanel.create({
+  getModel: () => typeof GraphAdjacencyModel === 'undefined' ? null : GraphAdjacencyModel,
+  getGraph: () => graph,
+  label: eulerLabel,
+  loadExample: kind => { graph = makeAdjacencyExample(kind); resetForAdjacencyEdit(); },
+  editEdge: (a, b, operation) => {
+    if (operation === 'add') graph.addEdge(a, b, 1);
+    else graph.edges = graph.edges.filter(edge => !((edge.a === a && edge.b === b) || (edge.a === b && edge.b === a)));
+    resetForAdjacencyEdit();
+  },
+  redraw: draw,
+});
 graph = presetComplete(5);
 updatePanel();
 draw();
