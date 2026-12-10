@@ -33,7 +33,7 @@
 - [math/uni/combinatorics.html](../../math/uni/combinatorics.html)：79 行（tab）、80 行（tab）、81 行（tab）、82 行（tab）、83 行（tab）
 - [math/uni/complex-analysis.html](../../math/uni/complex-analysis.html)：107 行（tab）、108 行（tab）、109 行（tab）
 - [math/uni/derivative.html](../../math/uni/derivative.html)：108 行（tab）、109 行（tab）、110 行（tab）、111 行（tab）、112 行（tab）
-- [math/uni/discrete-math.html](../../math/uni/discrete-math.html)：85 行（tab）、86 行（tab）、87 行（tab）、89 行（tab）、90 行（tab）
+- [math/uni/discrete-math.html](../../math/uni/discrete-math.html)：101 行（tab）、103 行（tab）、105 行（tab）
 - [math/uni/eigenvalues.html](../../math/uni/eigenvalues.html)：114 行（tab）、115 行（tab）、116 行（tab）、117 行（tab）
 - [math/uni/fourier-analysis.html](../../math/uni/fourier-analysis.html)：110 行（tab）、111 行（tab）、112 行（tab）
 - [math/uni/game-theory.html](../../math/uni/game-theory.html)：79 行（tab）、80 行（tab）、81 行（tab）、82 行（tab）、83 行（tab）
@@ -90,7 +90,7 @@
 - [math/topics/money/index.html](../../math/topics/money/index.html)：553 行
 - [math/topics/pie-charts/index.html](../../math/topics/pie-charts/index.html)：363 行
 - [math/topics/position-and-direction/index.html](../../math/topics/position-and-direction/index.html)：409 行、487 行、513 行
-- [math/uni/discrete-math.html](../../math/uni/discrete-math.html)：398 行、583 行
+- [math/uni/discrete-math.html](../../math/uni/discrete-math.html)：689 行
 - [math/uni/group-theory.html](../../math/uni/group-theory.html)：655 行
 - [math/uni/limit.html](../../math/uni/limit.html)：385 行
 - [math/uni/number-theory.html](../../math/uni/number-theory.html)：213 行、220 行、274 行、506 行、521 行

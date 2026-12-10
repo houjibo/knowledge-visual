@@ -6,6 +6,7 @@
 <title>离散数学 · 图论互动可视化</title>
 <script src="assets/common.js"></script>
 <script src="assets/spanning-tree-model.js"></script>
+<script src="assets/euler-trail-model.js"></script>
 <link rel="stylesheet" href="assets/common.css" />
 <style>
   :root {
@@ -35,9 +36,20 @@
   #treeVerdict { color: #fbbf24; }
   #treeVerdict[data-valid="true"] { color: #6ee7b7; }
   #treeDiagnostics { padding-left: 20px; font-size: 13px; line-height: 1.7; overflow-wrap: anywhere; }
+  .euler-controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .euler-controls button, #eulerExample { min-height: 44px; max-width: 100%; }
+  .euler-controls button:focus-visible, #eulerExample:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
+  .euler-controls button:disabled { opacity: .45; cursor: default; }
+  #eulerExample { width: 100%; padding: 8px; color: #e2e8f0; background: #1e293b; border: 1px solid #94a3b8; border-radius: 8px; }
+  #eulerAnalysisStatus { color: #fbbf24; }
+  #eulerAnalysisStatus[data-exists="true"] { color: #6ee7b7; }
+  #eulerFactsList { padding-left: 20px; line-height: 1.7; }
+  #eulerRoute { overflow-wrap: anywhere; }
   .stage { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; }
   .stage[data-tree-mode="true"] { align-items: start; }
   .stage[data-tree-mode="true"] .panel { max-height: none; overflow: visible; }
+  .stage[data-euler-mode="true"] { align-items: start; }
+  .stage[data-euler-mode="true"] .panel { max-height: none; overflow: visible; }
   @media (max-width: 900px) { .stage { grid-template-columns: 1fr; } }
   .canvas-wrap { background: rgba(15,23,42,0.6); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 14px; backdrop-filter: blur(10px); position: relative; }
   canvas { width: 100%; height: auto; display: block; border-radius: 10px; background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%); cursor: crosshair; }
@@ -56,7 +68,10 @@
   .quiz { margin-top: 14px; padding: 14px; background: rgba(139,92,246,0.08); border-radius: 12px; border: 1px solid rgba(139,92,246,0.3); }
   .quiz-q { font-size: 14px; margin-bottom: 10px; line-height: 1.5; }
   .quiz-opts { display: grid; gap: 6px; }
-  .quiz-opt { padding: 8px 12px; background: rgba(255,255,255,0.05); border-radius: 8px; cursor: pointer; font-size: 13px; transition: all .2s; border: 1px solid transparent; }
+  .quiz-opt { padding: 8px 12px; min-height: 44px; color: inherit; text-align: left; background: rgba(255,255,255,0.05); border-radius: 8px; cursor: pointer; font-size: 13px; transition: all .2s; border: 1px solid transparent; }
+  .quiz-opt:disabled { cursor: default; opacity: 1; }
+  .quiz-opt:focus-visible, #quizNext:focus-visible, #retryQuiz:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
+  #quizNext, #retryQuiz { min-height: 44px; }
   .quiz-opt:hover { background: rgba(255,255,255,0.1); }
   .quiz-opt.correct { background: rgba(16,185,129,0.25); border-color: #10b981; }
   .quiz-opt.wrong { background: rgba(239,68,68,0.25); border-color: #ef4444; }
@@ -68,6 +83,7 @@
   .legend .l-path::before { background: var(--path); }
   .legend .l-highlight::before { background: var(--highlight); }
   .legend .l-tree::before { background: var(--tree); }
+  .legend .l-current::before { background: var(--primary); }
   .info-bar { display: flex; gap: 12px; justify-content: center; font-size: 12px; color: #94a3b8; margin: 8px 0; flex-wrap: wrap; }
   .info-bar b { color: #fbbf24; }
   footer { text-align: center; color: #64748b; font-size: 12px; margin-top: 20px; }
@@ -83,11 +99,11 @@
 
   <div class="tabs">
     <div class="tab active" data-mode="explore">🖱️ 自由建图</div>
-    <div class="tab" data-mode="euler">🔗 欧拉路径</div>
+    <button type="button" class="tab" data-mode="euler">🔗 欧拉路径</button>
     <div class="tab" data-mode="hamilton">🔄 哈密顿回路</div>
     <button type="button" class="tab" data-mode="tree">🌲 树与生成树</button>
     <div class="tab" data-mode="bfs">🔍 遍历算法</div>
-    <div class="tab" data-mode="quiz">🎯 互动练习</div>
+    <button type="button" class="tab" data-mode="quiz">🎯 互动练习</button>
   </div>
 
   <div class="stage">
@@ -217,21 +233,6 @@ function presetTree() {
   return g;
 }
 
-function presetKoenigsberg() {
-  const g = new Graph();
-  g.addNode(180, 200, 'A');
-  g.addNode(540, 200, 'B');
-  g.addNode(180, 420, 'C');
-  g.addNode(540, 420, 'D');
-  // 7 bridges: A-B x2, A-C x2, A-D, B-D x2, C-D
-  g.addEdge(0,1); g.addEdge(0,1); // will be handled as multigraph
-  g.addEdge(0,2); g.addEdge(0,2);
-  g.addEdge(0,3);
-  g.addEdge(1,3); g.addEdge(1,3);
-  g.addEdge(2,3);
-  return g;
-}
-
 // ============ Drawing ============
 function clearCanvas() { ctx.clearRect(0, 0, W, H); }
 
@@ -306,6 +307,7 @@ function drawLabel(text, x, y, color='#94a3b8', size=12, align='center') {
 
 // ============ EXPLORE MODE ============
 let exploreMode = 'add'; // add, link, delete, move
+let graphActionStatus = '选择操作后，在画布中添加、连接、删除或移动顶点。';
 
 function handleExploreClick(x, y) {
   const hit = graph.nodes.find(n => Math.hypot(n.x - x, n.y - y) < 22);
@@ -314,17 +316,24 @@ function handleExploreClick(x, y) {
     case 'add':
       if (!hit) {
         graph.addNode(x, y);
+        resetEulerTraversal();
+        graphActionStatus = '已添加顶点，旧欧拉路线已清除。';
         draw();
         updatePanel();
       }
       break;
     case 'link':
       if (hit) {
-        if (!linkStart) {
+        if (linkStart === null) {
           linkStart = hit.id;
         } else {
+          const previous = graph.edges.length, from = linkStart;
           graph.addEdge(linkStart, hit.id);
           linkStart = null;
+          if (graph.edges.length !== previous) {
+            resetEulerTraversal();
+            graphActionStatus = `已连接 ${eulerLabel(from)}—${hit.label}。`;
+          } else graphActionStatus = '未添加：只支持两个不同顶点之间的一条边。';
           draw();
           updatePanel();
         }
@@ -338,6 +347,8 @@ function handleExploreClick(x, y) {
         const oldToNew = {};
         graph.nodes.forEach((n, i) => { oldToNew[n.id] = i; n.id = i; n.label = String.fromCharCode(65 + i); });
         graph.edges = graph.edges.map(e => ({ ...e, a: oldToNew[e.a], b: oldToNew[e.b] }));
+        resetEulerTraversal();
+        graphActionStatus = '已删除顶点及相关边，旧欧拉路线已清除。';
         draw();
         updatePanel();
       }
@@ -377,76 +388,171 @@ function drawExplore() {
 let eulerPath = [];
 let eulerStep = 0;
 let eulerAuto = false;
+let eulerTimer = null;
+let eulerGeneration = 0;
+let eulerExampleChoice = 'disconnected';
+const EULER_EXAMPLES = [
+  ['disconnected', '两块分开的三角形'], ['isolated-first', '孤立的 A 与一个三角形'],
+  ['open', '一条开放路线'], ['cycle', '一个三角回路'], ['four-odd', '四个奇度顶点'],
+  ['single', '单个顶点，没有边'], ['empty', '没有顶点的空图']
+];
 
-function findEulerPath(g) {
-  // Check if Euler path exists (0 or 2 odd-degree vertices)
-  const odds = g.nodes.filter(n => g.degree(n.id) % 2 === 1);
-  if (odds.length !== 0 && odds.length !== 2) return null;
+function eulerFacts() {
+  if (typeof EulerTrailModel === 'undefined') return {valid: false, exists: false, reason: 'unavailable'};
+  try { return EulerTrailModel.inspect(graph.nodes, graph.edges); }
+  catch { return {valid: false, exists: false, reason: 'unavailable'}; }
+}
 
-  // Hierholzer's algorithm (simplified for undirected graph)
-  const adj = g.nodes.map(n => []);
-  g.edges.forEach((e, i) => {
-    adj[e.a].push({ to: e.b, edge: i, used: false });
-    adj[e.b].push({ to: e.a, edge: i, used: false });
-  });
+function eulerLabel(id) {
+  return graph.nodes.find(node => node.id === id)?.label ?? String(id);
+}
 
-  const start = odds.length === 2 ? odds[0].id : 0;
-  const stack = [start];
-  const circuit = [];
-  const edgeUsed = new Array(g.edges.length).fill(false);
+function canvasLabelScale() {
+  return matchMedia('(max-width: 900px)').matches ? Math.max(1, W / cv.getBoundingClientRect().width) : 1;
+}
 
-  while (stack.length > 0) {
-    const v = stack[stack.length - 1];
-    const next = adj[v].find(a => !edgeUsed[a.edge]);
-    if (next) {
-      edgeUsed[next.edge] = true;
-      stack.push(next.to);
-    } else {
-      circuit.push(stack.pop());
+function cancelEulerPlayback() {
+  eulerGeneration++;
+  if (eulerTimer !== null) clearTimeout(eulerTimer);
+  eulerTimer = null;
+  eulerAuto = false;
+}
+
+function resetEulerTraversal() {
+  cancelEulerPlayback();
+  eulerPath = [];
+  eulerStep = 0;
+}
+
+function eulerMessage(info) {
+  if (!info.valid) return info.reason?.startsWith('invalid-graph')
+    ? '当前图数据无效，请清空后重新构图。'
+    : '欧拉模型尚未准备好，查找和播放暂不可用；图示和定义仍可查看。';
+  if (!info.nodeCount) return '没有顶点，请先建图或载入示例。';
+  if (!info.edgeCount) return '本图没有边：任取一个顶点可得到零步平凡迹，没有边需要遍历。';
+  const parts = [info.activeComponents.length === 1 ? '有边部分连通' : `有边部分分成 ${info.activeComponents.length} 块，不能一条路走遍全部边`,
+    `${info.odd.length} 个奇度顶点`];
+  if (!info.exists) return '不存在覆盖全部原边的欧拉迹：' + parts.join('；') + '。';
+  return `${info.kind === 'circuit' ? '存在欧拉回路' : '存在开放欧拉迹'}：${parts.join('；')}。从 ${eulerLabel(info.start)} 开始查找。`;
+}
+
+function eulerRouteValid() {
+  return typeof EulerTrailModel !== 'undefined' && eulerPath.length > 0 && EulerTrailModel.verifyTrail(graph.nodes, graph.edges, eulerPath).valid;
+}
+
+function eulerCanStep() {
+  return eulerRouteValid() && eulerStep < graph.edges.length;
+}
+
+function refreshEulerFeedback(info = eulerFacts()) {
+  const status = document.getElementById('eulerAnalysisStatus');
+  if (!status) return;
+  status.textContent = eulerMessage(info);
+  status.dataset.exists = String(info.valid && info.exists);
+  const facts = document.getElementById('eulerFactsList');
+  facts.replaceChildren();
+  if (info.valid) {
+    for (const text of [
+      `原图：${info.nodeCount} 个顶点、${info.edgeCount} 条边`,
+      `奇度顶点：${info.odd.map(eulerLabel).join('、') || '无'}`,
+      ...info.activeComponents.map((group, index) => `有边分量 ${index + 1}：${group.map(eulerLabel).join('、')}`),
+      `孤立点：${info.isolated.map(eulerLabel).join('、') || '无'}（没有边，不必经过）`
+    ]) {
+      const item = document.createElement('li'); item.textContent = text; facts.append(item);
     }
   }
+  const progress = document.getElementById('eulerProgress');
+  const route = document.getElementById('eulerRoute');
+  const hasRoute = eulerRouteValid();
+  if (!hasRoute) {
+    progress.textContent = info.valid ? `已走 0 / ${info.edgeCount} 条原边；${info.exists ? '尚未查找路线。' : '当前不能生成完整路线。'}` : '模型不可用，未生成路线。';
+    route.textContent = '查找后在此显示完整候选路线；单步或播放再观察沿边行走。';
+  } else {
+    progress.textContent = !graph.edges.length ? `零条边，无需行走；平凡迹停在 ${eulerLabel(eulerPath[0])}。`
+      : `已走 ${eulerStep} / ${graph.edges.length} 条原边${eulerStep === graph.edges.length ? '；全部原边各经过一次。' : eulerAuto ? '；正在播放。' : '；已暂停，可继续单步或播放。'}`;
+    route.textContent = '完整候选路线：' + eulerPath.map(eulerLabel).join(' → ');
+  }
+  document.getElementById('eulerFind').disabled = !(info.valid && info.exists);
+  document.getElementById('eulerStep').disabled = eulerAuto || !eulerCanStep();
+  document.getElementById('eulerAuto').disabled = !eulerCanStep();
+  document.getElementById('eulerAuto').textContent = eulerAuto ? '暂停播放' : '自动播放';
+}
 
-  return circuit.reverse();
+function findEulerTraversal() {
+  resetEulerTraversal();
+  const facts = eulerFacts();
+  if (facts.valid && facts.exists) {
+    const result = EulerTrailModel.solve(graph.nodes, graph.edges);
+    if (result.valid && result.exists && EulerTrailModel.verifyTrail(graph.nodes, graph.edges, result.vertices).valid) eulerPath = [...result.vertices];
+  }
+  draw();
+}
+
+function advanceEulerTraversal() {
+  if (currentMode !== 'euler' || document.hidden || !eulerCanStep()) return false;
+  eulerStep++;
+  if (eulerStep === graph.edges.length) cancelEulerPlayback();
+  draw();
+  return true;
+}
+
+function scheduleEulerTick(generation) {
+  eulerTimer = setTimeout(() => {
+    if (generation !== eulerGeneration) return;
+    eulerTimer = null;
+    if (!eulerAuto || currentMode !== 'euler' || document.hidden) return;
+    advanceEulerTraversal();
+    if (eulerAuto) scheduleEulerTick(generation);
+  }, 500);
+}
+
+function toggleEulerPlayback() {
+  if (eulerAuto) cancelEulerPlayback();
+  else if (currentMode === 'euler' && !document.hidden && eulerCanStep()) {
+    cancelEulerPlayback();
+    eulerAuto = true;
+    scheduleEulerTick(eulerGeneration);
+  }
+  draw();
+}
+
+function makeEulerExample(kind) {
+  const examples = {
+    disconnected: {points:[[120,150],[260,150],[190,300],[480,150],[620,150],[550,300]], edges:[[0,1],[1,2],[2,0],[3,4],[4,5],[5,3]]},
+    'isolated-first': {points:[[100,80],[280,150],[560,150],[420,380]], edges:[[1,2],[2,3],[3,1]]},
+    open: {points:[[120,150],[300,150],[480,150],[600,350]], edges:[[0,1],[1,2],[2,3]]},
+    cycle: {points:[[180,120],[540,120],[360,380]], edges:[[0,1],[1,2],[2,0]]},
+    'four-odd': {points:[[360,240],[150,120],[580,120],[360,450]], edges:[[0,1],[0,2],[0,3]]},
+    single: {points:[[360,260]],edges:[]}, empty: {points:[],edges:[]}
+  };
+  const example = examples[kind];
+  if (!example) return null;
+  const result = new Graph();
+  example.points.forEach(([x,y]) => result.addNode(x,y));
+  example.edges.forEach(([a,b]) => result.addEdge(a,b));
+  return result;
 }
 
 function drawEuler() {
   clearCanvas();
-  const g = graph;
-
-  // Highlight odd-degree nodes
-  const odds = g.nodes.filter(n => g.degree(n.id) % 2 === 1);
-
-  drawGraph(g, 'rgba(16,185,129,0.3)', '#3b82f6', null, null, odds.map(n => n.id));
-
-  // Draw euler path so far
-  if (eulerPath.length > 1) {
-    for (let i = 0; i < eulerStep && i < eulerPath.length - 1; i++) {
-      const a = g.nodes[eulerPath[i]];
-      const b = g.nodes[eulerPath[i+1]];
-      ctx.strokeStyle = '#ec4899';
-      ctx.lineWidth = 3.5;
-      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-    }
-    // current position
-    if (eulerStep < eulerPath.length) {
-      const cn = g.nodes[eulerPath[eulerStep]];
-      ctx.fillStyle = '#f59e0b';
-      ctx.beginPath(); ctx.arc(cn.x, cn.y, 28, 0, 2*Math.PI); ctx.fill();
-      drawNode(cn, '#f59e0b', 24);
-    }
+  const info = eulerFacts(), scale = canvasLabelScale();
+  if (eulerPath.length && !eulerRouteValid()) resetEulerTraversal();
+  graph.edges.forEach(edge => drawEdge(edge, 'rgba(16,185,129,0.35)', 1.5*scale, graph, scale));
+  for (let index=0; index<eulerStep; index++) {
+    const a=graph.nodes.find(node=>node.id===eulerPath[index]), b=graph.nodes.find(node=>node.id===eulerPath[index+1]);
+    ctx.strokeStyle='#ec4899'; ctx.lineWidth=3.5*scale;
+    ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
   }
-
-  // Degree labels
-  g.nodes.forEach(n => {
-    const d = g.degree(n.id);
-    drawLabel(`deg=${d}`, n.x, n.y + 32, d % 2 === 1 ? '#f59e0b' : '#64748b', 11);
-  });
-
-  const eulerExists = odds.length === 0 || odds.length === 2;
-  document.getElementById('infoBar').innerHTML =
-    `奇度节点: <b style="color:${odds.length===0||odds.length===2?'#10b981':'#ef4444'}">${odds.length}</b> | ` +
-    `欧拉路径${eulerExists ? '✅ 存在' : '❌ 不存在'} | 路径: <b>${eulerStep}/${eulerPath.length > 0 ? eulerPath.length - 1 : '?'}</b>`;
-  document.getElementById('legend').innerHTML = '<span class="l-highlight">奇度节点</span><span class="l-path">欧拉路径</span>';
+  graph.nodes.forEach(node => drawNode(node, graph.degree(node.id)%2 ? '#f59e0b' : '#3b82f6', 20*scale, false, 14*scale));
+  if (eulerPath.length) {
+    const node=graph.nodes.find(item=>item.id===eulerPath[eulerStep]);
+    drawNode(node, '#8b5cf6', 24*scale, false, 14*scale);
+  }
+  graph.nodes.forEach(node => drawLabel(`度 ${graph.degree(node.id)}`,node.x,node.y+34*scale,graph.degree(node.id)%2?'#fbbf24':'#cbd5e1',11*scale));
+  document.getElementById('infoBar').textContent = info.valid
+    ? `${eulerMessage(info)} 已走 ${eulerStep} / ${graph.edges.length} 条原边。` : eulerMessage(info);
+  document.getElementById('legend').innerHTML='<span class="l-highlight">奇度顶点</span><span class="l-path">已走的边</span><span class="l-current">当前位置</span>';
+  refreshEulerFeedback(info);
 }
 
 // ============ HAMILTON MODE ============
@@ -547,7 +653,7 @@ function drawTree() {
   clearCanvas();
   const g = graph;
   // Keep labels legible in CSS pixels when the fixed-size canvas is narrowed.
-  const scale = matchMedia('(max-width: 900px)').matches ? Math.max(1, W / cv.getBoundingClientRect().width) : 1;
+  const scale = canvasLabelScale();
 
   // Draw all edges
   g.edges.forEach(e => {
@@ -632,9 +738,9 @@ function drawBFS() {
 // ============ QUIZ ============
 const quizData = [
   { q: '一个无向图有 6 个节点，每个节点度数为 3，则边数为？', opts: ['6', '9', '12', '18'], ans: 1 },
-  { q: '欧拉路径存在的充要条件是？', opts: ['所有节点度数为偶数', '奇度节点数为 0 或 2', '图是连通的', '节点数等于边数'], ans: 1 },
+  { q: '对至少有一条边的无向简单图，存在欧拉迹（含回路）的充要条件是？', opts: ['只要求奇度顶点数为 0 或 2', '有边部分连通，且奇度顶点数为 0 或 2', '只要求图连通', '只要求所有顶点度数为偶数'], ans: 1, explanation: ' 检查有边部分是否连通，再检查奇度。断开的两块三角形共有六边，单独一圈只覆盖三边。' },
   { q: '一棵有 n 个节点的树有多少条边？', opts: ['n', 'n-1', 'n+1', '2n'], ans: 1 },
-  { q: '哈密顿回路经过每个节点几次？', opts: ['恰好一次', '至少一次', '最多两次', '任意次'], ans: 0 },
+  { q: '哈密顿回路中，除首尾重复的起点外，其他顶点出现几次？', opts: ['恰好一次', '至少一次', '最多两次', '任意次'], ans: 0 },
   { q: 'BFS 使用什么数据结构？', opts: ['栈', '队列', '堆', '哈希表'], ans: 1 },
   { q: '完全图 K₅ 的边数是？', opts: ['5', '10', '15', '20'], ans: 1 },
   { q: '以下哪个不是树的性质？', opts: ['连通', '无环', '任意两点间有唯一路径', '存在环'], ans: 3 }
@@ -650,7 +756,7 @@ function updateQuizScore() {
   const total = quizData.length;
   el.textContent = `已答对 ${answered}/${total}`;
   if (answered >= total) {
-    el.textContent += ' ✅ 已掌握';
+    el.textContent += ' ✅ 本轮练习已完成';
     if (typeof PageProgress !== 'undefined') PageProgress.markDone('discrete-math');
   }
 }
@@ -685,6 +791,7 @@ function drawQuiz() {
   }
 
   document.getElementById('legend').innerHTML = '';
+  document.getElementById('infoBar').textContent = `第 ${Math.min(quizIdx + 1, quizData.length)} / ${quizData.length} 题 · 本轮已答对 ${quizCorrectSet.size} / ${quizData.length}`;
 }
 
 function renderQuizQuestion() {
@@ -693,22 +800,26 @@ function renderQuizQuestion() {
     content.innerHTML = `
       <div style="text-align:center;padding:30px">
         <div style="font-size:48px;margin-bottom:16px">🎉</div>
-        <div style="font-size:18px;color:#c4b5fd;margin-bottom:8px">练习完成！</div>
-        <div class="mode-btn" style="margin-top:16px;display:inline-block" id="retryQuiz">重新练习</div>
+        <div style="font-size:18px;color:#c4b5fd;margin-bottom:8px">本轮 ${quizData.length} 题已完成，答对 ${quizCorrectSet.size} / ${quizData.length}</div>
+        <button type="button" class="mode-btn" style="margin-top:16px" id="retryQuiz">重新练习</button>
       </div>
     `;
-    document.getElementById('retryQuiz')?.addEventListener('click', () => { quizIdx = 0; quizAnswered = false; renderQuizQuestion(); draw(); });
+    document.getElementById('retryQuiz')?.addEventListener('click', () => {
+      quizIdx = 0; quizAnswered = false; quizCorrectSet.clear(); updateQuizScore(); renderQuizQuestion(); draw();
+      document.querySelector('.quiz-opt')?.focus();
+    });
     return;
   }
   const q = quizData[quizIdx];
   quizAnswered = false;
   content.innerHTML = `
     <div class="quiz">
-      <div class="quiz-q"><b>第 ${quizIdx + 1} 题</b><br>${q.q}</div>
+      <h4 class="quiz-q" id="quizQuestion">第 ${quizIdx + 1} 题<br>${q.q}</h4>
       <div class="quiz-opts">
-        ${q.opts.map((opt, i) => `<div class="quiz-opt" data-idx="${i}">${opt}</div>`).join('')}
+        ${q.opts.map((opt, i) => `<button type="button" class="quiz-opt" data-idx="${i}" aria-describedby="quizQuestion">${opt}</button>`).join('')}
       </div>
-      <div class="quiz-feedback" id="quizFeedback"></div>
+      <div class="quiz-feedback" id="quizFeedback" role="status" aria-live="polite"></div>
+      <button type="button" class="mode-btn" id="quizNext" hidden>下一题</button>
     </div>
   `;
   content.querySelectorAll('.quiz-opt').forEach(opt => {
@@ -718,18 +829,25 @@ function renderQuizQuestion() {
       const idx = parseInt(opt.dataset.idx);
       if (idx === q.ans) {
         opt.classList.add('correct');
-        document.getElementById('quizFeedback').textContent = '✅ 正确！';
+        document.getElementById('quizFeedback').textContent = '✅ 正确！' + (q.explanation || '');
         quizCorrectSet.add(quizIdx);
         updateQuizScore();
       } else {
         opt.classList.add('wrong');
         content.querySelectorAll('.quiz-opt')[q.ans].classList.add('correct');
-        document.getElementById('quizFeedback').textContent = '❌ 错误，正确答案已标出';
+        document.getElementById('quizFeedback').textContent = '❌ 错误，正确答案已标出。' + (q.explanation || '');
         quizCorrectSet.delete(quizIdx);
         updateQuizScore();
       }
-      setTimeout(() => { quizIdx++; renderQuizQuestion(); draw(); }, 1500);
+      content.querySelectorAll('.quiz-opt').forEach(button => { button.disabled = true; });
+      const next = document.getElementById('quizNext'); next.hidden = false; next.focus();
+      draw();
     });
+  });
+  document.getElementById('quizNext').addEventListener('click', () => {
+    if (currentMode !== 'quiz' || !quizAnswered) return;
+    quizIdx++; renderQuizQuestion(); draw();
+    (document.querySelector('.quiz-opt') || document.getElementById('retryQuiz'))?.focus();
   });
 }
 
@@ -738,6 +856,7 @@ function updatePanel() {
   const title = document.getElementById('panelTitle');
   const content = document.getElementById('panelContent');
   content.closest('.stage').dataset.treeMode = String(currentMode === 'tree');
+  content.closest('.stage').dataset.eulerMode = String(currentMode === 'euler');
 
   switch (currentMode) {
     case 'explore':
@@ -746,6 +865,7 @@ function updatePanel() {
         <div class="prop-card">
           <div class="prop-title">操作模式</div>
           选择一种操作，然后在画布上点击/拖拽。
+          <p id="graphActionStatus" role="status" aria-live="polite"></p>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:4px;margin:10px 0">
           <div class="mode-btn ${exploreMode==='add'?'active':''}" data-em="add">➕ 添加节点</div>
@@ -771,6 +891,7 @@ function updatePanel() {
           <b>完全图 Kₙ</b>：每对节点都有边，共 n(n-1)/2 条边
         </div>
       `;
+      document.getElementById('graphActionStatus').textContent = graphActionStatus;
       content.querySelectorAll('[data-em]').forEach(btn => {
         btn.addEventListener('click', () => { exploreMode = btn.dataset.em; linkStart = null; updatePanel(); draw(); });
       });
@@ -784,7 +905,8 @@ function updatePanel() {
             case 'tree': graph = presetTree(); break;
             case 'clear': graph = new Graph(); break;
           }
-          eulerPath = []; eulerStep = 0; hamUserPath = []; treeEdges = [];
+          resetEulerTraversal(); hamUserPath = []; treeEdges = [];
+          graphActionStatus = '已替换当前图，旧欧拉路线已清除。';
           updatePanel(); draw();
         });
       });
@@ -792,48 +914,52 @@ function updatePanel() {
 
     case 'euler':
       title.textContent = '🔗 欧拉路径';
-      const odds = graph.nodes.filter(n => graph.degree(n.id) % 2 === 1);
-      const eulerExists = odds.length === 0 || odds.length === 2;
       content.innerHTML = `
-        <div class="equation">欧拉路径：经过每条边恰好一次</div>
+        <div class="equation">每条原边恰好一次，顶点可以重复</div>
         <div class="prop-card">
-          <div class="prop-title">存在条件</div>
-          • <b>欧拉回路</b>（起点=终点）：所有节点度数为偶数<br>
-          • <b>欧拉路径</b>（起点≠终点）：恰好 2 个奇度节点<br>
-          • 其他情况：欧拉路径不存在
+          <div class="prop-title">先核条件，再查找完整路线</div>
+          所有有边的顶点须在同一连通分量。满足此条件后，零个奇度顶点可形成回路，两个奇度顶点可形成首尾不同的开放迹；其他奇度数量不行。孤立点没有边，不必经过。
         </div>
-        <div style="margin:10px 0">
-          <div class="mode-btn" id="eulerFind">🔍 查找欧拉路径</div>
-          <div class="mode-btn" id="eulerStep">⏭️ 单步执行</div>
-          <div class="mode-btn" id="eulerAuto">▶️ 自动播放</div>
-          <div class="mode-btn" id="eulerReset">🔄 重置</div>
-        </div>
+        <label for="eulerExample">选择示例（载入会替换当前图）</label>
+        <select id="eulerExample">${EULER_EXAMPLES.map(([key,label])=>`<option value="${key}">${label}</option>`).join('')}</select>
+        <div class="euler-controls"><button type="button" class="mode-btn" id="eulerLoad">载入示例</button></div>
         <div class="prop-card">
-          <div class="prop-title">当前图状态</div>
-          奇度节点: <b style="color:${eulerExists?'#10b981':'#ef4444'}">${odds.length}</b>
-          ${odds.length > 0 ? ` (${odds.map(n => n.label).join(', ')})` : ''}<br>
-          欧拉路径: <b>${eulerExists ? '✅ 存在' : '❌ 不存在'}</b>
+          <div class="prop-title">当前图的条件</div>
+          <p id="eulerAnalysisStatus" role="status" aria-live="polite"></p>
+          <ul id="eulerFactsList"></ul>
         </div>
+        <div class="euler-controls">
+          <button type="button" class="mode-btn" id="eulerFind">查找完整路线</button>
+          <button type="button" class="mode-btn" id="eulerStep">单步执行</button>
+          <button type="button" class="mode-btn" id="eulerAuto">自动播放</button>
+          <button type="button" class="mode-btn" id="eulerReset">重置路线</button>
+        </div>
+        <p id="eulerProgress" role="status" aria-live="polite"></p>
+        <p id="eulerRoute"></p>
         <div class="prop-card">
-          <div class="prop-title">提示</div>
-          先用"自由建图"创建图，或加载预设。柯尼斯堡七桥问题对应的图有 4 个奇度节点，所以欧拉路径不存在！
+          <div class="prop-title">本页范围与来源</div>
+          仅处理无向简单图，每对顶点最多一条边，没有自环。多重边和有向图未建模。没有顶点时先建图；有顶点却没有边时，明确使用零步平凡迹。本模式不记录课程完成。
+          定义与有边部分连通条件见 <a href="https://mathweb.ucsd.edu/~gptesler/184a/slides/184a_ch9slides_19b-handout.pdf#page=49" style="color:#c4b5fd">UCSD Math184A 2019讲义36、44—49页</a>。
         </div>
       `;
-      document.getElementById('eulerFind')?.addEventListener('click', () => {
-        eulerPath = findEulerPath(graph) || [];
-        eulerStep = 0;
-        draw();
+      const exampleSelect = document.getElementById('eulerExample');
+      exampleSelect.value = eulerExampleChoice;
+      exampleSelect.addEventListener('change', () => { eulerExampleChoice = exampleSelect.value; });
+      document.getElementById('eulerLoad').addEventListener('click', () => {
+        const replacement = makeEulerExample(eulerExampleChoice);
+        if (!replacement) return;
+        resetEulerTraversal();
+        graph = replacement;
+        treeEdges = [];
+        linkStart = null;
+        updatePanel(); draw();
+        document.getElementById('eulerLoad').focus({preventScroll: true});
       });
-      document.getElementById('eulerStep')?.addEventListener('click', () => {
-        if (eulerStep < eulerPath.length - 1) { eulerStep++; draw(); }
-      });
-      document.getElementById('eulerAuto')?.addEventListener('click', () => {
-        eulerAuto = !eulerAuto;
-        if (eulerAuto) autoEuler();
-      });
-      document.getElementById('eulerReset')?.addEventListener('click', () => {
-        eulerPath = []; eulerStep = 0; eulerAuto = false; draw();
-      });
+      document.getElementById('eulerFind').addEventListener('click', findEulerTraversal);
+      document.getElementById('eulerStep').addEventListener('click', () => { if (!eulerAuto) advanceEulerTraversal(); });
+      document.getElementById('eulerAuto').addEventListener('click', toggleEulerPlayback);
+      document.getElementById('eulerReset').addEventListener('click', () => { resetEulerTraversal(); draw(); });
+      refreshEulerFeedback();
       break;
 
     case 'hamilton':
@@ -858,8 +984,8 @@ function updatePanel() {
         </div>
       `;
       document.getElementById('hamReset')?.addEventListener('click', () => { hamUserPath = []; draw(); });
-      document.getElementById('hamPresetK5')?.addEventListener('click', () => { graph = presetComplete(5); hamUserPath = []; draw(); updatePanel(); });
-      document.getElementById('hamPresetPetersen')?.addEventListener('click', () => { graph = presetPetersen(); hamUserPath = []; draw(); updatePanel(); });
+      document.getElementById('hamPresetK5')?.addEventListener('click', () => { resetEulerTraversal(); graph = presetComplete(5); hamUserPath = []; draw(); updatePanel(); });
+      document.getElementById('hamPresetPetersen')?.addEventListener('click', () => { resetEulerTraversal(); graph = presetPetersen(); hamUserPath = []; draw(); updatePanel(); });
       break;
 
     case 'tree':
@@ -900,6 +1026,7 @@ function updatePanel() {
       });
       refreshTreeFeedback();
       document.getElementById('treePreset')?.addEventListener('click', () => {
+        resetEulerTraversal();
         graph = new Graph();
         const positions = [[180,120],[540,120],[120,300],[360,280],[600,300],[200,480],[520,480]];
         positions.forEach((p,i) => graph.addNode(p[0], p[1], String.fromCharCode(65+i)));
@@ -1027,14 +1154,6 @@ cv.addEventListener('mouseup', () => {
   dragNode = null;
 });
 
-// ============ Auto euler animation ============
-function autoEuler() {
-  if (!eulerAuto || eulerStep >= eulerPath.length - 1) { eulerAuto = false; return; }
-  eulerStep++;
-  draw();
-  setTimeout(autoEuler, 500);
-}
-
 // ============ Main draw ============
 function draw() {
   switch (currentMode) {
@@ -1047,7 +1166,12 @@ function draw() {
   }
 }
 
-window.addEventListener('resize', () => { if (currentMode === 'tree') draw(); });
+window.addEventListener('resize', () => { if (currentMode === 'tree' || currentMode === 'euler') draw(); });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { cancelEulerPlayback(); if (currentMode === 'euler') draw(); }
+});
+window.addEventListener('pagehide', cancelEulerPlayback);
+window.addEventListener('pageshow', () => { if (currentMode === 'euler') draw(); });
 
 function animate() {
   animT++;
@@ -1060,6 +1184,7 @@ function animate() {
 // ============ Tab switching ============
 document.querySelectorAll('.tab').forEach(tab => {
   tab.addEventListener('click', () => {
+    if (currentMode === 'euler' && tab.dataset.mode !== 'euler') cancelEulerPlayback();
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
     tab.classList.add('active');
     currentMode = tab.dataset.mode;
