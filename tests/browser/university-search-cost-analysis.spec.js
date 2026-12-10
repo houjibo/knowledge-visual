@@ -165,11 +165,14 @@ test('native keyboard and 320px touch controls retain readable complete feedback
 
 for (const asset of ['search-cost-model.js', 'search-cost.js']) test(`missing ${asset} leaves honest fallback and old navigation`, async ({page}) => {
   test.skip(!!process.env.KV_PUBLISHED_BASE_URL, '资源故障注入仅在本地执行');
+  await page.addInitScript(k => localStorage.setItem(k, JSON.stringify({'search-cost': true})), key);
   await page.route('**/assets/' + asset, route => route.abort()); await page.goto(topic);
   await expect(page.locator('#config-status')).toContainText(asset === 'search-cost-model.js' ? '模型不可用' : '资源尚未就绪');
   await expect(page.locator('#submit-prediction')).toBeDisabled();
   await expect(page.locator('footer a[href="stack-queue.html"]')).toHaveAttribute('href', 'stack-queue.html');
-  expect(await page.evaluate(k => localStorage.getItem(k), key)).toBeNull();
+  await expect(page.locator('#progress-status')).not.toContainText('尚未完成');
+  await expect(page.locator('#progress-status')).toContainText(asset === 'search-cost-model.js' ? '本机已记录完成' : '尚未读取');
+  expect(await page.evaluate(k => JSON.parse(localStorage.getItem(k)), key)).toEqual({'search-cost': true});
 });
 
 test('same scale cannot substitute for distinct scales even after found and missing attempts', async ({page}) => {

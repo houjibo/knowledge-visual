@@ -4,6 +4,11 @@
   const methods = ['inspect', 'summarize', 'worstCounts', 'parseCount', 'gradePrediction'];
   if (!Model || !methods.every(name => typeof Model[name] === 'function')) {
     $('config-status').textContent = '查找成本模型不可用，暂不能核验；算法说明与原有导航仍可阅读。';
+    const saved = readSaved();
+    $('progress-status').textContent = saved && saved['search-cost'] === true
+      ? '本机已记录完成本页有限练习；模型不可用，本轮尚不能核验。'
+      : saved === null ? '本机记录暂不可读取；模型不可用，本轮尚不能核验。'
+        : '当前模型不可用，本轮未核验；不会因此写入或删除本机记录。';
     return;
   }
   document.querySelectorAll('[data-cost-control]').forEach(control => { control.disabled = false; });
