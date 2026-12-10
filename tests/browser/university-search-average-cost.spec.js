@@ -1,6 +1,7 @@
 const {test, expect} = require('@playwright/test');
 const {resolve} = require('node:path');
 const {pathToFileURL} = require('node:url');
+const {startReleaseServer} = require('./release-server');
 const topic = process.env.KV_PUBLISHED_BASE_URL
   ? new URL('computer/uni/search-average.html', process.env.KV_PUBLISHED_BASE_URL.replace(/\/?$/, '/')).href
   : '/computer/uni/search-average.html';
@@ -201,4 +202,37 @@ test('direct file loads exact finite means and complete contribution reference',
   await page.goto(pathToFileURL(resolve('computer/uni/search-average.html')).href);
   await mean(page, [28,5,41,15]); await expect(page.locator('#average-status')).toContainText('均正确');
   await page.locator('#toggle-average-reference').click(); await expect(page.locator('#average-rows tr')).toHaveCount(15);
+});
+
+test('unseeded discovery completes average only then returns through three topics and home32 search', async ({page}) => {
+  await page.goto(process.env.KV_PUBLISHED_BASE_URL || '/');
+  await page.locator('a.subject-card[href="computer/index.html"]').click();
+  await page.locator('a.card[href="uni/index.html"]').click();
+  await expect(page.locator('.topic-card')).toHaveCount(3);
+  await page.locator('[data-topic-slug="search-average"]').click();
+  await uniform(page); await front(page);
+  expect(await page.evaluate(k => JSON.parse(localStorage.getItem(k)), key)).toEqual({'search-average':true});
+  await page.locator('footer a[href="index.html"]').click();
+  await expect(page.locator('#stage-progress')).toContainText('1/3');
+  await expect(page.locator('[data-topic-slug="search-average"] [data-completion]')).toContainText('已完成');
+  for (const slug of ['stack-queue','search-cost']) await expect(page.locator('[data-topic-slug="'+slug+'"] [data-completion]')).toHaveText('');
+  await page.locator('nav a[href="../../index.html"]').click();
+  await expect(page.locator('[data-subject="computer"]')).toHaveAttribute('data-total','32');
+  await expect(page.locator('[data-subject="computer"] .sp-label')).toHaveText('已学 1/32');
+  await page.getByRole('searchbox',{name:'关键词'}).fill('平均查找成本');
+  await page.locator('#site-results a[href="computer/uni/search-average.html"]').click();
+  await expect(page.locator('h1')).toHaveText('平均查找成本实验室');
+  await expect(page.locator('#average-progress')).toContainText('本机已记录完成');
+});
+
+test('built project subpath includes models controller and finite average practice', async ({page}, info) => {
+  test.skip(!!process.env.KV_PUBLISHED_BASE_URL,'发布包构建仅在本地执行');
+  test.skip(info.project.name!=='desktop','发布包单次桌面检查');
+  const release=await startReleaseServer();
+  try {
+    const response=await page.goto(new URL('computer/uni/search-average.html',release.base).href);expect(response.status()).toBe(200);
+    await uniform(page); await front(page);await expect(page.locator('#average-progress')).toContainText('本机已记录完成');
+    await page.locator('footer a[href="index.html"]').click();await expect(page.locator('#stage-progress')).toContainText('1/3');
+    await expect(page.locator('[data-topic-slug="search-average"] [data-completion]')).toContainText('已完成');
+  } finally {await release.close();}
 });
