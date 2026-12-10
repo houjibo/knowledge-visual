@@ -14,7 +14,7 @@ from check_reference_source_trees import BASE, check_source_tree, check_register
 class ReferenceSourceTreesTest(unittest.TestCase):
     def setUp(self):
         self.trees = {s: json.loads((BASE / ('cs2023-al-' + s + '-source-tree.json')).read_text())
-                      for s in ['foundational', 'strategies', 'complexity']}
+                      for s in ['foundational', 'strategies', 'complexity', 'models', 'sep']}
 
     def reject(self, short, mutation, message):
         d = copy.deepcopy(self.trees[short]); mutation(d)
@@ -26,7 +26,8 @@ class ReferenceSourceTreesTest(unittest.TestCase):
 
     def test_all_registered_sources_and_existing_foundational_delegate(self):
         results = check_registered_trees()
-        self.assertEqual([(len(n), len(o)) for n, o in results], [(49, 13), (21, 9), (32, 20)])
+        self.assertEqual([(len(n), len(o)) for n, o in results],
+                         [(49, 13), (21, 9), (32, 20), (38, 30), (8, 6)])
         self.reject('foundational', lambda d: d['topic_nodes'].pop(), 'omission or duplicate')
 
     def test_deep_nodes_cannot_be_omitted_duplicated_or_replaced_at_same_count(self):
@@ -125,6 +126,57 @@ class ReferenceSourceTreesTest(unittest.TestCase):
             (base/'cs2023-al-strategies-source-tree.json').write_text(json.dumps(self.trees['complexity']))
             with self.assertRaisesRegex(AssertionError, 'registered source unit/file'):
                 check_registered_trees(base)
+
+    def test_models_cross_page_quantum_children_keep_identity_parent_and_tier(self):
+        for loc in ['14.a.ii', '14.a.iii', '14.a.iv', '14.b', '14.c', '14.d']:
+            with self.subTest(loc=loc):
+                self.reject('models', lambda d: d['topic_nodes'].remove(self.node(d, loc)), 'omission/duplicate')
+                self.reject('models', lambda d: self.node(d, loc).update(pdf_page=31), 'tier/page')
+                self.reject('models', lambda d: self.node(d, loc).update(tier='ka-core'), 'tier/page')
+        self.reject('models', lambda d: self.node(d, '14.a.iv').update(parent_key='AL-Models:14'), 'parent drift')
+        self.reject('models', lambda d: self.node(d, '14.a')['children'].pop(), 'children drift')
+
+    def test_models_nested_outcomes_and_late_continuation_are_not_flattened(self):
+        def outcome(d, loc):
+            return next(r for r in d['illustrative_learning_outcomes']
+                        if r['locator'] == 'AL-Models/illustrative-outcomes/' + loc)
+        for loc in ['17', '18', '19', '20', '20.a', '20.b', '20.c', '20.d', '21']:
+            self.reject('models', lambda d: d['illustrative_learning_outcomes'].remove(outcome(d, loc)), 'illustrative omission')
+        for loc in ['1.a', '1.b', '1.c', '5.a', '5.b', '20.a', '20.b', '20.c', '20.d']:
+            self.reject('models', lambda d: outcome(d, loc).update(parent_key=None), 'illustrative parent')
+        for loc in ['17', '20.a', '21']:
+            self.reject('models', lambda d: outcome(d, loc).update(pdf_page=32), 'continuation/tier')
+        self.reject('models', lambda d: outcome(d, '17').update(tier='cs-core'), 'continuation/tier')
+        self.reject('models', lambda d: outcome(d, '20.a').update(tier='ka-core'), 'continuation/tier')
+
+    def test_new_unit_cross_references_and_examples_cannot_migrate(self):
+        self.reject('models', lambda d: self.node(d, '2')['see_also'].pop(), 'cross-reference')
+        self.reject('models', lambda d: self.node(d, '13.b').update(see_also=['FPL-Syntax']), 'cross-reference')
+        self.reject('models', lambda d: self.node(d, '14')['source_examples'].append('CNOT'), 'example drift')
+        self.reject('sep', lambda d: self.node(d, '2')['source_examples'].append('Differential Privacy'), 'example drift')
+
+    def test_sep_body_topics_and_six_row_table_are_not_forced_to_same_numbering(self):
+        self.reject('sep', lambda d: d['topic_nodes'].remove(self.node(d, '3')), 'omission/duplicate')
+        self.reject('sep', lambda d: self.node(d, '8').update(tier='cs-core'), 'tier/page')
+        self.reject('sep', lambda d: d['core_table_contexts'][0]['printed_locators'].append('7'), 'original group locator')
+        self.reject('sep', lambda d: d['core_table_contexts'][0]['related_body_keys'].remove('AL-SEP:3'), 'association drift')
+        self.reject('sep', lambda d: d['core_table_contexts'][0].update(raw_hour_cells=['1']), 'raw skill/hour')
+
+    def test_new_source_units_cannot_receive_skills_coverage_or_mandatory_outcomes(self):
+        for short in ['models', 'sep']:
+            self.reject(short, lambda d: d['topic_nodes'][0].update(coverage_status='verified'), 'cannot receive coverage')
+            self.reject(short, lambda d: d['illustrative_learning_outcomes'][-1].update(prescriptive=True), 'neither mandatory')
+            self.reject(short, lambda d: d['illustrative_learning_outcomes'][0].update(coverage_status='partial'), 'neither mandatory')
+            self.reject(short, lambda d: d['core_table_contexts'][0].update(attained_skills=['Explain']), 'cannot be assigned')
+            self.reject(short, lambda d: d['core_table_contexts'][0].update(skill_assignment='per-child'), 'cannot be assigned')
+            self.reject(short, lambda d: d.update(global_stage_mapping_complete=True), 'completion/attainment')
+
+    def test_new_source_provenance_and_cautions_keep_reviewed_scope(self):
+        for short in ['models', 'sep']:
+            self.reject(short, lambda d: d['source_cautions'].pop(), 'caution omission')
+            self.reject(short, lambda d: d['review_provenance']['actual_viewed_pages'].pop(), 'page scope')
+            self.reject(short, lambda d: d['review_provenance']['reviewed_page_images'].pop(), 'image omission')
+            self.reject(short, lambda d: d.update(illustrative_record_count=21), 'illustrative count')
 
 
 if __name__ == '__main__':
