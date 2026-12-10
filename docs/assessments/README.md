@@ -1,5 +1,7 @@
 # 站点评估基线
 
+[初中物理CE25原文取得与实验版本对照](middle-physics-ce25-source-recovery-2026-12-11.md)记录12月11日正常取得的67页学校镜像、封面/目录/实验原页与21内容编号、四段学业的分维度比较；保留此前504，完整课程和材料映射未完成，本片独立发布尚待。
+
 [页面清单](page-inventory.json) 于 2026-11-17 根据当前仓库重新生成：包含 406 个 HTML 文件，含 362 个学科主题和 10 个模拟场景。具体分类和静态可达数量以 JSON 清单为准；从首页沿静态 HTML 链接可达不等于主题具有正确交互或已验证内容。2026-11-07 的 330 页浏览器基线保留在对应历史检查记录中。
 
 重新生成：`python3 scripts/inventory_pages.py --output docs/assessments/page-inventory.json`；运行 `python3 scripts/inventory_pages.py --check docs/assessments/page-inventory.json` 检查清单是否过期，运行 `python3 tests/inventory_test.py` 验证基本解析及导航行为。生成结果按路径稳定排序，无时间戳，可用版本差异检查变化。
