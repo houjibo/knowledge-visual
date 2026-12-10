@@ -204,3 +204,5 @@
 [形式模型与社会伦理来源准备](university-cs2023-models-sep-source-trees-2026-12-11.md)保留Models38主题/30示例记录、SEP8主题/6示例及正文/核心表差异；五单位来源守卫20回归和材料18回归已相关核查，覆盖状态为空，完整与公开交付另核。
 
 [策略与复杂度可见材料补审准备](university-analysis-visible-material-preparation-2026-12-11.md)分开53主题与29示例记录、11个有限直接候选；新增GCD原生/5资源与5实际审图，明确界面步进/运算/时长及一般证明边界，下一平均情形片须明示概率，未授予新覆盖状态。
+
+[策略与复杂度有限材料映射](university-analysis-material-evidence-2026-12-11.md)保留53主题/29示例的独立语义，11有限partial/42unmapped、29示例unmapped；新默认守卫与12项拒错相关通过，来源/技能不升级，静态、完整与公开交付待核。

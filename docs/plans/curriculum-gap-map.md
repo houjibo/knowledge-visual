@@ -141,3 +141,5 @@
 [哈密顿路线准确性修复](../assessments/university-hamilton-route-integrity-2026-12-11.md)已在固定aceaf6a完成默认完整、新七项、公网27文件/146操作及16新图并实际归档。仅修给定顺序与原图的一致性，42材料重审，主题/示例结果/技能均不晋级；050f930归档文档独立七项/公网27已核，完成记录be0c56d独立七项/公网27精确字节也已验收，下一片查找成本、其余AL/16领域及19阶段完整映射继续待办。
 
 [Models/SEP来源准备](../assessments/university-cs2023-models-sep-source-trees-2026-12-11.md)保留剩余两AL单位的完整来源组织：Models38主题/30示例记录与SEP8主题/6示例，含非核心/跨页/父子、专业倾向和核心表差异。新五单位来源守卫及20变异已相关核查，当前全部覆盖状态为空；整合后默认静态已过，固定完整、新发布和归档另待。策略/复杂度53主题与29示例记录（27父项/2子项）仍须正式材料审计，平均分布/开放论证及其余16领域和19阶段整体继续待办。
+
+[策略材料映射](curriculum-crosswalks/university-al-strategies-cs2023.json)和[复杂度材料映射](curriculum-crosswalks/university-al-complexity-cs2023.json)已按53主题/29示例建立有限审计初稿：[核查范围](../assessments/university-analysis-material-evidence-2026-12-11.md)区分11有限partial与42unmapped；29示例均unmapped，来源原始技能与覆盖空状态不变。12拒错相关通过，本片默认静态、实际验收父头整合、固定完整及独立发布仍待，不计课程分母或19阶段完整覆盖。
