@@ -8,6 +8,11 @@ import re
 STATES = {"verified", "partial", "missing", "unmapped", "not-applicable"}
 CHILDREN = {1: "a", 2: "ab", 4: "a", 6: "a", 7: "a", 8: "a", 9: "ab", 11: "abc",
             12: "ab", 13: "ab", 14: "ab", 15: "ab", 16: "abc", 19: "a", 20: "abc"}
+SOURCE_REFERENCES = {"1": ["FPL-Types"], "3": ["FPL-OOP"],
+                     "8": ["MSF-Discrete"], "9": ["MSF-Discrete"], "10": ["MSF-Discrete"],
+                     "17": ["SEC-Crypto"], "18": ["PDC-Algorithms", "FPL-Parallel"],
+                     "19": ["SEC-Crypto"], "19.a": ["SEP-Sustainability"],
+                     "20": ["AL-Models", "AR-Quantum"]}
 BODY_SHA = "6b71955295429acd6374dcad6f19db163ca717df2ebe564c2e1b34d41cb607cb"
 MODEL_SHA = "c51b590a2a6e6d9822e22d29f368f3eed9584c286721861235f88b5ed5e6e56b"
 BODY_URL = "https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf"
@@ -50,6 +55,7 @@ def source_tree(ledger: dict) -> tuple[dict, dict]:
         tier = "cs-core" if number <= 13 else "ka-core" if number <= 16 else "non-core"
         assert row.get("tier") == tier and row.get("parent_key") == expected[key], f"source tier/parent drift: {key}"
         assert row.get("source_path") == key.split(":", 1)[1], f"source path drift: {key}"
+        assert row.get("see_also") == SOURCE_REFERENCES.get(row["source_path"], []), f"source cross-reference drift: {key}"
         assert set(row.get("children", [])) == {k for k, parent in expected.items() if parent == key}, f"source children drift: {key}"
         assert len(row["children"]) == len(set(row["children"])), f"duplicate source child: {key}"
         assert row.get("printed_page") == row.get("pdf_page") == (26 if number <= 9 else 27), key
@@ -167,7 +173,7 @@ def check_reference_topic_map(path: Path, data: dict, root: Path) -> None:
     assert isinstance(hashes, dict) and hashes, "missing observed source hashes"
     for name, checksum in hashes.items():
         assert hashlib.sha256(local_file(root, name).read_bytes()).hexdigest() == checksum, f"learning evidence changed; re-audit {name}"
-    direct_paths = {p for r in [*topics.values(), *results.values()] for p in r["evidence"] if p.startswith(("computer/", "tests/"))}
+    direct_paths = {p for r in [*topics.values(), *results.values()] for p in r["evidence"]}
     assert direct_paths <= set(hashes), "direct learning material not bound to audited source bytes"
     local_file(root, snapshot.get("report"))
     browser_files = snapshot.get("browser_test_files")

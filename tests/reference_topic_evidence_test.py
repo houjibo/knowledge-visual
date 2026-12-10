@@ -29,12 +29,15 @@ class ReferenceEvidenceTest(unittest.TestCase):
     def test_current_bounded_map_and_original_entry(self):
         self.check()
         check_crosswalk(MAP)
-        self.assertEqual(self.data['topic_audit_counts']['partial'], 8)
-        self.assertEqual(self.data['topic_audit_counts']['unmapped'], 41)
+        self.assertEqual(self.data['topic_audit_counts']['partial'], 9)
+        self.assertEqual(self.data['topic_audit_counts']['unmapped'], 40)
         self.assertEqual(self.data['illustrative_outcome_audit_counts']['partial'], 6)
         self.assertEqual(self.row('6')['status'], 'partial')
         self.assertEqual(self.row('6.a')['status'], 'unmapped')
         self.assertEqual(self.row('13.a')['status'], 'unmapped')
+        self.assertEqual(self.row('9')['status'], 'partial')
+        for key in ('8.a', '9.a', '9.b', '11.c', '13', '13.b'):
+            self.assertEqual(self.row(key)['status'], 'unmapped')
 
     def test_shared_source_unit_cannot_be_duplicated_across_files(self):
         check_reference_registry(sorted(MAP.parent.glob('*.json')))
@@ -124,6 +127,30 @@ class ReferenceEvidenceTest(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, 're-audit'): self.check()
         self.setUp(); self.row('5')['evidence'][0] = '../outside.html'
         with self.assertRaisesRegex(AssertionError, 'unsafe evidence'): self.check()
+
+    def test_direct_evidence_from_any_navigation_or_file_type_needs_bound_bytes(self):
+        original = copy.deepcopy(self.data)
+        for path in ('math/uni/discrete-math.html', 'math/uni/assets/common.css'):
+            for kind in ('topic', 'illustrative-outcome'):
+                with self.subTest(path=path, kind=kind):
+                    self.data = copy.deepcopy(original)
+                    row = self.row('8') if kind == 'topic' else self.data['illustrative_outcome_audits'][0]
+                    if path not in row['evidence']: row['evidence'].append(path)
+                    self.data['evidence_snapshot']['path_sha256'].pop(path, None)
+                    with self.assertRaisesRegex(AssertionError, 'not bound to audited source bytes'): self.check()
+
+    def test_changed_math_evidence_requires_reaudit(self):
+        path = 'math/uni/discrete-math.html'
+        if path not in self.row('8')['evidence']: self.row('8')['evidence'].append(path)
+        self.data['evidence_snapshot']['path_sha256'][path] = '0' * 64
+        with self.assertRaisesRegex(AssertionError, 're-audit'): self.check()
+
+    def test_source_cross_references_cannot_be_deleted_replaced_duplicated_or_inherited(self):
+        for key, refs in [('8', []), ('9', ['AL-Models']), ('10', ['MSF-Discrete', 'MSF-Discrete']), ('8.a', ['MSF-Discrete'])]:
+            with self.subTest(key=key):
+                ledger = copy.deepcopy(self.ledger)
+                next(r for r in ledger['topic_nodes'] if r['source_key'] == 'AL-Foundational:' + key)['see_also'] = refs
+                with self.assertRaisesRegex(AssertionError, 'source cross-reference drift'): source_tree(ledger)
 
     def test_navigation_duplicate_count_skip_and_source_mismatch_fail(self):
         self.data['navigation_namespaces'].append('ai')
