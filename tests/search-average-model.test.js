@@ -103,6 +103,16 @@ fraction(middle.groups.all.expected.linear, 4, 1); fraction(middle.groups.all.ex
 assert.deepEqual(first.groups.all.fullDomain, middle.groups.all.fullDomain);
 assert.notDeepEqual(first.groups.all.positiveSupport, middle.groups.all.positiveSupport);
 assert.notEqual(first.signature, middle.signature);
+// Equal failure probability does not determine binary cost: absent gaps can have different depths.
+const leftGap = model.inspect(8, Array.from({length: 17}, (_, i) => i === 0 ? 1 : 0));
+const rightGap = model.inspect(8, Array.from({length: 17}, (_, i) => i === 16 ? 1 : 0));
+assert.deepEqual(leftGap.groups.missing.probability, rightGap.groups.missing.probability);
+fraction(leftGap.groups.missing.probability, 1, 1);
+fraction(leftGap.groups.all.expected.linear, 8, 1); fraction(rightGap.groups.all.expected.linear, 8, 1);
+fraction(leftGap.groups.all.expected.binary, 3, 1); fraction(rightGap.groups.all.expected.binary, 4, 1);
+assert.deepEqual(leftGap.groups.all.fullDomain, rightGap.groups.all.fullDomain);
+assert.equal(leftGap.groups.missing.positiveSupport.binary.worst, 3);
+assert.equal(rightGap.groups.missing.positiveSupport.binary.worst, 4);
 
 const answer = (ln, ld, bn, bd) => ({linear: {numerator: String(ln), denominator: String(ld)}, binary: {numerator: String(bn), denominator: String(bd)}});
 assert.equal(model.gradePrediction(7, weights(() => true), answer(56, 10, 82, 30)).allCorrect, true);
