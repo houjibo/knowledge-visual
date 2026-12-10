@@ -1,6 +1,6 @@
 # 大学图论：哈密顿路线一致性
 
-接续[图表示有限任务](university-graph-adjacency-representations-2026-12-10.md)和[算法策略/复杂度来源准备](university-cs2023-analysis-source-trees-2026-12-10.md)，修复[图论页](../../math/uni/discrete-math.html)实际删点后保留失效路线的错误。[本次变更](../../openspec/changes/university-hamilton-route-integrity/proposal.md)限定当前无向简单图的给定顺序核验；[参考映射](../plans/curriculum-crosswalks/university-al-foundational-cs2023.json)全部主题/示例结果/技能状态保持原样。
+接续[图表示有限任务](university-graph-adjacency-representations-2026-12-10.md)和[算法策略/复杂度来源准备](university-cs2023-analysis-source-trees-2026-12-10.md)，修复[图论页](../../math/uni/discrete-math.html)实际删点后保留失效路线的错误。[本次变更](../../openspec/changes/archive/2026-12-11-university-hamilton-route-integrity/proposal.md)限定当前无向简单图的给定顺序核验；[参考映射](../plans/curriculum-crosswalks/university-al-foundational-cs2023.json)全部主题/示例结果/技能状态保持原样。
 
 ## 已复现的问题与内容依据
 
@@ -18,12 +18,12 @@
 
 失败历史保留：两次初始补丁在写HTML前因旧BFS紧凑赋值/合并载图后钩子数断言退出，旧字节未变；最初集成检查还发现新模型未被tracked-only发布构建收录，已暂存新资产而没有放宽构建白名单。桌面原生select的方向键在最小对照页也不改变选项，独立探针确认原生B字母匹配在桌面/移动均有效，测试改用真实该按键，没有用脚本改状态代替键盘。首次十组274通过/8跳过/2失败，暴露统一载图中额外清空生成树选边改变旧失效反馈，移除额外清理后原两项回归通过，最终十组如上。首轮16截图只先看4张即发现旧640px面板高度造成内部裁切，拒收该轮，修复哈密顿区域高度并重拍/实际查看最终全部16张；未把初轮未看12张冒认验收。
 
-42个当前材料SHA-256重审绑定已验收父提交`bce82bb`上的工作树；该父提交不是新增文件的版本。旧39材料中只有图论HTML变化，另登记新模型及其模型/浏览器测试三文件；全部主题记录、示例结果、技能、疑点保持原值。49主题仍10partial/39unmapped/0verified，13示例仍6partial/7unmapped，无可加总课程覆盖率或学习达成率。
+42个当前材料SHA-256重审绑定已验收父提交`bce82bb`上的工作树；该父提交不是新增文件的版本。现已将source_revision绑定实际验收的固定aceaf6a，review_context保留原基底bce82bb；42材料指纹及所有课程状态不变。旧39材料中只有图论HTML变化，另登记新模型及其模型/浏览器测试三文件；全部主题记录、示例结果、技能、疑点保持原值。49主题仍10partial/39unmapped/0verified，13示例仍6partial/7unmapped，无可加总课程覆盖率或学习达成率。
 
 默认静态已实际退出0：421 HTML、2388 Markdown/2878本地链接、390主规格用途及392严格检查；来源14项和材料18项变异回归均通过。更新本段后的文档及OpenSpec检查另核。
 
-## 待执行门禁与后续
+## 固定交付与后续
 
-固定提交的默认完整检查、独立新CI、公网字节/原生操作/新截图和实际归档尚待执行；上述本地结果不能代替这些门禁。上一片来源准备及归档文档已在`bce82bb`完成独立七项与公网26文件验收，本轮已快进整合，20个本地审图源字节保持一致。
+固定`aceaf6a`默认`npm run check`已实际退出0，运行前后均为同一clean提交：3982项收集、3969通过/13配置跳过；开发站421页、22发布契约、发布包421页及72组发布回归全部通过。实际收集指纹`1c04ff563f228b333662bf77fc566350045f4e301c83ce604e75fce8384a3513`。独立[新七项CI](https://github.com/houjibo/knowledge-visual/actions/runs/48600876110)全部成功；公网clean版本精确匹配，六学习页及依赖27文件逐字节一致，五组原生回归146通过/42明确本地情境跳过、0unexpected/flaky。另拍16张桌面/390/320公网新截图并逐张实际查看，源20文件和清单前后核对一致；320缺模型图是主动阻断的降级检查。已实际执行OpenSpec归档，CLI当时6/7任务，归档后默认静态已实际退出0：421 HTML、2389 Markdown/2880本地链接、391主规格用途及392严格检查通过；归档文档`050f930`的独立[七项CI](https://github.com/houjibo/knowledge-visual/actions/runs/48605615791)及公网27文件精确字节现已验收，709运行文件与aceaf6a相同；3.2现据实勾选。纯文档完成记录`be0c56d`的独立[七项CI](https://github.com/houjibo/knowledge-visual/actions/runs/48611692851)与公网27文件精确字节也已验收，709运行文件保持不变，本片交付闭环。上一片来源准备及归档文档已在`bce82bb`完成独立七项与公网26文件验收，本轮已快进整合，20个本地审图源字节保持一致。
 
 本片完成交付后回到已准备的有限查找成本任务，分别说明规模、基本操作和增长边界；一般存在性求解、NP证明、开放迁移、真实手机/完整辅助技术、其他AL单元/16领域与19阶段完整映射继续待核。
