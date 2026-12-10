@@ -130,4 +130,4 @@
 
 2026-12-10 [百分位数完整验收](../assessments/high-statistics-percentile-estimation-2026-12-10.md)只将STA-10 missing→有限partial，统计10部分0missing、概率统计15部分0missing；显式已映射高中数学内容missing现3且均选学。其他条目/学业维度状态与分母不变，19个学科阶段完整映射及各partial内部差距仍在。下一轮推进[CS2023算法分层映射准备](../assessments/university-computer-algorithm-mapping-preparation-2026-12-10.md)：先拆主题/子项、示例学习结果与技能栏，再逐项核跨导航证据，不把34个顶层定位号或运行时动画当正式要求分母/达成。
 
-[AL-Foundational首轮证据映射](../assessments/university-cs2023-al-foundational-evidence-2026-12-10.md)保留全部来源层级，示例结果另列6有限partial/7待核，技能不作达成断言。新15项回归/默认静态与相关浏览器93通过、3既有配置跳过已核；固定52e0ff9独立七项及公网材料字节已核并真实归档，不提升大学或19学科阶段完整映射状态。下一片先修跨导航离散图论实际反例：有环且F孤立的n−1条边被错误判生成树。
+[AL-Foundational首轮证据映射](../assessments/university-cs2023-al-foundational-evidence-2026-12-10.md)保留全部来源层级，示例结果另列6有限partial/7待核，技能不作达成断言。新15项回归/默认静态与相关浏览器93通过、3既有配置跳过已核；固定52e0ff9独立七项及公网材料字节已核并真实归档，不提升大学或19学科阶段完整映射状态。该跨导航生成树反例已完成有限准确性修复并独立验收，见[生成树记录](../assessments/university-spanning-tree-validity-2026-12-10.md)；下一片修欧拉有边部分断开/路线只走部分原边及A起点构图问题。
