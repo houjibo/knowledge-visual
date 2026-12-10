@@ -1,6 +1,6 @@
 # CS2023图与树：跨导航有限证据核查
 
-接续[首轮五组材料](university-cs2023-al-foundational-evidence-2026-12-10.md)和[BFS有限修复](university-bfs-queue-integrity-2026-12-10.md)，[本轮独立变更](../../openspec/changes/university-cs2023-graph-tree-evidence-audit/proposal.md)在干净父提交`64a4315`审查[大学数学图论页](../../math/uni/discrete-math.html)。[当前参考映射](../plans/curriculum-crosswalks/university-al-foundational-cs2023.json)共享原AL来源单元，不复制成数学课程或全国必修要求；19学科阶段的完整映射仍未完成。
+接续[首轮五组材料](university-cs2023-al-foundational-evidence-2026-12-10.md)和[BFS有限修复](university-bfs-queue-integrity-2026-12-10.md)，[本轮独立变更](../../openspec/changes/archive/2026-12-10-university-cs2023-graph-tree-evidence-audit/proposal.md)在干净父提交`64a4315`审查[大学数学图论页](../../math/uni/discrete-math.html)。[当前参考映射](../plans/curriculum-crosswalks/university-al-foundational-cs2023.json)共享原AL来源单元，不复制成数学课程或全国必修要求；19学科阶段的完整映射仍未完成。
 
 ## 来源与判定
 
@@ -25,7 +25,7 @@
 
 原校验器的实际内存变异证明：新增未绑定指纹的数学直接证据、删除来源8的MSF引用均会被接受。现校验所有直接证据路径，保留固定来源全部原交叉引用；新增独立变异覆盖数学/共享资源、主题/示例结果、失效指纹及引用删改/重复/父项继承。18项回归已实际通过。一次测试夹具把共享样式路径写成不存在的根目录路径，导致两项子测试失败；更正为实际文件后通过，未改变拒绝标准。
 
-默认静态已实际退出0：421 HTML、2371 Markdown/2841本地链接、388项主规格用途及390项严格检查通过。706个站点运行文件与父64a4315逐文件相同；站点不发生行为变化，本地未另跑默认完整浏览器入口。固定提交、新CI及公网clean版本与24份相关文件字节仍待实际核验，不能由父提交或本记录代替。
+默认静态已实际退出0：421 HTML、2371 Markdown/2841本地链接、388项主规格用途及390项严格检查通过。706个站点运行文件与父64a4315逐文件相同；站点不发生行为变化，本地未另跑默认完整浏览器入口。固定提交`fb4c12c`已推送并核独立[七项CI](https://github.com/houjibo/knowledge-visual/actions/runs/48478394046)全部成功；公网clean版本精确匹配，六份学习页及其模型/控制器/共享资源共24文件逐字节一致。706站点运行文件仍与父64相同，本次未另重复公网学习操作。父BFS归档64a4315的独立七项与公网七文件也已验收。已实际运行OpenSpec归档，CLI当时5/6任务，保留归档后检查待办，未提前勾选。随后归档后默认静态实际退出0：421 HTML、2371 Markdown/2845本地链接、388主规格用途及389严格检查通过，6任务现完成。归档文档新提交的七项与公网版本仍待独立核验。
 
 ## 后续小步
 
