@@ -26,3 +26,5 @@ CI 将 core 检查与 desktop/mobile 功能矩阵分开，保留 `test:browser` 
 涉及页面交互或布局时，使用静态服务器在浏览器检查受影响页面、主要操作和窄屏，并记录浏览器、结果及未测范围；内容修改还需核验知识依据。检查失败要记录原因，不能用删减标准掩盖失败。
 
 参考框架证据映射与全国课标要求分开校验：`scripts/check_reference_topic_evidence.py`保留来源主题父子、示例结果和技能上下文，禁止加总为课程覆盖率或达成率；当前相同来源单元跨导航共享一份记录。`tests/reference_topic_evidence_test.py`用独立变异拒绝来源删漏、父项无依据升级、内部实现冒认可见教学及空技能猜填，纳入默认静态门禁。这些检查验证记录一致性，教学范围仍需实际来源和页面审查。
+
+来源组织与材料证据分别检查：`scripts/check_reference_source_trees.py`登记固定AL-Foundational、AL-Strategies和AL-Complexity来源树，保留三级路径、跨页示例结果、原样技能/共享课时组及来源疑点；`tests/reference_source_trees_test.py`的独立变异拒绝删漏、编号静默改写和覆盖/技能冒认，纳入默认静态。来源数不构成课程分母；校验记录一致性不能代替人工读源、逐项可见教学审计或真实学习者达成。
