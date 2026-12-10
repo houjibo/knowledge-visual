@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="自主选择输入规模和目标，预测顺序与二分查找的数据项检查次数，区分单次输入、最好最坏情形和规模增长。">
+  <title>查找成本分析实验室 · 大学计算机</title>
+  <link rel="stylesheet" href="../../assets/css/subject-learning.css">
+  <style>
+    .shell { width: min(100% - 32px, 1100px); }
+    .hero, .panel { margin: 14px 0; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid > *, fieldset { min-width: 0; }
+    label { display: grid; gap: 6px; margin: 10px 0; font-weight: 700; }
+    input, select, button { min-height: 44px; font: inherit; }
+    input, select { width: 100%; min-width: 0; padding: 9px; border: 1px solid #73839e; border-radius: 8px; background: white; color: #152342; }
+    .button-row { gap: 8px; margin: 12px 0; }
+    fieldset { border: 1px solid #aab8d0; border-radius: 10px; padding: 10px 14px; }
+    legend { font-weight: 700; padding: 0 5px; }
+    .note, .status-box { padding: 12px; border-radius: 9px; background: #edf2fb; overflow-wrap: anywhere; }
+    .status-box.success { background: #e5f5e9; color: #17472a; }
+    .status-box.error { background: #fff0e5; color: #742e12; }
+    .search-side { min-width: 0; padding: 14px; border: 1px solid #bac7dd; border-radius: 10px; background: #f8faff; }
+    .search-side h3 { margin-top: 0; }
+    .trace { max-height: 19rem; overflow: auto; padding-left: 1.5rem; padding-right: 8px; line-height: 1.65; }
+    .trace li { margin: 8px 0; overflow-wrap: anywhere; }
+    .trace:focus-visible, summary:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #1459bf; outline-offset: 3px; }
+    .axis { display: block; width: 100%; height: 140px; background: white; border-radius: 10px; }
+    .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: .9rem; }
+    .legend span::before { content: ''; display: inline-block; width: 16px; height: 12px; margin-right: 5px; background: #d6deec; border: 1px solid #78879e; }
+    .legend .candidate::before { background: #356ac3; border-style: dashed; }
+    .legend .checked::before { background: #9b2d8e; border-radius: 50%; }
+    .table-scroll { max-width: 100%; overflow: auto; max-height: 24rem; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 9px; border: 1px solid #bac7dd; text-align: left; overflow-wrap: anywhere; }
+    th { background: #eef2fb; }
+    .table-scroll thead { position: sticky; top: 0; z-index: 1; }
+    tr[aria-current="true"] td { background: #e6edff; font-weight: 700; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 14px; background: #f1f4fa; border-radius: 8px; }
+    summary { cursor: pointer; font-weight: 700; min-height: 44px; padding: 8px 0; }
+    .footer-nav { display: flex; flex-wrap: wrap; gap: 10px 16px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+    @media (max-width: 360px) { .shell { width: calc(100% - 20px); } .hero, .panel { padding: 16px; } fieldset { padding: 9px; } th, td { padding: 7px; } }
+  </style>
+</head>
+<body data-subject="computer" data-stage="uni">
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  <div class="shell">
+    <nav class="topbar breadcrumbs" aria-label="面包屑"><a href="../../index.html">首页</a><span aria-hidden="true">›</span><a href="../index.html">计算机</a><span aria-hidden="true">›</span><a href="index.html">大学</a><span aria-hidden="true">›</span><span aria-current="page">查找成本分析</span></nav>
+    <main id="main-content">
+      <header class="hero"><p class="eyebrow">大学计算机 · 算法分析</p><h1>查找成本分析实验室</h1><p>一次查找用了几次检查？这是不是同规模最坏的输入？先作预测，再用实际轨迹和全部目标代表核对。</p></header>
+      <section class="panel" aria-labelledby="rules-title"><h2 id="rules-title">先约定我们在数什么</h2><p>数组有 n 项，第 i 项的值是 2i（位置从 1 开始），因此按升序互异排列。目标为 1 至 2n+1 的整数：偶数代表每个成功位置，奇数代表每个缺失间隙。</p><p><strong>检查一个数据项并与目标对照，计 1 次。</strong>这不是代码分支数、耗时或排序成本。顺序法从首项逐项检查，即使目标偏小也不提前停止；二分法用闭区间，每次取靠左的中间项，排除已检查项后继续。</p><p>两种方法都按本页明确的算法比较；本页不执行真实时间基准，也不计算没有指定概率分布的平均情形。</p></section>
+      <section class="panel" aria-labelledby="input-title"><h2 id="input-title">1 · 选择输入</h2>
+        <form id="config-form" novalidate><div class="grid"><label for="size">输入规模 n（0—256）<input id="size" type="number" min="0" max="256" step="1" value="7" disabled data-cost-control></label><label for="target">查找目标（1—2n+1）<input id="target" type="number" min="1" max="15" step="1" value="8" disabled data-cost-control></label></div><button type="submit" id="apply" disabled data-cost-control>应用输入，清除本轮答案</button></form>
+        <div class="button-row" aria-label="对照输入"><button type="button" class="secondary" id="case-middle" disabled data-cost-control>7 项 · 中间命中</button><button type="button" class="secondary" id="case-missing" disabled data-cost-control>8 项 · 右侧缺失</button><button type="button" class="secondary" id="case-front" disabled data-cost-control>15 项 · 首项命中</button><button type="button" class="secondary" id="case-large" disabled data-cost-control>256 项</button><button type="button" class="secondary" id="case-empty" disabled data-cost-control>空序列</button></div>
+        <p id="config-status" class="status-box" role="status" aria-live="polite">交互资源尚未就绪；请重新加载本地资源，说明与导航仍可阅读。</p>
+      </section>
+      <section class="panel" aria-labelledby="predict-title"><h2 id="predict-title">2 · 预测这一次检查次数</h2><p>先分别填写非负整数，再单步核对。重新提交预测会从第一步重新显示，已经完成的本页练习记录保留。</p>
+        <form id="prediction-form"><div class="grid"><label for="predict-linear">顺序法检查几次？<input id="predict-linear" type="text" inputmode="numeric" autocomplete="off" disabled data-cost-control></label><label for="predict-binary">二分法检查几次？<input id="predict-binary" type="text" inputmode="numeric" autocomplete="off" disabled data-cost-control></label></div><button type="submit" id="submit-prediction" disabled data-cost-control>提交本轮预测</button></form>
+        <p id="prediction-status" class="status-box" role="status" aria-live="polite">尚未提交预测。</p>
+        <div class="button-row"><button type="button" id="step" disabled data-cost-control>两侧各检查下一项</button><button type="button" class="secondary" id="restart-trace" disabled data-cost-control>从第一步重新核对</button></div>
+        <p id="trace-status" class="status-box" role="status" aria-live="polite">提交预测后开始。</p>
+        <div class="legend"><span>原始数组位置</span><span class="candidate">剩余候选（上：顺序；下：二分）</span><span class="checked">最近检查位置</span></div>
+        <svg id="search-axis" class="axis" viewBox="0 0 900 140" aria-hidden="true"></svg><p id="axis-empty" hidden>空序列没有数据项位置，不画虚假的检查点。</p>
+        <div class="grid"><section class="search-side" aria-labelledby="linear-title"><h3 id="linear-title">顺序法</h3><p id="linear-summary">尚未检查。</p><ol id="linear-trace" class="trace" tabindex="0" aria-label="顺序法检查轨迹，可用方向键滚动"></ol></section><section class="search-side" aria-labelledby="binary-title"><h3 id="binary-title">二分法</h3><p id="binary-summary">尚未检查。</p><ol id="binary-trace" class="trace" tabindex="0" aria-label="二分法检查轨迹，可用方向键滚动"></ol></section></div>
+      </section>
+      <section class="panel" aria-labelledby="analysis-title"><h2 id="analysis-title">3 · 同规模的最好与最坏</h2><p id="case-count">按全部目标代表核对，不从一次轨迹推断所有输入。</p><label for="case-kind">分析哪类输入？<select id="case-kind" disabled data-cost-control><option value="all">全部目标：成功与缺失合并</option><option value="found">仅成功：目标在数组内</option><option value="missing">仅缺失：目标落在间隙</option></select></label>
+        <form id="analysis-form"><div class="grid"><fieldset><legend>顺序法 · 所选情形</legend><label for="linear-best">最好检查次数<input id="linear-best" type="text" inputmode="numeric" disabled data-cost-control></label><label for="linear-worst">最坏检查次数<input id="linear-worst" type="text" inputmode="numeric" disabled data-cost-control></label></fieldset><fieldset><legend>二分法 · 所选情形</legend><label for="binary-best">最好检查次数<input id="binary-best" type="text" inputmode="numeric" disabled data-cost-control></label><label for="binary-worst">最坏检查次数<input id="binary-worst" type="text" inputmode="numeric" disabled data-cost-control></label></fieldset></div><button type="submit" id="check-analysis" disabled data-cost-control>核对情形成本</button></form>
+        <p id="analysis-status" class="status-box" role="status" aria-live="polite">尚未提交情形分析。</p>
+        <button type="button" class="secondary" id="toggle-reference" disabled data-cost-control aria-expanded="false" aria-controls="case-reference">查看全部目标参考（不会代填）</button>
+        <div id="case-reference" hidden><p id="witnesses"></p><p class="note">表内可上下滚动查看全部目标；键盘可用 Tab 聚焦表格区域，再用方向键滚动。</p><div class="table-scroll" tabindex="0" role="region" aria-label="所选情形的目标与两种实际检查次数"><table><thead><tr><th scope="col">目标</th><th scope="col">结果</th><th scope="col">顺序</th><th scope="col">二分</th></tr></thead><tbody id="case-rows"></tbody></table></div></div>
+      </section>
+      <section class="panel" aria-labelledby="growth-title"><h2 id="growth-title">4 · 精确次数与增长阶</h2><p>同一规模的单次输入可能很快，也可能达到最坏。对本页算法，顺序法最坏检查 n 项；下取中点二分在 n≥1 时，最坏检查 ⌊log₂ n⌋+1 项，空序列单列 0。<strong>7 项到 8 项时，二分最坏从 3 次变为 4 次。</strong>不能把 log₂ n 直接当精确检查次数。</p>
+        <p>理由：候选有 m 项时，一次未命中后至多留下 ⌊m/2⌋ 项；连续 k 次后至多剩 ⌊n/2ᵏ⌋ 项。右侧缺失目标每次达到这个上界，直到剩 0 项；n≥1 的次数正是 ⌊log₂ n⌋+1。成功可更早停止。这是指定算法的一般推理，下面有限表格用来对照，不能代替推理。</p>
+        <p>随着正规模增大，两种最坏成本分别按 n 与 log n 的量级增长；这不表示二分对每个目标都检查更少，也不表示真实机器一定更快。若数据尚未有序，还需另计准备成本。</p>
+        <p class="note">当前规模会在表内高亮并保持可见；表内可上下滚动比较其他规模，表头保留定位。</p><div class="table-scroll" tabindex="0" role="region" aria-label="不同规模的指定算法精确最坏检查次数"><table><thead><tr><th scope="col">规模 n</th><th scope="col">顺序最坏</th><th scope="col">二分最坏</th></tr></thead><tbody id="growth-rows"></tbody></table></div>
+      </section>
+      <section class="panel" aria-labelledby="practice-title"><h2 id="practice-title">本机有限练习记录</h2><p>完成至少两个不同的 n≥4 规模：每轮主动预测正确、单步走完实际轨迹，并核对“全部目标”的四个情形成本。两轮合起来须含一次成功与一次缺失。这个记录只表示完成本页有限练习，不代表一般算法分析或课程达成。</p><ol id="practice-history"></ol><p id="progress-status" role="status" aria-live="polite">尚未完成本页练习。</p><div class="button-row"><button type="button" id="retry-save" class="secondary" hidden>重试保存练习记录</button><button type="button" id="clear-practice" class="secondary" disabled data-cost-control>清空本页练习，保留已存记录</button></div></section>
+      <section class="panel"><details><summary>算法约定、来源与未覆盖范围</summary><pre>顺序：从位置1开始；检查值，相等则停止，否则向右一项；到末尾仍未找到则结束。
+二分：low=1，high=n；low≤high时检查floor((low+high)/2)；相等则停止，目标较小令high=mid−1，较大令low=mid+1；区间为空则结束。</pre><p>这里模拟可随机访问的升序互异数组。每个缺失间隙和成功位置用一个整数目标代表其比较关系；没有声称枚举所有真实数值、计算平均分布、一般程序成本、排序成本或硬件时间。目标存在与缺失的成本不能混用。</p><p>查找定义与增长分析参考 <a href="https://opendsa-server.cs.vt.edu/ODSA/Books/pubbook/odsa-all-0013bb43-a12f-4ab3-9b86-73b317f1e37e/fall-2024/Public_OpenDSA_F24/html/BinarySearch.html">OpenDSA 2024：Searching in an Array</a>。该页的 C++ 顺序示例从索引1起步，不能用于零起始数组的首项；本页从第一项开始。来源中“至多log n”作增长说明，本页精确次数由上述算法单独推导。外链仅主动打开时访问。</p></details></section>
+    </main>
+    <footer class="footer-nav"><a href="index.html">← 返回大学计算机</a><a href="../high/search-strategies.html">复习高中查找对照</a><a href="stack-queue.html">栈与队列</a></footer>
+  </div>
+  <script src="../../assets/js/subject-progress.js"></script>
+  <script src="assets/search-cost-model.js"></script>
+  <script src="assets/search-cost.js"></script>
+</body>
+</html>
