@@ -409,7 +409,9 @@ test('发布包子路径可发现并完成大学计算机栈与队列', async ({
   await page.locator('#remove-button').click();
   await expect(page.locator('#progress-status')).toContainText('本机已记录完成');
   await page.locator('.footer-nav a[href="index.html"]').click();
-  await expect(page.locator('#stage-progress')).toContainText('1/1');
+  await expect(page.locator('#stage-progress')).toContainText('1/2');
+  await expect(page.locator('[data-topic-slug="stack-queue"] [data-completion]')).toContainText('已完成');
+  await expect(page.locator('[data-topic-slug="search-cost"] [data-completion]')).not.toContainText('已完成');
   expect(errors).toEqual([]);
 });
 
