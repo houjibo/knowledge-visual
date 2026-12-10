@@ -16,6 +16,7 @@
 - `university-search-average-cost`：明示分布下的平均查找检查次数与有限学习反馈。
 
 ### Modified Capabilities
+- `analysis-topic-evidence`: 保留旧成本/GCD观察，允许明示当前材料复审，并拒绝有限平均向一般界/示例/技能的自动晋级；本能力主规格须先随前序材料片实际归档，再归档本变更。
 
 无。
 

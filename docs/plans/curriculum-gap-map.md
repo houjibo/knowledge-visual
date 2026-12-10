@@ -143,3 +143,5 @@
 [Models/SEP来源准备](../assessments/university-cs2023-models-sep-source-trees-2026-12-11.md)保留剩余两AL单位的完整来源组织：Models38主题/30示例记录与SEP8主题/6示例，含非核心/跨页/父子、专业倾向和核心表差异。新五单位来源守卫及20变异已相关核查，当前全部覆盖状态为空；整合后默认静态已过，固定ebf2d89完整4002通过/14配置跳过、73发布组、新七项/公网36文件及712不变运行文件已核并实际归档；归档后检查与文档发布另核。策略/复杂度53主题与29示例记录（27父项/2子项）仍须正式材料审计，平均分布/开放论证及其余16领域和19阶段整体继续待办。
 
 [平均查找成本在途核查](../assessments/university-search-average-cost-2026-12-11.md)已在本工作树接入第三大学主题、完整权重/精确期望/贡献、目录与搜索；38文件719通过/13配置跳过、两个项目22发布契约及17当前实际审图已核。仅补原partial11/11.a/11.b的有限材料，52字节/12组346通过10配置跳过重新绑定；主题/示例/技能/疑点均不晋级。上方379学科主题/423HTML为本工作树供给，新片整合父头、默认完整及公开验收仍待。
+
+[策略材料映射](curriculum-crosswalks/university-al-strategies-cs2023.json)和[复杂度材料映射](curriculum-crosswalks/university-al-complexity-cs2023.json)已按53主题/29示例建立有限审计初稿：[核查范围](../assessments/university-analysis-material-evidence-2026-12-11.md)区分11有限partial与42unmapped；29示例均unmapped，来源原始技能与覆盖空状态不变。12拒错相关通过，本片默认静态、实际验收父头整合、固定完整及独立发布仍待，不计课程分母或19阶段完整覆盖。
