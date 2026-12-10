@@ -10,6 +10,7 @@
 <script src="assets/bfs-queue-model.js"></script>
 <script src="assets/graph-adjacency-model.js"></script>
 <script src="assets/graph-adjacency-panel.js"></script>
+<script src="assets/hamilton-route-model.js"></script>
 <link rel="stylesheet" href="assets/common.css" />
 <style>
   :root {
@@ -138,6 +139,21 @@
   .info-bar { display: flex; gap: 12px; justify-content: center; font-size: 12px; color: #94a3b8; margin: 8px 0; flex-wrap: wrap; }
   .info-bar b { color: #fbbf24; }
   footer { text-align: center; color: #64748b; font-size: 12px; margin-top: 20px; }
+
+  .stage[data-hamilton-mode="true"] { align-items: start; }
+  .stage[data-hamilton-mode="true"] .panel { min-width: 0; max-height: none; overflow: visible; }
+  .stage[data-hamilton-mode="true"] .prop-card a { color: #c4b5fd; }
+  .stage[data-hamilton-mode="true"] #panelContent { overflow-wrap: anywhere; }
+  .stage[data-hamilton-mode="true"] .ham-controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .stage[data-hamilton-mode="true"] .mode-btn { min-width: 44px; min-height: 44px; font: inherit; }
+  .stage[data-hamilton-mode="true"] label { display: block; margin: 12px 0 6px; }
+  .stage[data-hamilton-mode="true"] select { width: 100%; min-width: 0; min-height: 44px; padding: 9px; border: 1px solid #94a3b8; border-radius: 8px; background: #1e293b; color: #f8fafc; font: inherit; }
+  .stage[data-hamilton-mode="true"] .ham-examples { margin: 12px 0; min-width: 0; border: 1px solid #64748b; border-radius: 8px; padding: 10px; }
+  .stage[data-hamilton-mode="true"] button:focus-visible, .stage[data-hamilton-mode="true"] select:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
+  .stage[data-hamilton-mode="true"] button:disabled { opacity: .55; cursor: not-allowed; }
+  #hamStatus { color: #fbbf24; margin: 12px 0; }
+  #hamStatus[data-cycle="true"][data-error="false"] { color: #5eead4; }
+  #hamRoute, #hamEdges { margin: 8px 0; }
 </style>
 </head>
 <body>
@@ -151,7 +167,7 @@
   <div class="tabs">
     <div class="tab active" data-mode="explore">🖱️ 自由建图</div>
     <button type="button" class="tab" data-mode="euler">🔗 欧拉路径</button>
-    <div class="tab" data-mode="hamilton">🔄 哈密顿回路</div>
+    <button type="button" class="tab" data-mode="hamilton">🔄 哈密顿回路</button>
     <button type="button" class="tab" data-mode="tree">🌲 树与生成树</button>
     <button type="button" class="tab" data-mode="adjacency">▦ 图的表示</button>
     <button type="button" class="tab" data-mode="bfs">🔍 遍历算法</button>
@@ -369,7 +385,7 @@ function handleExploreClick(x, y) {
     case 'add':
       if (!hit) {
         graph.addNode(x, y);
-        resetEulerTraversal(); resetBFSTraversal(true); invalidateAdjacency();
+        resetEulerTraversal(); resetBFSTraversal(true); invalidateAdjacency(); resetHamiltonRoute('图已改变，旧路径已清除。');
         graphActionStatus = '已添加顶点，旧欧拉路线已清除。';
         draw();
         updatePanel();
@@ -384,7 +400,7 @@ function handleExploreClick(x, y) {
           graph.addEdge(linkStart, hit.id);
           linkStart = null;
           if (graph.edges.length !== previous) {
-            resetEulerTraversal(); resetBFSTraversal(true); invalidateAdjacency();
+            resetEulerTraversal(); resetBFSTraversal(true); invalidateAdjacency(); resetHamiltonRoute('图已改变，旧路径已清除。');
             graphActionStatus = `已连接 ${eulerLabel(from)}—${hit.label}。`;
           } else graphActionStatus = '未添加：只支持两个不同顶点之间的一条边。';
           draw();
@@ -400,7 +416,7 @@ function handleExploreClick(x, y) {
         const oldToNew = {};
         graph.nodes.forEach((n, i) => { oldToNew[n.id] = i; n.id = i; n.label = String.fromCharCode(65 + i); });
         graph.edges = graph.edges.map(e => ({ ...e, a: oldToNew[e.a], b: oldToNew[e.b] }));
-        resetEulerTraversal(); resetBFSTraversal(true); invalidateAdjacency();
+        resetEulerTraversal(); resetBFSTraversal(true); invalidateAdjacency(); resetHamiltonRoute('图已改变，旧路径已清除。');
         graphActionStatus = '已删除顶点及相关边，旧欧拉路线已清除。';
         draw();
         updatePanel();
@@ -609,48 +625,133 @@ function drawEuler() {
 }
 
 // ============ HAMILTON MODE ============
-let hamPath = [];
-let hamStep = 0;
-let hamUserPath = [];
-
-function drawHamilton() {
-  clearCanvas();
-  const g = graph;
-
-  // Draw base graph
-  drawGraph(g, 'rgba(16,185,129,0.3)', '#3b82f6');
-
-  // Draw user's Hamilton path attempt
-  if (hamUserPath.length > 1) {
-    for (let i = 0; i < hamUserPath.length - 1; i++) {
-      const a = g.nodes[hamUserPath[i]];
-      const b = g.nodes[hamUserPath[i+1]];
-      ctx.strokeStyle = '#ec4899';
-      ctx.lineWidth = 3.5;
-      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-    }
-    hamUserPath.forEach(id => {
-      drawNode(g.nodes[id], '#ec4899', 24);
-    });
+let hamState = null;
+let hamNotice = '请选择起点，再依次加入相邻且未访问的顶点。';
+let hamError = false;
+function hamiltonModel() {
+  const model = typeof HamiltonRouteModel === 'undefined' ? null : HamiltonRouteModel;
+  return model && ['create','analyze','append','undo'].every(key => typeof model[key] === 'function') ? model : null;
+}
+function resetHamiltonRoute(notice = '路径已清空，请重新选择起点。') {
+  hamState = null; hamNotice = notice; hamError = false;
+}
+function syncHamiltonRoute() {
+  const model = hamiltonModel();
+  if (!model) return {valid: false, code: 'missing-model'};
+  if (!hamState) {
+    const fresh = model.create(graph.nodes, graph.edges);
+    if (!fresh.valid) return fresh;
+    hamState = fresh.state;
   }
-
-  // Highlight visited count
-  g.nodes.forEach(n => {
-    const visited = hamUserPath.includes(n.id);
-    if (visited) {
-      drawLabel('✓', n.x, n.y + 32, '#10b981', 13);
-    }
+  const result = model.analyze(graph.nodes, graph.edges, hamState);
+  if (result.valid) return result;
+  const fresh = model.create(graph.nodes, graph.edges);
+  if (!fresh.valid) { hamState = null; return fresh; }
+  hamState = fresh.state; hamNotice = '图已改变，旧路径已清除，请构造当前图的路线。'; hamError = false;
+  return model.analyze(graph.nodes, graph.edges, hamState);
+}
+function hamLabel(id) { return graph.nodes.find(node => node.id === id)?.label || String(id); }
+function hamLabels(ids) { return ids.map(hamLabel).join(' → '); }
+function appendHamiltonVertex(id) {
+  const current = syncHamiltonRoute(), model = hamiltonModel();
+  if (!current.valid || !model) { draw(); return; }
+  const next = model.append(graph.nodes, graph.edges, hamState, id);
+  if (next.valid) { hamState = next.state; hamNotice = '已加入 ' + hamLabel(id) + '。'; hamError = false; }
+  else {
+    const messages = {'repeated-vertex':'这个顶点已经访问，不能重复加入。','non-edge':'末点与所选顶点之间没有原边，不能直接相连。','unknown-vertex':'所选顶点不在当前图中。'};
+    hamNotice = (messages[next.code] || '当前路线已失效，请重置后再试。') + ' 当前路径未改变。'; hamError = true;
+  }
+  draw();
+}
+function refreshHamiltonFeedback(info = syncHamiltonRoute()) {
+  const select = document.getElementById('hamVertex');
+  if (!select) return;
+  const ids = info.valid ? info.ids : graph.nodes.map(node => node.id);
+  const path = info.valid ? info.path : [], selected = select.value;
+  const options = ids.map(id => { const option = document.createElement('option'); option.value = String(id); option.textContent = hamLabel(id) + (path.includes(id) ? '（已访问）' : ''); return option; });
+  if (!options.length) { const option = document.createElement('option'); option.value = ''; option.textContent = '没有顶点'; options.push(option); }
+  select.replaceChildren(...options);
+  if (ids.some(id => String(id) === selected)) select.value = selected;
+  select.disabled = !info.valid || !ids.length;
+  document.getElementById('hamAdd').disabled = !info.valid || !ids.length;
+  document.getElementById('hamUndo').disabled = !info.valid || !path.length;
+  document.getElementById('hamReset').disabled = !info.valid;
+  const status = document.getElementById('hamStatus');
+  status.dataset.cycle = String(!!info.isHamiltonCycle); status.dataset.error = String(hamError);
+  status.dataset.state = !info.valid ? 'unavailable' : !ids.length ? 'empty' : info.isHamiltonCycle ? 'cycle' : info.allVisited ? 'path' : 'prefix';
+  let verdict;
+  if (!info.valid) verdict = '哈密顿路线资源不可用，尚不能核验；原图仍可查看。';
+  else if (!ids.length) verdict = '没有顶点，请载入示例或先在自由建图中添加顶点。';
+  else if (info.isHamiltonCycle) verdict = `已覆盖全部 ${ids.length} 个顶点，沿原边 ${hamLabel(info.closingEdge[0])}—${hamLabel(info.closingEdge[1])} 返回起点，构成哈密顿回路。`;
+  else if (info.allVisited && ids.length < 3) verdict = `已访问全部 ${ids.length} 个顶点；本片简单回路至少有三个顶点，尚未构成回路。`;
+  else if (info.allVisited) verdict = '已覆盖全部顶点，但末点与起点之间没有原边，当前是开放路径。可撤销并重排；这不表示该图没有回路。';
+  else verdict = `已访问 ${path.length}/${ids.length} 个顶点，尚未覆盖全部顶点。`;
+  status.textContent = (info.valid && ids.length ? hamNotice + ' ' : '') + verdict;
+  document.getElementById('hamRoute').textContent = !info.valid ? '当前顺序尚不可核验。' : path.length ? '当前顺序：' + hamLabels(info.displayRoute) + (info.isHamiltonCycle ? '（最后沿原边闭合）' : '') : '当前顺序：尚未选择起点。';
+  const walked = info.valid ? info.pathEdges.map(([a,b]) => hamLabel(a) + '—' + hamLabel(b)) : [];
+  document.getElementById('hamEdges').textContent = '路径原边：' + (walked.length ? walked.join('、') : '尚未连接') + (info.closingEdge ? '；闭合原边：' + info.closingEdge.map(hamLabel).join('—') : '') + '。';
+}
+function loadHamiltonExample(kind, focusId) {
+  let next;
+  if (kind === 'complete') next = presetComplete(5);
+  else if (kind === 'petersen') next = presetPetersen();
+  else if (kind === 'cycle') next = presetCycle(5);
+  else next = makeAdjacencyExample(kind);
+  graph = next; resetEulerTraversal(); resetBFSTraversal(true); invalidateAdjacency(); resetHamiltonRoute('图已改变，旧路径已清除。');
+  resetHamiltonRoute('已载入新图，旧路径已清除。'); linkStart = null;
+  updatePanel(); draw(); document.getElementById(focusId)?.focus({preventScroll: true});
+}
+function mountHamiltonPanel(content) {
+  syncHamiltonRoute();
+  content.innerHTML = `
+    <div class="equation">沿原边经过全部顶点各一次，再回到起点</div>
+    <div class="prop-card"><div class="prop-title">构造并检查当前顺序</div>
+      每次加入相邻且未访问的顶点。全部顶点选齐后，若末点与起点之间有原边，就沿该边闭合并画出回路；没有这条边时仍是开放路径。本片无向简单回路至少有三个顶点。</div>
+    <fieldset class="ham-examples"><legend>换图对照（会替换当前图并清空路线）</legend><div class="ham-controls">
+      <button type="button" class="mode-btn" id="hamPresetK5">加载 K₅</button>
+      <button type="button" class="mode-btn" id="hamPresetPetersen">加载 Petersen</button>
+      <button type="button" class="mode-btn" id="hamPresetCycle">五点环 C₅</button>
+      <button type="button" class="mode-btn" id="hamPresetChain">五点链</button>
+      <button type="button" class="mode-btn" id="hamPresetEmpty">空图</button>
+      <button type="button" class="mode-btn" id="hamPresetSingle">单点</button>
+    </div></fieldset>
+    <label for="hamVertex">选择下一个顶点（也可在画布点击）</label><select id="hamVertex"></select>
+    <div class="ham-controls"><button type="button" class="mode-btn" id="hamAdd">加入路线</button>
+      <button type="button" class="mode-btn" id="hamUndo">撤销末点</button><button type="button" class="mode-btn" id="hamReset">重置路径</button></div>
+    <p id="hamStatus" role="status" aria-live="polite"></p>
+    <div class="prop-card"><div class="prop-title">当前路线</div><p id="hamRoute"></p><p id="hamEdges"></p></div>
+    <div class="prop-card"><div class="prop-title">充分条件不等于完整判定</div>
+      Dirac定理：无向简单图 n≥3，若每个顶点的度数均≥n/2，则存在哈密顿回路。不满足这个条件也可能有回路，例如五点环。一般存在性判定是NP完全问题；本页只检查你给出的顺序，尝试未成功不代表图不存在回路。</div>
+    <div class="prop-card"><div class="prop-title">范围与来源</div>
+      这里核顶点顺序与原边，忽略权重，不求最短旅行商路线，也不记录课程完成。定义见
+      <a href="https://xlinux.nist.gov/dads/HTML/hamiltonianCycle.html">NIST DADS</a>；Dirac充分条件见
+      <a href="https://csd.uwo.ca/~abrandt5/teaching/DiscreteStructures/Chapter7/paths.html#hamilton-paths-and-circuits">Western课程7.4.2</a>。
+    </div>`;
+  for (const [id,kind] of [['hamPresetK5','complete'],['hamPresetPetersen','petersen'],['hamPresetCycle','cycle'],['hamPresetChain','chain'],['hamPresetEmpty','empty'],['hamPresetSingle','single']]) document.getElementById(id).addEventListener('click', () => loadHamiltonExample(kind,id));
+  document.getElementById('hamAdd').addEventListener('click', () => appendHamiltonVertex(Number(document.getElementById('hamVertex').value)));
+  document.getElementById('hamUndo').addEventListener('click', () => {
+    const model = hamiltonModel(); if (!model || !hamState) return;
+    const next = model.undo(graph.nodes, graph.edges, hamState);
+    if (next.valid) { hamState = next.state; hamNotice = '已撤销末点，可重新选择。'; hamError = false; } draw();
   });
-
-  // Check if Hamilton circuit
-  const allVisited = hamUserPath.length === g.nodes.length;
-  const isCircuit = allVisited && hamUserPath.length > 2 &&
-    g.edges.some(e => (e.a===hamUserPath[0]&&e.b===hamUserPath[hamUserPath.length-1])||(e.b===hamUserPath[0]&&e.a===hamUserPath[hamUserPath.length-1]));
-
-  document.getElementById('infoBar').innerHTML =
-    `已访问: <b>${hamUserPath.length}/${g.nodes.length}</b> | ` +
-    `哈密顿回路: <b style="color:${isCircuit?'#10b981':'#fbbf24'}">${isCircuit?'✅ 完成！':'尝试中...'}</b>`;
-  document.getElementById('legend').innerHTML = '<span class="l-path">访问路径</span><span class="l-node">未访问</span>';
+  document.getElementById('hamReset').addEventListener('click', () => { resetHamiltonRoute(); draw(); });
+  refreshHamiltonFeedback();
+}
+function drawHamilton() {
+  const info = syncHamiltonRoute(); clearCanvas(); const scale = canvasLabelScale();
+  const byId = new Map(graph.nodes.map(node => [node.id,node]));
+  function line(a,b,color,width,dashed=false) {
+    const from=byId.get(a),to=byId.get(b); if(!from||!to)return;
+    ctx.save();ctx.strokeStyle=color;ctx.lineWidth=width*scale;
+    if(dashed)ctx.setLineDash([6*scale,4*scale]);
+    ctx.beginPath();ctx.moveTo(from.x,from.y);ctx.lineTo(to.x,to.y);ctx.stroke();ctx.restore();
+  }
+  graph.edges.forEach(({a,b})=>line(a,b,'rgba(16,185,129,0.4)',1.5));
+  if(info.valid){info.pathEdges.forEach(([a,b])=>line(a,b,'#ec4899',3.5));if(info.closingEdge)line(...info.closingEdge,'#fbbf24',3.5,true);}
+  graph.nodes.forEach(node=>{const visited=info.valid&&info.path.includes(node.id),radius=Math.max(20,16*scale);drawNode(node,visited?'#ec4899':'#3b82f6',radius,false,14*scale);if(visited)drawLabel('✓',node.x,node.y+radius+13*scale,'#5eead4',11*scale);});
+  document.getElementById('infoBar').textContent = !info.valid ? '哈密顿路线资源不可用，尚不能核验。' : !info.nodeCount ? '没有顶点，尚未构造路线。' : `已访问 ${info.visitedCount}/${info.nodeCount} | 哈密顿回路：${info.isHamiltonCycle?'✅ 完成！':'尚未构成'}`;
+  document.getElementById('legend').innerHTML = '<span class="l-path">实线：构造路径</span><span class="l-highlight">虚线：闭合原边</span><span class="l-node">未访问顶点</span>';
+  refreshHamiltonFeedback(info);
 }
 
 // ============ TREE MODE ============
@@ -851,8 +952,8 @@ function mountBFSPanel(content) {
   const example=document.getElementById('bfsExample');example.value=bfsExampleChoice;
   example.addEventListener('change',()=>{bfsExampleChoice=example.value;});
   document.getElementById('bfsLoad').addEventListener('click',()=>{
-    graph=makeBFSExample(bfsExampleChoice);resetEulerTraversal();hamUserPath=[];treeEdges=[];linkStart=null;
-    resetBFSTraversal(true,'已载入新图，旧搜索已清除；请初始化。');invalidateAdjacency();draw();document.getElementById('bfsLoad').focus({preventScroll:true});
+    graph=makeBFSExample(bfsExampleChoice);resetEulerTraversal();treeEdges=[];linkStart=null;
+    resetBFSTraversal(true,'已载入新图，旧搜索已清除；请初始化。');invalidateAdjacency(); resetHamiltonRoute('图已改变，旧路径已清除。');draw();document.getElementById('bfsLoad').focus({preventScroll:true});
   });
   document.getElementById('bfsStart').addEventListener('change',event=>{
     bfsStart=Number(event.target.value);resetBFSTraversal(false,'起点已改变，旧搜索已清除；请初始化。');draw();
@@ -894,8 +995,8 @@ function invalidateAdjacency() {
   adjacencyPanel?.invalidate('图已改变，旧答案已清除；请填写当前图。');
 }
 function resetForAdjacencyEdit() {
-  resetEulerTraversal(); hamUserPath = []; treeEdges = []; linkStart = null;
-  resetBFSTraversal(true); invalidateAdjacency();
+  resetEulerTraversal(); treeEdges = []; linkStart = null;
+  resetBFSTraversal(true); invalidateAdjacency(); resetHamiltonRoute('图已改变，旧路径已清除。');
 }
 function makeAdjacencyExample(kind) {
   const next = new Graph();
@@ -1045,6 +1146,7 @@ function updatePanel() {
   content.closest('.stage').dataset.eulerMode = String(currentMode === 'euler');
   content.closest('.stage').dataset.bfsMode = String(currentMode === 'bfs');
   content.closest('.stage').dataset.adjacencyMode = String(currentMode === 'adjacency');
+  content.closest('.stage').dataset.hamiltonMode = String(currentMode === 'hamilton');
 
   switch (currentMode) {
     case 'explore':
@@ -1093,7 +1195,7 @@ function updatePanel() {
             case 'tree': graph = presetTree(); break;
             case 'clear': graph = new Graph(); break;
           }
-          resetEulerTraversal(); resetBFSTraversal(true); invalidateAdjacency(); hamUserPath = []; treeEdges = [];
+          resetEulerTraversal(); resetBFSTraversal(true); invalidateAdjacency(); resetHamiltonRoute('图已改变，旧路径已清除。'); treeEdges = [];
           graphActionStatus = '已替换当前图，旧欧拉路线已清除。';
           updatePanel(); draw();
         });
@@ -1138,7 +1240,7 @@ function updatePanel() {
         if (!replacement) return;
         resetEulerTraversal();
         graph = replacement;
-        resetBFSTraversal(true); invalidateAdjacency();
+        resetBFSTraversal(true); invalidateAdjacency(); resetHamiltonRoute('图已改变，旧路径已清除。');
         treeEdges = [];
         linkStart = null;
         updatePanel(); draw();
@@ -1153,28 +1255,7 @@ function updatePanel() {
 
     case 'hamilton':
       title.textContent = '🔄 哈密顿回路';
-      content.innerHTML = `
-        <div class="equation">哈密顿回路：经过每个节点恰好一次</div>
-        <div class="prop-card">
-          <div class="prop-title">判定</div>
-          哈密顿回路问题是 NP 完全问题，没有已知的多项式时间算法。<br>
-          <b>充分条件（Dirac定理）</b>：若 n≥3 且每个节点度数 ≥ n/2，则存在哈密顿回路。
-        </div>
-        <p style="font-size:13px;color:#cbd5e1;margin:8px 0">点击节点构建路径：</p>
-        <div style="margin:10px 0">
-          <div class="mode-btn" id="hamReset">🔄 重置路径</div>
-          <div class="mode-btn" id="hamPresetK5">加载 K₅</div>
-          <div class="mode-btn" id="hamPresetPetersen">加载 Petersen</div>
-        </div>
-        <div class="prop-card">
-          <div class="prop-title">操作说明</div>
-          依次点击节点，尝试找到经过所有节点的回路。<br>
-          起点和终点必须相邻才能形成回路。
-        </div>
-      `;
-      document.getElementById('hamReset')?.addEventListener('click', () => { hamUserPath = []; draw(); });
-      document.getElementById('hamPresetK5')?.addEventListener('click', () => { resetEulerTraversal(); graph = presetComplete(5); resetBFSTraversal(true); invalidateAdjacency(); hamUserPath = []; draw(); updatePanel(); });
-      document.getElementById('hamPresetPetersen')?.addEventListener('click', () => { resetEulerTraversal(); graph = presetPetersen(); resetBFSTraversal(true); invalidateAdjacency(); hamUserPath = []; draw(); updatePanel(); });
+      mountHamiltonPanel(content);
       break;
 
     case 'tree':
@@ -1221,7 +1302,7 @@ function updatePanel() {
         positions.forEach((p,i) => graph.addNode(p[0], p[1], String.fromCharCode(65+i)));
         const weights = [[0,1,4],[0,2,3],[0,3,5],[1,3,2],[1,4,6],[2,3,4],[2,5,3],[3,4,3],[3,5,5],[3,6,4],[4,6,2],[5,6,3]];
         weights.forEach(w => graph.addEdge(w[0], w[1], w[2]));
-        resetBFSTraversal(true); invalidateAdjacency();
+        resetBFSTraversal(true); invalidateAdjacency(); resetHamiltonRoute('图已改变，旧路径已清除。');
         treeEdges = [];
         draw(); updatePanel();
         document.getElementById('treePreset').focus({preventScroll: true});
@@ -1269,13 +1350,7 @@ cv.addEventListener('mousedown', e => {
     handleExploreClick(x, y);
   } else if (currentMode === 'hamilton') {
     const hit = graph.nodes.find(n => Math.hypot(n.x - x, n.y - y) < 22);
-    if (hit && !hamUserPath.includes(hit.id)) {
-      // Check adjacency with last node
-      if (hamUserPath.length === 0 || graph.neighbors(hamUserPath[hamUserPath.length - 1]).includes(hit.id)) {
-        hamUserPath.push(hit.id);
-        draw();
-      }
-    }
+    if (hit) appendHamiltonVertex(hit.id);
   } else if (currentMode === 'tree') {
     // Find closest edge
     let closestEdge = null;
@@ -1327,7 +1402,7 @@ function draw() {
   }
 }
 
-window.addEventListener('resize', () => { if (currentMode === 'tree' || currentMode === 'euler' || currentMode === 'bfs' || currentMode === 'adjacency') draw(); });
+window.addEventListener('resize', () => { if (currentMode === 'tree' || currentMode === 'euler' || currentMode === 'bfs' || currentMode === 'adjacency' || currentMode === 'hamilton') draw(); });
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { cancelEulerPlayback(); if (currentMode === 'euler') draw(); }
 });

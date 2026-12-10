@@ -33,7 +33,7 @@
 - [math/uni/combinatorics.html](../../math/uni/combinatorics.html)：79 行（tab）、80 行（tab）、81 行（tab）、82 行（tab）、83 行（tab）
 - [math/uni/complex-analysis.html](../../math/uni/complex-analysis.html)：107 行（tab）、108 行（tab）、109 行（tab）
 - [math/uni/derivative.html](../../math/uni/derivative.html)：108 行（tab）、109 行（tab）、110 行（tab）、111 行（tab）、112 行（tab）
-- [math/uni/discrete-math.html](../../math/uni/discrete-math.html)：152 行（tab）、154 行（tab）
+- [math/uni/discrete-math.html](../../math/uni/discrete-math.html)：168 行（tab）
 - [math/uni/eigenvalues.html](../../math/uni/eigenvalues.html)：114 行（tab）、115 行（tab）、116 行（tab）、117 行（tab）
 - [math/uni/fourier-analysis.html](../../math/uni/fourier-analysis.html)：110 行（tab）、111 行（tab）、112 行（tab）
 - [math/uni/game-theory.html](../../math/uni/game-theory.html)：79 行（tab）、80 行（tab）、81 行（tab）、82 行（tab）、83 行（tab）
