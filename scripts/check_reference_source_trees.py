@@ -34,7 +34,24 @@ UNITS = {
             'framework-asymptotic': (259, ['Exp', 'Explain'], ['1']),
             'growth-classes': (259, ['Evaluate'], ['1']),
             'tractability': (259, ['Explain'], ['2']),
-            'brute-dynamic': (259, ['Explain', 'Explain'], ['1'])}}
+            'brute-dynamic': (259, ['Explain', 'Explain'], ['1'])}},
+    'AL-Models': {
+        'top': 14, 'children': {'1': 'abcd', '2': 'abcd', '2.a': ['i'], '6': ['a'],
+                               '8': 'ab', '9': ['a'], '13': 'abc', '14': 'abcd',
+                               '14.a': ['i', 'ii', 'iii', 'iv']},
+        'cs_last': 6, 'ka_last': 13, 'counts': (38, 16, 13, 9),
+        'outcomes': 21, 'outcome_cs_last': 10, 'outcome_ka_last': 19,
+        'outcome_children': {'1': 'abc', '5': 'ab', '20': 'abcd'},
+        'cautions': ['AL-Models/illustrative-outcomes/4', 'AL-Models:14',
+                     'AL-Models/core-table259', 'AL/page34'],
+        'contexts': {'models-cs-core': (259, ['Explain, Apply', 'Explain, Apply',
+                     'Explain', 'Explain', 'Explain', 'Explain', 'Explain', 'Explain'],
+                     ['1', '1', '3', '1', '2', '1'])}},
+    'AL-SEP': {
+        'top': 8, 'children': {}, 'cs_last': 7, 'ka_last': 8, 'counts': (8, 7, 1, 0),
+        'outcomes': 6, 'outcome_cs_last': 6, 'outcome_children': {},
+        'cautions': ['AL-SEP/core-table259', 'AL-SEP:6', 'AL-SEP/shared-hours', 'AL/page34'],
+        'contexts': {'sep-shared-context': (259, ['Explain'], ['In SEP Hours'])}}
 }
 
 
@@ -54,7 +71,14 @@ EXAMPLES = {
   '2.b.iv': ['mergesort'], '2.b.v': ['selection sort'],
   '2.b.vi': ['Gaussian elimination O(n^3)'],
   '2.b.vii': ['knapsack', 'SAT', 'TSP', 'all subsets'],
-  '2.b.viii': ['Hamiltonian circuit', 'all permutations'], '4.b': ['SAT', 'knapsack', 'TSP']}}
+  '2.b.viii': ['Hamiltonian circuit', 'all permutations'], '4.b': ['SAT', 'knapsack', 'TSP']},
+ 'AL-Models': {'6.a': ['iteration', 'recursion', 'tree search'],
+               '12': ['Pspace', 'Savitch’s Theorem'],
+               '13.a': ['multi-tape', 'non-deterministic'], '14.d': ['XNOT', 'CNOT']},
+ 'AL-SEP': {'3': ['Differential Privacy']}}
+
+SEE_ALSO = {'AL-Models': {'2': ['FPL-Translation', 'FPL-Syntax'],
+                          '13.b': ['FPL-Functional'], '14': ['AR-Quantum']}}
 GROUP_LOCATORS = {
  'hash-time-space': ['AL-Foundational:7', 'AL-Foundational:7a', 'AL-Foundational:1', 'AL-Complexity:2b i', 'AL-Strategies:1f'],
  'tree-strategy': ['AL-Foundational:9', 'AL-Foundational:1', 'AL-Foundational:11c', 'AL-Strategies:2b', 'AL-Foundational:9b', 'AL-Strategies:1e ii'],
@@ -63,7 +87,9 @@ GROUP_LOCATORS = {
  'exponential-growth': ['2'], 'dynamic-programming': ['1e iv'],
  'brute-dynamic': ['AL-Strategies:1a', 'AL-Strategies:1e iv', 'AL-Complexity:2 vii', 'AL-Complexity:2b viii'],
  'framework-asymptotic': ['1', '2', '2a'], 'growth-classes': ['2b'],
- 'tractability': ['4', '4a', '4b', '4c']}
+ 'tractability': ['4', '4a', '4b', '4c'],
+ 'models-cs-core': ['1', '1a', '2a', '1b', '2b', '1d', '2d', '1c', '2c', '2', '4', '5', '6'],
+ 'sep-shared-context': ['1', '2', '3', '4', '5', '6']}
 GROUP_ASSOCIATIONS = {
  'AL-Strategies': {'hash-time-space': ['1.f'], 'tree-strategy': ['1.b', '1.e.ii'],
   'graph-strategy': ['1.d', '1.e.iv'], 'paradigms': ['1', '1.a', '1.b', '1.c', '1.f', '3'],
@@ -71,7 +97,33 @@ GROUP_ASSOCIATIONS = {
   'dynamic-programming': ['1.e.iv'], 'brute-dynamic': ['1.a', '1.e.iv']},
  'AL-Complexity': {'hash-time-space': ['2.b.i'], 'framework-asymptotic': ['1', '2', '2.a'],
   'growth-classes': ['2.b'], 'tractability': ['4', '4.a', '4.b', '4.c'],
-  'brute-dynamic': ['2.b.vii', '2.b.viii']}}
+  'brute-dynamic': ['2.b.vii', '2.b.viii']},
+ 'AL-Models': {'models-cs-core': ['1', '1.a', '2.a', '1.b', '2.b', '1.d', '2.d',
+                                '1.c', '2.c', '2', '4', '5', '6', '6.a']},
+ 'AL-SEP': {'sep-shared-context': ['1', '2', '3', '4', '5', '6', '7']}}
+
+REGISTERED = [('foundational', 'AL-Foundational'), ('strategies', 'AL-Strategies'),
+              ('complexity', 'AL-Complexity'), ('models', 'AL-Models'), ('sep', 'AL-SEP')]
+
+
+def topic_page(unit, loc):
+    if unit == 'AL-Strategies':
+        return 28
+    if unit == 'AL-Complexity':
+        return 29 if int(loc.split('.')[0]) <= 5 else 30
+    if unit == 'AL-Models':
+        return 32 if loc in ['14.a.ii', '14.a.iii', '14.a.iv', '14.b', '14.c', '14.d'] else 31
+    return 33
+
+
+def outcome_page(unit, number):
+    if unit == 'AL-Strategies':
+        return 29
+    if unit == 'AL-Complexity':
+        return 30 if number <= 17 else 31
+    if unit == 'AL-Models':
+        return 32 if number <= 16 else 33
+    return 33
 
 
 def exact_keys(row, keys, context):
@@ -105,14 +157,14 @@ def check_source_tree(data):
         exact_keys(row, 'source_key source_path parent_key tier pdf_page printed_page paraphrase children coverage_status see_also source_examples audit_state', 'topic')
         number = int(loc.split('.')[0])
         tier = 'cs-core' if number <= c['cs_last'] else 'ka-core' if number <= c['ka_last'] else 'non-core'
-        page = 28 if unit == 'AL-Strategies' else 29 if number <= 5 else 30
+        page = topic_page(unit, loc)
         assert row.get('source_key') == unit + ':' + loc, 'source namespace drift'
         assert row.get('parent_key') == (unit + ':' + paths[loc] if paths[loc] else None), 'source parent drift'
         children = [unit + ':' + k for k, parent in paths.items() if parent == loc]
         assert sorted(row.get('children', [])) == sorted(children), 'source children drift'
         assert row.get('tier') == tier and row.get('printed_page') == row.get('pdf_page') == page, 'source tier/page drift'
         assert row.get('coverage_status') is None and row.get('audit_state') == 'not-yet-formally-mapped', 'source cannot receive coverage'
-        assert row.get('see_also') == [], 'source cross-reference drift'
+        assert row.get('see_also') == SEE_ALSO.get(unit, {}).get(loc, []), 'source cross-reference drift'
         assert isinstance(row.get('paraphrase'), str) and row['paraphrase'].strip(), 'missing source meaning'
         examples = row.get('source_examples')
         assert examples == EXAMPLES[unit].get(loc, []), 'source example drift'
@@ -120,7 +172,7 @@ def check_source_tree(data):
         assert nodes['1.b.ii']['source_examples'] == ['binary search'], 'constant-factor example drift'
         assert 'binary search' in nodes['1.c']['source_examples'], 'repeated example belongs to both source topics'
         assert nodes['1.e.iv']['source_examples'] == ['Floyd', 'Warshall', 'Bellman-Ford'], 'dynamic programming context drift'
-    else:
+    elif unit == 'AL-Complexity':
         assert nodes['2.b.vi']['source_examples'] == ['Gaussian elimination O(n^3)'], 'polynomial example drift'
         assert nodes['2.b.viii']['source_examples'] == ['Hamiltonian circuit', 'all permutations'], 'factorial example drift'
     actual = Counter(r['tier'] for r in rows)
@@ -141,8 +193,9 @@ def check_source_tree(data):
         exact_keys(row, 'locator paraphrase tier pdf_page printed_page prescriptive coverage_status parent_key', 'illustrative')
         assert row.get('parent_key') == (prefix + parent if parent else None), 'illustrative parent drift'
         assert row.get('prescriptive') is False and row.get('coverage_status') is None, 'illustrative is neither mandatory nor coverage'
-        page = 29 if unit == 'AL-Strategies' else 30 if n <= 17 else 31
-        tier = 'cs-core' if n <= c['outcome_cs_last'] else 'ka-core'
+        page = outcome_page(unit, n)
+        tier = ('cs-core' if n <= c['outcome_cs_last'] else
+                'ka-core' if n <= c.get('outcome_ka_last', c['outcomes']) else 'non-core')
         assert row.get('pdf_page') == row.get('printed_page') == page and row.get('tier') == tier, 'illustrative continuation/tier drift'
         assert isinstance(row.get('paraphrase'), str) and row['paraphrase'].strip(), 'missing illustrative meaning'
     cautions = data.get('source_cautions', [])
@@ -161,29 +214,34 @@ def check_source_tree(data):
         keys = row.get('related_body_keys')
         assert keys == [unit + ':' + loc for loc in GROUP_ASSOCIATIONS[unit][key]], 'group source association drift'
     provenance = data.get('review_provenance', {})
-    pages = [28, 29] if unit == 'AL-Strategies' else [29, 30, 31]
+    pages = {'AL-Strategies': [28, 29], 'AL-Complexity': [29, 30, 31],
+             'AL-Models': [31, 32, 33, 34], 'AL-SEP': [33, 34]}[unit]
+    tables = [258, 259] if unit in ['AL-Strategies', 'AL-Complexity'] else [259]
     assert provenance.get('source_pdf_sha256') == BODY_SHA and provenance.get('pinned_local_bytes_not_new_download') is True, 'review provenance drift'
-    assert provenance.get('actual_viewed_pages') == pages and provenance.get('table_pages') == [258, 259], 'review page scope drift'
+    assert provenance.get('actual_viewed_pages') == pages and provenance.get('table_pages') == tables, 'review page scope drift'
     images = provenance.get('reviewed_page_images', [])
-    assert [r.get('pdf_page') for r in images] == pages + [258, 259], 'review image omission/duplicate'
+    assert [r.get('pdf_page') for r in images] == pages + tables, 'review image omission/duplicate'
     assert all(re.fullmatch(r'[0-9a-f]{64}', r.get('sha256', '')) for r in images), 'invalid review image hash'
-    assert provenance.get('review_report') == 'docs/assessments/university-cs2023-analysis-source-trees-2026-12-10.md', 'review report drift'
+    report = ('docs/assessments/university-cs2023-analysis-source-trees-2026-12-10.md'
+              if unit in ['AL-Strategies', 'AL-Complexity'] else
+              'docs/assessments/university-cs2023-models-sep-source-trees-2026-12-11.md')
+    assert provenance.get('review_report') == report, 'review report drift'
     return nodes, by_locator
 
 
 def check_registered_trees(base=BASE):
     results = []
-    for short in ['foundational', 'strategies', 'complexity']:
+    for short, unit in REGISTERED:
         path = base / ('cs2023-al-' + short + '-source-tree.json')
         data = json.loads(path.read_text())
-        assert data.get('knowledge_unit') == 'AL-' + short.capitalize(), 'registered source unit/file mismatch'
+        assert data.get('knowledge_unit') == unit, 'registered source unit/file mismatch'
         results.append(check_source_tree(data))
     return results
 
 
 def main():
-    for unit, (nodes, outcomes) in zip(['Foundational', 'Strategies', 'Complexity'], check_registered_trees()):
-        print(f'AL-{unit}: {len(nodes)} source topics, {len(outcomes)} separate illustrative records; no coverage credit')
+    for (_, unit), (nodes, outcomes) in zip(REGISTERED, check_registered_trees()):
+        print(f'{unit}: {len(nodes)} source topics, {len(outcomes)} separate illustrative records; no coverage credit')
 
 
 if __name__ == '__main__':
