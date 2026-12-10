@@ -1,5 +1,7 @@
 # 初中物理CE25编号来源账本
 
+后续准备：[测量候选有限审查](middle-physics-measurement-candidates-2026-12-11.md)已新增3文件26浏览器通过、两视口原生观测和最终16状态图复审，并复现局部窄屏参数裁切/标题相交问题；该候选记录不改变下述来源账本的空材料状态，独立修复与正式材料映射继续待办。
+
 2026-12-11在[原文取得和实验局部对照](middle-physics-ce25-source-recovery-2026-12-11.md)后，继续实际读取固定文件PDF8—30、36—43；连同已读PDF1—7、30—35，已读唯一页范围为PDF1—43，对应封面、两页目录和印刷1—40。当前只建立[编号来源账本](../../openspec/changes/curriculum-source-gap-baseline/ce25-middle-physics-source-ledger.json)及[独立变更](../../openspec/changes/middle-physics-ce25-source-ledger/proposal.md)，不建立材料覆盖结论。
 
 ## 可复核范围
