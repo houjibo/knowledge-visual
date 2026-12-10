@@ -23,3 +23,5 @@
 [大学BFS有效起点与真实队列](changes/archive/2026-12-10-university-bfs-queue-integrity/proposal.md)已完成固定实现默认完整3883通过/11既有配置跳过、新七项、公网七文件74通过26本地情境和18新图逐张复审并实际归档。仅无向简单图单源步骤，不升级具名最短路/最小生成树算法、其他课程或19阶段映射；归档后文档检查与发布独立记录。
 
 [图与树跨导航有限证据](changes/archive/2026-12-10-university-cs2023-graph-tree-evidence-audit/proposal.md)已完成18项守卫回归、190浏览器通过/6既有配置跳过、4张新图实际复审、固定fb4c12c独立七项与公网24文件字节验收并真实归档。当前49主题定位9partial/40unmapped，示例结果/技能与19阶段整体边界不变；归档后检查及文档新发布独立记录。
+
+[AL8.a邻接表示有限材料](changes/archive/2026-12-10-university-graph-adjacency-representations/proposal.md)已完成固定6a3d47e默认完整3922通过/12配置跳过、71发布组、独立七项CI及公网26文件/106操作/34本地情境和16新图验收并真实归档。仅8.a有限partial，来源定位10partial/39unmapped，无课程覆盖率或达成率；归档后检查和文档发布单列，随后转向其他AL单元。
