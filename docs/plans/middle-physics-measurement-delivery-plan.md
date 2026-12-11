@@ -1,6 +1,6 @@
 # 初中物理测量材料审计与知识任务计划
 
-2026-12-11私有准备，基于e1d0baa；[响应式修复](../assessments/middle-physics-measurement-responsive-2026-12-11.md)与[浮力练习](../assessments/middle-buoyancy-quiz-reliability-2026-12-11.md)的实际最终发布闭环仍待。本文是可执行计划和来源核验记录，不是实现、正式映射或课程覆盖证明；[独立审计变更](../../openspec/changes/middle-physics-measurement-material-audit/proposal.md)追踪执行。
+2026-12-12 已整合物态变化收尾版本 `fe491ec`。已核 6 条编号内容，其中 5 条有部分直接材料，4.1.2 仍待取得固体和液体密度测定的直接证据。物质的 4 段学业要求各有部分材料，其他 83 条编号和 16 段学业要求待审。 [逐项结论与证据](../assessments/middle-physics-measurement-material-audit-2026-12-12.md) · [OpenSpec 审计变更](../../openspec/changes/middle-physics-measurement-material-audit/proposal.md)
 
 ## 已取得的来源证据
 
@@ -17,7 +17,11 @@
 | 随后切换学科 | M2独立交付后，按[跨学科队列](cross-subject-delivery-queue.md)转初中化学或小学科学的另一格来源准备 | 不因物理已有一片改进而关闭19格完整映射 |
 | 后续显式差距 | 液体空容器/装液质量差与体积测量、长度时间工具选择和估测、未知速度测量，另开可验收小片 | 保留计划不表示已经实现或完成 |
 
-## M1的证据规则
+## 2026-12-11 准备记录与后续实查
+
+以下记录按实际观察顺序保留。正式判断和当前发布状态见文首逐项结论。
+
+### M1 的证据规则
 
 [20主题静态发现范围](../../openspec/changes/middle-physics-measurement-material-audit/validation-static-route-discovery.json)仍是候选清单；没有把20页语义/原生审计提前完成。实际辨别的误命中包括：浮力的“原始数据”指损坏存储原文；力页的天平是工具表，简单机械的天平是等臂杠杆例子；密度计两句应用文字不构成未知液体测量。体积单位换算是先修，化学排水集气不替代固体体积读数。
 

@@ -1,0 +1,126 @@
+"""Keep prerequisites, visible measurements and learner attainment distinguishable."""
+import copy
+import json
+from pathlib import Path
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+from check_physics_measurement_evidence import (ACADEMIC, ACTIVITIES, CONTENT, LEDGER, REVIEW, WALKS,
+                                                check_activity, check_map, check_material_parent,
+                                                check_measurement_evidence, record_path)
+
+
+def read(path):
+    return json.loads(path.read_text(encoding='utf-8'))
+
+
+class PhysicsMeasurementEvidenceTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.ledger = read(ROOT / LEDGER)
+        cls.maps = [read(ROOT / WALKS / name) for name in [CONTENT, ACADEMIC]]
+        cls.review = read(ROOT / REVIEW)
+
+    def reject_map(self, academic, mutate):
+        data = copy.deepcopy(self.maps[int(academic)])
+        mutate(data)
+        with self.assertRaises(AssertionError):
+            check_map(data, self.ledger, academic)
+
+    def reject_observation(self, key, mutate):
+        entry = copy.deepcopy(self.review['activities'][key])
+        report = read(record_path(ROOT, ACTIVITIES[key][0]))
+        mutate(entry, report)
+        with self.assertRaises(AssertionError):
+            check_activity(ROOT, key, entry, report)
+
+    def test_real_materials_with_separate_denominators(self):
+        check_measurement_evidence(ROOT, maps=self.maps, review=self.review)
+        self.assertEqual([d['summary']['partial'] for d in self.maps], [5, 4])
+        self.assertEqual([len(d['unreviewed_locators']) for d in self.maps], [83, 16])
+        self.assertEqual(len(self.ledger['stage_quality_context']), 4)
+        self.assertTrue(all(row['coverage_status'] is None for row in self.ledger['content_nodes']))
+
+    def test_own_locator_and_full_component_set(self):
+        self.reject_map(False, lambda d: d['requirements'][0].update(id='CE25-PHY-MEAS-1-2-3'))
+        self.reject_map(False, lambda d: d['requirements'].__setitem__(1, copy.deepcopy(d['requirements'][0])))
+        self.reject_map(False, lambda d: d['requirements'][1]['source_components'].pop(2))
+        self.reject_map(False, lambda d: d['requirements'][0].update(source_meaning='只计算给定质量与体积的商'))
+        self.reject_map(True, lambda d: d['requirements'][2]['diagnostic_checks'].pop(0))
+        self.reject_map(True, lambda d: d['requirements'][0].update(ce22_pdf_pages=[18]))
+
+    def test_recomputed_component_and_source_status_still_need_direct_evidence(self):
+        def promote(d):
+            row = next(r for r in d['requirements'] if r['source_locator'] == '4.1.2')
+            part = row['source_components'][0]
+            part.update(status='partial', direct_observations=['balance'], evidence=['physics/middle/mass-density.html'])
+            row.update(status='partial', evidence=part['evidence'])
+            d['summary'].update(partial=6, unmapped=0)
+        self.reject_map(False, promote)
+        self.reject_map(False, lambda d: d['requirements'][0]['source_components'][0].update(evidence=[]))
+        self.reject_map(False, lambda d: d['requirements'][3]['source_components'][-1].update(direct_observations=['motion']))
+
+    def test_open_inquiry_and_attitudes_cannot_inherit_a_model_or_quiz(self):
+        for locator, key, action in [('1/academic/(2)', 'cite-evidence', 'phase'),
+                                     ('1/academic/(3)', 'report', 'current-table'),
+                                     ('1/academic/(4)', 'confidence', 'balance'),
+                                     ('1/academic/(4)', 'environment', 'water-cycle')]:
+            with self.subTest(locator=locator, key=key):
+                def promote(d):
+                    row = next(r for r in d['requirements'] if r['source_locator'] == locator)
+                    part = next(p for p in row['diagnostic_checks'] if p['key'] == key)
+                    part.update(status='partial', direct_observations=[action], evidence=[ACTIVITIES[action][2]])
+                self.reject_map(True, promote)
+
+    def test_current_resource_bytes_and_complete_dependency_set(self):
+        self.reject_observation('atom', lambda e, _: e['resources'].pop('chemistry/middle/assets/common.css'))
+        self.reject_observation('phase', lambda e, _: e['resources'].update({'physics/middle/assets/state-change-curve-model.js': '0' * 64}))
+        def rewrite_receipts(entry, report):
+            page = entry['page']
+            entry['resources'][page] = 'f' * 64
+            for flow in report['flows']:
+                for r in flow['loaded']:
+                    if r['path'] == page:
+                        r['sha256'] = 'f' * 64
+        self.reject_observation('motion', rewrite_receipts)
+
+    def test_case_selection_and_actual_images(self):
+        self.reject_observation('volume-units', lambda entry, _: entry.update(page='physics/middle/buoyancy.html'))
+        self.reject_observation('ruler', lambda e, _: e['images'].pop())
+        def hide_width(entry, report):
+            for flow in report['flows']:
+                if flow['topic'] == 'mass':
+                    flow['width'] = 1280
+        self.reject_observation('mass-concept', hide_width)
+        def remove_visual_review(entry, report):
+            shot = next(i for i in report['images'] if i['topic'] == 'water')
+            shot['actually_viewed'] = False
+        self.reject_observation('water-cycle', remove_visual_review)
+
+    def test_failed_historical_diagnostic_and_fault_injection_are_distinct(self):
+        self.reject_observation('current-table', lambda _, r: r['diagnostic'].update(actual_exit=0))
+        self.reject_observation('balance', lambda _, r: r['observation_passes'][1]['report']['flows'][0].update(faultInjection=True))
+
+    def test_no_coverage_aggregation_or_promotion_outside_review(self):
+        self.reject_map(False, lambda d: d.update(coverage_percentage=5 / 89))
+        self.reject_map(False, lambda d: d.update(unreviewed_status='missing'))
+        self.reject_map(True, lambda d: d['unreviewed_locators'].pop())
+        self.reject_map(True, lambda d: d['requirements'][2].update(attained_skills=['提出猜想']))
+        self.reject_map(False, lambda d: d.update(stage_quality_added_to_total=True))
+
+    def test_public_lineage_and_durable_observations(self):
+        phase = read(record_path(ROOT, 'phase'))
+        parent = copy.deepcopy(self.review['material_parent'])
+        parent['first_docs_revision'] = parent['source_revision']
+        with self.assertRaises(AssertionError):
+            check_material_parent(parent, phase)
+        changed = copy.deepcopy(self.review)
+        changed['record_sha256']['cross-stage'] = '1' * 64
+        with self.assertRaises(AssertionError):
+            check_measurement_evidence(ROOT, maps=self.maps, review=changed)
+
+
+if __name__ == '__main__':
+    unittest.main()
