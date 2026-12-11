@@ -77,9 +77,11 @@ test('三种包装各试十个末位，能订正抄录也能得到零校验位',
   const feedback = page.locator('#barcode-feedback');
   for (const sample of samples) {
     await expect(choice).toHaveValue('');
+    await expect(page.locator('#barcode-copy-number')).toHaveText(sample.number.slice(0, 12) + '□');
     await expect(button).toBeDisabled();
     for (let digit = 0; digit < 10; digit++) {
       await choice.selectOption(String(digit));
+      await expect(page.locator('#barcode-copy-number')).toHaveText(sample.number.slice(0, 12) + digit);
       await expect(feedback).toBeEmpty();
       await button.press('Enter');
       await expect(feedback).toContainText(sample.sum + ' + ' + digit + ' = ' + (sample.sum + digit));
@@ -106,7 +108,7 @@ test('离开再回到标签仍可继续，窄屏能读到算式和产地说明',
   await expect(page.locator('#barcode-origin')).toContainText(/952.*演示.*包装.*产地/);
   const dimensions = await page.evaluate(() => ({
     viewport: innerWidth, document: document.documentElement.scrollWidth,
-    boxes: ['#barcode-display', '#barcode-number', '#barcode-feedback', '#barcode-origin'].map(id => {
+    boxes: ['#barcode-display', '#barcode-number', '#barcode-copy-number', '#barcode-feedback', '#barcode-origin'].map(id => {
       const box = document.querySelector(id).getBoundingClientRect();
       return [box.left, box.right];
     }),
