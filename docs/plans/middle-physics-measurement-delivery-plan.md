@@ -1,5 +1,7 @@
 # 初中物理测量材料审计与知识任务计划
 
+[同一未知固体密度实验](../assessments/middle-solid-density-measurement-2026-12-12.md)已在本地实现并复核。同一固体的称量与排水已连接，首个样品从 25.4 g、22 mL、32 mL 得到 2.54 g/cm³。4.1.2 已有部分固体测定材料，液体密度待补。
+
 2026-12-12 已整合物态变化收尾版本 `fe491ec`。已核 6 条编号内容，其中 5 条有部分直接材料，4.1.2 仍待取得固体和液体密度测定的直接证据。物质的 4 段学业要求各有部分材料，其他 83 条编号和 16 段学业要求待审。 [逐项结论与证据](../assessments/middle-physics-measurement-material-audit-2026-12-12.md) · [OpenSpec 审计变更](../../openspec/changes/archive/2026-12-12-middle-physics-measurement-material-audit/proposal.md)
 
 ## 已取得的来源证据
