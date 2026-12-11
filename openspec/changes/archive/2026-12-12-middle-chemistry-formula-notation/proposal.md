@@ -1,6 +1,6 @@
 ## Why
 
-学生各选两次 Na 和 Cl，旧页显示 Na₂Cl₂ 并判定为有效化学式。计算页把氯化钠的 58.5 称为相对分子质量。两种视口均已复现。[原始操作记录](../../../docs/assessments/middle-chemistry-composition-adjacent-2026-12-12.json)
+学生各选两次 Na 和 Cl，旧页显示 Na₂Cl₂ 并判定为有效化学式。计算页把氯化钠的 58.5 称为相对分子质量。两种视口均已复现。[原始操作记录](../../../../docs/assessments/middle-chemistry-composition-adjacent-2026-12-12.json)
 
 ## What Changes
 
