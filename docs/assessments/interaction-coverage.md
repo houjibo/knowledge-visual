@@ -29,7 +29,7 @@
 - [智慧社会系统辨析实验室 · 初中人工智能](../../ai/middle/smart-society-system.html)
   - 桌面与移动验证虚构城市案例的智慧社会系统六要素匹配（感知/网络/平台/决策/应用/制度）、系统与单一自动化设备边界（感应门、定时路灯反例）、自主可控做法与单一厂商锁定风险、无真实平台与外部请求、损坏/拒写进度恢复、首页 AI 学科计数、320px键盘、文件直开和发布子路径；案例为本地脚本而非真实城市系统，真实系统调研、平台运维、学习者迁移和整页屏幕阅读器未验收。 [middle-ai-smart-society-system.spec.js](../../tests/browser/middle-ai-smart-society-system.spec.js)
 - [特征线索分类实验室 · 小学人工智能](../../ai/primary/feature-classification-lab.html)
-  - 桌面与移动浏览器检查颜色/形状多数规则、并列不确定、测试标签揭示、看过样例后的比较提示、键盘、进度存储拒绝、首页搜索和 320px；样例是固定合成示意，真实模型训练、真实图像、真实设备和整页屏幕阅读器未验收。 [primary-ai-feature-classification.spec.js](../../tests/browser/primary-ai-feature-classification.spec.js)
+  - 桌面与窄屏验证独立分类、观察依据、两条多数规则的票数、修改判断与标签揭示，并核对四张复习图的来源、键盘、原有进度和文件及发布子路径。真实图像、学习迁移、实机与整页读屏待核。 [primary-ai-feature-classification.spec.js](../../tests/browser/primary-ai-feature-classification.spec.js)
 - [神经元前向计算器 · 大学人工智能双输入单输出神经元示意图](../../ai/uni/neuron-forward-pass.html)
   - 桌面与移动浏览器验证两个独立学科入口、旧主题地址跳转、四个首批主题的核心计算、正确/错误反馈、完成记录或存储失败、重置、键盘操作、旧进度迁移及 320px 窄屏；标准课程覆盖、真实设备和整页屏幕阅读器仍未验收。 [split-subjects-learning.spec.js](../../tests/browser/split-subjects-learning.spec.js)
 - [元素周期律 · 互动可视化](../../chemistry/high/02-periodic.html)

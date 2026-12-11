@@ -1,4 +1,7 @@
 const {test, expect} = require('@playwright/test');
+const {join} = require('node:path');
+const {pathToFileURL} = require('node:url');
+const {startReleaseServer} = require('./release-server');
 
 test('颜色与形状线索产生可复核的预测，揭示标签后持续说明样例已看过', async ({page}) => {
   const errors = [];
@@ -76,4 +79,102 @@ test('小学人工智能主题在 320px 下无横向溢出且主要控件可见'
   await expect(page.getByRole('radio', {name: '形状'})).toBeVisible();
   await expect(page.getByRole('button', {name: '查看真实标签'})).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+});
+
+const fruitPath = 'ai/primary/feature-classification-lab.html';
+const published = process.env.KV_PUBLISHED_BASE_URL;
+const fruitPage = published ? new URL(fruitPath, published.replace(/\/?$/, '/')).href : '/' + fruitPath;
+
+test('先留下自己的判断和依据，再核对两条规则的票数', async ({page}) => {
+  await page.goto(fruitPage);
+  const form = page.locator('#fruit-judgement');
+  const comparison = page.locator('#fruit-comparison');
+  const label = page.locator('#fruit-label');
+  await expect(form.locator(':checked')).toHaveCount(0);
+  await expect(comparison).toBeHidden();
+  await expect(label).toBeHidden();
+  await form.getByRole('button', {name: '记录并比较'}).click();
+  await expect(form.getByRole('radio', {name: '苹果', exact: true})).toBeFocused();
+  await form.getByRole('radio', {name: '香蕉', exact: true}).check();
+  await form.getByRole('button', {name: '记录并比较'}).click();
+  await expect(form.getByRole('radio', {name: '它是红色的'})).toBeFocused();
+  await expect(comparison).toBeHidden();
+  await form.getByRole('radio', {name: '它是弯形的'}).check();
+  await form.getByRole('button', {name: '记录并比较'}).click();
+  await expect(comparison.getByRole('heading')).toBeFocused();
+  await expect(page.locator('#fruit-record')).toHaveText('我的判断是香蕉。我的依据是「它是弯形的」。');
+  await expect(page.locator('#fruit-votes li')).toHaveText([
+    '只看颜色红色样例中，苹果 1 票，香蕉 0 票。规则猜苹果，与你的判断不同。',
+    '只看形状弯形样例中，苹果 0 票，香蕉 3 票。规则猜香蕉，与你的判断相同。',
+  ]);
+  await expect(label).toBeHidden();
+  await page.getByRole('button', {name: '核对这张卡的标签'}).click();
+  await expect(label).toBeFocused();
+  await expect(label).toContainText('这张示意卡的标签是香蕉');
+  await expect(page.locator('#test-summary')).toContainText('真实标签尚未查看');
+  expect(await page.evaluate(() => localStorage.getItem('kv-ai-primary-progress'))).toBeNull();
+});
+
+test('修订判断保留所见信息，复习图始终说明来自训练卡', async ({page}) => {
+  await page.setViewportSize({width: 320, height: 760});
+  await page.goto(fruitPage);
+  const observed = await page.locator('#training-examples svg').evaluateAll(nodes => nodes.map(n => n.outerHTML));
+  const practice = await page.locator('#test-examples svg').evaluateAll(nodes => nodes.map(n => n.outerHTML));
+  const trial = await page.locator('#fruit-card svg').evaluate(node => node.outerHTML);
+  expect(practice.map(svg => observed.indexOf(svg) + 1)).toEqual([3, 5, 1, 4]);
+  expect(observed).not.toContain(trial);
+  await expect(page.locator('#training-examples')).not.toContainText('颜色 红色 · 形状 弯形');
+  await expect(page.locator('#fruit-card')).toContainText('红色 · 弯形');
+  await expect(page.getByRole('heading', {name: '用 4 张训练图复习'})).toBeVisible();
+  await expect(page.locator('#test-examples .sample-title')).toHaveText(['复习图 1', '复习图 2', '复习图 3', '复习图 4']);
+  const form = page.locator('#fruit-judgement');
+  await form.getByRole('radio', {name: '暂时拿不准'}).check();
+  await form.getByRole('radio', {name: '我两种线索都看了'}).check();
+  await form.getByRole('button', {name: '记录并比较'}).press('Enter');
+  await expect(page.locator('#fruit-record')).toContainText('暂时拿不准');
+  await expect(page.locator('#fruit-votes li').first()).toContainText('你保留了判断');
+  await page.getByRole('button', {name: '修改我的判断'}).press('Enter');
+  await expect(form.getByRole('radio', {name: '暂时拿不准'})).toBeFocused();
+  await expect(form.getByRole('radio', {name: '我两种线索都看了'})).toBeChecked();
+  await expect(page.locator('#fruit-seen')).toContainText('已看过两条规则的预测');
+  await expect(page.locator('#fruit-label')).toBeHidden();
+  await form.getByRole('radio', {name: '苹果', exact: true}).check();
+  await form.getByRole('radio', {name: '它是红色的'}).check();
+  await form.getByRole('button', {name: '记录并比较'}).press('Enter');
+  await expect(page.locator('#fruit-votes li').first()).toContainText('与你的判断相同');
+  await page.getByRole('button', {name: '核对这张卡的标签'}).press('Enter');
+  await page.getByRole('button', {name: '修改我的判断'}).press('Enter');
+  await expect(page.locator('#fruit-label')).toBeVisible();
+  await expect(page.locator('#fruit-seen')).toContainText('标签也已核对');
+  await expect(page.locator('#fruit-judgement input:checked')).toHaveCount(2);
+  await page.getByRole('button', {name: '查看真实标签'}).click();
+  await expect(page.locator('#test-summary')).toContainText('正确 2/4');
+  await form.getByRole('button', {name: '记录并比较'}).press('Enter');
+  await expect(page.getByRole('button', {name: '这张卡的标签已核对'})).toBeDisabled();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
+
+
+test('独立分类在直接文件和发布子路径均可从学段目录进入', async ({page}) => {
+  const server = await startReleaseServer();
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  try {
+    const directory = 'ai/primary/index.html';
+    for (const entry of [pathToFileURL(join(__dirname, '../..', directory)).href, new URL(directory, server.base).href]) {
+      await page.goto(entry);
+      await page.locator('a[data-topic-slug="feature-classification-lab"]').press('Enter');
+      await expect(page).toHaveURL(new URL('feature-classification-lab.html', entry).href);
+      const form = page.locator('#fruit-judgement');
+      await form.getByRole('radio', {name: '苹果', exact: true}).check();
+      await form.getByRole('radio', {name: '它是红色的'}).check();
+      await form.getByRole('button', {name: '记录并比较'}).press('Enter');
+      await expect(page.locator('#fruit-votes li').last()).toContainText('规则猜香蕉，与你的判断不同');
+      await page.getByRole('button', {name: '核对这张卡的标签'}).press('Enter');
+      await expect(page.locator('#fruit-label')).toContainText('这张示意卡的标签是香蕉');
+    }
+    expect(errors).toEqual([]);
+  } finally {
+    await server.close();
+  }
 });
