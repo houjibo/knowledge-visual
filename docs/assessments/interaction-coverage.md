@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：390；已登记部分交互证据：261；尚未登记：129。
+主题总数：390；已登记部分交互证据：262；尚未登记：128。
 
 ## 已登记部分交互证据
 
@@ -329,6 +329,8 @@
   - 桌面与移动固定随机值 0 验证页面初始化；独立生成加减应用题和四类挑战题，核对题面计算、选项唯一及正确答案标记；覆盖最小候选和 320px 窄屏。真实设备和整页无障碍尚未全面验收。 [decimal-addition-subtraction-reliability.spec.js](../../tests/browser/decimal-addition-subtraction-reliability.spec.js)
 - [小数乘除法](../../math/topics/decimal-multiplication-division/index.html)
   - 桌面及移动视口验证乘除生成边界、示例符号、等值小数、挑战固定随机与暂停、三项完成及存储失败重试；真实设备与整页无障碍尚未全面验收。 [decimal-multiplication-division-reliability.spec.js](../../tests/browser/decimal-multiplication-division-reliability.spec.js)
+- [数字编码](../../math/topics/digital-codes/index.html)
+  - 从实际条纹读回三个演示编号，查不同包装，分别试算十个末位，用键盘订正抄录；前缀题固定抽题单独验证。 [primary-digital-code-labels.spec.js](../../tests/browser/primary-digital-code-labels.spec.js)
 - [有余数的除法](../../math/topics/division-with-remainder/index.html)
   - 按测试名称覆盖部分初始化或特定题目边界；不代表主题完整交互。 [primary-initialization.spec.js](../../tests/browser/primary-initialization.spec.js)
 - [除法](../../math/topics/division/index.html)
@@ -751,7 +753,6 @@
 - [组合图形](../../math/topics/composite-shapes/index.html)
 - [数据收集与整理](../../math/topics/data-collection/index.html)
 - [小数的初步认识](../../math/topics/decimals/index.html)
-- [数字编码](../../math/topics/digital-codes/index.html)
 - [正反比例](../../math/topics/direct-inverse-proportion/index.html)
 - [简易方程](../../math/topics/equations/index.html)
 - [找次品](../../math/topics/finding-defective/index.html)
