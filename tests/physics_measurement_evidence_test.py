@@ -7,7 +7,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from check_physics_measurement_evidence import (ACADEMIC, ACTIVITIES, CONTENT, LEDGER, REVIEW, WALKS,
+from check_physics_measurement_evidence import (ACADEMIC, ACTIVITIES, CONTENT, LEDGER, REVIEW, UPDATE, WALKS,
                                                 check_activity, check_map, check_material_parent,
                                                 check_measurement_evidence, record_path)
 
@@ -22,6 +22,7 @@ class PhysicsMeasurementEvidenceTest(unittest.TestCase):
         cls.ledger = read(ROOT / LEDGER)
         cls.maps = [read(ROOT / WALKS / name) for name in [CONTENT, ACADEMIC]]
         cls.review = read(ROOT / REVIEW)
+        cls.update = read(ROOT / UPDATE)
 
     def reject_map(self, academic, mutate):
         data = copy.deepcopy(self.maps[int(academic)])
@@ -30,7 +31,8 @@ class PhysicsMeasurementEvidenceTest(unittest.TestCase):
             check_map(data, self.ledger, academic)
 
     def reject_observation(self, key, mutate):
-        entry = copy.deepcopy(self.review['activities'][key])
+        current = {**self.review['activities'], **self.update['activities']}
+        entry = copy.deepcopy(current[key])
         report = read(record_path(ROOT, ACTIVITIES[key][0]))
         mutate(entry, report)
         with self.assertRaises(AssertionError):
@@ -38,7 +40,7 @@ class PhysicsMeasurementEvidenceTest(unittest.TestCase):
 
     def test_real_materials_with_separate_denominators(self):
         check_measurement_evidence(ROOT, maps=self.maps, review=self.review)
-        self.assertEqual([d['summary']['partial'] for d in self.maps], [5, 4])
+        self.assertEqual([d['summary']['partial'] for d in self.maps], [6, 4])
         self.assertEqual([len(d['unreviewed_locators']) for d in self.maps], [83, 16])
         self.assertEqual(len(self.ledger['stage_quality_context']), 4)
         self.assertTrue(all(row['coverage_status'] is None for row in self.ledger['content_nodes']))
@@ -54,8 +56,8 @@ class PhysicsMeasurementEvidenceTest(unittest.TestCase):
     def test_recomputed_component_and_source_status_still_need_direct_evidence(self):
         def promote(d):
             row = next(r for r in d['requirements'] if r['source_locator'] == '4.1.2')
-            part = row['source_components'][0]
-            part.update(status='partial', direct_observations=['balance'], evidence=['physics/middle/mass-density.html'])
+            part = next(p for p in row['source_components'] if p['key'] == 'liquid-density')
+            part.update(status='partial', direct_observations=['solid-displacement'], evidence=['physics/middle/mass-density.html'])
             row.update(status='partial', evidence=part['evidence'])
             d['summary'].update(partial=6, unmapped=0)
         self.reject_map(False, promote)
@@ -91,7 +93,7 @@ class PhysicsMeasurementEvidenceTest(unittest.TestCase):
         self.reject_observation('ruler', lambda e, _: e['images'].pop())
         def hide_width(entry, report):
             for flow in report['flows']:
-                if flow['topic'] == 'mass':
+                if flow['topic'] == 'mass-concept':
                     flow['width'] = 1280
         self.reject_observation('mass-concept', hide_width)
         def remove_visual_review(entry, report):
@@ -101,7 +103,9 @@ class PhysicsMeasurementEvidenceTest(unittest.TestCase):
 
     def test_failed_historical_diagnostic_and_fault_injection_are_distinct(self):
         self.reject_observation('current-table', lambda _, r: r['diagnostic'].update(actual_exit=0))
-        self.reject_observation('balance', lambda _, r: r['observation_passes'][1]['report']['flows'][0].update(faultInjection=True))
+        def mark_injected(entry, record):
+            next(flow for flow in record['flows'] if flow['topic'] == 'balance')['faultInjection'] = True
+        self.reject_observation('balance', mark_injected)
 
     def test_no_coverage_aggregation_or_promotion_outside_review(self):
         self.reject_map(False, lambda d: d.update(coverage_percentage=5 / 89))
@@ -109,6 +113,25 @@ class PhysicsMeasurementEvidenceTest(unittest.TestCase):
         self.reject_map(True, lambda d: d['unreviewed_locators'].pop())
         self.reject_map(True, lambda d: d['requirements'][2].update(attained_skills=['提出猜想']))
         self.reject_map(False, lambda d: d.update(stage_quality_added_to_total=True))
+
+    def test_rebound_measurements_and_unrelated_historical_materials(self):
+        def reject(mutate):
+            updated = copy.deepcopy(self.update)
+            mutate(updated)
+            with self.assertRaises(AssertionError):
+                check_measurement_evidence(ROOT, maps=self.maps, review=self.review, update=updated)
+
+        def measured(data):
+            return next(f['observed'] for f in data['flows'] if f['topic'] == 'solid-displacement')
+
+        reject(lambda d: d['previous_review'].update(sha256='0' * 64))
+        reject(lambda d: d['updated_topic'].update(page='physics/middle/buoyancy.html'))
+        reject(lambda d: d['activities'].pop('balance'))
+        reject(lambda d: d['activities']['solid-displacement']['resources'].pop('physics/middle/assets/solid-density-lab.js'))
+        reject(lambda d: measured(d).update(raw='25 g、22 mL、32 mL'))
+        reject(lambda d: measured(d)['cleared'].update(measuredDensity='2.54'))
+        reject(lambda d: measured(d)['history'].clear())
+        reject(lambda d: d.update(liquid_density_verified=True))
 
     def test_public_lineage_and_durable_observations(self):
         phase = read(record_path(ROOT, 'phase'))

@@ -14,10 +14,12 @@ WALKS = 'docs/plans/curriculum-crosswalks'
 CONTENT = 'middle-physics-measurement-ce25.json'
 ACADEMIC = 'middle-physics-matter-ce25-academic.json'
 REVIEW = 'docs/assessments/middle-physics-measurement-material-evidence-2026-12-12.json'
+UPDATE = 'docs/assessments/middle-solid-density-material-update-2026-12-12.json'
 BASELINE = 'openspec/changes/curriculum-source-gap-baseline'
 LEDGER = BASELINE + '/ce25-middle-physics-source-ledger.json'
 CHANGE = 'middle-physics-measurement-material-audit'
 RECORDS = {
+    'solid-density': UPDATE,
     'cross-stage': 'docs/assessments/middle-physics-measurement-observations-2026-12-12.json',
     'matter': 'docs/assessments/middle-physics-matter-observations-2026-12-12.json',
     'phase': 'openspec/changes/archive/2026-12-11-middle-state-change-curve-reliability/validation-snapshot.json',
@@ -32,7 +34,7 @@ RECORDS = {
 # A native report can contain several lessons and older versions of an unrelated page.
 # Select a single lesson before comparing its loaded bytes to the current site.
 ACTIVITIES = {
-    'mass-concept': ('cross-stage', 'mass', 'physics/middle/mass-density.html'),
+    'mass-concept': ('solid-density', 'mass-concept', 'physics/middle/mass-density.html'),
     'motion': ('cross-stage', 'motion', 'physics/middle/motion.html'),
     'ruler': ('cross-stage', 'length', 'math/topics/length-measurement/index.html'),
     'timers': ('cross-stage', 'time', 'science/time-measurement.html'),
@@ -41,7 +43,8 @@ ACTIVITIES = {
     'buoyancy': ('matter', 'buoyancy', 'physics/middle/buoyancy.html'),
     'atom': ('matter', 'atom', 'chemistry/middle/04-atom-element.html'),
     'water-cycle': ('matter', 'water', 'science/weather-water-cycle.html'),
-    'balance': ('balance', None, 'physics/middle/mass-density.html'),
+    'balance': ('solid-density', 'balance', 'physics/middle/mass-density.html'),
+    'solid-displacement': ('solid-density', 'solid-displacement', 'physics/middle/mass-density.html'),
     'phase': ('phase', None, 'physics/middle/state-change.html'),
     'current-table': ('auxiliary', 'ohms-law', 'physics/middle/ohms-law.html'),
     'echo': ('auxiliary', 'sound', 'physics/middle/sound.html'),
@@ -51,13 +54,13 @@ ACTIVITIES = {
 # A directed link is an accepted bounded learning action, not a claim of attainment.
 DIRECT = {
     '1.2.2': {'mass-meaning': ['mass-concept'], 'solid-mass': ['balance'], 'liquid-mass': []},
-    '1.2.3': {'density-experiment': [], 'solid-density': [], 'liquid-density': [], 'density-phenomena': ['buoyancy', 'float-fraction']},
+    '1.2.3': {'density-experiment': ['solid-displacement'], 'solid-density': ['solid-displacement'], 'liquid-density': [], 'density-phenomena': ['buoyancy', 'float-fraction']},
     '2.2.1': {'length-tool': [], 'time-tool': [], 'length-estimate': ['ruler'], 'time-estimate': []},
     '2.2.2': {'speed-description': ['motion'], 'speed-calculation': ['motion'], 'speed-measurement': []},
-    '4.1.1': {'tray-balance': ['balance']}, '4.1.2': {'solid-density': [], 'liquid-density': []},
+    '4.1.1': {'tray-balance': ['balance']}, '4.1.2': {'solid-density': ['solid-displacement'], 'liquid-density': []},
     '1/academic/(1)': {'states-temperature': ['phase'], 'mass-density': ['mass-concept', 'float-fraction'], 'scale': [], 'phenomena': ['water-cycle', 'float-fraction'], 'application': []},
     '1/academic/(2)': {'model-structure': ['atom'], 'phase-heat': ['phase'], 'cite-evidence': [], 'critique': []},
-    '1/academic/(3)': {'question': [], 'hypothesis': [], 'design': [], 'use-apparatus': ['balance'], 'obtain-data': ['balance'], 'graph': [], 'interpret': [], 'report': []},
+    '1/academic/(3)': {'question': [], 'hypothesis': [], 'design': [], 'use-apparatus': ['balance', 'solid-displacement'], 'obtain-data': ['balance', 'solid-displacement'], 'graph': [], 'interpret': [], 'report': []},
     '1/academic/(4)': {'research': [], 'confidence': [], 'water-cycle': ['water-cycle'], 'environment': [], 'community': []},
 }
 
@@ -92,7 +95,7 @@ def lesson_resources(root, page):
 
 def native_slice(name, topic, page, record):
     """Return two normal flows, observed images and their independently recorded release."""
-    if name in {'cross-stage', 'matter'}:
+    if name in {'cross-stage', 'matter', 'solid-density'}:
         flows = [f for f in record['flows'] if f['topic'] == topic]
         revisions = {rev for f in flows for rev in (f['before'], f['after'])}
         images = [i for i in record['images'] if i['topic'] == topic]
@@ -103,7 +106,11 @@ def native_slice(name, topic, page, record):
             assert supplement['question'] == next(f['observed']['question'] for f in flows if f['width'] == 1280)
             assert supplement['feedback'] and not supplement['errors']
             assert {i['state'] for i in images if i['width'] == 1280} == {'ruler', 'estimate-settled'}
-        assert revisions == {record['observed_deployment_revision']}
+        if name == 'solid-density':
+            assert record['environment'] == 'clean-local-checkout' and not record['errors']
+            assert revisions == {record['observed_revision']}
+        else:
+            assert revisions == {record['observed_deployment_revision']}
     elif name == 'volume-units':
         public = record['public_observation']
         assert public['preManifest'] == public['postManifest']
@@ -164,7 +171,7 @@ def check_map(data, ledger, academic):
     assert set(data) == fields, 'unexpected fields can introduce unsupported coverage or attainment'
     source_rows = ledger['topic_academic_paragraphs' if academic else 'content_nodes']
     assert data['schema_version'] == 1 and data['id'] == ('CE25-PHY-MAT-ACA' if academic else 'CE25-PHY-MEAS') and data['baseline_status'] == 'current'
-    assert data['dimension'] == dimension and data['source_ledger'] == LEDGER and data['evidence_review'] == REVIEW
+    assert data['dimension'] == dimension and data['source_ledger'] == LEDGER and data['evidence_review'] == UPDATE
     assert (data['source_url'], data['source_version'], data['source_sha256']) == tuple(ledger['source'][k] for k in ['url', 'version', 'sha256'])
     assert data['attainment_claim'] is False and data['global_stage_mapping_complete'] is False and data['coverage_percentage'] is None
     selected = {k for k in DIRECT if ('/academic/' in k) == academic}
@@ -239,12 +246,50 @@ def check_material_parent(parent, publication):
     assert parent['runtime_files_identical_to_source'] is True
 
 
-def check_measurement_evidence(root=ROOT, *, maps=None, review=None):
+def check_solid_update(root, review, update):
+    # Keep the published M1 review intact. Only the page with new teaching material gets new observations.
+    assert set(update) == {'environment', 'observed_revision', 'learner_sequence', 'flows', 'images', 'errors',
+                           'previous_review', 'review_date', 'activities', 'updated_topic'}
+    assert update['previous_review'] == {'path': REVIEW, 'sha256': digest(local_file(root, REVIEW))}
+    assert re.fullmatch(r'[0-9a-f]{40}', update['observed_revision'])
+    activities = {key for key, (name, _, _) in ACTIVITIES.items() if name == 'solid-density'}
+    assert set(update['activities']) == activities
+    assert {(flow['topic'], flow['width']) for flow in update['flows']} == {
+        (key, width) for key in activities for width in (320, 1280)
+    } and len(update['flows']) == 2 * len(activities)
+    updated = update['updated_topic']
+    page = ACTIVITIES['solid-displacement'][2]
+    assert updated == {'page': page, 'prior_sha256': review['static_topic_review'][page]['rebound_sha256'],
+                       'current_sha256': digest(local_file(root, page))}
+    stages = {'mass-concept': {'apple'}, 'balance': {'measured'},
+              'solid-displacement': {'initial-level', 'immersed-level', 'result', 'new-sample'}}
+    expected = {(topic, state, width) for topic, states in stages.items()
+                for state in states for width in (320, 1280)}
+    images = update['images']
+    assert {(i['topic'], i['state'], i['width']) for i in images} == expected and len(images) == len(expected)
+    assert all(i['actually_viewed'] is True and i['review'].strip() for i in images)
+    for flow in update['flows']:
+        if flow['topic'] != 'solid-displacement':
+            continue
+        observed = flow['observed']
+        assert observed['raw'] == '本轮已记录质量 25.4 g，液面从 22 mL 到 32 mL。'
+        assert observed['completed'] == '样品 1 · 25.4 g，22 → 32 mL，体积 10 cm³，密度 2.54 g/cm³。'
+        assert observed['history'] == [observed['completed']] and '样品 2 待称量' in observed['newSample']
+        assert '浸没前的称量记录 25.4 g' in observed['sampleAfterImmersion']
+        assert '体积偏大、所算密度偏小' in observed['explanation']
+        assert observed['independent'] == {'mass': '100', 'volume': '50', 'density': '2.00'}
+        assert observed['cleared'] == dict.fromkeys(('initialLevel', 'finalLevel', 'measuredVolume', 'measuredDensity', 'bubbleEffect'), '')
+
+
+def check_measurement_evidence(root=ROOT, *, maps=None, review=None, update=None):
     ledger = json.loads(local_file(root, LEDGER).read_text())
     if maps is None:
         maps = [json.loads(local_file(root, f'{WALKS}/{p}').read_text()) for p in (CONTENT, ACADEMIC)]
     if review is None:
         review = json.loads(local_file(root, REVIEW).read_text())
+    if update is None:
+        update = json.loads(local_file(root, UPDATE).read_text())
+    check_solid_update(root, review, update)
     assert len(maps) == 2
     assert all(data['review_date'] == review['review_date'] for data in maps), 'maps and material review have different dates'
     for data, academic in zip(maps, [False, True]):
@@ -257,12 +302,14 @@ def check_measurement_evidence(root=ROOT, *, maps=None, review=None):
         'stage_quality_context': len(ledger['stage_quality_context']), 'additive': False,
         'attainment_claim': False, 'global_stage_mapping_complete': False,
     }
-    assert set(review['record_sha256']) == set(RECORDS) and set(review['activities']) == set(ACTIVITIES)
+    assert set(review['record_sha256']) == set(RECORDS) - {'solid-density'}
+    assert set(review['activities']) == set(ACTIVITIES) - {'solid-displacement'}
     records = {}
     for name, expected in review['record_sha256'].items():
         file = record_path(root, name)
         assert digest(file) == expected, f'{name}: source observation changed'
         records[name] = json.loads(file.read_text())
+    records['solid-density'] = update
     check_comparisons(records, maps)
     check_material_parent(review['material_parent'], records['phase'])
     prior = {p['path']: p['sha256'] for p in records['static-review']['topics']}
@@ -271,8 +318,12 @@ def check_measurement_evidence(root=ROOT, *, maps=None, review=None):
     for name, record in topics.items():
         assert set(record) == {'read_in_preparation', 'rebound_sha256'}
         assert record['read_in_preparation'] == prior[name]
-        assert record['rebound_sha256'] == digest(local_file(root, name)), f'static material changed: {name}'
-    for key, entry in review['activities'].items():
+        expected = record['rebound_sha256']
+        if name == update['updated_topic']['page']:
+            expected = update['updated_topic']['current_sha256']
+        assert expected == digest(local_file(root, name)), f'static material changed: {name}'
+    current = {**review['activities'], **update['activities']}
+    for key, entry in current.items():
         check_activity(root, key, entry, records[ACTIVITIES[key][0]])
     print('CE25 physics materials: 6 selected content items, 4 separate academic paragraphs, 20 reviewed topic files; bounded native observations')
 
