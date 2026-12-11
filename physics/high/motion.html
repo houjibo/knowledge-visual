@@ -64,6 +64,14 @@
   .legend .l-d::before { background: var(--displace); }
   .legend .l-p::before { background: var(--position); }
   footer { text-align: center; color: #64748b; font-size: 12px; margin-top: 16px; }
+  .kinematics-controls .slider-row { display: grid; grid-template-columns: 88px minmax(44px, 1fr) 4em; gap: 6px; }
+  .kinematics-controls input[type=range] { width: 100%; min-width: 0; margin-inline: 0; }
+  .kinematics-controls .mode-btn:focus-visible { outline: 3px solid #fbbf24; outline-offset: 2px; }
+  .kinematics-controls .graph-readings { grid-template-columns: repeat(auto-fit, minmax(95px, 1fr)); }
+  .graph-readings b { display: block; }
+  .legend .l-negative::before { background: #fb923c; }
+  .legend .l-tangent::before { background: #fb7185; }
+  .legend .l-p::before { background: #fbbf24; }
 </style>
 </head>
 <body>
@@ -95,6 +103,7 @@
 <footer>高中物理 · 运动的描述互动可视化 · 知识可视化项目</footer>
 
 <script src="assets/common.js"></script>
+<script src="assets/motion-graphs.js"></script>
 <script>
 // 五道题按固定顺序练习；完成门槛按本次会话中不同题目去重。
 const motionQuizQuestions = [
@@ -154,6 +163,7 @@ function updatePanel() {
   const title = document.getElementById('panelTitle');
   const content = document.getElementById('panelContent');
   
+  if (mode === 'concept' || mode === 'motion') cv.setAttribute('aria-label', mode === 'concept' ? '运动的描述概念示意图' : '直线运动模拟');
   if (mode === 'concept') {
     title.textContent = '📖 运动基本概念';
     content.innerHTML = `
@@ -226,95 +236,8 @@ function updatePanel() {
       document.getElementById('aVal').textContent = a.toFixed(1);
       t = 0;
     });
-  } else if (mode === 'graph') {
-    title.textContent = '📊 运动图像分析';
-    content.innerHTML = `
-      <div class="card"><div class="ct">x-t 图像</div>
-      位移-时间图像<br>
-      <b>斜率</b> = 速度 v<br>
-      匀速运动：直线<br>
-      匀加速运动：抛物线</div>
-      <div class="card"><div class="ct">v-t 图像</div>
-      速度-时间图像<br>
-      <b>斜率</b> = 加速度 a<br>
-      <b>面积</b> = 位移 x</div>
-      <div class="mode-switch">
-        <div class="mode-btn active" data-gt="xt">x-t 图</div>
-        <div class="mode-btn" data-gt="vt">v-t 图</div>
-      </div>
-      <div class="slider-row">
-        <label>初速度 v₀:</label>
-        <input type="range" id="gv0" min="0" max="5" step="0.5" value="2">
-        <span class="val" id="gv0V">2.0</span>
-      </div>
-      <div class="slider-row">
-        <label>加速度 a:</label>
-        <input type="range" id="ga" min="-1.5" max="1.5" step="0.1" value="0.5">
-        <span class="val" id="gaV">0.5</span>
-      </div>
-      <div class="info-grid">
-        <div>斜率含义: <b id="slopeInfo">速度</b></div>
-        <div>面积含义: <b id="areaInfo">—</b></div>
-      </div>
-    `;
-    document.querySelectorAll('.mode-btn[data-gt]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.mode-btn[data-gt]').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        draw();
-      });
-    });
-    document.getElementById('gv0').addEventListener('input', e => {
-      v0 = parseFloat(e.target.value);
-      document.getElementById('gv0V').textContent = v0.toFixed(1);
-      draw();
-    });
-    document.getElementById('ga').addEventListener('input', e => {
-      a = parseFloat(e.target.value);
-      document.getElementById('gaV').textContent = a.toFixed(1);
-      draw();
-    });
-  } else if (mode === 'vt') {
-    title.textContent = '📈 v-t 图像深入';
-    content.innerHTML = `
-      <div class="card"><div class="ct">🔑 核心要点</div>
-      <b>斜率</b> = 加速度 a = Δv/Δt<br>
-      <b>面积</b> = 位移 Δx = ∫v dt<br>
-      面积在 t 轴上方为正位移，下方为负位移</div>
-      <div class="mode-switch">
-        <div class="mode-btn active" data-vt="trap">梯形面积</div>
-        <div class="mode-btn" data-vt="multi">多段运动</div>
-      </div>
-      <div class="slider-row">
-        <label>v₀ (m/s):</label>
-        <input type="range" id="vtv0" min="0" max="8" step="0.5" value="4">
-        <span class="val" id="vtv0V">4.0</span>
-      </div>
-      <div class="slider-row">
-        <label>a (m/s²):</label>
-        <input type="range" id="vta" min="-2" max="2" step="0.1" value="-0.5">
-        <span class="val" id="vtaV">-0.5</span>
-      </div>
-      <div class="slider-row">
-        <label>时间 t:</label>
-        <input type="range" id="vtt" min="0.5" max="10" step="0.5" value="6">
-        <span class="val" id="vttV">6.0</span>
-      </div>
-      <div class="info-grid">
-        <div>末速度: <b id="vtEnd">1.0 m/s</b></div>
-        <div>位移: <b id="vtDisp">15.0 m</b></div>
-      </div>
-    `;
-    document.querySelectorAll('.mode-btn[data-vt]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.mode-btn[data-vt]').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        draw();
-      });
-    });
-    ['vtv0','vta','vtt'].forEach(id => {
-      document.getElementById(id).addEventListener('input', draw);
-    });
+  } else if (mode === 'graph' || mode === 'vt') {
+    graphPanel();
   } else if (mode === 'quiz') {
     title.textContent = '🎯 互动练习';
     showQuiz();
@@ -400,8 +323,8 @@ function draw() {
   switch(mode) {
     case 'concept': drawConcept(); break;
     case 'motion': drawMotion(); break;
-    case 'graph': drawGraph(); break;
-    case 'vt': drawVT(); break;
+    case 'graph':
+    case 'vt': drawMotionGraph(); break;
     case 'quiz': drawQuizCanvas(); break;
   }
 }
@@ -723,366 +646,76 @@ function drawMotion() {
   animId = requestAnimationFrame(draw);
 }
 
-function drawGraph() {
-  ctx.fillStyle = '#0f172a';
-  ctx.fillRect(0, 0, W, H);
-  
-  const graphType = document.querySelector('.mode-btn.active')?.dataset.gt || 'xt';
-  const gv0 = parseFloat(document.getElementById('gv0')?.value || 2);
-  const ga = parseFloat(document.getElementById('ga')?.value || 0.5);
-  
-  const margin = 80;
-  const plotW = W - 2 * margin;
-  const plotH = H - 2 * margin - 40;
-  const tMax = 8;
-  
-  // Calculate ranges
-  let yMax;
-  if (graphType === 'xt') {
-    yMax = Math.max(gv0 * tMax + 0.5 * ga * tMax * tMax, 10);
-  } else {
-    yMax = Math.max(gv0 + ga * tMax, 10);
+const graphSettings = {
+  graph: {kind: 'xt', initialVelocity: 2, acceleration: 0.5},
+  vt: {kind: 'area', initialVelocity: 4, acceleration: -0.5, duration: 6}
+};
+
+function graphPanel() {
+  const ordinary = mode === 'graph', settings = graphSettings[mode];
+  const controls = ordinary
+    ? [['gv0', 'initialVelocity', '初速度 (m/s)', -5, 5, 0.5], ['ga', 'acceleration', '加速度 (m/s²)', -1.5, 1.5, 0.1]]
+    : [['vtv0', 'initialVelocity', '初速度 (m/s)', -8, 8, 0.5], ['vta', 'acceleration', '加速度 (m/s²)', -2, 2, 0.1], ['vtt', 'duration', '时长 (s)', 0.5, 10, 0.5]];
+  const views = ordinary ? [['xt', 'x–t 图'], ['vt', 'v–t 图']] : [['area', '梯形面积'], ['multi', '多段运动']];
+  document.getElementById('panelTitle').textContent = ordinary ? '📊 运动图像分析' : '📈 v–t 图像深入';
+  const content = document.getElementById('panelContent');
+  content.innerHTML = `<div class="kinematics-controls">
+    <div class="mode-switch" role="group" aria-label="选择图像">${views.map(([key, label]) =>
+      `<button class="mode-btn" type="button" data-graph-view="${key}">${label}</button>`).join('')}</div>
+    <div id="graphParameters">${controls.map(([id, field, label, min, max, step]) => `<div class="slider-row">
+      <label for="${id}">${label}</label><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${settings[field]}">
+      <output class="val" for="${id}" id="${id}V">${MotionGraphs.number(settings[field])}</output></div>`).join('')}</div>
+    <p class="card" id="fixedSteps" hidden>0–3 s 从静止加速到 4.5 m/s，3–6 s 匀速，6–9 s 减速至静止。</p>
+    <div class="info-grid graph-readings">
+      <div>读图时刻 <b id="graphTime"></b></div>
+      <div>${ordinary ? '此时速度' : '末速度'} <b id="${ordinary ? 'graphVelocity' : 'vtEnd'}"></b></div>
+      <div>从起点的位移 <b id="${ordinary ? 'graphDisplacement' : 'vtDisp'}"></b></div>
+    </div>
+    <p class="card" id="graphMeaning"></p>
+    <p class="card" id="graphAreas" hidden>从 0 到读图时刻，轴上面积计 <b id="positiveArea"></b>，轴下面积计 <b id="negativeArea"></b>。两者相加得到位移。</p>
+  </div>`;
+  for (const [id, field] of controls) {
+    const slider = document.getElementById(id);
+    slider.addEventListener('input', () => {
+      settings[field] = slider.valueAsNumber;
+      document.getElementById(id + 'V').textContent = MotionGraphs.number(settings[field]);
+      draw();
+    });
   }
-  
-  const toX = t => margin + (t / tMax) * plotW;
-  const toY = y => margin + 20 + (1 - y / yMax) * plotH;
-  
-  // Grid
-  ctx.strokeStyle = 'rgba(255,255,255,0.05)';
-  ctx.lineWidth = 1;
-  for (let i = 0; i <= tMax; i++) {
-    ctx.beginPath();
-    ctx.moveTo(toX(i), margin + 20);
-    ctx.lineTo(toX(i), H - margin);
-    ctx.stroke();
+  for (const button of content.querySelectorAll('[data-graph-view]')) {
+    button.addEventListener('click', () => {
+      settings.kind = button.dataset.graphView;
+      draw();
+    });
   }
-  for (let y = 0; y <= yMax; y += Math.ceil(yMax / 8)) {
-    ctx.beginPath();
-    ctx.moveTo(margin, toY(y));
-    ctx.lineTo(W - margin, toY(y));
-    ctx.stroke();
-  }
-  
-  // Axes
-  ctx.strokeStyle = 'rgba(255,255,255,0.4)';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(margin, toY(0));
-  ctx.lineTo(W - margin, toY(0));
-  ctx.moveTo(toX(0), margin + 20);
-  ctx.lineTo(toX(0), H - margin);
-  ctx.stroke();
-  
-  // Labels
-  ctx.fillStyle = '#94a3b8';
-  ctx.font = '13px sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('t / s', W - margin + 30, toY(0) + 4);
-  ctx.fillText(graphType === 'xt' ? 'x / m' : 'v / (m·s⁻¹)', toX(0) - 10, margin + 10);
-  
-  // Title
-  ctx.fillStyle = '#7dd3fc';
-  ctx.font = 'bold 18px sans-serif';
-  ctx.fillText(graphType === 'xt' ? '位移-时间图像 (x-t)' : '速度-时间图像 (v-t)', W/2, margin);
-  
-  // Draw curve
-  ctx.strokeStyle = graphType === 'xt' ? '#10b981' : '#3b82f6';
-  ctx.lineWidth = 3;
-  ctx.beginPath();
-  for (let ti = 0; ti <= tMax; ti += 0.05) {
-    let yi;
-    if (graphType === 'xt') {
-      yi = gv0 * ti + 0.5 * ga * ti * ti;
-    } else {
-      yi = gv0 + ga * ti;
-    }
-    if (yi < 0) yi = 0;
-    const px = toX(ti);
-    const py = toY(yi);
-    if (ti === 0) ctx.moveTo(px, py);
-    else ctx.lineTo(px, py);
-  }
-  ctx.stroke();
-  
-  // Mark some points
-  ctx.fillStyle = '#fbbf24';
-  for (let ti = 0; ti <= tMax; ti += 2) {
-    let yi;
-    if (graphType === 'xt') {
-      yi = gv0 * ti + 0.5 * ga * ti * ti;
-    } else {
-      yi = gv0 + ga * ti;
-    }
-    if (yi >= 0) {
-      ctx.beginPath();
-      ctx.arc(toX(ti), toY(yi), 4, 0, Math.PI * 2);
-      ctx.fill();
-      
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = '10px sans-serif';
-      ctx.fillText(`(${ti},${yi.toFixed(1)})`, toX(ti), toY(yi) - 10);
-      ctx.fillStyle = '#fbbf24';
-    }
-  }
-  
-  // Slope annotation
-  if (graphType === 'xt') {
-    // Show tangent line at t=4
-    const tAnno = 4;
-    const vAnno = gv0 + ga * tAnno;
-    const slopeLen = 60;
-    ctx.strokeStyle = '#ef4444';
-    ctx.lineWidth = 1.5;
-    ctx.setLineDash([4, 4]);
-    ctx.beginPath();
-    const xAnno = gv0 * tAnno + 0.5 * ga * tAnno * tAnno;
-    ctx.moveTo(toX(tAnno) - slopeLen, toY(xAnno) + slopeLen * vAnno / yMax * plotH / tMax * (tMax / plotW));
-    ctx.lineTo(toX(tAnno) + slopeLen, toY(xAnno) - slopeLen * vAnno / yMax * plotH / tMax * (tMax / plotW));
-    ctx.stroke();
-    ctx.setLineDash([]);
-    
-    ctx.fillStyle = '#fca5a5';
-    ctx.font = '12px sans-serif';
-    ctx.fillText('斜率 = 速度 v', toX(tAnno) + slopeLen + 30, toY(xAnno));
-    
-    const slopeInfo = document.getElementById('slopeInfo');
-    const areaInfo = document.getElementById('areaInfo');
-    if (slopeInfo) slopeInfo.textContent = '速度 v';
-    if (areaInfo) areaInfo.textContent = '—';
-  } else {
-    // Show slope and area for v-t
-    const tAnno = 5;
-    const vAnno = gv0 + ga * tAnno;
-    
-    // Slope line
-    ctx.strokeStyle = '#ef4444';
-    ctx.lineWidth = 1.5;
-    ctx.setLineDash([4, 4]);
-    ctx.beginPath();
-    ctx.moveTo(toX(tAnno) - 40, toY(vAnno) + 40 * ga / yMax * plotH / tMax * (tMax / plotW));
-    ctx.lineTo(toX(tAnno) + 40, toY(vAnno) - 40 * ga / yMax * plotH / tMax * (tMax / plotW));
-    ctx.stroke();
-    ctx.setLineDash([]);
-    
-    // Area fill
-    ctx.fillStyle = 'rgba(16, 185, 129, 0.15)';
-    ctx.beginPath();
-    ctx.moveTo(toX(0), toY(0));
-    for (let ti = 0; ti <= tAnno; ti += 0.1) {
-      const vi = gv0 + ga * ti;
-      if (vi >= 0) ctx.lineTo(toX(ti), toY(vi));
-    }
-    ctx.lineTo(toX(tAnno), toY(0));
-    ctx.closePath();
-    ctx.fill();
-    
-    // Area label
-    const area = gv0 * tAnno + 0.5 * ga * tAnno * tAnno;
-    ctx.fillStyle = '#6ee7b7';
-    ctx.font = '13px sans-serif';
-    ctx.fillText('面积 = 位移 = ' + area.toFixed(1) + ' m', toX(tAnno/2), toY(gv0/2) + 20);
-    
-    ctx.fillStyle = '#fca5a5';
-    ctx.font = '12px sans-serif';
-    ctx.fillText('斜率 = 加速度 a', toX(tAnno) + 60, toY(vAnno));
-    
-    const slopeInfo = document.getElementById('slopeInfo');
-    const areaInfo = document.getElementById('areaInfo');
-    if (slopeInfo) slopeInfo.textContent = '加速度 a';
-    if (areaInfo) areaInfo.textContent = '位移 x';
-  }
-  
-  // Update legend
-  document.getElementById('legend').innerHTML = graphType === 'xt'
-    ? '<span class="l-d">x-t 曲线</span>'
-    : '<span class="l-v">v-t 曲线</span><span class="l-d">面积 = 位移</span>';
 }
 
-function drawVT() {
-  ctx.fillStyle = '#0f172a';
-  ctx.fillRect(0, 0, W, H);
-  
-  const vtMode = document.querySelector('.mode-btn.active')?.dataset.vt || 'trap';
-  const v0 = parseFloat(document.getElementById('vtv0')?.value || 4);
-  const a = parseFloat(document.getElementById('vta')?.value || -0.5);
-  const tEnd = parseFloat(document.getElementById('vtt')?.value || 6);
-  
-  const vEnd = v0 + a * tEnd;
-  const disp = v0 * tEnd + 0.5 * a * tEnd * tEnd;
-  
-  // Update displays
-  const vtEndEl = document.getElementById('vtEnd');
-  const vtDispEl = document.getElementById('vtDisp');
-  if (vtEndEl) vtEndEl.textContent = vEnd.toFixed(1) + ' m/s';
-  if (vtDispEl) vtDispEl.textContent = disp.toFixed(1) + ' m';
-  
-  const margin = 80;
-  const plotW = W - 2 * margin;
-  const plotH = H - 2 * margin - 40;
-  const tMax = Math.max(tEnd + 2, 10);
-  const vMax = Math.max(v0 + 2, Math.abs(vEnd) + 2, 10);
-  const vMin = Math.min(vEnd - 1, -2);
-  
-  const toX = t => margin + (t / tMax) * plotW;
-  const toY = v => margin + 20 + (1 - (v - vMin) / (vMax - vMin)) * plotH;
-  
-  // Grid
-  ctx.strokeStyle = 'rgba(255,255,255,0.05)';
-  ctx.lineWidth = 1;
-  for (let i = 0; i <= tMax; i++) {
-    ctx.beginPath();
-    ctx.moveTo(toX(i), margin + 20);
-    ctx.lineTo(toX(i), H - margin);
-    ctx.stroke();
+function drawMotionGraph() {
+  const ordinary = mode === 'graph';
+  const {kind, initialVelocity, acceleration, duration} = graphSettings[mode];
+  const graph = MotionGraphs.describe(kind, initialVelocity, acceleration, duration);
+  const f = MotionGraphs.number, fixed = kind === 'multi', position = kind === 'xt';
+  document.getElementById('graphParameters').hidden = fixed;
+  document.getElementById('fixedSteps').hidden = !fixed;
+  for (const button of document.querySelectorAll('[data-graph-view]')) {
+    const active = button.dataset.graphView === kind;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', String(active));
   }
-  
-  // Zero line
-  if (vMin < 0) {
-    ctx.strokeStyle = 'rgba(255,255,255,0.15)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(margin, toY(0));
-    ctx.lineTo(W - margin, toY(0));
-    ctx.stroke();
-  }
-  
-  // Axes
-  ctx.strokeStyle = 'rgba(255,255,255,0.4)';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(margin, toY(0));
-  ctx.lineTo(W - margin, toY(0));
-  ctx.moveTo(toX(0), margin + 20);
-  ctx.lineTo(toX(0), H - margin);
-  ctx.stroke();
-  
-  ctx.fillStyle = '#94a3b8';
-  ctx.font = '13px sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('t / s', W - margin + 30, toY(0) + 4);
-  ctx.fillText('v / (m·s⁻¹)', toX(0) - 10, margin + 10);
-  
-  // Title
-  ctx.fillStyle = '#7dd3fc';
-  ctx.font = 'bold 18px sans-serif';
-  ctx.fillText('v-t 图像 · 斜率与面积', W/2, margin);
-  
-  if (vtMode === 'trap') {
-    // Fill area (trapezoid)
-    ctx.fillStyle = 'rgba(16, 185, 129, 0.2)';
-    ctx.beginPath();
-    ctx.moveTo(toX(0), toY(0));
-    ctx.lineTo(toX(0), toY(v0));
-    ctx.lineTo(toX(tEnd), toY(vEnd));
-    ctx.lineTo(toX(tEnd), toY(0));
-    ctx.closePath();
-    ctx.fill();
-    
-    // Border
-    ctx.strokeStyle = '#10b981';
-    ctx.lineWidth = 1.5;
-    ctx.setLineDash([4, 4]);
-    ctx.beginPath();
-    ctx.moveTo(toX(tEnd), toY(vEnd));
-    ctx.lineTo(toX(tEnd), toY(0));
-    ctx.moveTo(toX(0), toY(v0));
-    ctx.lineTo(toX(0), toY(0));
-    ctx.stroke();
-    ctx.setLineDash([]);
-    
-    // v-t line
-    ctx.strokeStyle = '#3b82f6';
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(toX(0), toY(v0));
-    ctx.lineTo(toX(tEnd), toY(vEnd));
-    ctx.stroke();
-    
-    // Points
-    ctx.fillStyle = '#fbbf24';
-    ctx.beginPath();
-    ctx.arc(toX(0), toY(v0), 5, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(toX(tEnd), toY(vEnd), 5, 0, Math.PI * 2);
-    ctx.fill();
-    
-    // Labels
-    ctx.fillStyle = '#93c5fd';
-    ctx.font = '12px sans-serif';
-    ctx.fillText(`(0, ${v0.toFixed(1)})`, toX(0) + 40, toY(v0) - 8);
-    ctx.fillText(`(${tEnd.toFixed(1)}, ${vEnd.toFixed(1)})`, toX(tEnd) - 40, toY(vEnd) - 8);
-    
-    // Area label
-    ctx.fillStyle = '#6ee7b7';
-    ctx.font = 'bold 14px sans-serif';
-    ctx.fillText(`面积 = 位移 = ${disp.toFixed(1)} m`, toX(tEnd / 2), toY(v0 / 2 + vEnd / 4) + 30);
-    
-    // Slope annotation
-    const midT = tEnd / 2;
-    const midV = v0 + a * midT;
-    ctx.fillStyle = '#fca5a5';
-    ctx.font = '13px sans-serif';
-    ctx.fillText(`斜率 = a = ${a.toFixed(1)} m/s²`, toX(midT) + 80, toY(midV));
-    
-    // Formula
-    ctx.fillStyle = '#e2e8f0';
-    ctx.font = '14px "Times New Roman", serif';
-    ctx.fillText(`Δx = v₀t + ½at² = ${v0}×${tEnd.toFixed(1)} + ½×${a.toFixed(1)}×${tEnd.toFixed(1)}² = ${disp.toFixed(1)} m`, W/2, H - margin + 30);
-    
-  } else {
-    // Multi-segment motion
-    const segments = [
-      { v0: 0, a: 1.5, t: 3, color: '#3b82f6', label: '匀加速' },
-      { v0: 4.5, a: 0, t: 3, color: '#10b981', label: '匀速' },
-      { v0: 4.5, a: -1.5, t: 3, color: '#ef4444', label: '匀减速' }
-    ];
-    
-    let curT = 0;
-    segments.forEach((seg, idx) => {
-      const startT = curT;
-      const endT = curT + seg.t;
-      const startV = seg.v0;
-      const endV = seg.v0 + seg.a * seg.t;
-      
-      // Fill area
-      ctx.fillStyle = seg.color + '20';
-      ctx.beginPath();
-      ctx.moveTo(toX(startT), toY(0));
-      ctx.lineTo(toX(startT), toY(startV));
-      ctx.lineTo(toX(endT), toY(endV));
-      ctx.lineTo(toX(endT), toY(0));
-      ctx.closePath();
-      ctx.fill();
-      
-      // Line
-      ctx.strokeStyle = seg.color;
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(toX(startT), toY(startV));
-      ctx.lineTo(toX(endT), toY(endV));
-      ctx.stroke();
-      
-      // Label
-      ctx.fillStyle = seg.color;
-      ctx.font = 'bold 12px sans-serif';
-      ctx.fillText(seg.label, toX((startT + endT) / 2), toY(Math.max(startV, endV)) - 15);
-      
-      curT = endT;
-    });
-    
-    // Total displacement
-    const totalDisp = segments.reduce((sum, seg) => sum + seg.v0 * seg.t + 0.5 * seg.a * seg.t * seg.t, 0);
-    ctx.fillStyle = '#fbbf24';
-    ctx.font = 'bold 14px sans-serif';
-    ctx.fillText(`总位移 = ${totalDisp.toFixed(1)} m`, W/2, H - margin + 30);
-  }
-  
-  document.getElementById('legend').innerHTML = `
-    <span class="l-v">v-t 图线</span>
-    <span class="l-d">面积 = 位移</span>
-    <span class="l-a">斜率 = 加速度</span>
-  `;
+  document.getElementById('graphTime').textContent = f(graph.time) + ' s';
+  document.getElementById(ordinary ? 'graphVelocity' : 'vtEnd').textContent = f(graph.velocity) + ' m/s';
+  document.getElementById(ordinary ? 'graphDisplacement' : 'vtDisp').textContent = f(graph.displacement) + ' m';
+  const meaning = position ? `位移曲线在 ${f(graph.time)} s 处的切线斜率为 ${f(graph.velocity)} m/s。`
+    : fixed ? '三段斜率依次为 1.5、0、−1.5 m/s²。' : `速度图线的斜率为加速度 ${f(acceleration)} m/s²。`;
+  document.getElementById('graphMeaning').textContent = meaning;
+  document.getElementById('graphAreas').hidden = position;
+  document.getElementById('positiveArea').textContent = f(graph.positive) + ' m';
+  document.getElementById('negativeArea').textContent = f(graph.negative) + ' m';
+  cv.setAttribute('aria-label', `${position ? '位移' : '速度'}—时间图。${f(graph.time)} s 时速度 ${f(graph.velocity)} m/s，位移 ${f(graph.displacement)} m。${meaning}`);
+  document.getElementById('legend').innerHTML = position
+    ? '<span class="l-d">位移</span><span class="l-tangent">切线</span><span class="l-p">读图点</span>'
+    : '<span class="l-v">速度</span><span class="l-d">正面积</span><span class="l-negative">负面积</span><span class="l-p">读图点</span>';
+  MotionGraphs.paint(cv, graph);
 }
 
 function drawQuizCanvas() {
@@ -1181,6 +814,9 @@ function drawQuizCanvas() {
 }
 
 // Initialize
+new ResizeObserver(() => {
+  if (mode === 'graph' || mode === 'vt') draw();
+}).observe(cv);
 updatePanel();
 draw();
 </script>
