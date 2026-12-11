@@ -12,6 +12,8 @@ MAP = 'docs/plans/curriculum-crosswalks/middle-chemistry-composition-ce25.json'
 ACADEMIC_MAP = 'docs/plans/curriculum-crosswalks/middle-chemistry-composition-ce25-academic.json'
 ATOM = 'docs/assessments/middle-chemistry-isotope-materials-2026-12-12.json'
 ADJACENT = 'docs/assessments/middle-chemistry-composition-adjacent-2026-12-12.json'
+FORMULA = 'docs/assessments/middle-chemistry-formula-materials-2026-12-12.json'
+OBSERVATIONS = {'atom': ATOM, 'formula': FORMULA, 'water': ADJACENT, 'equation': ADJACENT}
 PAGES = {'water': '03-water-hydrogen', 'atom': '04-atom-element', 'formula': '05-formula', 'equation': '06-equation'}
 CONTENT = {
     '3.1': ([23], ['water', 'formula']), '3.2.1': ([23], ['atom', 'water', 'equation']),
@@ -47,7 +49,33 @@ def load(path):
     return json.loads(local_file(ROOT, path).read_text(encoding='utf-8'))
 
 
-def check_composition(data=None, maps=None, adjacent=None):
+def check_formula_readings(observed):
+    # The two zero sums for each substance are the comparisons this lesson teaches.
+    counts = {
+        'saltDouble': ('Na2Cl2', '+2', '-2', '0', '2NaCl'),
+        'salt': ('NaCl', '+1', '-1', '0', '写法正确'),
+        'peroxideRatio': ('HO', '+1', '-1', '0', '2 个氧原子'),
+        'peroxide': ('H2O2', '+2', '-2', '0', '写法正确'),
+        'waterBefore': ('H2O2', '+2', '-4', '-2', '一个水分子'),
+        'water': ('H2O', '+2', '-2', '0', '写法正确'),
+        'free': ('H2O', '+2', '-2', '0', '还需知道物质及其组成'),
+    }
+    for key, (formula, positive, negative, total, explanation) in counts.items():
+        value = observed[key]
+        assert (value['formula'], value['positive'], value['negative'], value['sum']) == (formula, positive, negative, total), key
+        assert explanation in value['feedback'], key
+    expected_masses = {
+        'saltMass': ('相对式量', '58.5', '2'), 'carbonateMass': ('相对式量', '100', '5'),
+        'co2': ('相对分子质量', '44', '3'), 'glucose': ('相对分子质量', '180', '24'),
+    }
+    for key, (quantity, total, atoms) in expected_masses.items():
+        value = observed[key]
+        assert (value['quantity'], value['total'], value['atoms']) == (quantity, total, atoms), key
+        assert value['title'].endswith(quantity) and value['calculation'].endswith(total), key
+    assert observed['explorationDone'] is False
+
+
+def check_composition(data=None, maps=None, adjacent=None, formula=None):
     data = load(SOURCE) if data is None else data
     maps = [load(MAP), load(ACADEMIC_MAP)] if maps is None else maps
     assert set(data) == {'id', 'scope', 'official_pdf_identity_verified', 'global_stage_mapping_complete', 'coverage_percentage',
@@ -83,12 +111,15 @@ def check_composition(data=None, maps=None, adjacent=None):
                     assert item['evidence'] == [data['materials'][k]['page'] for k in activities]
             assert set(row['related']) <= PAGES.keys() and not set(evidence).intersection(row['related'])
     assert set(data['materials']) == PAGES.keys()
-    current = {ATOM: load(ATOM), ADJACENT: load(ADJACENT) if adjacent is None else adjacent}
+    records = {
+        ATOM: load(ATOM), ADJACENT: load(ADJACENT) if adjacent is None else adjacent,
+        FORMULA: load(FORMULA) if formula is None else formula,
+    }
     for topic, slug in PAGES.items():
         page = 'chemistry/middle/' + slug + '.html'
-        observation = ATOM if topic == 'atom' else ADJACENT
+        observation = OBSERVATIONS[topic]
         assert data['materials'][topic] == {'page': page, 'observation': observation}
-        record = current[observation]
+        record = records[observation]
         assert not record['errors']
         flows = [flow for flow in record['flows'] if flow['topic'] == topic]
         assert len(flows) == 2 and {f['width'] for f in flows} == {320, 1280}
@@ -97,11 +128,18 @@ def check_composition(data=None, maps=None, adjacent=None):
             assert flow['before'] == flow['after'] == record['observed_revision']
             assert flow['normalNative'] is True and flow['faultInjection'] is False
             assert {f['path']: f['sha256'] for f in flow['loaded']} == expected_files, page
+            if topic == 'formula':
+                check_formula_readings(flow['observed'])
         images = [image for image in record['images'] if image['topic'] == topic]
         assert {i['width'] for i in images if i['actually_viewed'] and i['review'].strip()} == {320, 1280}
-    for flow in current[ADJACENT]['flows']:
+    # The public observations made before the repair remain a dated reproduction.
+    for flow in records[ADJACENT]['flows']:
         observed = flow['observed']
         if flow['topic'] == 'formula':
+            assert flow['normalNative'] is True and flow['faultInjection'] is False
+            assert flow['before'] == flow['after'] == '7cbad11ae90171aba272022a46105fb17bb9d3f8'
+            old_page = next(item for item in flow['loaded'] if item['path'] == flow['page'])
+            assert old_page['sha256'] == 'd3e81c4606cde1797e76b159848c04074fb0e0da6ea651a82a9a8db2a756539b'
             assert (observed['water']['formula'], observed['co2']['total'], observed['co2']['atoms']) == ('H2O', '44', '3')
             assert observed['salt']['formula'] == 'Na2Cl2' and '有效的化学式' in observed['salt']['feedback']
         elif flow['topic'] == 'equation':
