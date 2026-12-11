@@ -69,11 +69,13 @@ test('全部 21 个系数在两侧、零分母和往返切换中保持乘积与�
       await page.locator('[data-point-x="' + x + '"]').press('Enter');
       await expect(page.locator('#pointX')).toHaveText(x.toFixed(2));
       if (x === 0) {
+        await expect(page.locator('#area-heading')).toHaveText('选点结果');
         await expect(page.locator('#pointY')).toHaveText('无定义');
         await expect(page.locator('#pointProduct')).toHaveText('—');
         await expect(page.locator('#areaValue')).toHaveText('无对应点');
         await expect(page.locator('#area-explanation')).toContainText('分母');
       } else {
+        await expect(page.locator('#area-heading')).toHaveText('矩形面积');
         await expect(page.locator('#pointY')).toHaveText((k / x || 0).toFixed(2));
         await expect(page.locator('#pointProduct')).toHaveText(k.toFixed(2));
         await expect(page.locator('#areaValue')).toHaveText('|k| = ' + Math.abs(k));
@@ -116,6 +118,7 @@ test('320 像素的整个坐标系可见，按显示坐标取负横坐标并保�
   }
   await expect(page.locator('#correctCount')).toHaveText('5');
   await expect(page.locator('#totalCount')).toHaveText('5');
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('kv-math-progress-v2'))['middle:inverse-function'])).toBeGreaterThan(0);
   await page.locator('[data-tab=area]').press('Enter');
   expect(Number(await page.locator('#pointX').innerText())).toBeCloseTo(-3, 1);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
