@@ -1,12 +1,12 @@
 # 初中物理测量材料审计与知识任务计划
 
-2026-12-12 已整合物态变化收尾版本 `fe491ec`。已核 6 条编号内容，其中 5 条有部分直接材料，4.1.2 仍待取得固体和液体密度测定的直接证据。物质的 4 段学业要求各有部分材料，其他 83 条编号和 16 段学业要求待审。 [逐项结论与证据](../assessments/middle-physics-measurement-material-audit-2026-12-12.md) · [OpenSpec 审计变更](../../openspec/changes/middle-physics-measurement-material-audit/proposal.md)
+2026-12-12 已整合物态变化收尾版本 `fe491ec`。已核 6 条编号内容，其中 5 条有部分直接材料，4.1.2 仍待取得固体和液体密度测定的直接证据。物质的 4 段学业要求各有部分材料，其他 83 条编号和 16 段学业要求待审。 [逐项结论与证据](../assessments/middle-physics-measurement-material-audit-2026-12-12.md) · [OpenSpec 审计变更](../../openspec/changes/archive/2026-12-12-middle-physics-measurement-material-audit/proposal.md)
 
 ## 已取得的来源证据
 
-来源沿用[固定CE25账本](../../openspec/changes/curriculum-source-gap-baseline/ce25-middle-physics-source-ledger.json)：89编号内容、20独立学业段、4质量上下文，不相加。新实际对照为CE22 PDF17/22与CE25 PDF13/18（印刷10/15）的1.2.2、1.2.3、2.2.1、2.2.2；四条编号和完整词句保留。[四条对照](../../openspec/changes/middle-physics-measurement-material-audit/validation-selected-source-comparison.json)保存原文页图指纹及细分动词/对象。
+来源沿用[固定CE25账本](../../openspec/changes/curriculum-source-gap-baseline/ce25-middle-physics-source-ledger.json)：89编号内容、20独立学业段、4质量上下文，不相加。新实际对照为CE22 PDF17/22与CE25 PDF13/18（印刷10/15）的1.2.2、1.2.3、2.2.1、2.2.2；四条编号和完整词句保留。[四条对照](../../openspec/changes/archive/2026-12-12-middle-physics-measurement-material-audit/validation-selected-source-comparison.json)保存原文页图指纹及细分动词/对象。
 
-物质四段学业要求也逐页比对CE22 PDF18/19、CE25 PDF14/15（印刷11/12），词句保留；[独立学业对照](../../openspec/changes/middle-physics-measurement-material-audit/validation-matter-academic-comparison.json)保留完整跨页首段和另外三段。两类来源不合并，另两实验条4.1.1/4.1.2已有R1比较。本次CE25只是重访，独特已读范围仍为PDF1..43；学校镜像和未核同文件国家发布限制不变。
+物质四段学业要求也逐页比对CE22 PDF18/19、CE25 PDF14/15（印刷11/12），词句保留；[独立学业对照](../../openspec/changes/archive/2026-12-12-middle-physics-measurement-material-audit/validation-matter-academic-comparison.json)保留完整跨页首段和另外三段。两类来源不合并，另两实验条4.1.1/4.1.2已有R1比较。本次CE25只是重访，独特已读范围仍为PDF1..43；学校镜像和未核同文件国家发布限制不变。
 
 ## 审计与交付次序
 
@@ -23,7 +23,7 @@
 
 ### M1 的证据规则
 
-[20主题静态发现范围](../../openspec/changes/middle-physics-measurement-material-audit/validation-static-route-discovery.json)仍是候选清单；没有把20页语义/原生审计提前完成。实际辨别的误命中包括：浮力的“原始数据”指损坏存储原文；力页的天平是工具表，简单机械的天平是等臂杠杆例子；密度计两句应用文字不构成未知液体测量。体积单位换算是先修，化学排水集气不替代固体体积读数。
+[20主题静态发现范围](../../openspec/changes/archive/2026-12-12-middle-physics-measurement-material-audit/validation-static-route-discovery.json)仍是候选清单；没有把20页语义/原生审计提前完成。实际辨别的误命中包括：浮力的“原始数据”指损坏存储原文；力页的天平是工具表，简单机械的天平是等臂杠杆例子；密度计两句应用文字不构成未知液体测量。体积单位换算是先修，化学排水集气不替代固体体积读数。
 
 现有未知质量天平有有限样本和0.1 g读数，但密度输入、给定数值练习尚未证明同一样本质量与体积观测的关联；实际状态须在最终父头上复核。复用已有观察需保留历史本体，逐项证明当前材料和依赖字节不变；改变材料后补相应真实复审，不把历史图冒称新图。
 
@@ -39,11 +39,11 @@ M1记录须分别列出质量含义/固体质量/液体质量，密度实验/固
 
 ## 私有静态阅读进度
 
-20主题的正文、内联交互文案/模板与控件/函数清单已逐页实际阅读，[逐页边界](../../openspec/changes/middle-physics-measurement-material-audit/validation-static-semantic-preparation.json)保留当前字节与未审范围；不是完整代码或正式映射。新确认欧姆定律有模型数据快照记录表和图线，物态变化有温度计/规定曲线，声页“声速测量”按已知距离/温度正向推算；电阻页ρ为电阻率，不能误作质量密度。仍须实际操作相应候选，待两个前置修复最终验收后再重绑当前父头和材料状态。
+20主题的正文、内联交互文案/模板与控件/函数清单已逐页实际阅读，[逐页边界](../../openspec/changes/archive/2026-12-12-middle-physics-measurement-material-audit/validation-static-semantic-preparation.json)保留当前字节与未审范围；不是完整代码或正式映射。新确认欧姆定律有模型数据快照记录表和图线，物态变化有温度计/规定曲线，声页“声速测量”按已知距离/温度正向推算；电阻页ρ为电阻率，不能误作质量密度。仍须实际操作相应候选，待两个前置修复最终验收后再重绑当前父头和材料状态。
 
 ## 私有正常操作诊断与新增质量差距
 
-[辅助候选实际诊断](../../openspec/changes/middle-physics-measurement-material-audit/validation-auxiliary-native-preparation.json)在公网a44c762进行6条正常视口路径，13张新图已逐张复审。欧姆和声页4条路径完成；物态变化两条路径均有正常暂停失败，诊断实际退出1，不能称6条通过。初始采集脚本的导航/单元格文本/依赖/选择器错误分别保留；30秒及后续两宽度的按钮分离失败属于页面问题，未用强制点击掩盖。
+[辅助候选实际诊断](../../openspec/changes/archive/2026-12-12-middle-physics-measurement-material-audit/validation-auxiliary-native-preparation.json)在公网a44c762进行6条正常视口路径，13张新图已逐张复审。欧姆和声页4条路径完成；物态变化两条路径均有正常暂停失败，诊断实际退出1，不能称6条通过。初始采集脚本的导航/单元格文本/依赖/选择器错误分别保留；30秒及后续两宽度的按钮分离失败属于页面问题，未用强制点击掩盖。
 
 欧姆确有可操作的模型U/R/I记录表和图线；声页是已知距离/温度的正向回声模型。物态变化虽然有温度计/曲线教学，但当前播放帧重建面板，使暂停难以正常操作；在3倍加热的371次DOM观察中，0°C有31个邻近读数，100°C仅1个，曲线直接越过100°C，和“DE沸腾平台”解读矛盾。冷却及其他倍速尚未以正常操作核实，不能扩展为全部情境结果。
 
@@ -53,7 +53,7 @@ M1记录须分别列出质量含义/固体质量/液体质量，密度实验/固
 
 ## 物态变化私有修复后的材料边界复核
 
-独立修复候选`76b0673`的纯模型全文件、曲线控制/绘图段和浏览器文件已定向阅读，[候选复核](../../openspec/changes/middle-physics-measurement-material-audit/validation-curve-candidate-preparation.json)绑定其当前运行字节、已有24相关结果与12张实际审图；本次没有重跑或新增截图。它仍是另一工作树的私有候选，不是本审计工作树或当前公开材料：主分支`5ec44c9`只改浮力，物态变化字节仍与旧R2失败材料相同。最终发布/整合与正式材料映射仍待。
+独立修复候选`76b0673`的纯模型全文件、曲线控制/绘图段和浏览器文件已定向阅读，[候选复核](../../openspec/changes/archive/2026-12-12-middle-physics-measurement-material-audit/validation-curve-candidate-preparation.json)绑定其当前运行字节、已有24相关结果与12张实际审图；本次没有重跑或新增截图。它仍是另一工作树的私有候选，不是本审计工作树或当前公开材料：主分支`5ec44c9`只改浮力，物态变化字节仍与旧R2失败材料相同。最终发布/整合与正式材料映射仍待。
 
 新候选清楚标注纯水/标准大气压，按固定演示端点与人为时间插值，学习者操作方向、暂停/继续、步进、重置与倍率；修复使0/100°C恒温及共存状态可稳定观察。这个规定曲线路径仍不产生同一未知固体的质量/排水体积原始读数，也不提供液体空/装容器差量、长度时间工具选择与估测、未知速度测量。有限概念/规定图线不能证明四段学业要求中的开放问题、猜想、方案、实测数据、报告或信心责任。这里只辨别所读路径，不冒称新做全站无此功能的证明。
 
@@ -61,7 +61,7 @@ M1记录须分别列出质量含义/固体质量/液体质量，密度实验/固
 
 ## 称量与密度字段关联的正常公网复核
 
-[数据关联复核](../../openspec/changes/middle-physics-measurement-material-audit/validation-mass-density-linkage-preparation.json)在实际公网`5ec44c9`完成1280/320两类正常路径：游码归零、空载调平、放未知物、20g+5g和0.4g游码、填25.4g，显示读数正确；随后密度页仍独立为100g、50cm³、2.00g/cm³。两种截图位置分别重做正常路径，共4条视口序列、12张全新图全部实际复审；不是4个新学习场景，也未新加Playwright身份。两组图片运行字节和数值元组相同，浏览器上下文不同；第二个随机未知物不冒称在两轮间身份相同。
+[数据关联复核](../../openspec/changes/archive/2026-12-12-middle-physics-measurement-material-audit/validation-mass-density-linkage-preparation.json)在实际公网`5ec44c9`完成1280/320两类正常路径：游码归零、空载调平、放未知物、20g+5g和0.4g游码、填25.4g，显示读数正确；随后密度页仍独立为100g、50cm³、2.00g/cm³。两种截图位置分别重做正常路径，共4条视口序列、12张全新图全部实际复审；不是4个新学习场景，也未新加Playwright身份。两组图片运行字节和数值元组相同，浏览器上下文不同；第二个随机未知物不冒称在两轮间身份相同。
 
 质量与体积滑块step都为1。正常键盘Home后24次Right显示25g，50cm³给出0.50g/cm³；换未知物会清空称量读数，但该计算器仍保留25/50。这里未尝试非法小数range填入，也不把100/50或25/50解释成所称未知物密度。所审路径仍分开处理称量和给定量计算。
 
