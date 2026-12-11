@@ -191,6 +191,30 @@
   .slider-row input[type=range] { min-width:0; }
   .slider-row :focus-visible { outline:3px solid #fbbf24; outline-offset:3px; }
   @media (max-width:420px) { .slider-row { flex-wrap:wrap; } .slider-row label { flex-basis:100%; } .slider-row .val { flex-basis:65px; } .slider-row input[type=range] { width:0; } }
+  .arithmetic-lesson {
+    margin: 16px 0; padding: 14px;
+    border: 1px solid #68599a; border-radius: 12px; background: #191c39;
+  }
+  .arithmetic-lesson h4 { margin-bottom: 12px; font-size: 1.06rem; }
+  .arithmetic-lesson label { display: block; color: #e2e8f0; font-size: .9rem; }
+  .arithmetic-lesson input, .arithmetic-lesson select {
+    width: 100%; min-width: 0; margin-top: 4px; padding: 8px 10px;
+    border: 1px solid #8f91b3; border-radius: 7px; background: #0f172a; color: #f8fafc; font: inherit;
+  }
+  .arithmetic-question { margin: 12px 0 4px; font-weight: 600; overflow-wrap: anywhere; }
+  #arithmetic-hint, #difference-caption { color: #cbd5e1; font-size: .88rem; line-height: 1.5; }
+  .arithmetic-inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
+  .arithmetic-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .arithmetic-actions button {
+    padding: 8px 12px; border: 1px solid #b6abff; border-radius: 7px; cursor: pointer;
+    font: inherit; font-weight: 600; background: #c4b5fd; color: #1e1b4b;
+  }
+  #arithmetic-undefined { background: transparent; color: #e9e3ff; }
+  .arithmetic-lesson :focus-visible { outline: 3px solid #fbbf24; outline-offset: 2px; }
+  #arithmetic-feedback:not(:empty) { margin-top: 12px; padding-left: 10px; border-left: 3px solid #bba7ff; line-height: 1.6; overflow-wrap: anywhere; }
+  #difference-figure { margin-top: 10px; }
+  #difference-caption { margin-top: 5px; }
+  @media (max-width: 960px) { .panel:has(#panel-ops:not(.hidden)) { max-height: none; } }
 </style>
 </head>
 <body>
@@ -250,7 +274,7 @@
         <h3>➕ 复数运算可视化</h3>
         <div class="concept-box">
           <span class="hl4">加法</span>：向量相加（平行四边形法则）<br>
-          <span class="hl">减法</span>：两点之间的距离向量<br>
+          <span class="hl">减法</span>：从第二个点指向第一个点的位移<br>
           <span class="hl">乘法</span>：模相乘，辐角相加
         </div>
         <div class="formula">z₁ + z₂ = (a₁+a₂) + (b₁+b₂)i</div>
@@ -261,6 +285,31 @@
           <div><b>乘法几何</b><br>旋转 + 缩放</div>
           <div><b>除法几何</b><br>反向旋转 + 缩放</div>
         </div>
+        <section class="arithmetic-lesson" aria-labelledby="arithmetic-title">
+          <h4 id="arithmetic-title">算一算差与商</h4>
+          <form id="arithmetic-form">
+            <label for="arithmetic-operation">所求运算</label>
+            <select id="arithmetic-operation">
+              <option value="difference">差　z₁ − z₂</option>
+              <option value="quotient">商　z₁ ÷ z₂</option>
+            </select>
+            <p id="arithmetic-question" class="arithmetic-question"></p>
+            <p id="arithmetic-hint">用滑块换一组数。两个分量都可以填整数、小数或分数。</p>
+            <div class="arithmetic-inputs">
+              <label>结果的实部<input id="arithmetic-real" type="text" maxlength="32" autocomplete="off" spellcheck="false" aria-describedby="arithmetic-hint"></label>
+              <label>结果的虚部<input id="arithmetic-imaginary" type="text" maxlength="32" autocomplete="off" spellcheck="false" aria-describedby="arithmetic-hint"></label>
+            </div>
+            <div class="arithmetic-actions">
+              <button type="submit">核对分量</button>
+              <button id="arithmetic-undefined" type="button" hidden>商无定义</button>
+            </div>
+          </form>
+          <p id="arithmetic-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+          <figure id="difference-figure" hidden>
+            <canvas id="difference-canvas" width="480" height="220" role="img" aria-label="差向量，从第二个点指向第一个点" aria-describedby="difference-caption"></canvas>
+            <figcaption id="difference-caption"></figcaption>
+          </figure>
+        </section>
         <div class="quiz">
           <div class="quiz-q" id="quiz-q-ops"></div>
           <div class="quiz-opts" id="quiz-opts-ops" role="group" aria-labelledby="quiz-q-ops"></div>
@@ -303,6 +352,7 @@
 
 <script src="../assets/js/common.js"></script>
 <script src="assets/complex-coordinate-model.js"></script>
+<script src="assets/complex-arithmetic.js"></script>
 <script>
 const coordinateModel = window.KVComplexCoordinates;
 const canvas = document.getElementById('complexCanvas');
@@ -327,6 +377,105 @@ function toComplex(sx, sy) { return { a: (sx - cx) / scale, b: (cy - sy) / scale
 function formatComplex(a, b, decimals) { return coordinateModel.format(a,b,decimals); }
 function setCoordinateReadout(text) { const element=document.getElementById('complex-coordinate-readout'); if(element.textContent!==text)element.textContent=text; }
 function boundedLabel(text,x,y) { return [Math.max(12,Math.min(W-12-ctx.measureText(text).width,x)),Math.max(18,Math.min(H-14,y))]; }
+
+const arithmetic = window.KVComplexArithmetic;
+const arithmeticForm = document.getElementById('arithmetic-form');
+const arithmeticOperation = document.getElementById('arithmetic-operation');
+const realAnswer = document.getElementById('arithmetic-real');
+const imaginaryAnswer = document.getElementById('arithmetic-imaginary');
+const undefinedButton = document.getElementById('arithmetic-undefined');
+const arithmeticFeedback = document.getElementById('arithmetic-feedback');
+const differenceFigure = document.getElementById('difference-figure');
+let arithmeticQuestion = '';
+
+function operand(point) {
+  return formatComplex(point.a, point.b).replaceAll('-', '−');
+}
+
+function clearArithmeticFeedback() {
+  arithmeticFeedback.textContent = '';
+  differenceFigure.hidden = true;
+}
+
+function refreshArithmetic(force = false) {
+  const quotient = arithmeticOperation.value === 'quotient';
+  const question = '(' + operand(z1) + ') ' + (quotient ? '÷' : '−') + ' (' + operand(z2) + ') = ?';
+  if (!force && question === arithmeticQuestion) return;
+  arithmeticQuestion = question;
+  document.getElementById('arithmetic-question').textContent = question;
+  undefinedButton.hidden = !quotient;
+  realAnswer.value = '';
+  imaginaryAnswer.value = '';
+  clearArithmeticFeedback();
+}
+
+function showDifference() {
+  const diagram = document.getElementById('difference-canvas');
+  const pen = diagram.getContext('2d');
+  const width = diagram.width, height = diagram.height;
+  const x0 = width / 2, y0 = height / 2;
+  const unit = Math.min((x0 - 38) / Math.max(1, Math.abs(z1.a), Math.abs(z2.a)),
+    (y0 - 28) / Math.max(1, Math.abs(z1.b), Math.abs(z2.b)));
+  const x1 = x0 + z1.a * unit, y1 = y0 - z1.b * unit;
+  const x2 = x0 + z2.a * unit, y2 = y0 - z2.b * unit;
+  function line(ax, ay, bx, by) {
+    pen.beginPath(); pen.moveTo(ax, ay); pen.lineTo(bx, by); pen.stroke();
+  }
+  function point(x, y, name, colour, offset) {
+    pen.fillStyle = colour;
+    pen.beginPath(); pen.arc(x, y, 4, 0, 2 * Math.PI); pen.fill();
+    pen.fillText(name, x + 6, y + offset);
+  }
+  pen.clearRect(0, 0, width, height);
+  pen.strokeStyle = '#76859c'; pen.lineWidth = 1.5;
+  line(8, y0, width - 8, y0); line(x0, 8, x0, height - 8);
+  pen.fillStyle = '#cbd5e1'; pen.font = '16px sans-serif';
+  pen.fillText('Re', width - 28, y0 - 8); pen.fillText('Im', x0 + 6, 19);
+  if (x1 === x2 && y1 === y2) {
+    point(x1, y1, 'z₁ = z₂', '#ddd6fe', -7);
+  } else {
+    pen.strokeStyle = '#fcd34d'; pen.lineWidth = 3;
+    line(x2, y2, x1, y1);
+    const angle = Math.atan2(y1 - y2, x1 - x2);
+    const head = Math.min(13, Math.hypot(x1 - x2, y1 - y2) / 2);
+    for (const turn of [-0.48, 0.48]) {
+      line(x1, y1, x1 - head * Math.cos(angle + turn), y1 - head * Math.sin(angle + turn));
+    }
+    point(x2, y2, 'z₂', '#93c5fd', 16);
+    point(x1, y1, 'z₁', '#fcd34d', -8);
+  }
+  const location = p => '(' + String(p.a).replace('-', '−') + ', ' + String(p.b).replace('-', '−') + ')';
+  document.getElementById('difference-caption').textContent =
+    '从 ' + location(z2) + ' 到 ' + location(z1) + (x1 === x2 && y1 === y2 ? '，两点重合。' : '，箭头为 z₁ − z₂。');
+  differenceFigure.hidden = false;
+}
+
+function checkArithmetic(claimUndefined) {
+  const operation = arithmeticOperation.value;
+  const result = arithmetic.check(operation, z1, z2, realAnswer.value, imaginaryAnswer.value, claimUndefined);
+  clearArithmeticFeedback();
+  if (!result.value) {
+    arithmeticFeedback.textContent = result.message;
+    return;
+  }
+  const answer = arithmetic.resultText(result.value);
+  if (operation === 'difference') {
+    arithmeticFeedback.textContent = '差为 ' + answer + '。从 z₂ 到 z₁ 的位移正好是这个差。';
+    showDifference();
+  } else {
+    arithmeticFeedback.textContent = '商为 ' + answer + '。乘回检验得到 (' + answer + ') × (' + operand(z2) + ') = ' + operand(z1) + '。';
+  }
+}
+
+arithmeticOperation.addEventListener('change', () => refreshArithmetic());
+realAnswer.addEventListener('input', clearArithmeticFeedback);
+imaginaryAnswer.addEventListener('input', clearArithmeticFeedback);
+document.getElementById('slider-area').addEventListener('input', () => refreshArithmetic());
+arithmeticForm.addEventListener('submit', event => {
+  event.preventDefault();
+  checkArithmetic(false);
+});
+undefinedButton.addEventListener('click', () => checkArithmetic(true));
 
 // 绘制网格和坐标轴
 function drawGrid() {
@@ -586,6 +735,7 @@ function updateSliders() {
     document.getElementById('sl-angle').oninput = e => { rotateAngle = +e.target.value * Math.PI / 180; document.getElementById('v-angle').textContent = e.target.value + '°'; };
     document.getElementById('sl-scale').oninput = e => { scaleFactor = +e.target.value; document.getElementById('v-scale').textContent = '×' + (+e.target.value).toFixed(1); };
   }
+  refreshArithmetic();
 }
 
 // 事件
@@ -608,6 +758,7 @@ document.getElementById('btnReset').addEventListener('click', () => {
   z2 = { a: -1, b: 2 };
   rotateAngle = Math.PI / 4;
   scaleFactor = 1.5;
+  refreshArithmetic(true);
   animProgress = 0;
   animating = true;
   updateSliders();

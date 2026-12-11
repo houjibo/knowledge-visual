@@ -139,6 +139,7 @@
   - 桌面与移动视口验证十题答案、错答反馈、Enter／空格、掌握状态回看、题组边界及保存失败重试；真实设备、屏幕阅读器和整页无障碍尚未全面验收。 [complex-number-practice-reliability.spec.js](../../tests/browser/complex-number-practice-reliability.spec.js)
   - 桌面与移动视口验证六个主题顶层模式的键盘顺序、Enter／空格、选中状态、内容与指针切换；页面内部控件、真实设备和整页无障碍尚未全面验收。 [high-math-mode-keyboard-access.spec.js](../../tests/browser/high-math-mode-keyboard-access.spec.js)
   - 桌面/移动核半步/负数/共轭的实际点位与标签、跨模式±5与0.5保持、10+10i和的适配及标签边界、大模±180°完整轨迹与固定比例、320px键盘/文件直开/发布子路径；四则新任务、真实学习迁移及完整辅助技术待核。 [high-complex-coordinate-consistency.spec.js](../../tests/browser/high-complex-coordinate-consistency.spec.js)
+  - 用四个原生滑块设置操作数，自填差或商的实部和虚部，核对差向量的方向、等值分数、零分子和零除数。包括桌面、320 像素视口、键盘、更换题目及原十题进度。 [high-complex-difference-quotient.spec.js](../../tests/browser/high-complex-difference-quotient.spec.js)
 - [圆锥曲线 · 椭圆/双曲线/抛物线互动可视化](../../math/high/conic-sections.html)
   - 桌面与移动视口验证滑块名称、连续键盘、模拟鼠标拖动、焦点和公式更新；真实触屏拖动尚未实机验收。 [conic-continuous-parameter-control.spec.js](../../tests/browser/conic-continuous-parameter-control.spec.js)
   - 桌面与移动视口验证轨迹随参数与曲线切换、键盘模式、逐题锁定和存储失败重试；真实设备与整页无障碍尚未全面验收。 [conic-learning-interaction-reliability.spec.js](../../tests/browser/conic-learning-interaction-reliability.spec.js)
