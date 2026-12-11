@@ -43,6 +43,8 @@ test('六种纸盒的展开图和底面尺寸随设计改变', async ({page}) =>
 test('两个合适方案可各有依据，换积木重新判断并保持记录', async ({page}) => {
   await draft(page, 'small', 2); await save(page, '甲');
   await draft(page, 'large', 2); await save(page, '乙');
+  await expect(page.locator('#boxSavedA')).not.toContainText('积木能平放');
+  await expect(page.locator('#boxSavedB')).not.toContainText('积木能平放');
   await judge(page, 'a', 'less-paper');
   const feedback = page.locator('#boxDecisionFeedback');
   await expect(feedback).toContainText('决定有依据');
@@ -53,6 +55,7 @@ test('两个合适方案可各有依据，换积木重新判断并保持记录',
   await expect(feedback).toContainText('甲的原纸更小');
   await page.getByLabel('要收纳的积木').selectOption('long');
   await expect(feedback).not.toContainText('决定有依据');
+  await expect(page.locator('#boxSavedA')).not.toContainText('底面放不下');
   await expect(page.locator('#boxSavedA')).toContainText('8 × 4');
   await expect(page.locator('#boxSavedB')).toContainText('10 × 6');
   await judge(page, 'a', 'fits');
@@ -85,4 +88,19 @@ test('不同方案、都需修改和覆盖一项按实际尺寸反馈', async ({
   await page.getByRole('button', {name: '设计纸盒', exact:true}).press('Enter');
   await expect(page.locator('#boxSavedA')).toContainText('8 × 4');
   await expect(feedback).toContainText('决定有依据');
+});
+
+test('缺少方案、相同纸张面积和未核对的成绩分别处理', async ({page}) => {
+  await draft(page, 'large', 2); await save(page, '甲');
+  await judge(page, 'a', 'fits');
+  const feedback = page.locator('#boxDecisionFeedback');
+  await expect(feedback).toContainText('分别存为');
+  await draft(page, 'large', 3); await save(page, '乙');
+  await page.getByRole('button', {name: '核对决定'}).press('Enter');
+  await expect(feedback).toContainText('再给出依据');
+  await judge(page, 'b', 'less-paper');
+  await expect(feedback).toContainText('原纸面积相同');
+  await judge(page, 'b', 'fits');
+  await expect(feedback).toContainText('决定有依据');
+  expect(await page.evaluate(() => PageProgress.isDone('materials'))).toBe(false);
 });

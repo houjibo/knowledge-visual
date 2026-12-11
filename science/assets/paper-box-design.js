@@ -19,6 +19,10 @@
     return {length, width, height, floorLength: length - 2 * height, floorWidth: width - 2 * height};
   }
 
+  function sameDesign(first, second) {
+    return first && second && first.length === second.length && first.width === second.width && first.height === second.height;
+  }
+
   function dimensions(plan) {
     return '盒底 ' + plan.floorLength + ' × ' + plan.floorWidth + ' cm，盒壁 ' + plan.height + ' cm';
   }
@@ -42,14 +46,17 @@
     return result;
   }
 
-  function renderSaved() {
+  function renderSaved(showChecks = false) {
     for (const key of Object.keys(saved)) {
       const plan = saved[key];
       if (!plan) continue;
-      const issues = problems(plan);
       const stock = '原纸 ' + plan.length + ' × ' + plan.width + ' cm，裁角 ' + plan.height + ' cm。';
-      const verdict = issues.length ? issues.join('；') : '积木能平放，盒壁够高';
-      byId(key === 'a' ? 'boxSavedA' : 'boxSavedB').textContent = stock + '\n' + dimensions(plan) + '。\n' + verdict + '。';
+      let summary = stock + '\n' + dimensions(plan) + '。';
+      if (showChecks) {
+        const issues = problems(plan);
+        summary += '\n' + (issues.length ? issues.join('；') : '积木能平放，盒壁够高') + '。';
+      }
+      byId(key === 'a' ? 'boxSavedA' : 'boxSavedB').textContent = summary;
     }
   }
 
@@ -61,7 +68,7 @@
 
   function decisionMessage() {
     if (!saved.a || !saved.b) return '先把两张草图分别存为方案甲和方案乙。';
-    if (saved.a.length === saved.b.length && saved.a.height === saved.b.height) {
+    if (sameDesign(saved.a, saved.b)) {
       return '两个方案相同。换张纸或改裁角，再存入其中一个方案。';
     }
     if (!choice.value || !reason.value) return '先选一个决定，再给出依据。';
@@ -89,8 +96,7 @@
     button.addEventListener('click', () => {
       const key = button.dataset.boxSave;
       const plan = draft();
-      const unchanged = saved[key] && saved[key].length === plan.length && saved[key].height === plan.height;
-      if (unchanged) return;
+      if (sameDesign(saved[key], plan)) return;
       saved[key] = plan;
       renderSaved();
       clearDecision('已存入方案' + names[key] + '。' + (saved.a && saved.b ? '请比较两种方案。' : '再存入另一张草图。'));
@@ -100,7 +106,16 @@
     renderSaved();
     clearDecision('积木换了。用新的长和宽检查已存方案。');
   });
-  for (const input of [choice, reason]) input.addEventListener('change', () => { feedback.textContent = '选好决定和理由后，核对一次。'; });
-  byId('boxJudge').addEventListener('click', () => { feedback.textContent = decisionMessage(); });
+  for (const input of [choice, reason]) {
+    input.addEventListener('change', () => {
+      renderSaved();
+      feedback.textContent = '选好决定和理由后，核对一次。';
+    });
+  }
+  byId('boxJudge').addEventListener('click', () => {
+    const distinct = saved.a && saved.b && !sameDesign(saved.a, saved.b);
+    renderSaved(Boolean(distinct && choice.value && reason.value));
+    feedback.textContent = decisionMessage();
+  });
   drawDraft();
 })();
