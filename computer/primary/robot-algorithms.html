@@ -4,7 +4,7 @@
   <nav class="topbar breadcrumbs" aria-label="面包屑"><a href="../../index.html">首页</a><span aria-hidden="true">›</span><a href="../index.html">计算机</a><span aria-hidden="true">›</span><a href="index.html">小学</a><span aria-hidden="true">›</span><span aria-current="page">指令小机器人</span></nav>
   <main id="main-content"><header class="hero"><p class="eyebrow">小学 · 算法与顺序</p><h1>🤖 指令小机器人</h1><p>把“到达绿色目标格”拆成一步一步的指令。机器人从左下角出发；灰色格子是墙，碰到墙时不会移动。</p></header>
     <section class="panel learning-layout" aria-labelledby="mission-title"><div class="visual"><h2 id="mission-title">路线地图</h2><div id="robot-grid" class="robot-grid" role="img" aria-label="5 列 4 行路线地图，机器人在第 1 列第 4 行，目标在第 5 列第 1 行"></div><p class="note">🤖 机器人　🏁 目标　深灰格是墙</p><p id="robot-status" class="status" role="status" aria-live="polite" aria-atomic="true">准备好后，逐条执行或运行完整指令。</p></div>
-      <div class="controls"><div class="control"><h2>编排指令</h2><p class="note">试着让机器人绕过墙，到达右上角。</p><div class="command-list" id="command-list"></div></div><div class="button-row"><button type="button" id="step-button">执行下一条</button><button type="button" id="run-button">运行指令</button><button type="button" id="reset-button" class="secondary">重置关卡</button></div><p id="step-status" class="note" aria-live="polite">已执行 0 / 7 条指令</p></div>
+      <div class="controls"><div class="control"><h2>编排指令</h2><p class="note">编排七步，让机器人绕过墙到达右上角。修改指令时，机器人会带着新路线回到起点。</p><div class="command-list" id="command-list"></div></div><div class="button-row"><button type="button" id="step-button">执行下一条</button><button type="button" id="run-button">运行指令</button><button type="button" id="restart-button" class="secondary">回到起点</button><button type="button" id="reset-button" class="secondary">重置关卡（恢复示例）</button></div><p id="step-status" class="note" aria-live="polite">已执行 0 / 7 条指令</p></div>
     </section>
     <section class="panel"><h2>想一想</h2><p>为什么同样的几条指令，换一个顺序就可能撞上墙？程序会按书写的顺序执行每一步。</p><p id="progress-status" class="note" role="status" aria-live="polite">学习进度保存在当前浏览器。</p></section>
   </main><footer class="footer-nav"><a href="index.html">← 返回小学计算机</a></footer></div>
@@ -22,7 +22,8 @@
   const progressStatus = document.getElementById('progress-status');
   const stepButton = document.getElementById('step-button');
   const runButton = document.getElementById('run-button');
-  let position = {...start}, instruction = 0, timer = null, completed = false;
+  let position = {...start}, instruction = 0, timer = null;
+  let finished = false, unsavedSuccess = false;
 
   solution.forEach((direction, index) => {
     const label = document.createElement('label');
@@ -53,59 +54,91 @@
     stepStatus.textContent = `已执行 ${instruction} / ${solution.length} 条指令`;
   }
 
-  function finish() {
-    completed = true;
-    clearInterval(timer); timer = null;
-    stepButton.disabled = true; runButton.disabled = true;
-    status.className = 'status success';
-    status.textContent = SubjectProgress.markComplete(subject, stage, slug)
-      ? '抵达目标！指令顺序正确，已在本机记录完成。'
-      : '抵达目标！本次学习已完成，但本机存储不可用，进度未能保存。';
-    progressStatus.textContent = status.textContent;
+  function stopPlayback() {
+    clearInterval(timer);
+    timer = null;
+  }
+
+  function showProgress() {
+    const prior = SubjectProgress.read(subject, stage);
+    if (prior && prior[slug]) {
+      progressStatus.textContent = '本机已记录这个主题完成。';
+    } else if (unsavedSuccess) {
+      progressStatus.textContent = '本次已抵达过目标，完成记录尚未保存。';
+    } else {
+      progressStatus.textContent = prior === null
+        ? '本机进度暂不可用；你仍可完成关卡。'
+        : '学习进度保存在当前浏览器。';
+    }
+  }
+
+  function restart(message) {
+    stopPlayback();
+    position = {...start};
+    instruction = 0;
+    finished = false;
+    stepButton.disabled = false;
+    runButton.disabled = false;
+    status.className = 'status';
+    status.textContent = message;
+    renderGrid();
+    showProgress();
   }
 
   function runStep() {
-    if (completed) return;
-    if (instruction >= solution.length) {
-      clearInterval(timer); timer = null; runButton.disabled = false;
-      stepButton.disabled = false;
-      status.className = 'status error'; status.textContent = '指令已用完，还没有到达目标。修改路线后重置再试。';
-      return;
-    }
+    if (finished) return;
     const direction = directions[commands.querySelector(`[data-command="${instruction}"]`).value];
     const next = {x: position.x + direction.dx, y: position.y + direction.dy};
     instruction++;
     if (next.x < 0 || next.x > 4 || next.y < 0 || next.y > 3 || walls.has(`${next.x},${next.y}`)) {
-      status.className = 'status error'; status.textContent = `第 ${instruction} 条指令遇到边界或墙，机器人留在原地。`;
+      status.className = 'status error';
+      status.textContent = `第 ${instruction} 条指令遇到边界或墙，机器人留在原地。`;
     } else {
       position = next;
-      status.className = 'status'; status.textContent = `执行第 ${instruction} 条指令：${direction.label}。`;
+      status.className = 'status';
+      status.textContent = `执行第 ${instruction} 条指令：${direction.label}。`;
     }
     renderGrid();
-    if (position.x === goal.x && position.y === goal.y) finish();
-    else if (timer && instruction >= solution.length) runStep();
+    const reached = position.x === goal.x && position.y === goal.y;
+    if (!reached && instruction < solution.length) return;
+
+    stopPlayback();
+    finished = true;
+    stepButton.disabled = true;
+    runButton.disabled = true;
+    if (reached) {
+      unsavedSuccess = !SubjectProgress.markComplete(subject, stage, slug);
+      status.className = 'status success';
+      status.textContent = unsavedSuccess
+        ? '抵达目标！本次学习已完成，但本机存储不可用，进度未能保存。'
+        : '抵达目标！指令顺序正确，已在本机记录完成。';
+      progressStatus.textContent = status.textContent;
+    } else {
+      status.className = 'status error';
+      status.textContent += ' 七条指令已用完，还没有到达目标。修改指令后可以重新运行。';
+    }
   }
 
   stepButton.addEventListener('click', runStep);
   runButton.addEventListener('click', () => {
-    if (timer || completed) return;
-    runButton.disabled = true; stepButton.disabled = true;
-    timer = setInterval(() => {
-      runStep();
-      if (!timer || completed) { clearInterval(timer); timer = null; }
-    }, 220);
+    if (timer !== null || finished) return;
+    runButton.disabled = true;
+    stepButton.disabled = true;
+    timer = setInterval(runStep, 220);
+  });
+  commands.addEventListener('change', () => {
+    restart('指令已修改。机器人回到起点，可以检验这条路线。');
+  });
+  document.getElementById('restart-button').addEventListener('click', () => {
+    restart('机器人已回到起点，保留当前七条指令。');
   });
   document.getElementById('reset-button').addEventListener('click', () => {
-    clearInterval(timer); timer = null; position = {...start}; instruction = 0; completed = false;
-    commands.querySelectorAll('select').forEach((select, index) => { select.value = solution[index]; select.disabled = false; });
-    stepButton.disabled = false; runButton.disabled = false;
-    status.className = 'status'; status.textContent = '关卡已重置。重新检查指令顺序，再试一次。';
-    progressStatus.textContent = '学习进度保存在当前浏览器。';
-    renderGrid();
+    commands.querySelectorAll('select').forEach((select, index) => {
+      select.value = solution[index];
+    });
+    restart('已恢复示例的七条指令，机器人回到起点。');
   });
-  const prior = SubjectProgress.read(subject, stage);
-  if (prior === null) progressStatus.textContent = '本机进度暂不可用；你仍可完成关卡。';
-  else if (prior[slug]) progressStatus.textContent = '本机已记录这个主题完成。';
+  showProgress();
   renderGrid();
 })();
 </script></body></html>
