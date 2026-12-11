@@ -214,6 +214,8 @@
   #arithmetic-feedback:not(:empty) { margin-top: 12px; padding-left: 10px; border-left: 3px solid #bba7ff; line-height: 1.6; overflow-wrap: anywhere; }
   #difference-figure { margin-top: 10px; }
   #difference-caption { margin-top: 5px; }
+  #difference-canvas { width: 100%; height: clamp(156px, 23vw, 210px); }
+  #addition-plot-label { margin-bottom: 6px; color: #b8f7dd; font-size: .9rem; }
   @media (max-width: 960px) { .panel:has(#panel-ops:not(.hidden)) { max-height: none; } }
 </style>
 </head>
@@ -232,6 +234,7 @@
 
   <div class="stage">
     <div class="canvas-wrap">
+      <p id="addition-plot-label" hidden>加法图　z₁ + z₂</p>
       <canvas id="complexCanvas" width="700" height="500" role="img" aria-describedby="complex-view-state complex-coordinate-readout" aria-label="复平面与运算图，坐标和结果另有文字"></canvas>
       <div class="controls">
         <button class="control-btn" id="btnReset">🔄 重置</button>
@@ -412,7 +415,14 @@ function refreshArithmetic(force = false) {
 function showDifference() {
   const diagram = document.getElementById('difference-canvas');
   const pen = diagram.getContext('2d');
-  const width = diagram.width, height = diagram.height;
+  differenceFigure.hidden = false;
+  const bounds = diagram.getBoundingClientRect();
+  const width = Math.round(bounds.width), height = Math.round(bounds.height);
+  if (!width || !height) return;
+  const density = window.devicePixelRatio || 1;
+  diagram.width = Math.round(width * density);
+  diagram.height = Math.round(height * density);
+  pen.setTransform(diagram.width / width, 0, 0, diagram.height / height, 0, 0);
   const x0 = width / 2, y0 = height / 2;
   const unit = Math.min((x0 - 38) / Math.max(1, Math.abs(z1.a), Math.abs(z2.a)),
     (y0 - 28) / Math.max(1, Math.abs(z1.b), Math.abs(z2.b)));
@@ -424,12 +434,13 @@ function showDifference() {
   function point(x, y, name, colour, offset) {
     pen.fillStyle = colour;
     pen.beginPath(); pen.arc(x, y, 4, 0, 2 * Math.PI); pen.fill();
-    pen.fillText(name, x + 6, y + offset);
+    const labelX = Math.min(x + 6, width - pen.measureText(name).width - 3);
+    pen.fillText(name, labelX, Math.max(15, Math.min(height - 3, y + offset)));
   }
   pen.clearRect(0, 0, width, height);
   pen.strokeStyle = '#76859c'; pen.lineWidth = 1.5;
   line(8, y0, width - 8, y0); line(x0, 8, x0, height - 8);
-  pen.fillStyle = '#cbd5e1'; pen.font = '16px sans-serif';
+  pen.fillStyle = '#cbd5e1'; pen.font = '14px sans-serif';
   pen.fillText('Re', width - 28, y0 - 8); pen.fillText('Im', x0 + 6, 19);
   if (x1 === x2 && y1 === y2) {
     point(x1, y1, 'z₁ = z₂', '#ddd6fe', -7);
@@ -447,8 +458,11 @@ function showDifference() {
   const location = p => '(' + String(p.a).replace('-', '−') + ', ' + String(p.b).replace('-', '−') + ')';
   document.getElementById('difference-caption').textContent =
     '从 ' + location(z2) + ' 到 ' + location(z1) + (x1 === x2 && y1 === y2 ? '，两点重合。' : '，箭头为 z₁ − z₂。');
-  differenceFigure.hidden = false;
 }
+
+window.addEventListener('resize', () => {
+  if (currentMode === 'ops' && !differenceFigure.hidden) showDifference();
+});
 
 function checkArithmetic(claimUndefined) {
   const operation = arithmeticOperation.value;
@@ -735,7 +749,9 @@ function updateSliders() {
     document.getElementById('sl-angle').oninput = e => { rotateAngle = +e.target.value * Math.PI / 180; document.getElementById('v-angle').textContent = e.target.value + '°'; };
     document.getElementById('sl-scale').oninput = e => { scaleFactor = +e.target.value; document.getElementById('v-scale').textContent = '×' + (+e.target.value).toFixed(1); };
   }
+  document.getElementById('addition-plot-label').hidden = currentMode !== 'ops';
   refreshArithmetic();
+  if (currentMode === 'ops' && !differenceFigure.hidden) showDifference();
 }
 
 // 事件

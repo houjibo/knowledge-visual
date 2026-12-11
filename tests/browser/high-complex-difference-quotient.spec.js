@@ -101,3 +101,26 @@ test('草稿和反馈随运算或操作数更新，切换面板保留同一题�
   await expect(page.locator('#arithmetic-question')).toContainText('2+1i');
   expect(await page.evaluate(() => PageProgress.isDone('complex-numbers'))).toBe(false);
 });
+
+test('差图标签随可用宽度保持可读，两点重合时显示零位移', async ({page}) => {
+  await expect(page.locator('#addition-plot-label')).toHaveText('加法图　z₁ + z₂');
+  await answer(page, '3', '-1');
+  const diagram = page.locator('#difference-canvas');
+  const metrics = () => diagram.evaluate(el => {
+    const rect = el.getBoundingClientRect();
+    const pen = el.getContext('2d');
+    return {height: rect.height, font: parseFloat(pen.font) * pen.getTransform().a * rect.width / el.width};
+  });
+  expect((await metrics()).font).toBeGreaterThanOrEqual(13.5);
+  await page.setViewportSize({width: 320, height: 760});
+  await expect.poll(async () => (await metrics()).font).toBeGreaterThanOrEqual(13.5);
+  expect((await metrics()).height).toBeGreaterThanOrEqual(150);
+  await setComponent(page, 'z₁ 实部', 5);
+  await setComponent(page, 'z₂ 实部', 5);
+  await setComponent(page, 'z₂ 虚部', 1);
+  await answer(page, '0', '0');
+  await expect(result(page)).toContainText('0+0i');
+  await expect(page.locator('#difference-caption')).toContainText('从 (5, 1) 到 (5, 1)，两点重合');
+  await expect(diagram).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toEqual(320);
+});
