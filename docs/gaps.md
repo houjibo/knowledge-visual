@@ -1,6 +1,6 @@
 # 项目差距与后续方向
 
-[初中物理测量审计](assessments/middle-physics-measurement-material-audit-2026-12-12.md)识别出一个可直接补课的断点。学生能用天平读出 25.4 g，现有密度计算器另外给定质量和体积。下一片将同一固体的两次液面读数接到这次称量。液体密度、测时和测未知速度另列。
+[氯化钠与过氧化氢的化学式](assessments/middle-chemistry-formula-notation-2026-12-12.md)。学生可纠正氯化钠的二比二写法，区分过氧化氢的真实原子数，并读出相对式量。主题三组成与结构仍有四项内容、两段学业要求仅具部分材料。 下一片转小学科学，核对三个小学学段的来源范围，并补按可见特征逐件分类。
 
 最后局部核查：2026-12-11；[STA-10百分位数估计](assessments/high-statistics-percentile-estimation-2026-12-10.md)、[CS2023首轮有限证据映射](assessments/university-cs2023-al-foundational-evidence-2026-12-10.md)、[生成树准确性](assessments/university-spanning-tree-validity-2026-12-10.md)、[欧拉迹完整性](assessments/university-euler-trail-integrity-2026-12-10.md)及[BFS有效起点与真实队列](assessments/university-bfs-queue-integrity-2026-12-10.md)已分别完成有限范围验收与实际归档；BFS归档提交64a4315的新七项与公网七文件已核；[图与树跨导航复核](assessments/university-cs2023-graph-tree-evidence-2026-12-10.md)已完成固定fb4c12c新七项/公网24文件验收并实际归档，归档后文档新发布另核。本页仍是分批局部审计，未完成19个学科阶段的完整映射或全站体验核验。
 
