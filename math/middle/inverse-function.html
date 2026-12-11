@@ -481,6 +481,13 @@
             .options-grid { grid-template-columns: 1fr; }
             .question-text { font-size: 1.1em; }
         }
+        @media (max-width: 480px) {
+            body { display: flex; flex-direction: column; padding: 10px; }
+            .kv-nav { position: static !important; order: -1; margin-bottom: 8px; opacity: 1 !important; }
+            .container { width: 100%; }
+            .content { padding: 12px; }
+            .formula-display { font-size: 1.25rem; }
+        }
     </style>
 </head>
 <body>
@@ -678,12 +685,14 @@
         const pointButtons = document.querySelectorAll('[data-point-x]');
         let pointX = 2;
         let areaScale = 35;
+        const narrowPlot = matchMedia('(max-width: 480px)');
 
         function drawGrid(canvas, scale) {
             const ctx = canvas.getContext('2d');
             const {width, height} = canvas;
             const cx = width / 2, cy = height / 2;
-            const leastStep = 26 / scale;
+            const labelSize = narrowPlot.matches ? 20 : 12;
+            const leastStep = (narrowPlot.matches ? 48 : 26) / scale;
             const order = 10 ** Math.floor(Math.log10(leastStep));
             const step = order * [1, 2, 5, 10].find(n => n * order >= leastStep);
             const gap = step * scale;
@@ -691,20 +700,20 @@
             ctx.lineWidth = 1;
             ctx.strokeStyle = '#e0e4e4';
             ctx.fillStyle = '#485759';
-            ctx.font = '12px sans-serif';
+            ctx.font = labelSize + 'px sans-serif';
             ctx.textAlign = 'center';
             ctx.beginPath();
             for (let n = -Math.floor((cx - 12) / gap); n <= (cx - 12) / gap; n++) {
                 const x = cx + n * gap;
                 ctx.moveTo(x, 0);
                 ctx.lineTo(x, height);
-                if (n) ctx.fillText(String(n * step), x, cy + 15);
+                if (n) ctx.fillText(String(n * step), x, cy + labelSize + 3);
             }
             for (let n = -Math.floor((cy - 14) / gap); n <= (cy - 14) / gap; n++) {
                 const y = cy - n * gap;
                 ctx.moveTo(0, y);
                 ctx.lineTo(width, y);
-                if (n) ctx.fillText(String(n * step), cx - 15, y + 4);
+                if (n) ctx.fillText(String(n * step), cx - labelSize - 3, y + labelSize / 3);
             }
             ctx.stroke();
             ctx.strokeStyle = '#394548';
@@ -713,9 +722,9 @@
             ctx.moveTo(0, cy); ctx.lineTo(width, cy);
             ctx.moveTo(cx, 0); ctx.lineTo(cx, height);
             ctx.stroke();
-            ctx.fillText('O', cx - 10, cy + 15);
-            ctx.fillText('x', width - 8, cy - 7);
-            ctx.fillText('y', cx + 10, 13);
+            ctx.fillText('O', cx - labelSize, cy + labelSize + 3);
+            ctx.fillText('x', width - labelSize / 2 - 2, cy - 7);
+            ctx.fillText('y', cx + labelSize, labelSize + 1);
             return step;
         }
 
@@ -730,7 +739,7 @@
                 ctx.moveTo(0, cy); ctx.lineTo(width, cy);
                 ctx.stroke();
                 ctx.beginPath();
-                ctx.arc(cx, cy, 5, 0, Math.PI * 2);
+                ctx.arc(cx, cy, narrowPlot.matches ? 7 : 5, 0, Math.PI * 2);
                 ctx.fillStyle = '#fafafa';
                 ctx.fill();
                 ctx.stroke();
@@ -802,11 +811,12 @@
                 ctx.beginPath();
                 ctx.arc(px, py, 6, 0, Math.PI * 2);
                 ctx.fill();
-                ctx.font = 'bold 14px sans-serif';
+                const pointLabelSize = narrowPlot.matches ? 21 : 14;
+                ctx.font = 'bold ' + pointLabelSize + 'px sans-serif';
                 ctx.textAlign = 'left';
                 const point = 'P(' + pointX + ', ' + Number(y.toFixed(2)) + ')';
                 const textX = Math.min(px + 9, areaCanvas.width - ctx.measureText(point).width - 4);
-                ctx.fillText(point, textX, Math.max(16, py - 9));
+                ctx.fillText(point, textX, Math.max(pointLabelSize + 2, py - 9));
             }
 
             document.getElementById('pointX').textContent = pointX.toFixed(2);
@@ -826,6 +836,10 @@
             }
         }
 
+        narrowPlot.addEventListener('change', () => {
+            drawGraph();
+            drawArea();
+        });
         kSlider.addEventListener('input', () => {
             drawGraph();
             drawArea();

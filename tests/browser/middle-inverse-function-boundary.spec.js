@@ -90,6 +90,14 @@ test('全部 21 个系数在两侧、零分母和往返切换中保持乘积与�
 test('320 像素的整个坐标系可见，按显示坐标取负横坐标并保留旧练习', async ({page}) => {
   await page.setViewportSize({width: 320, height: 760});
   await openLesson(page);
+  const nav = await page.getByRole('navigation', {name: '站点导航'}).boundingBox();
+  const title = await page.getByRole('heading', {level: 1}).boundingBox();
+  expect(nav.y + nav.height).toBeLessThanOrEqual(title.y);
+  const tickFont = await page.locator('#graphCanvas').evaluate(canvas => {
+    const context = canvas.getContext('2d');
+    return parseFloat(context.font) * canvas.clientWidth / canvas.width;
+  });
+  expect(tickFont).toBeGreaterThanOrEqual(10);
   const slider = page.getByRole('slider', {name: '反比例系数 k'});
   await setCoefficient(slider, -6);
   for (const control of ['#graphCanvas', '#kSlider', '#propertyList']) {
