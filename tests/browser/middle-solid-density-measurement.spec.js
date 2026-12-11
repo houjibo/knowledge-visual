@@ -58,6 +58,7 @@ test('同一固体保留小数质量，以两次液面计算密度并解释气�
   await page.getByLabel('浸没前液面（mL）').fill('22');
   await page.getByRole('button', {name: '记录初始液面'}).press('Enter');
   await page.getByRole('button', {name: '完全浸没同一样品'}).press('Space');
+  await expect(page.locator('#sampleMeasurement')).toContainText('天平图保留浸没前的称量记录 25.4 g');
   await expect(page.locator('#cylinderScale')).toContainText('30 mL 刻线上方第 2 小格');
   await page.getByLabel('浸没后液面（mL）').fill('10');
   await page.getByRole('button', {name: '记录浸没后液面'}).click();
@@ -128,4 +129,32 @@ test('画布不可用时通过同一刻线描述完成排水实验', async ({pag
   await recordLevels(page);
   await finishRecord(page);
   await expect(page.locator('#displacementFeedback')).toContainText('所算密度偏小');
+});
+
+test('浸没后天平图显示历史称量，圆柱侧视尺寸与排水量一致', async ({page}) => {
+  test.skip(!!process.env.KV_PUBLISHED_BASE_URL, '本地绘图指令观测');
+  await page.addInitScript(() => {
+    const originalText = CanvasRenderingContext2D.prototype.fillText;
+    const originalRect = CanvasRenderingContext2D.prototype.fillRect;
+    window.balanceDrawing = [];
+    window.solidDrawing = [];
+    CanvasRenderingContext2D.prototype.fillText = function(text, ...args) {
+      if (this.canvas.id === 'mainCanvas') window.balanceDrawing.push(String(text));
+      return originalText.call(this, text, ...args);
+    };
+    CanvasRenderingContext2D.prototype.fillRect = function(x, y, width, height) {
+      if (this.canvas.id === 'cylinderCanvas') window.solidDrawing.push({x, y, width, height});
+      return originalRect.call(this, x, y, width, height);
+    };
+  });
+  await openBalance(page);
+  await weighFirstSolid(page);
+  expect(await page.evaluate(() => window.solidDrawing)).toHaveLength(0);
+  await recordLevels(page);
+  const drawn = await page.evaluate(() => ({title: window.balanceDrawing.at(-1), solid: window.solidDrawing.at(-1)}));
+  expect(drawn.title).toBe('浸没前的称量记录 · 25.4 g');
+  // Liquid levels are 4.2 px per mL with 70 px of water width. The solid is also a cylinder.
+  const areaFraction = (drawn.solid.width / 70) ** 2;
+  expect(drawn.solid.height * areaFraction / 4.2).toBeCloseTo(10, 4);
+  expect(drawn.solid.y).toBeGreaterThan(244 - 32 * 4.2);
 });

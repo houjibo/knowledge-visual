@@ -11,11 +11,11 @@ const SolidDensityLab = (() => {
     { mass: 152.6, initial: 21, volume: 20 },
   ];
 
-  function showCylinder(canvas, caption, level, immersed) {
+  function showCylinder(canvas, caption, level, immersedVolume) {
     const major = Math.floor(level / 5) * 5;
     const offset = level - major;
     const mark = offset ? '在 ' + major + ' mL 刻线上方第 ' + offset + ' 小格' : '与 ' + major + ' mL 刻线重合';
-    caption.textContent = (immersed ? '样品已完全浸没。' : '量筒内只有水。') + '凹液面最低处' + mark + '。';
+    caption.textContent = (immersedVolume ? '样品已完全浸没。' : '量筒内只有水。') + '凹液面最低处' + mark + '。';
     const ctx = canvas.getContext('2d');
     canvas.hidden = !ctx;
     if (!ctx) return;
@@ -49,16 +49,13 @@ const SolidDensityLab = (() => {
     ctx.quadraticCurveTo(89, y + 4, 124, y - 4);
     ctx.strokeStyle = '#a5f3fc';
     ctx.stroke();
-    if (immersed) {
-      ctx.beginPath();
-      ctx.moveTo(72, bottom - 4);
-      ctx.lineTo(65, bottom - 19);
-      ctx.lineTo(79, bottom - 35);
-      ctx.lineTo(104, bottom - 29);
-      ctx.lineTo(111, bottom - 8);
-      ctx.closePath();
+    if (immersedVolume) {
+      // Both the vessel and the solid are cylinders. Their areas scale with squared diameters.
+      const diameterRatio = 0.8;
+      const width = 70 * diameterRatio;
+      const height = immersedVolume * step / (diameterRatio * diameterRatio);
       ctx.fillStyle = '#fbbf24';
-      ctx.fill();
+      ctx.fillRect(89 - width / 2, bottom - 1 - height, width, height);
     }
     ctx.fillStyle = '#e2e8f0';
     ctx.strokeStyle = '#e2e8f0';
@@ -75,7 +72,7 @@ const SolidDensityLab = (() => {
     }
   }
 
-  function mount(section) {
+  function mount(section, onImmersion) {
     const find = id => section.querySelector('#' + id);
     const steps = find('displacementSteps');
     const initial = find('initialLevel');
@@ -107,7 +104,7 @@ const SolidDensityLab = (() => {
       trial.mass = reading;
       status.textContent = '样品 ' + trial.id + ' · 天平读数 ' + reading.toFixed(1) + ' g。将它用于本轮排水测量。';
       steps.hidden = false;
-      showCylinder(find('cylinderCanvas'), find('cylinderScale'), trial.sample.initial, false);
+      showCylinder(find('cylinderCanvas'), find('cylinderScale'), trial.sample.initial, 0);
       feedback.textContent = '先读出浸没前的液面。';
     }
 
@@ -126,9 +123,11 @@ const SolidDensityLab = (() => {
     immerse.addEventListener('click', () => {
       if (trial.before === null || trial.immersed) return;
       trial.immersed = true;
+      status.textContent = '样品 ' + trial.id + ' 已入量筒。天平图保留浸没前的称量记录 ' + trial.mass.toFixed(1) + ' g。';
+      onImmersion();
       immerse.disabled = true;
       final.disabled = recordFinal.disabled = false;
-      showCylinder(find('cylinderCanvas'), find('cylinderScale'), trial.sample.initial + trial.sample.volume, true);
+      showCylinder(find('cylinderCanvas'), find('cylinderScale'), trial.sample.initial + trial.sample.volume, trial.sample.volume);
       feedback.textContent = '样品已浸没，水无溅出、样品表面无气泡。读出新的液面。';
     });
 
@@ -169,7 +168,7 @@ const SolidDensityLab = (() => {
       find('displacementResults').appendChild(row);
       find('displacementHistory').hidden = false;
     });
-    return { begin, confirmMass };
+    return { begin, confirmMass, isImmersed: () => trial.immersed };
   }
 
   return { samples, mount };
