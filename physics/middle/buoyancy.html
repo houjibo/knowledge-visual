@@ -63,7 +63,12 @@
   .quiz { margin-top: 10px; padding: 12px; background: rgba(8,145,178,0.08); border-radius: 12px; border: 1px solid rgba(8,145,178,0.3); }
   .quiz-q { font-size: 13px; margin-bottom: 8px; }
   .quiz-opts { display: grid; gap: 5px; }
-  .quiz-opt { padding: 7px 10px; background: rgba(255,255,255,0.05); border-radius: 8px; cursor: pointer; font-size: 12px; transition: all .2s; border: 1px solid transparent; }
+  .quiz-opt { width: 100%; font-family: inherit; color: inherit; text-align: left; padding: 7px 10px; background: rgba(255,255,255,0.05); border-radius: 8px; cursor: pointer; font-size: 12px; transition: all .2s; border: 1px solid transparent; }
+  .quiz-opt:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
+  body.buoyancy-quiz-active > .kv-nav { position: absolute !important; }
+  .buoyancy-quiz-active .panel { max-height: none; overflow: visible; }
+  [hidden] { display: none !important; }
+  #buoyancyQuizHistory, .quiz-fb { line-height: 1.7; font-size: 13px; }
   .quiz-opt:hover { background: rgba(255,255,255,0.1); }
   .quiz-opt.correct { background: rgba(16,185,129,0.25); border-color: #10b981; }
   .quiz-opt.wrong { background: rgba(239,68,68,0.25); border-color: #ef4444; }
@@ -503,8 +508,92 @@ function drawQuiz() {
   state.time++;
 }
 
+// 本轮只记录每道题的首次答案；回看正确解释不重新计分。
+const buoyancyQuestions = [
+  {q:'一个铁块在水中下沉，在密度更小的酒精中会：', options:['A. 上浮','B. 悬浮','C. 仍然下沉','D. 无法判断'], correct:2, explanation:'铁块密度大于水，也大于酒精；不改变物体时，在酒精中仍下沉。'},
+  {q:'同一不吸水、体积不变的物体在同种水中始终浸没，且不接触容器，移到更深处时受到的浮力：', options:['A. 越大','B. 不变','C. 越小','D. 先变大后不变'], correct:1, explanation:'液体密度和排开水的体积均不变，由F浮=ρ液gV排可知浮力不变。'},
+  {q:'轮船保持同一载重，从江河驶入密度更大的海水，且始终漂浮，会：', options:['A. 上浮一些','B. 下沉一些','C. 保持不变','D. 无法判断'], correct:0, explanation:'漂浮时浮力始终等于同一重力；海水密度更大，所需排水体积变小，船上浮一些。'},
+  {q:'阿基米德原理适用于：', options:['A. 只适用于液体','B. 液体和气体都适用','C. 只适用于气体','D. 只适用于漂浮物体'], correct:1, explanation:'物体受到的浮力等于排开流体的重力；液体和气体都属于流体。'}
+];
+let buoyancyFirstAnswers = Array(4).fill(null);
+let buoyancySaveAttempted = false;
+let buoyancyRoundSaved = false;
+let buoyancySaveNote = '';
+function buoyancyHistory() {
+  try {
+    const raw = localStorage.getItem('kv-physics-middle-progress');
+    const data = raw === null ? {} : JSON.parse(raw);
+    if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('invalid progress');
+    const value = data.buoyancy;
+    if (Object.prototype.hasOwnProperty.call(data, 'buoyancy') && !(typeof value === 'number' && Number.isFinite(value) && value > 0)) throw new Error('invalid completion');
+    return {readable:true, completed:!!value};
+  } catch (_) { return {readable:false, completed:false}; }
+}
+function buoyancyRoundCounts() {
+  return {answered:buoyancyFirstAnswers.filter(x => x !== null).length,
+    score:buoyancyFirstAnswers.filter((x,i) => x === buoyancyQuestions[i].correct).length};
+}
+function saveBuoyancyRound() {
+  const counts = buoyancyRoundCounts();
+  if (counts.answered !== 4 || counts.score !== 4 || buoyancyRoundSaved) return;
+  buoyancySaveAttempted = true;
+  const history = buoyancyHistory();
+  if (history.readable && history.completed) {
+    buoyancyRoundSaved = true;
+    buoyancySaveNote = '本轮通过；既有历史完成记录保留，未改写时间戳。';
+    return;
+  }
+  let saved = false;
+  if (history.readable && typeof PageProgress !== 'undefined' && typeof PageProgress.markDone === 'function') {
+    try { saved = PageProgress.markDone('buoyancy') === true; } catch (_) { /* Keep eligible answers for explicit retry. */ }
+  }
+  buoyancyRoundSaved = saved;
+  buoyancySaveNote = saved ? '本轮通过；本轮完成记录已保存到本机。' : '本轮通过，记录未保存。请检查浏览器存储后主动重试；本轮答案保留。';
+}
+function renderBuoyancyQuiz() {
+  const counts = buoyancyRoundCounts(), history = buoyancyHistory();
+  let status = `已答 ${counts.answered}/4；首次得分 ${counts.score}/4。`;
+  if (counts.answered < 4) status += '全部四题首次答对后才记录本轮完成。';
+  else if (counts.score < 4) status += '本轮未通过。可回看解释并重新开始；改点不会改写首次答案。';
+  else status += buoyancySaveNote;
+  panel.innerHTML = `<h3>🎯 浮力互动练习</h3>
+    <p class="card">每道题按本轮首次选择计分；看过解释后的改点不重新计分。四题首次全对可记录本轮完成，也可重新开始练习。</p>
+    <p id="buoyancyQuizHistory">${!history.readable ? '历史记录暂不可读取；原始数据保持不变。' : history.completed ? '已有历史完成记录，可能按旧规则；不代表本轮已经作答或通过。' : '暂无历史完成记录。'}</p>
+    <p class="card" id="buoyancyQuizStatus" role="status" aria-live="polite">${status}</p>
+    ${buoyancyQuestions.map((item,i) => {
+      const first = buoyancyFirstAnswers[i], answered = first !== null;
+      const feedback = !answered ? '尚未作答。' : `本轮首次选择${'ABCD'[first]}；${first === item.correct ? '✓ 正确！' : '✗ 首次未答对。'} ${item.explanation}`;
+      return `<section class="quiz" id="quiz${i+1}" aria-labelledby="buoyancyQuestion${i}">
+        <div class="quiz-q" id="buoyancyQuestion${i}">${i+1}. ${item.q}</div>
+        <div class="quiz-opts">${item.options.map((text,j) => `<button type="button" id="buoyancyQuizOption${i}-${j}" class="quiz-opt ${answered && j === item.correct ? 'correct' : answered && j === first ? 'wrong' : ''}" aria-pressed="${first === j}" data-question="${i}" data-option="${j}">${text}</button>`).join('')}</div>
+        <p class="quiz-fb" role="status">${feedback}</p>
+      </section>`;
+    }).join('')}
+    <p>本练习仅记录本轮四题答题情况，不代表实验操作或整章学习已经掌握。</p>
+    <button type="button" class="tab" id="buoyancyQuizRestart">重新开始本轮</button>
+    <button type="button" class="tab" id="buoyancyQuizRetry" ${counts.score === 4 && buoyancySaveAttempted && !buoyancyRoundSaved ? '' : 'hidden'}>重试保存本轮</button>`;
+  panel.querySelectorAll('.quiz-opt').forEach(button => {
+    button.onclick = () => {
+      const question = Number(button.dataset.question), option = Number(button.dataset.option);
+      if (buoyancyFirstAnswers[question] === null) {
+        buoyancyFirstAnswers[question] = option;
+        const counts = buoyancyRoundCounts();
+        if (counts.answered === 4 && counts.score === 4 && !buoyancySaveAttempted) saveBuoyancyRound();
+      }
+      updatePanel();
+    };
+  });
+  document.getElementById('buoyancyQuizRestart').onclick = () => {
+    buoyancyFirstAnswers = Array(4).fill(null);
+    buoyancySaveAttempted = false; buoyancyRoundSaved = false; buoyancySaveNote = '';
+    updatePanel();
+  };
+  document.getElementById('buoyancyQuizRetry').onclick = () => { saveBuoyancyRound(); updatePanel(); };
+}
+
 // 面板内容
 function updatePanel() {
+  document.body.classList.toggle('buoyancy-quiz-active', mode === 'quiz');
   // Rebuilding parameter markup must retain the learner's active control.
   const focusedControl = panel.contains(document.activeElement) ? document.activeElement : null;
   const focusedId = focusedControl && focusedControl.id;
@@ -729,91 +818,12 @@ function updatePanel() {
       updatePanel();
     };
   } else if (mode === 'quiz') {
-    panel.innerHTML = `
-      <h3>🎯 浮力互动练习</h3>
-      <div class="quiz" id="quiz1">
-        <div class="quiz-q">1. 一个铁块在水中下沉，在酒精中会：</div>
-        <div class="quiz-opts">
-          <div class="quiz-opt" data-correct="false">A. 上浮</div>
-          <div class="quiz-opt" data-correct="false">B. 悬浮</div>
-          <div class="quiz-opt" data-correct="true">C. 仍然下沉</div>
-          <div class="quiz-opt" data-correct="false">D. 无法判断</div>
-        </div>
-        <div class="quiz-fb"></div>
-      </div>
-      <div class="quiz" id="quiz2">
-        <div class="quiz-q">2. 物体浸没在水中越深，受到的浮力：</div>
-        <div class="quiz-opts">
-          <div class="quiz-opt" data-correct="false">A. 越大</div>
-          <div class="quiz-opt" data-correct="true">B. 不变</div>
-          <div class="quiz-opt" data-correct="false">C. 越小</div>
-          <div class="quiz-opt" data-correct="false">D. 先变大后不变</div>
-        </div>
-        <div class="quiz-fb"></div>
-      </div>
-      <div class="quiz" id="quiz3">
-        <div class="quiz-q">3. 轮船从江河驶入大海，会：</div>
-        <div class="quiz-opts">
-          <div class="quiz-opt" data-correct="true">A. 上浮一些</div>
-          <div class="quiz-opt" data-correct="false">B. 下沉一些</div>
-          <div class="quiz-opt" data-correct="false">C. 保持不变</div>
-          <div class="quiz-opt" data-correct="false">D. 无法判断</div>
-        </div>
-        <div class="quiz-fb"></div>
-      </div>
-      <div class="quiz" id="quiz4">
-        <div class="quiz-q">4. 阿基米德原理适用于：</div>
-        <div class="quiz-opts">
-          <div class="quiz-opt" data-correct="false">A. 只适用于液体</div>
-          <div class="quiz-opt" data-correct="true">B. 液体和气体都适用</div>
-          <div class="quiz-opt" data-correct="false">C. 只适用于气体</div>
-          <div class="quiz-opt" data-correct="false">D. 只适用于漂浮物体</div>
-        </div>
-        <div class="quiz-fb"></div>
-      </div>
-    `;
-    document.querySelectorAll('.quiz-opt').forEach(opt => {
-      opt.onclick = () => {
-        const quiz = opt.closest('.quiz');
-        const isCorrect = opt.dataset.correct === 'true';
-        const fb = quiz.querySelector('.quiz-fb');
-        
-        quiz.querySelectorAll('.quiz-opt').forEach(o => {
-          o.classList.remove('correct', 'wrong');
-          if (o.dataset.correct === 'true') o.classList.add('correct');
-        });
-        
-let totalCorrect = 0, buoyancyDone = false;
-function bumpBuoyancyCorrect() {
-  totalCorrect++;
-  if (!buoyancyDone && totalCorrect >= 4 && typeof PageProgress !== 'undefined' && !PageProgress.isDone('buoyancy')) {
-    buoyancyDone = true;
-    PageProgress.markDone('buoyancy');
-    showBuoyancyToast('🎉 「浮力」知识地图已点亮！');
-  }
-}
-function showBuoyancyToast(msg) {
-  const t = document.createElement('div');
-  t.textContent = msg;
-  t.style.cssText = 'position:fixed;top:20px;left:50%;transform:translateX(-50%);background:rgba(52,199,89,.95);color:#fff;padding:12px 24px;border-radius:12px;font-size:15px;font-weight:600;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,.3);transition:opacity .3s';
-  document.body.appendChild(t);
-  setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 400); }, 2600);
-}
-
-        if (isCorrect) {
-          opt.classList.add('correct');
-          fb.innerHTML = '<span style="color: #10b981">✓ 正确！</span>';
-          bumpBuoyancyCorrect();
-        } else {
-          opt.classList.add('wrong');
-          fb.innerHTML = '<span style="color: #ef4444">✗ 再想想，看看为什么错</span>';
-        }
-      };
-    });
+    renderBuoyancyQuiz();
   }
   const restoredControl = focusedId ? document.getElementById(focusedId)
     : focusedDensity !== null ? panel.querySelector('.liquid-btn[data-density="' + focusedDensity + '"]') : null;
-  if (restoredControl && panel.contains(restoredControl)) restoredControl.focus({preventScroll: true});
+  if (restoredControl && panel.contains(restoredControl) && !restoredControl.hidden) restoredControl.focus({preventScroll: true});
+  else if (focusedId === 'buoyancyQuizRetry' && mode === 'quiz') document.getElementById('buoyancyQuizRestart').focus({preventScroll: true});
 }
 
 // 动画循环

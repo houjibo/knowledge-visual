@@ -551,6 +551,7 @@
 - [浮力 · 初中物理互动可视化](../../physics/middle/buoyancy.html)
   - 桌面及移动视口逐个验证三个主题模式入口的键盘切换、状态和面板变化，并验证移动触摸返回；真实设备及模式内控件未全面验收。 [middle-physics-mode-keyboard-access.spec.js](../../tests/browser/middle-physics-mode-keyboard-access.spec.js)
   - 三个选定页实际标题文字与导航分离；运动三参数模式和浮力四参数模式/六范围控件的完整标签、数值/单位、面板内边界及原生键盘，320/390/500/768/1000/1280视口；浮力连续键盘与液体原生按钮保持焦点/选中状态，并核给定密度浮沉和既有浮力显示。仅局部布局、控件和给定量观察，不证明未知量实测、浮力整页练习可靠性、课程覆盖、全站导航或完整辅助技术。 [middle-physics-measurement-responsive.spec.js](../../tests/browser/middle-physics-measurement-responsive.spec.js)
+  - 四题不同首次答案与固定首次分数、顺逆序/重复/错答解释/重做、模式与刷新、本轮与历史分离、保存返回/拒绝/主动重试/异常原文/旧时间戳/依赖缺失、原生键盘与320至1280布局、file及发布子路径。仅有限四题练习可靠性，不表示实验能力、课程覆盖或真实学习者达成；本地故障场景与正常公网选择须分开验收。 [middle-buoyancy-quiz-reliability.spec.js](../../tests/browser/middle-buoyancy-quiz-reliability.spec.js)
 - [电流和电路 · 初中物理互动可视化](../../physics/middle/current-circuits.html)
   - 测验重复计分、四题通关、刷新与写入失败；不代表整页模拟或内容已验收。 [physics-chemistry-quizzes.spec.js](../../tests/browser/physics-chemistry-quizzes.spec.js)
   - 串并联画布路径、开关断开闭合、电流读数、支路路径与动画暂停；短路说明 Enter/空格展开收起因果流程，练习和测验限定模型边界并提醒勿实操，320 像素视口无横向溢出；全部题目与整页无障碍未全面验收。 [current-circuit-topology.spec.js](../../tests/browser/current-circuit-topology.spec.js)
