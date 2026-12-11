@@ -650,6 +650,7 @@
   - 测验重复计分、四题通关、刷新目录与写入失败；未覆盖整页探究和计算。 [science-quiz-topics.spec.js](../../tests/browser/science-quiz-topics.spec.js)
   - 具体材料示例、安全表述、密度题及键盘切换；不代表所有材料性质已全面核验。 [material-properties-and-safety.spec.js](../../tests/browser/material-properties-and-safety.spec.js)、[science-quiz-topics.spec.js](../../tests/browser/science-quiz-topics.spec.js)
   - 按颜色或正面形状逐件分组、修改错分、比较两份记录、单独重做，以及键盘、320 像素、原有完成标记。实物观察与跨情境独立分类待验证。 [primary-science-object-sorting.spec.js](../../tests/browser/primary-science-object-sorting.spec.js)
+  - 两种原纸、三种裁角的比例图，两个学生方案，提交决定前只给尺寸，判定底面与壁高、用纸与更换积木后的修订，以及纸盒与原有测验进度。实物加工与试装另核。 [primary-science-paper-box-design.spec.js](../../tests/browser/primary-science-paper-box-design.spec.js)
 - [物质的变化 · 小学科学互动可视化](../../science/matter-changes.html)
   - 标准大气压下纯水相变边界、两段加热平台、暂停重置、测验回看及保存失败重试；时间、粒子与膨胀比例为示意。 [science-water-phase-learning.spec.js](../../tests/browser/science-water-phase-learning.spec.js)
 - [简单机械 · 小学科学互动可视化](../../science/simple-machines.html)

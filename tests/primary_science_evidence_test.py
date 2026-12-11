@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from check_primary_science_evidence import MATERIAL, PREFIX, SOURCE, check_mapping, check_material, check_primary_science, check_source, read
+from check_primary_science_evidence import ENGINEERING, ENGINEERING_REVIEW, PREFIX, SOURCE, check_design_review, check_mapping, check_material, check_primary_science, check_source, read
 
 
 class PrimaryScienceEvidenceTest(unittest.TestCase):
@@ -30,10 +30,23 @@ class PrimaryScienceEvidenceTest(unittest.TestCase):
             check_mapping(read(SOURCE), content, read(PREFIX + '-academic.json'))
 
     def test_records_belong_to_actual_student_choices(self):
-        review = read(MATERIAL)
+        review = read(ENGINEERING_REVIEW)['classification_recheck']
         review['flows'][0]['observed']['afterReset'] = ''
         with self.assertRaises(AssertionError):
             check_material(review)
+
+
+    def test_sketch_cannot_count_as_physical_prototype(self):
+        content = read(ENGINEERING + '.json')
+        content['requirements'][4].update(status='partial', evidence=['science/materials.html'])
+        with self.assertRaises(AssertionError):
+            check_design_review(read(ENGINEERING_REVIEW), content, read(ENGINEERING + '-academic.json'))
+
+    def test_design_decision_requires_an_independent_first_attempt(self):
+        review = read(ENGINEERING_REVIEW)
+        review['design']['flows'][0]['observed']['beforeJudgement'] += '积木能平放'
+        with self.assertRaises(AssertionError):
+            check_design_review(review, read(ENGINEERING + '.json'), read(ENGINEERING + '-academic.json'))
 
 
 if __name__ == '__main__':
