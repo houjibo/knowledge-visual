@@ -6,6 +6,7 @@ from pathlib import Path
 from check_reference_topic_evidence import check_reference_registry, check_reference_topic_map
 from check_physics_measurement_evidence import check_measurement_evidence
 from check_chemistry_composition_evidence import check_composition
+from check_primary_science_evidence import check_primary_science
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -259,6 +260,7 @@ def main() -> None:
         check_crosswalk(path)
     check_measurement_evidence()
     check_composition()
+    check_primary_science()
     check_canonical_subsets()
     check_high_information_technology_baseline()
     check_high_math_logic_baseline()
