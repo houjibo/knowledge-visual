@@ -466,8 +466,15 @@
             margin: 10px 0;
         }
 
+        .point-choices { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+        .point-choices button { min-height: 42px; padding: 5px 9px; border: 1px solid #007566; border-radius: 8px; background: white; color: #004d40; font: inherit; cursor: pointer; }
+        .point-choices button[aria-pressed="true"] { background: #00695c; color: white; }
+        .point-choices button:focus-visible, #kSlider:focus-visible { outline: 3px solid #174aa8; outline-offset: 3px; }
+        .point-info p { overflow-wrap: anywhere; }
+
         /* ===== 响应式 ===== */
         @media (max-width: 768px) {
+            .canvas-wrap, .control-panel, .area-info { flex: 1 1 100%; min-width: 0; }
             .header h1 { font-size: 1.8em; }
             .content { padding: 20px; }
             .tab { font-size: 0.8em; padding: 12px 5px; }
@@ -495,17 +502,17 @@
             <div class="tab-content active" id="graph">
                 <div class="graph-section">
                     <div class="canvas-wrap">
-                        <canvas id="graphCanvas" width="480" height="420"></canvas>
+                        <canvas id="graphCanvas" width="480" height="420" role="img" aria-label="反比例函数坐标图"></canvas>
                     </div>
                     <div class="control-panel">
                         <div class="control-card">
                             <h3>🎛️ 调节 k 值</h3>
                             <div class="slider-group">
-                                <label>
-                                    <span>k 的值：</span>
+                                <label for="kSlider">
+                                    <span>系数 k</span>
                                     <span class="k-value" id="kDisplay">6</span>
                                 </label>
-                                <input type="range" id="kSlider" min="-10" max="10" value="6" step="1">
+                                <input type="range" id="kSlider" aria-label="反比例系数 k" min="-10" max="10" value="6" step="1">
                             </div>
                             <div class="formula-display" id="formulaDisplay">y = 6/x</div>
                             <p style="color: #666; font-size: 0.9em; text-align: center;">
@@ -530,7 +537,7 @@
             <div class="tab-content" id="area">
                 <div class="area-section">
                     <div class="canvas-wrap">
-                        <canvas id="areaCanvas" width="480" height="420"></canvas>
+                        <canvas id="areaCanvas" width="480" height="420" role="img" aria-label="点与两轴围成的矩形"></canvas>
                     </div>
                     <div class="area-info">
                         <div class="area-card">
@@ -538,16 +545,25 @@
                             <div class="area-display">
                                 <p style="color: #666;">矩形面积 =</p>
                                 <div class="area-value" id="areaValue">|k| = 6</div>
-                                <p class="area-formula">S = |x| × |y| = |k|</p>
+                                <p class="area-formula" id="area-explanation" role="status"></p>
                             </div>
                         </div>
                         <div class="point-info">
                             <h4 style="color: #004d40; margin-bottom: 10px;">📍 当前点坐标</h4>
+                            <p>选择横坐标，也可点击图上 −7 到 7 之间的位置。</p>
+                            <div class="point-choices" role="group" aria-label="选择横坐标">
+                                <button type="button" data-point-x="-4">x = −4</button>
+                                <button type="button" data-point-x="-2">x = −2</button>
+                                <button type="button" data-point-x="0">x = 0</button>
+                                <button type="button" data-point-x="2">x = 2</button>
+                                <button type="button" data-point-x="4">x = 4</button>
+                            </div>
+                            <p id="area-scale"></p>
                             <p><strong>x =</strong> <span id="pointX">2</span></p>
                             <p><strong>y =</strong> <span id="pointY">3</span></p>
                             <p><strong>x × y =</strong> <span id="pointProduct">6</span></p>
                         </div>
-                        <p class="hint-text">💡 点击图像上的任意位置，观察矩形面积始终等于 |k|</p>
+                        <p class="hint-text">坐标保留两位小数，计算乘积时使用原坐标值。</p>
                     </div>
                 </div>
             </div>
@@ -655,250 +671,178 @@
             });
         });
 
-        // ===== Tab 1: 图像探索 =====
+        // 图像和面积读取同一参数，两轴使用相同的单位长度。
         const graphCanvas = document.getElementById('graphCanvas');
-        const graphCtx = graphCanvas.getContext('2d');
+        const areaCanvas = document.getElementById('areaCanvas');
         const kSlider = document.getElementById('kSlider');
-        const kDisplay = document.getElementById('kDisplay');
-        const formulaDisplay = document.getElementById('formulaDisplay');
+        const pointButtons = document.querySelectorAll('[data-point-x]');
+        let pointX = 2;
+        let areaScale = 35;
 
-        function drawGraph() {
-            const k = parseInt(kSlider.value);
-            const width = graphCanvas.width;
-            const height = graphCanvas.height;
-            const centerX = width / 2;
-            const centerY = height / 2;
-            const scale = 30; // 每个单位30像素
-
-            graphCtx.clearRect(0, 0, width, height);
-
-            // 绘制网格
-            graphCtx.strokeStyle = '#f0f0f0';
-            graphCtx.lineWidth = 1;
-            for (let i = -8; i <= 8; i++) {
-                graphCtx.beginPath();
-                graphCtx.moveTo(centerX + i * scale, 0);
-                graphCtx.lineTo(centerX + i * scale, height);
-                graphCtx.stroke();
-                graphCtx.beginPath();
-                graphCtx.moveTo(0, centerY + i * scale);
-                graphCtx.lineTo(width, centerY + i * scale);
-                graphCtx.stroke();
+        function drawGrid(canvas, scale) {
+            const ctx = canvas.getContext('2d');
+            const {width, height} = canvas;
+            const cx = width / 2, cy = height / 2;
+            const leastStep = 26 / scale;
+            const order = 10 ** Math.floor(Math.log10(leastStep));
+            const step = order * [1, 2, 5, 10].find(n => n * order >= leastStep);
+            const gap = step * scale;
+            ctx.clearRect(0, 0, width, height);
+            ctx.lineWidth = 1;
+            ctx.strokeStyle = '#e0e4e4';
+            ctx.fillStyle = '#485759';
+            ctx.font = '12px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.beginPath();
+            for (let n = -Math.floor((cx - 12) / gap); n <= (cx - 12) / gap; n++) {
+                const x = cx + n * gap;
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, height);
+                if (n) ctx.fillText(String(n * step), x, cy + 15);
             }
-
-            // 绘制坐标轴
-            graphCtx.strokeStyle = '#333';
-            graphCtx.lineWidth = 2;
-            graphCtx.beginPath();
-            graphCtx.moveTo(0, centerY);
-            graphCtx.lineTo(width, centerY);
-            graphCtx.stroke();
-            graphCtx.beginPath();
-            graphCtx.moveTo(centerX, 0);
-            graphCtx.lineTo(centerX, height);
-            graphCtx.stroke();
-
-            // 绘制刻度
-            graphCtx.fillStyle = '#666';
-            graphCtx.font = '12px sans-serif';
-            graphCtx.textAlign = 'center';
-            for (let i = -7; i <= 7; i++) {
-                if (i !== 0) {
-                    graphCtx.fillText(i, centerX + i * scale, centerY + 15);
-                    graphCtx.fillText(-i, centerX - 5, centerY + i * scale + 4);
-                }
+            for (let n = -Math.floor((cy - 14) / gap); n <= (cy - 14) / gap; n++) {
+                const y = cy - n * gap;
+                ctx.moveTo(0, y);
+                ctx.lineTo(width, y);
+                if (n) ctx.fillText(String(n * step), cx - 15, y + 4);
             }
-            graphCtx.fillText('O', centerX - 10, centerY + 15);
-            graphCtx.fillText('x', width - 15, centerY - 10);
-            graphCtx.fillText('y', centerX + 15, 15);
+            ctx.stroke();
+            ctx.strokeStyle = '#394548';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(0, cy); ctx.lineTo(width, cy);
+            ctx.moveTo(cx, 0); ctx.lineTo(cx, height);
+            ctx.stroke();
+            ctx.fillText('O', cx - 10, cy + 15);
+            ctx.fillText('x', width - 8, cy - 7);
+            ctx.fillText('y', cx + 10, 13);
+            return step;
+        }
 
+        function drawCurve(canvas, k, scale) {
+            const ctx = canvas.getContext('2d');
+            const {width, height} = canvas;
+            const cx = width / 2, cy = height / 2;
+            ctx.strokeStyle = k < 0 ? '#aa2854' : '#007c69';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
             if (k === 0) {
-                kDisplay.textContent = '0';
-                formulaDisplay.textContent = 'y = 0/x（无意义）';
+                ctx.moveTo(0, cy); ctx.lineTo(width, cy);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.arc(cx, cy, 5, 0, Math.PI * 2);
+                ctx.fillStyle = '#fafafa';
+                ctx.fill();
+                ctx.stroke();
                 return;
             }
-
-            // 绘制双曲线
-            graphCtx.strokeStyle = k > 0 ? '#00897b' : '#e91e63';
-            graphCtx.lineWidth = 3;
-            
-            // 第一象限和第三象限 (k > 0) 或 第二象限和第四象限 (k < 0)
-            for (let x = 0.1; x <= 8; x += 0.05) {
-                const y = k / x;
-                const px = centerX + x * scale;
-                const py = centerY - y * scale;
-                
-                if (x === 0.1) {
-                    graphCtx.beginPath();
-                    graphCtx.moveTo(px, py);
+            let onBranch = false;
+            for (let px = 0; px <= width; px++) {
+                const x = (px - cx) / scale;
+                const py = cy - (k / x) * scale;
+                if (!Number.isFinite(py) || py < -2 || py > height + 2) {
+                    onBranch = false;
+                } else if (onBranch) {
+                    ctx.lineTo(px, py);
                 } else {
-                    graphCtx.lineTo(px, py);
+                    ctx.moveTo(px, py);
+                    onBranch = true;
                 }
             }
-            graphCtx.stroke();
-
-            for (let x = -0.1; x >= -8; x -= 0.05) {
-                const y = k / x;
-                const px = centerX + x * scale;
-                const py = centerY - y * scale;
-                
-                if (x === -0.1) {
-                    graphCtx.beginPath();
-                    graphCtx.moveTo(px, py);
-                } else {
-                    graphCtx.lineTo(px, py);
-                }
-            }
-            graphCtx.stroke();
-
-            // 更新显示
-            kDisplay.textContent = k;
-            if (k > 0) {
-                formulaDisplay.textContent = `y = ${k}/x`;
-                formulaDisplay.style.color = '#004d40';
-            } else {
-                formulaDisplay.textContent = `y = ${k}/x`;
-                formulaDisplay.style.color = '#c62828';
-            }
-
-            // 更新性质列表
-            const propertyList = document.getElementById('propertyList');
-            if (k > 0) {
-                propertyList.innerHTML = `
-                    <li>图像是双曲线，关于原点对称</li>
-                    <li>k = ${k} > 0，图像在第一、三象限</li>
-                    <li>在每个象限内，y 随 x 增大而减小</li>
-                    <li>|k| = ${Math.abs(k)}，矩形面积为 ${Math.abs(k)}</li>
-                    <li>图像无限接近坐标轴但永不相交</li>
-                `;
-            } else {
-                propertyList.innerHTML = `
-                    <li>图像是双曲线，关于原点对称</li>
-                    <li>k = ${k} < 0，图像在第二、四象限</li>
-                    <li>在每个象限内，y 随 x 增大而增大</li>
-                    <li>|k| = ${Math.abs(k)}，矩形面积为 ${Math.abs(k)}</li>
-                    <li>图像无限接近坐标轴但永不相交</li>
-                `;
-            }
+            ctx.stroke();
         }
 
-        kSlider.addEventListener('input', drawGraph);
-        drawGraph();
-
-        // ===== Tab 2: 面积不变性 =====
-        const areaCanvas = document.getElementById('areaCanvas');
-        const areaCtx = areaCanvas.getContext('2d');
-        let currentK = 6;
-        let currentPointX = 2;
+        function drawGraph() {
+            const k = Number(kSlider.value);
+            drawGrid(graphCanvas, 30);
+            drawCurve(graphCanvas, k, 30);
+            document.getElementById('kDisplay').textContent = k;
+            const formula = document.getElementById('formulaDisplay');
+            formula.textContent = k === 0 ? 'y = 0（x ≠ 0）' : 'y = ' + k + '/x（x ≠ 0）';
+            const properties = document.getElementById('propertyList');
+            const lines = k === 0 ? [
+                '反比例函数要求系数 k ≠ 0。',
+                '当 k = 0，每一个非零 x 都满足 0/x = 0。',
+                '图像沿 x 轴展开。x = 0 时分母为零，原点不在图像上。',
+            ] : [
+                '图像是双曲线，两支关于原点对称。',
+                k > 0 ? '图像在第一、三象限。' : '图像在第二、四象限。',
+                k > 0 ? '在每一支上，y 随 x 增大而减小。' : '在每一支上，y 随 x 增大而增大。',
+                '每个点都满足 xy = ' + k + '，与两轴围成的矩形面积为 ' + Math.abs(k) + '。',
+                '两条坐标轴上的点都不在这幅双曲线上。',
+            ];
+            properties.replaceChildren(...lines.map(text => {
+                const item = document.createElement('li');
+                item.textContent = text;
+                return item;
+            }));
+            graphCanvas.setAttribute('aria-label', formula.textContent + '。' + lines.join(''));
+        }
 
         function drawArea() {
-            const width = areaCanvas.width;
-            const height = areaCanvas.height;
-            const centerX = width / 2;
-            const centerY = height / 2;
-            const scale = 35;
-
-            areaCtx.clearRect(0, 0, width, height);
-
-            // 绘制网格
-            areaCtx.strokeStyle = '#f0f0f0';
-            areaCtx.lineWidth = 1;
-            for (let i = -7; i <= 7; i++) {
-                areaCtx.beginPath();
-                areaCtx.moveTo(centerX + i * scale, 0);
-                areaCtx.lineTo(centerX + i * scale, height);
-                areaCtx.stroke();
-                areaCtx.beginPath();
-                areaCtx.moveTo(0, centerY + i * scale);
-                areaCtx.lineTo(width, centerY + i * scale);
-                areaCtx.stroke();
+            const k = Number(kSlider.value);
+            const y = pointX === 0 ? null : k / pointX;
+            const ctx = areaCanvas.getContext('2d');
+            const cx = areaCanvas.width / 2, cy = areaCanvas.height / 2;
+            areaScale = Math.min(35, (cx - 24) / Math.max(1, Math.abs(pointX)),
+                (cy - 26) / Math.max(1, Math.abs(y ?? 0)));
+            const grid = drawGrid(areaCanvas, areaScale);
+            const px = cx + pointX * areaScale;
+            if (y !== null) {
+                ctx.fillStyle = 'rgba(0,124,105,0.16)';
+                ctx.strokeStyle = '#007c69';
+                ctx.lineWidth = 2;
+                ctx.fillRect(cx, cy, px - cx, -y * areaScale);
+                ctx.strokeRect(cx, cy, px - cx, -y * areaScale);
+            }
+            drawCurve(areaCanvas, k, areaScale);
+            if (y !== null) {
+                const py = cy - y * areaScale;
+                ctx.fillStyle = '#004d40';
+                ctx.beginPath();
+                ctx.arc(px, py, 6, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.font = 'bold 14px sans-serif';
+                ctx.textAlign = 'left';
+                const point = 'P(' + pointX + ', ' + Number(y.toFixed(2)) + ')';
+                const textX = Math.min(px + 9, areaCanvas.width - ctx.measureText(point).width - 4);
+                ctx.fillText(point, textX, Math.max(16, py - 9));
             }
 
-            // 绘制坐标轴
-            areaCtx.strokeStyle = '#333';
-            areaCtx.lineWidth = 2;
-            areaCtx.beginPath();
-            areaCtx.moveTo(0, centerY);
-            areaCtx.lineTo(width, centerY);
-            areaCtx.stroke();
-            areaCtx.beginPath();
-            areaCtx.moveTo(centerX, 0);
-            areaCtx.lineTo(centerX, height);
-            areaCtx.stroke();
-
-            // 计算当前点
-            const currentPointY = currentK / currentPointX;
-
-            // 绘制矩形
-            const rectX = centerX;
-            const rectY = centerY - currentPointY * scale;
-            const rectWidth = currentPointX * scale;
-            const rectHeight = currentPointY * scale;
-
-            areaCtx.fillStyle = 'rgba(0, 137, 123, 0.2)';
-            areaCtx.fillRect(rectX, rectY, rectWidth, rectHeight);
-            areaCtx.strokeStyle = '#00897b';
-            areaCtx.lineWidth = 2;
-            areaCtx.strokeRect(rectX, rectY, rectWidth, rectHeight);
-
-            // 绘制双曲线
-            areaCtx.strokeStyle = '#00897b';
-            areaCtx.lineWidth = 3;
-            areaCtx.beginPath();
-            for (let x = 0.1; x <= 7; x += 0.05) {
-                const y = currentK / x;
-                const px = centerX + x * scale;
-                const py = centerY - y * scale;
-                if (x === 0.1) {
-                    areaCtx.moveTo(px, py);
-                } else {
-                    areaCtx.lineTo(px, py);
-                }
+            document.getElementById('pointX').textContent = pointX.toFixed(2);
+            document.getElementById('pointY').textContent = y === null ? '无定义' : (y || 0).toFixed(2);
+            document.getElementById('pointProduct').textContent = y === null ? '—' : k.toFixed(2);
+            document.getElementById('areaValue').textContent = y === null ? '无对应点' : '|k| = ' + Math.abs(k);
+            let explanation;
+            if (y === null) explanation = 'x = 0 时分母为零，图上没有这个横坐标对应的点。';
+            else if (k === 0) explanation = 'k = 0 且 x ≠ 0，此时 y = 0。矩形的高度为零，面积为 0。';
+            else explanation = '两条边长是 |x| 和 |y|。坐标乘积 xy = ' + k + '，面积为 |k| = ' + Math.abs(k) + '。';
+            document.getElementById('area-explanation').textContent = explanation;
+            document.getElementById('area-scale').textContent = '当前 k = ' + k + '，两轴每格 ' + grid + ' 个单位。';
+            areaCanvas.setAttribute('aria-label', '面积观察，k = ' + k + '，x = ' + pointX + '。' + explanation);
+            for (const button of pointButtons) {
+                button.setAttribute('aria-pressed', String(Number(button.dataset.pointX) === pointX));
             }
-            areaCtx.stroke();
-
-            // 绘制点
-            const pointPx = centerX + currentPointX * scale;
-            const pointPy = centerY - currentPointY * scale;
-            areaCtx.fillStyle = '#004d40';
-            areaCtx.beginPath();
-            areaCtx.arc(pointPx, pointPy, 8, 0, Math.PI * 2);
-            areaCtx.fill();
-
-            // 标注坐标
-            areaCtx.fillStyle = '#004d40';
-            areaCtx.font = 'bold 14px sans-serif';
-            areaCtx.textAlign = 'left';
-            areaCtx.fillText(`P(${currentPointX.toFixed(1)}, ${currentPointY.toFixed(1)})`, pointPx + 12, pointPy - 5);
-
-            // 标注面积
-            areaCtx.fillStyle = '#00897b';
-            areaCtx.font = 'bold 16px sans-serif';
-            areaCtx.textAlign = 'center';
-            areaCtx.fillText(`S = ${Math.abs(currentK)}`, rectX + rectWidth / 2, rectY + rectHeight / 2 + 5);
-
-            // 更新显示
-            document.getElementById('pointX').textContent = currentPointX.toFixed(2);
-            document.getElementById('pointY').textContent = currentPointY.toFixed(2);
-            document.getElementById('pointProduct').textContent = (currentPointX * currentPointY).toFixed(2);
-            document.getElementById('areaValue').textContent = `|k| = ${Math.abs(currentK)}`;
         }
 
-        areaCanvas.addEventListener('click', (e) => {
-            const rect = areaCanvas.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const width = areaCanvas.width;
-            const centerX = width / 2;
-            const scale = 35;
-
-            // 将点击位置转换为数学坐标
-            const mathX = (x - centerX) / scale;
-            if (mathX > 0.2 && mathX <= 7) {
-                currentPointX = mathX;
-                drawArea();
-            }
+        kSlider.addEventListener('input', () => {
+            drawGraph();
+            drawArea();
         });
-
+        for (const button of pointButtons) {
+            button.addEventListener('click', () => {
+                pointX = Number(button.dataset.pointX);
+                drawArea();
+            });
+        }
+        areaCanvas.addEventListener('click', event => {
+            const box = areaCanvas.getBoundingClientRect();
+            const px = (event.clientX - box.left - areaCanvas.clientLeft) * areaCanvas.width / areaCanvas.clientWidth;
+            const x = (px - areaCanvas.width / 2) / areaScale;
+            pointX = Math.max(-7, Math.min(7, Math.round(x * 100) / 100));
+            drawArea();
+        });
+        drawGraph();
         drawArea();
 
         // ===== Tab 3: 互动练习 =====

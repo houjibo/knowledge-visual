@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：390；已登记部分交互证据：262；尚未登记：128。
+主题总数：390；已登记部分交互证据：263；尚未登记：127。
 
 ## 已登记部分交互证据
 
@@ -246,6 +246,8 @@
   - 八页测验模式键盘操作、回看计分、重测、错误反馈及学段进度刷新；初高中各一页文件协议和存储失败。未全面验证探索操作、题目知识和无障碍。 [math-shared-quiz.spec.js](../../tests/browser/math-shared-quiz.spec.js)
 - [相交线与平行线 · 初中数学互动可视化](../../math/middle/intersecting-parallel-lines.html)
   - 八页测验模式键盘操作、回看计分、重测、错误反馈及学段进度刷新；初高中各一页文件协议和存储失败。未全面验证探索操作、题目知识和无障碍。 [math-shared-quiz.spec.js](../../tests/browser/math-shared-quiz.spec.js)
+- [反比例函数 - 初中数学九年级](../../math/middle/inverse-function.html)
+  - 桌面与窄屏检查系数符号、开点和两支曲线，逐一核对 21 个系数与五个横坐标的读数。键盘、按显示位置取点、旧练习、文件直开与项目子路径均有回归。学生独立描点、实际建模与实机读屏待核。 [middle-inverse-function-boundary.spec.js](../../tests/browser/middle-inverse-function-boundary.spec.js)
 - [无理数夹逼实验室 · 初中数学](../../math/middle/irrational-root-bounds.html)
   - 桌面与移动视口验证自选非完全平方数、正方形与数轴同步、整数/十分位夹逼、错误修正、平方比较理由、手动计算器输入、三组独立进度、目录搜索、320px 键盘、文件直开、存储失败重试及发布子路径；其他无理数、真实学习者、实体计算器、实机及整页屏幕阅读器仍待核。 [middle-irrational-root-bounds.spec.js](../../tests/browser/middle-irrational-root-bounds.spec.js)
 - [一元一次方程 - 初中数学七年级](../../math/middle/linear-equation.html)
@@ -734,7 +736,6 @@
 - [分式 - 初中数学可视化](../../math/middle/fractions.html)
 - [几何初步 - 初中数学七年级](../../math/middle/geometry-basics.html)
 - [整式的加减 - 初中数学七年级](../../math/middle/integral-expressions.html)
-- [反比例函数 - 初中数学九年级](../../math/middle/inverse-function.html)
 - [一次函数 - 初中数学八年级](../../math/middle/linear-function.html)
 - [平行四边形 - 初中数学八年级](../../math/middle/parallelogram.html)
 - [整式乘除与因式分解 - 初中数学八年级](../../math/middle/polynomial-operations.html)
