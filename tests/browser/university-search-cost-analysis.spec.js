@@ -198,7 +198,7 @@ test('existing stack record, three-card directory and homepage32 progress surviv
   await expect(page.locator('h1')).toHaveText('栈与队列对照实验室');
   await expect(page.locator('#progress-status')).toContainText('本机已记录完成');
   await page.locator('nav a[href="../../index.html"]').click();
-  await expect(page.locator('[data-subject="computer"] .sp-label')).toHaveText('已学 2/32');
+  await expect(page.locator('[data-subject="computer"] .sp-label')).toHaveText('已学 2/33');
   await page.getByRole('searchbox', {name: '关键词'}).fill('查找成本');
   await page.locator('#site-results a[href="computer/uni/search-cost.html"]').click();
   await expect(page.locator('h1')).toHaveText('查找成本分析实验室');

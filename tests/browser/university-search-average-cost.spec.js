@@ -217,8 +217,8 @@ test('unseeded discovery completes average only then returns through three topic
   await expect(page.locator('[data-topic-slug="search-average"] [data-completion]')).toContainText('已完成');
   for (const slug of ['stack-queue','search-cost']) await expect(page.locator('[data-topic-slug="'+slug+'"] [data-completion]')).toHaveText('');
   await page.locator('nav a[href="../../index.html"]').click();
-  await expect(page.locator('[data-subject="computer"]')).toHaveAttribute('data-total','32');
-  await expect(page.locator('[data-subject="computer"] .sp-label')).toHaveText('已学 1/32');
+  await expect(page.locator('[data-subject="computer"]')).toHaveAttribute('data-total','33');
+  await expect(page.locator('[data-subject="computer"] .sp-label')).toHaveText('已学 1/33');
   await page.getByRole('searchbox',{name:'关键词'}).fill('平均查找成本');
   await page.locator('#site-results a[href="computer/uni/search-average.html"]').click();
   await expect(page.locator('h1')).toHaveText('平均查找成本实验室');

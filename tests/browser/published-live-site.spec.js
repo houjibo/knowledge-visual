@@ -93,6 +93,15 @@ test('公网发布版本、万有引力及计算机和人工智能交互可用',
   for (let step = 0; step < 4; step++) await page.locator('#step-button').click();
   await expect(page.locator('#run-status')).toContainText('没有交换');
   await expect(page.locator('#progress-status')).toContainText('已保存');
+  await page.goto(new URL('computer/primary/index.html', base).href);
+  await page.locator('[data-topic-slug="safe-sharing"]').click();
+  await page.getByRole('checkbox', {name: /^小禾的记录/}).check();
+  await page.getByRole('button', {name: '问问小禾'}).click();
+  await page.getByRole('checkbox', {name: /写上“小禾记录”/}).check();
+  await page.getByRole('radio', {name: '家人'}).check();
+  await page.getByRole('button', {name: '检查这张卡'}).click();
+  await expect(page.locator('#preview-items')).toContainText('小禾记录');
+  await expect(page.locator('#checks')).toContainText('小禾只同意本班看');
   await page.goto(new URL('', base).href, {waitUntil: 'domcontentloaded'});
   await page.getByRole('combobox', {name: '学科', exact: true}).selectOption('computer');
   await page.getByRole('combobox', {name: '学段', exact: true}).selectOption('high');
@@ -536,8 +545,8 @@ test('公网高中算法描述、流程图构造与有限查找轨迹可用', as
   await page.locator('.footer-nav a[href="index.html"]').click();
   await expect(page.locator('#stage-progress')).toContainText('1/11');
   await page.goto(new URL('', baseValue).href, {waitUntil: 'domcontentloaded'});
-  await expect(page.locator('[data-subject="computer"]')).toHaveAttribute('data-total', '32');
-  await expect(page.locator('[data-subject="computer"] .sp-label')).toContainText('已学 1/32');
+  await expect(page.locator('[data-subject="computer"]')).toHaveAttribute('data-total', '33');
+  await expect(page.locator('[data-subject="computer"] .sp-label')).toContainText('已学 1/33');
   await page.getByRole('combobox', {name: '学科', exact: true}).selectOption('computer');
   await page.getByRole('combobox', {name: '学段', exact: true}).selectOption('high');
   await page.getByRole('searchbox', {name: '关键词'}).fill('流程图');

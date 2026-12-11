@@ -2,15 +2,15 @@
 
 [初中物理测量材料审计](../assessments/middle-physics-measurement-material-audit-2026-12-12.md)。已核 6 条编号内容，其中 5 条有部分直接材料，4.1.2 仍待取得固体和液体密度测定的直接证据。物质的 4 段学业要求各有部分材料，其他 83 条编号和 16 段学业要求待审。 下一片连接同一未知固体的称量、排水读数和密度解释。
 
-基线日期：2026-11-15；供给更新至 2026-12-11；范围为本站现有六个学科、四个学习阶段，另列模拟世界。依据与版本见[课程来源登记](curriculum-sources.md)，执行契约见[OpenSpec 提案](../../openspec/changes/curriculum-source-gap-baseline/proposal.md)。课程标准是主线；用户选择现行审定人教版作能适用学科的章次示例，小学科学采用人教/鄂教版，义务教育信息科技、AI 和大学按来源例外处理。本页是**提案和待核对清单**，不是已完成的课程认证。
+基线日期：2026-11-15；供给更新至 2026-12-12；范围为本站现有六个学科、四个学习阶段，另列模拟世界。依据与版本见[课程来源登记](curriculum-sources.md)，执行契约见[OpenSpec 提案](../../openspec/changes/curriculum-source-gap-baseline/proposal.md)。课程标准是主线；用户选择现行审定人教版作能适用学科的章次示例，小学科学采用人教/鄂教版，义务教育信息科技、AI 和大学按来源例外处理。本页是**提案和待核对清单**，不是已完成的课程认证。
 
 这里的“全站”指目前公开导航中的数学、物理、化学、科学、计算机和人工智能。语文等首页预告类目及国家课程中本站尚未设立的学科，不在本轮分母内；若决定扩展学科，应先独立确定范围与来源，再扩大矩阵。
 
 ## 如何计算距离
 
-- **供给基线**：从[逐页清单](../assessments/page-inventory.json)统计主题 HTML。当前 379 个学科主题、10 个模拟场景；项目总计 423 个 HTML，其中还包括目录、首页和兼容入口。一个页面可含多个知识点，多个页面也可能重复同一目标。
+- **供给基线**：从[逐页清单](../assessments/page-inventory.json)统计主题 HTML。当前 380 个学科主题、10 个模拟场景；项目总计 424 个 HTML，其中还包括目录、首页和兼容入口。一个页面可含多个知识点，多个页面也可能重复同一目标。
 - **课程距离**：正式分母应是选定来源中逐条可观察的学习要求，分类为“已验证覆盖／部分覆盖／缺失／未映射／不适用”。只有逐条拆解、链接到页面和内容/交互核查之后，才可算已验证覆盖率。**当前 19 个适用学科×阶段均未完成完整交叉映射，故全站覆盖百分比不可计算。**[高中数学“集合”7 条 HS25 必修内容要求](curriculum-crosswalks/high-math-sets-hs25.json)已与 HS20 逐条对照，现均为部分；[“常用逻辑用语”6 条](curriculum-crosswalks/high-math-logic-language-hs25.json)也已核，6 条均为部分，条件关系与量词否定分别有有限任务；[“相等关系与不等关系”2 条](curriculum-crosswalks/high-math-equality-inequality-hs25.json)均为部分，并有有限变换预测；预备知识[“从函数观点看一元二次方程和一元二次不等式”3 条](curriculum-crosswalks/high-math-quadratic-function-hs25.json)已单列映射，3 条均为部分；[“函数概念与性质”7 条](curriculum-crosswalks/high-math-function-concept-properties-hs25.json)已单列 6 条必修和 1 条选学，当前 6 部分、1 选学缺失；有限集合对应实验已补单值和全覆盖反例，[实数定义域与同一函数增量](../assessments/high-math-function-domain-equality-2026-12-02.md)已补可变简单式子的条件预测与约分反例；开放推导及情境迁移仍待做，学业要求另核。初中信息科技第四学段三模块 19 条内容要求与初中数学“有理数”5 条已完成[2022→2025 版逐条复核](../assessments/middle-ce25-content-recheck-2026-11-13.md)；有理数乘方有限案例从“缺失”提升为“部分”，见[乘方核查](../assessments/middle-rational-powers-2026-11-13.md)；[情境列式](../assessments/middle-rational-context-problems-2026-11-14.md)为第⑤条、[数轴比较实验室](../assessments/middle-rational-order-2026-11-14.md)为第①条提供有限任务，五条现均为部分。[有理数一段学业要求](curriculum-crosswalks/middle-math-rational-numbers-ce25-academic.json)与[信息科技三个模块各一段学业要求](curriculum-crosswalks/middle-information-technology-ce25-academic.json)已另核；[传感反馈实验](../assessments/iot-sensor-feedback-2026-11-14.md)只增加局部物联证据；[网页编辑与发布实验](../assessments/middle-webpage-publishing-2026-11-14.md)把互联网第（3）条补为部分证据；[资料共享与同步实验](../assessments/middle-online-collaboration-2026-11-14.md)把第（1）条补为部分证据；[交流方式选择实验](../assessments/middle-online-learning-modes-2026-11-14.md)把第（5）条补为部分证据；[完整“数与式”22 条映射](curriculum-crosswalks/middle-math-number-expressions-ce25.json)将有理数 5 条和近似数／科学记数法 2 条作为子集，只计一次；当前 0 已验证、22 部分、0 缺失；[平方与立方开方实验室](../assessments/middle-square-cube-roots-2026-11-15.md)为实数④⑤增加局部交互证据，[无理数夹逼实验室](../assessments/middle-irrational-root-bounds-2026-11-15.md)为实数⑥增加整数和十分位界及平方比较理由；[实数对称与距离实验室](../assessments/middle-real-symmetry-distance-2026-11-15.md)为实数③增加反射与距离任务，见[核查记录](../assessments/middle-math-number-expressions-ce25-2026-11-15.md)。站内诊断点不能当作新增的官方条目；[互联智能设计五个活动](../assessments/middle-information-technology-ce25-academic-themes-2026-11-13.md)也暂不并入内容分母。两份 `CE22` 原清单仍是历史快照。完整学段质量、其余主题与跨学科实施边界待核，不能推算全站百分比。这表示审计尚未完成，不表示现有学习内容的覆盖为零。
-- **可见预警**：19 个适用格均有至少 1 个主题；其中 3 格只有 1–2 个主题：大学计算机与小学、大学人工智能。它们是先核对的候选，不据页数直接判定知识缺失程度。
+- **可见预警**：19 个适用格均有主题。小学和大学人工智能各有 1 个主题，大学计算机已有 3 个。它们是先核对的候选，不据页数直接判定知识缺失程度。
 - **适用边界**：小学物理和小学化学主要融入小学科学，暂不设独立站点学段；“初中科学”在义务教育课程方案中可作为物理/化学/生物学的替代安排，本站是否设置该独立入口待决；高中和大学“科学”不是本站选定的统一独立课程。五格保持“范围待定／不单列”，不算成已覆盖或缺失。
 
 ## 六学科×四阶段供给矩阵
@@ -25,9 +25,9 @@
 | 物理 | — | 20 | 16 | 19 | 55 |
 | 化学 | — | 13 | 16 | 17 | 46 |
 | 科学 | 17 | —（初中待决） | — | — | 17 |
-| 计算机 | 5 | 13 | 11 | 3 | 32 |
+| 计算机 | 6 | 13 | 11 | 3 | 33 |
 | 人工智能 | 1 | 7 | 3 | 1 | 12 |
-| **学科主题合计** | **147** | **89** | **67** | **76** | **379** |
+| **学科主题合计** | **148** | **89** | **67** | **76** | **380** |
 
 ## 分阶段核对与首批候选
 
@@ -46,10 +46,10 @@
 | 高中化学 | HS25、HS20 对照、BOOK-HS | 人教版第十一套 | 16 | 先核对 2025 版条款变化，再分必修与选择性必修核对反应、结构、平衡、有机、实验与材料；核对实验条件和图文一致。 |
 | 大学化学 | UNI-C | MIT OCW 化学科学原理 | 17 | 先映射原子/键、热力学/平衡、氧化还原、动力学，再补结构、分析、有机与材料课程来源。 |
 | 小学科学 | CE25、CE22 对照、BOOK-CE | 人教/鄂教版第十二套 | 17 | 对照 2025 版的物质、生命、地球宇宙、技术工程与探究实践；优先核查工程设计和证据记录是否足够。 |
-| 小学计算机 | CE25、CE22 对照 | 信息科技标准；教科书待选 | 5 | 核对 2025 版信息表示、算法、数据与个人信息保护；候选“简单编码”与安全判断，区分课标规定年级。 |
+| 小学计算机 | CE25、CE22 对照 | 信息科技标准；教科书待选 | 6 | 核对 2025 版信息表示、算法、数据与个人信息保护；候选“简单编码”与安全判断，区分课标规定年级。 |
 | 初中计算机 | CE25、CE22 对照 | 信息科技标准；教科书待选 | 13 | [CE25 三模块 19 条内容要求](../assessments/middle-ce25-content-recheck-2026-11-13.md)为 0 已验证、19 部分、0 缺失；[三段学业要求](curriculum-crosswalks/middle-information-technology-ce25-academic.json)为 3 部分、0 缺失，16 个站内诊断点不作官方分母；[互联智能设计五个场景](../assessments/middle-information-technology-ce25-academic-themes-2026-11-13.md)另列候选。完整学段质量待核；消息传输有 UTF-8 与教学分块，网页编辑页补草稿与模拟发布快照，[资料共享对照](../assessments/middle-online-collaboration-2026-11-14.md)补单浏览器有限版本传播，[交流方式选择](../assessments/middle-online-learning-modes-2026-11-14.md)补固定条件比较，传感反馈页补有限虚构设备链；[身份与保密实验室](../assessments/middle-identity-encryption-2026-11-17.md)补虚构凭据与密钥泄露判断；[备份与恢复实验室](../assessments/middle-local-backup-restore-2026-11-17.md)补练习文件真实导出与恢复；真实多人在线活动及创新价值分析、网页托管、协议层次与实物搭建仍缺。 |
 | 高中计算机 | HS25、HS20 对照、BOOK-HS | [中图人教版《信息技术》必修两册](pep-high-information-technology-books.md) | 11 | [2025 版两必修模块 15 条编号要求](curriculum-crosswalks/high-information-technology-hs25.json)已核：0 已验证、15 部分、0 缺失；[镜像与旧版对照](../assessments/high-information-technology-hs25-2026-11-15.md)限定此分母。[数据编码与分析工作台](../assessments/high-data-workbench-2026-11-15.md)提供 1.1/1.2 局部证据；[算法描述与流程图实验室](../assessments/high-algorithm-flowchart-2026-11-15.md)为 1.4 增加首次匹配查找的流程图/伪代码构造证据；[最大公约数算法工作台](../assessments/high-gcd-algorithm-2026-11-15.md)按 1.5 的辗转相除法教学提示增加构造、边界测试、固定参考模型验证、操作次数比较和静态错误草案核查，仍未执行学习者程序或真实生成式 AI；[生成式 AI 负责任使用实验室](../assessments/high-genai-responsible-use-2026-11-16.md)为 1.6 增加输入规范、来源核验和协作使用决策的固定脚本证据；[负责任发布与传播实验室](../assessments/high-responsible-publishing-2026-11-18.md)为 2.7 增加平台选用、发布前核查和撤回边界证据；[设备与平台选择实验室](../assessments/high-device-platform-choice-2026-11-18.md)为 1.3 增加设备约束选择、三阶段平台匹配和平台协作数据决策证据；[借阅信息系统工作台](../assessments/high-information-system-2026-11-15.md)提供 2.1、2.2、2.5、2.8 局部证据；[网络实验室](../assessments/high-network-assembly-2026-11-15.md)提供 2.3 的本地模型证据；[物联网反馈控制实验室](../assessments/high-iot-feedback-control-2026-11-15.md)为 2.4 增加定时/反馈与断网控制路径的有限模型证据；[对话交互实验室](../assessments/high-ai-system-dialogue-2026-11-15.md)为 2.6 增加脚本化人机交互比较和来源核验。人教版示例只用于章次定位，不能代表标准覆盖。继续补真实采集与大数据、开放问题的自主算法设计、程序和真实生成式 AI 核验、真实系统搭建及网络安全实践；十一个页面不能代表整科。 |
-| 大学计算机 | UNI-CS | CS2023 专业框架 | 2 | [正式来源与分层准备](../assessments/university-computer-source-preparation-2026-12-10.md)区分草案/课时/知识单元；现有栈队列仅有限抽象规则，两份正式PDF指纹与算法相关页已核；[首轮基础算法证据](../assessments/university-cs2023-al-foundational-evidence-2026-12-10.md)首轮五组候选已独立验收；[图与树跨导航复核](../assessments/university-cs2023-graph-tree-evidence-2026-12-10.md)后现为10定位有限partial/39待核（含固定6a3d47e邻接表示局部任务，完整/新七项/公网26文件及106操作已验收并实际归档，文档新发布另核），不是49条可加总要求或覆盖率。本次新发布验收见记录；其余跨导航与四AL单元/16领域继续补审。随后分片补实现与算法分析，再核程序、系统、网络与安全，不以页数或课时算覆盖。 |
+| 大学计算机 | UNI-CS | CS2023 专业框架 | 3 | [正式来源与分层准备](../assessments/university-computer-source-preparation-2026-12-10.md)区分草案/课时/知识单元；现有栈队列仅有限抽象规则，两份正式PDF指纹与算法相关页已核；[首轮基础算法证据](../assessments/university-cs2023-al-foundational-evidence-2026-12-10.md)首轮五组候选已独立验收；[图与树跨导航复核](../assessments/university-cs2023-graph-tree-evidence-2026-12-10.md)后现为10定位有限partial/39待核（含固定6a3d47e邻接表示局部任务，完整/新七项/公网26文件及106操作已验收并实际归档，文档新发布另核），不是49条可加总要求或覆盖率。本次新发布验收见记录；其余跨导航与四AL单元/16领域继续补审。随后分片补实现与算法分析，再核程序、系统、网络与安全，不以页数或课时算覆盖。 |
 | 小学人工智能 | AI25、CE25 | AI 通识指南；无独立教科书 | 1 | 特征分类之外，核对安全体验、判断机器结果和个人信息；不要求开放式模型服务。 |
 | 初中人工智能 | AI25、CE25 | AI 通识指南；无独立教科书 | 7 | [手写规则与学习阈值](../assessments/middle-ai-rule-learned-2026-11-17.md)补同一有限任务的训练与预测对照；继续核搜索、推理与其他学习方式和真实应用。 |
 | 高中人工智能 | AI25、HS25 | AI 通识指南／[中图人教版信息技术](pep-high-information-technology-books.md) | 3 | 高中 AI 页面已作为 HS25 必修1 1.2、1.7 的部分证据；生成式 AI 规范和指南目标仍需核对。HS25 必修2 2.6 的对话交互任务列在计算机导航并在其唯一交叉表中计为部分；AI 导航不另造第二份国家必修分母。 |
@@ -94,7 +94,7 @@
 
 1. **P0：来源可追溯（当前）**。登记 CE25（CE22 作历史对照）、HS25（HS20 作历史对照）、AI25、教材目录与大学参考；为 24 格标适用性，生成本页页面基线。[义务教育](compulsory-2025-standard-version-audit.md)与[高中](high-school-2025-standard-version-audit.md)的 2025 版来源核查均发现逐条迁移任务。已选六三学制、人教版现行审定教材为适用学科的章次示例；[初中数学六册编排表](pep-middle-math-series-structure.md)已核到 34 章与 12 个实践活动的出版方索引，[七上样本](pep-middle-math-grade7-up-audit.md)已核到该册 ISBN 并隔离旧版目录；[2025 年部级课例核查](pep-middle-math-2025-lesson-source-audit.md)补充七上、七下、八上的局部章节目线索，但不替代目录。[地方分册核查](pep-volume-edition-source-audit.md)已补七下、八上、八下数学及初中物理、化学的版月样本；完整节目录和九上、九下数学精确纸书版次仍须核对。验收：每格都有来源和边界，当前 `379 + 10` 可由清单复算（379个学科主题、10个模拟场景；清单topic合计389，不是课程覆盖数）。
 2. **P1：建立可计算分母**。先选高中数学和初中信息科技作为两种粒度试点：高中数学“集合”7条、“常用逻辑用语”6条、“相等关系与不等关系”2条、“从函数观点看一元二次方程和一元二次不等式”3条、“函数概念与性质”6条必修加1条选学，以及“幂函数、指数函数、对数函数”7条必修加1条选学已核；其他范围仍须对照 2025 修订原文与 2020 版差异；初中须按 2025 修订原文与 2022 版逐条比对，再从现行标准的内容要求、学业要求与阶段学业质量提取稳定来源单位、学习目标、必修性和来源位置，把本站主题、练习与核查证据逐条连上。高中信息科技[两必修模块 15 条](curriculum-crosswalks/high-information-technology-hs25.json)内容要求现为 0 已验证、15 部分、0 缺失（15 条编号要求已全部至少有局部页面证据），官方机构原文附件仍待取得；初中信息科技[三模块 19 条](curriculum-crosswalks/middle-information-technology-ce25.json)、初中数学[“数与式”22 条](curriculum-crosswalks/middle-math-number-expressions-ce25.json)内容要求已有逐条 CE25 映射；有理数一段与信息科技三段学业要求已另核。信息科技跨学科主题的五个场景已有来源核查，实施边界和两科完整阶段学业质量、完整教材节目录、高中数学其余范围及其余数学要求仍待核查。出版方 34 章的索引不充当此分母。通过复核后依次完成其余适用格；大学先定义基础轨。验收：每个**来源维度**的 `已验证+部分+缺失+未映射+不适用` 与该维度已拆解的来源单位数一致，诊断点与来源条目不相加，尚未拆解的范围单列；全局覆盖率只有在适用范围均已拆解且“未映射”为零并明确跨维度聚合规则时才发布。
-3. **P2：按价值补齐**。优先审查三个稀疏格及真正缺失的基础先修，再审已有大页的教学准确性与交互；每个新主题独立 OpenSpec、小步提交、桌面/移动/键盘/320px/file/子路径/公网核查。每批结束更新矩阵和总数，不把发布成功当课程要求自动通过。
+3. **P2：按价值补齐**。优先审查小学与大学人工智能、大学计算机基础轨及真正缺失的基础先修，再审已有大页的教学准确性与交互；每个新主题独立 OpenSpec、小步提交、桌面/移动/键盘/320px/file/子路径/公网核查。每批结束更新矩阵和总数，不把发布成功当课程要求自动通过。
 4. **P3：向学习者呈现**。映射经审校后，再评估公开的可交互课程地图：学科/阶段/主题筛选、学习路径、来源说明与未覆盖提示。先验证一科，再决定是否推广；内部“缺口”状态与学习者的完成进度保持分离。
 
 已知页面体验、质量和发布风险继续在[差距台账](../gaps.md)追踪；本计划只解决课程范围和优先级的可见性。下一步工作以[OpenSpec tasks](../../openspec/changes/curriculum-source-gap-baseline/tasks.md)为准。
