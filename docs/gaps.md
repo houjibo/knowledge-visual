@@ -1,6 +1,6 @@
 # 项目差距与后续方向
 
-[小学科学学段与物体分类](assessments/primary-science-materials-ce25-2026-12-12.md)。三个小学学段有 32、71、58 条编号内容要求。第一概念一至二年级五项内容中三项有部分材料，四段学业要求中两段有部分材料。学生能按两种外部特征逐件分类并比较记录。 下一片按跨学科队列核查高中数学尚未建立的必修范围索引，再回到小学科学工程设计的方案比较与修改。
+[高中数学必修范围与复数学业要求](assessments/high-math-required-scope-hs25-2026-12-12.md)。五个主题、14 个单元的清单共含 89 项必修和 4 项标星选学。89 项必修各有部分材料，选学中一项有部分材料、三项历史内容缺失。14 段学业要求已审 4 段，均有部分材料，另 10 段待审。 下一片补小学科学三至四年级的工程方案比较，随后回到高中复数的主动求差、求商。
 
 最后局部核查：2026-12-11；[STA-10百分位数估计](assessments/high-statistics-percentile-estimation-2026-12-10.md)、[CS2023首轮有限证据映射](assessments/university-cs2023-al-foundational-evidence-2026-12-10.md)、[生成树准确性](assessments/university-spanning-tree-validity-2026-12-10.md)、[欧拉迹完整性](assessments/university-euler-trail-integrity-2026-12-10.md)及[BFS有效起点与真实队列](assessments/university-bfs-queue-integrity-2026-12-10.md)已分别完成有限范围验收与实际归档；BFS归档提交64a4315的新七项与公网七文件已核；[图与树跨导航复核](assessments/university-cs2023-graph-tree-evidence-2026-12-10.md)已完成固定fb4c12c新七项/公网24文件验收并实际归档，归档后文档新发布另核。本页仍是分批局部审计，未完成19个学科阶段的完整映射或全站体验核验。
 
