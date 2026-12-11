@@ -125,3 +125,24 @@ test('320px 窄屏下分一分选项保持完整可见', async ({ page }) => {
     expect(box.height).toBeGreaterThanOrEqual(44);
   }
 });
+
+test('三种写算式题型在全部份数和每份个数组合下保持题意', async ({page}) => {
+  await page.goto(url);
+  const rounds = await page.evaluate(() => {
+    const values = [];
+    for (let groups = 2; groups <= 5; groups++) {
+      for (let each = 1; each <= 5; each++) {
+        for (let kind = 0; kind < 3; kind++) values.push({groups,each,kind,round:makeWritingProblem(groups,each,'🍎',kind)});
+      }
+    }
+    return values;
+  });
+  expect(rounds).toHaveLength(60);
+  for (const {groups,each,kind,round} of rounds) {
+    const total = groups * each;
+    const expected = kind === 1 ? [total,each,groups] : [total,groups,each];
+    expect(expectedWriteAnswer(round.prompt)).toEqual(expected);
+    expect([round.total,round.divisor,round.quotient]).toEqual(expected);
+    expect(round.unit).toBe(kind === 1 ? '份' : '个');
+  }
+});

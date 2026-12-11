@@ -54,3 +54,24 @@ test('闯关每题只记录一次，并可在完成后重新开始', async ({ pa
   await expect(input).toHaveValue('');
   await expect(check).toContainText('检查');
 });
+
+test('破十答对后飞出的星星不会拉宽 320px 页面', async ({page}) => {
+  await page.setViewportSize({width: 320, height: 760});
+  await page.addInitScript(() => { Math.random = () => 0.999; });
+  await page.goto(url);
+  await page.locator('[data-mode="break10"]').press('Enter');
+  const [a, b] = (await page.locator('#break10-problem').innerText()).match(/\d+/g).map(Number);
+  await page.locator('#break10-options').getByRole('button',{name:String(a-b),exact:true}).press('Space');
+  const layout = await page.locator('.celebration').evaluate(layer => {
+    for (const star of layer.children) {
+      for (const animation of star.getAnimations()) {
+        animation.pause();
+        animation.currentTime = animation.effect.getTiming().delay + 900;
+      }
+    }
+    const rects = Array.from(layer.children, star => star.getBoundingClientRect());
+    return {stars: rects.length, crossedEdge: rects.some(rect => rect.right > innerWidth),
+      clipped: getComputedStyle(layer).overflowX === 'hidden', width: document.documentElement.scrollWidth};
+  });
+  expect(layout).toEqual({stars:12,crossedEdge:true,clipped:true,width:320});
+});
