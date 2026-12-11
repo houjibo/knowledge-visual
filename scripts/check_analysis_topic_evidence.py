@@ -14,7 +14,7 @@ OBSERVATIONS = {
     'bounded-gcd-native-semantic-review':
         'openspec/changes/curriculum-source-gap-baseline/cs2023-analysis-selected-material-native-review-2026-12-11.json',
 }
-AVERAGE_REAUDIT = 'openspec/changes/curriculum-source-gap-baseline/cs2023-average-selected-material-native-review-2026-12-11.json'
+CURRENT_MATERIAL_REAUDIT = 'openspec/changes/curriculum-source-gap-baseline/cs2023-selected-material-navigation-review-2026-12-12.json'
 AVERAGE_MATERIALS = {
     'computer/uni/search-average.html', 'computer/uni/assets/search-average-model.js',
     'computer/uni/assets/search-average.js', 'tests/search-average-model.test.js',
@@ -29,7 +29,7 @@ def current_reaudit(snapshot, hashes, root, unit, topics, results, prior_hashes)
         return None
     assert isinstance(link, dict) and set(link) == {'path', 'sha256'}, 'invalid current reaudit locator'
     raw = local_file(root, link['path']).read_bytes()
-    assert link['path'] == AVERAGE_REAUDIT, 'current reaudit locator changed'
+    assert link['path'] == CURRENT_MATERIAL_REAUDIT, 'current reaudit locator changed'
     assert hashlib.sha256(raw).hexdigest() == link['sha256'], 'current reaudit record changed; re-audit'
     record = json.loads(raw)
     assert record.get('kind') == 'bounded-current-material-native-reaudit' and record.get('formal_audit_pending') is False, 'reaudit preparation is not a completed material review'
