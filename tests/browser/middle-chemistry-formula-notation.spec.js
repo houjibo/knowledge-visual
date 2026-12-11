@@ -24,6 +24,10 @@ test('氯化钠的二比二满足电中性，书写时回到一比一', async ({
   await expect(page.locator('#statPosVal')).toHaveText('+2');
   await expect(page.locator('#statNegVal')).toHaveText('-2');
   await expect(page.locator('#statBalance')).toHaveText('0');
+  const lines = page.getByRole('list', {name: '元素个数与化合价计算'}).getByRole('listitem');
+  await expect(lines).toHaveCount(2);
+  await expect(lines.nth(0)).toContainText('2 × (+1) = +2');
+  await expect(lines.nth(1)).toContainText('2 × (-1) = -2');
   const feedback = await check(page);
   await expect(feedback).toContainText('最简');
   await expect(feedback).toContainText('1∶1');
@@ -58,6 +62,7 @@ test('过氧化氢保留每个分子中的两个氢和两个氧，换到水时�
   await expect(page.locator('#formulaDisplay')).toHaveText('H2O2');
   await expect(page.locator('#formulaFeedback')).toBeEmpty();
   await expect(page.locator('#statNegVal')).toHaveText('-4');
+  await expect(page.locator('#compositionChart li').last()).toContainText('2 × (-2) = -4');
   await page.getByLabel('减少一个').check();
   await enterElements(page, ['O']);
   await expect(page.locator('#formulaDisplay')).toHaveText('H2O');

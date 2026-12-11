@@ -151,6 +151,12 @@
   #sec-builder .btn { color: #052e29; font-weight: 600; }
   #sec-builder .btn.secondary { color: var(--text); }
   #formulaFeedback { color: var(--text); line-height: 1.6; margin-top: 10px; }
+  #compositionChart { padding: 0; margin: 14px 0; list-style: none; }
+  #compositionChart li { margin-bottom: 14px; color: var(--text); font-size: 14px; }
+  .count-heading { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; }
+  .count-heading strong { font-weight: 600; }
+  .count-track { height: 9px; margin: 5px 0; overflow: hidden; border-radius: 5px; background: #27374a; }
+  .count-fill { height: 100%; border-radius: inherit; }
   .element-btn:hover { background: rgba(255,255,255,0.15); transform: scale(1.05); }
   .element-btn .symbol { font-size: 18px; font-weight: 600; color: var(--text); }
   .element-btn .name { font-size: 10px; color: var(--muted); }
@@ -298,9 +304,10 @@
         </div>
         <p id="formulaFeedback" role="status"></p>
       </div>
-      <div class="canvas-wrap">
-        <canvas id="cvBuilder" width="600" height="400" aria-label="所选元素、数量与本次计算使用的化合价"></canvas>
-        <p class="info-box">按书写顺序选择元素。数字是各元素在式中的个数，卡片上的正负值用于计算本次化合价代数和。</p>
+      <div class="panel" aria-labelledby="countTitle">
+        <h3 id="countTitle">各元素怎样计入代数和</h3>
+        <p>条长表示所选个数。每行将个数乘以本次使用的化合价。</p>
+        <ul id="compositionChart" aria-label="元素个数与化合价计算"></ul>
       </div>
     </div>
   </div>
@@ -438,7 +445,6 @@ document.querySelectorAll('.tab').forEach(tab => {
     document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
     tab.classList.add('active');
     document.getElementById('sec-' + tab.dataset.tab).classList.add('active');
-    if (tab.dataset.tab === 'builder') drawBuilder();
     if (tab.dataset.tab === 'valence') drawValence();
     if (tab.dataset.tab === 'mass') drawMass();
   });
@@ -474,8 +480,7 @@ const compounds = {
 };
 
 /* ===== 1. Formula Builder ===== */
-const cvBuilder = document.getElementById('cvBuilder');
-const ctxBuilder = cvBuilder.getContext('2d');
+const compositionChart = document.getElementById('compositionChart');
 const elementGrid = document.getElementById('elementGrid');
 const formulaDisplay = document.getElementById('formulaDisplay');
 
@@ -531,7 +536,7 @@ function updateBuilder() {
     const value = builderValence(symbol);
     document.getElementById('valence-' + symbol).textContent = value > 0 ? '+' + value : value;
   }
-  drawBuilder();
+  renderCompositionChart();
 }
 
 function checkNotation() {
@@ -574,61 +579,21 @@ document.getElementById('btnCheckFormula').addEventListener('click', () => {
   feedback.textContent = checkNotation();
 });
 
-function drawBuilder() {
-  const W = cvBuilder.width, H = cvBuilder.height;
-  ctxBuilder.clearRect(0, 0, W, H);
-
-  // Title
-  ctxBuilder.fillStyle = '#e2e8f0';
-  ctxBuilder.font = '16px sans-serif';
-  ctxBuilder.textAlign = 'center';
-  ctxBuilder.fillText('所选元素及计数', W / 2, 30);
-
-  if (currentFormula.length === 0) {
-    ctxBuilder.fillStyle = '#cbd5e1';
-    ctxBuilder.font = '14px sans-serif';
-    ctxBuilder.fillText('选择元素后在此查看数量', W / 2, H / 2);
+function renderCompositionChart() {
+  if (!currentFormula.length) {
+    compositionChart.innerHTML = '<li>选择元素后在此读取计数。</li>';
     return;
   }
-
-  // Draw atoms
-  const centerX = W / 2;
-  const centerY = H / 2;
-  const radius = 120;
-
-  currentFormula.forEach((f, i) => {
-    const el = elements[f.elem];
-    const angle = (i / currentFormula.length) * Math.PI * 2 - Math.PI / 2;
-    const x = centerX + Math.cos(angle) * radius;
-    const y = centerY + Math.sin(angle) * radius;
-
-    // Draw atom
-    ctxBuilder.fillStyle = el.color;
-    ctxBuilder.beginPath();
-    ctxBuilder.arc(x, y, 30, 0, Math.PI * 2);
-    ctxBuilder.fill();
-
-    // Symbol
-    ctxBuilder.fillStyle = 'white';
-    ctxBuilder.font = 'bold 20px sans-serif';
-    ctxBuilder.textAlign = 'center';
-    ctxBuilder.textBaseline = 'middle';
-    ctxBuilder.fillText(f.elem, x, y);
-
-    // Count
-    if (f.count > 1) {
-      ctxBuilder.fillStyle = 'rgba(255,255,255,0.8)';
-      ctxBuilder.font = '14px sans-serif';
-      ctxBuilder.fillText('×' + f.count, x, y + 45);
-    }
-
-    // Valence
-    ctxBuilder.fillStyle = '#cbd5e1';
-    ctxBuilder.font = '12px sans-serif';
-    const value = builderValence(f.elem);
-    ctxBuilder.fillText((value > 0 ? '+' : '') + value, x, y - 45);
-  });
-
+  const largest = Math.max(...currentFormula.map(entry => entry.count));
+  compositionChart.innerHTML = currentFormula.map(({elem, count}) => {
+    const element = elements[elem];
+    const valence = builderValence(elem);
+    const sign = valence > 0 ? '+' : '';
+    return `<li>
+      <div class="count-heading"><strong>${element.name} ${elem} · ${count} 个</strong><span>${count} × (${sign}${valence}) = ${sign}${count * valence}</span></div>
+      <div class="count-track" aria-hidden="true"><div class="count-fill" style="width:${100 * count / largest}%;background:${element.color}"></div></div>
+    </li>`;
+  }).join('');
 }
 
 updateBuilder();
@@ -638,8 +603,6 @@ const cvValence = document.getElementById('cvValence');
 const ctxValence = cvValence.getContext('2d');
 const selCompound = document.getElementById('selCompound');
 const btnAnimateValence = document.getElementById('btnAnimateValence');
-
-
 
 let valenceAnim = 0;
 let valenceAnimTimer = null;
