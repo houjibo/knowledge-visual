@@ -23,10 +23,14 @@
 
 长度、计时、质量、速度四页与体积、沉浮、浮力、原子、水循环五页的本轮公开复核共得到 18 次页面与视口组合，另为同一道估测题补拍一次稳定反馈。25 张不同截图均已实际查看。桌面估测第一次截图在淡入动画中，仍保留原图的局限。既有称量记录和物态变化公开验收分别留在各自的原始记录中。[测量与时间观察](middle-physics-measurement-observations-2026-12-12.json) · [体积与物质观察](middle-physics-matter-observations-2026-12-12.json) · [物态变化修复验收](middle-state-change-curve-reliability-2026-12-11.md)
 
-在 `fe491ec` 实际运行 8 个相关浏览器测试文件，桌面与移动端合计 48 个用例全部通过。范围包括称量、速度、体积、计时、水循环、浮力、回声和欧姆定律。公开页面的观察与本地模型、给定条件和故障场景分别记录。[相关用例及运行结果](../../openspec/changes/middle-physics-measurement-material-audit/validation-related-browser.json)
+在 `fe491ec` 实际运行 8 个相关浏览器测试文件，桌面与移动端合计 48 个用例全部通过。范围包括称量、速度、体积、计时、水循环、浮力、回声和欧姆定律。公开页面的观察与本地模型、给定条件和故障场景分别记录。[相关用例及运行结果](../../openspec/changes/archive/2026-12-12-middle-physics-measurement-material-audit/validation-related-browser.json)
 
 默认静态检查和 9 项证据回归已通过。OpenSpec 严格检查通过 400 项。浏览器收集为桌面 2058、移动 2058，合计 4116，与父版本的用例指纹一致。
 
 ## 接下来补哪一段
 
 先在现有天平流程接入同一未知固体的排水实验。保留 0.1 g 的质量精度，分别读出浸没前、后的液面，再用体积差和称量结果求密度。换样时清空该轮实验输入和结论，既有学习记录独立保留。实验要检验完全浸没、不溶于水、不吸水、无气泡等条件，以及密度值用于比较材料时的局限。完成这片后转入初中化学，处理已观察到的质量数和相对原子质量混用，并继续独立核对化学来源。[美国化学会排水法实验](https://www.acs.org/middleschoolchemistry/lessonplans/chapter3/lesson2.html) · [交付计划](../plans/middle-physics-measurement-delivery-plan.md) · [跨学科队列](../plans/cross-subject-delivery-queue.md)
+
+## 发布验收
+
+固定提交 `7cbad11` 的默认功能测试通过 4101 项，另有 15 个既有配置跳过。开发站和发布包各 423 页加载通过，发布契约 22 项及全部 77 组发布检查通过。主分支七项 CI 和部署成功，线上 40 个所审主题与依赖都与提交字节一致，716 个站点文件与父版本相同。[源提交的 CI 与部署](https://github.com/houjibo/knowledge-visual/actions/runs/48832272102)
