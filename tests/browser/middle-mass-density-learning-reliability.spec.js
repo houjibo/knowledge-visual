@@ -145,6 +145,11 @@ test('空载归零、调平、放物与误读均可用键盘修正，未知质�
 });
 
 test('八个未知物均可用有限砝码和0.1 g游码精确称量', async ({page}) => {
+  test.slow();
+  const cylinderReadings = [
+    [17, 22, '2.50'], [22, 32, '2.54'], [23, 35, '3.15'], [19, 33, '3.44'],
+    [24, 39, '4.23'], [16, 36, '4.25'], [27, 43, '6.71'], [21, 41, '7.63'],
+  ];
   const cases = [
     [12.5, [10], 25], [25.4, [20, 5], 4], [37.8, [20, 10, 5], 28],
     [48.2, [20, 20, 5], 32], [63.5, [50, 10], 35], [85.0, [50, 20, 10, 5], 0],
@@ -171,6 +176,20 @@ test('八个未知物均可用有限砝码和0.1 g游码精确称量', async ({p
     await page.getByRole('spinbutton', {name: '平衡后读数 (g)'}).fill(mass.toFixed(1));
     await page.getByRole('button', {name: '核对读数'}).click();
     await expect(page.locator('#targetMass')).toHaveText(mass.toFixed(1));
+    const [before, after, density] = cylinderReadings[index];
+    await page.getByLabel('浸没前液面（mL）').fill(String(before));
+    await page.getByRole('button', {name: '记录初始液面'}).click();
+    await page.getByRole('button', {name: '完全浸没同一样品'}).click();
+    await page.getByLabel('浸没后液面（mL）').fill(String(after));
+    await page.getByRole('button', {name: '记录浸没后液面'}).click();
+    await page.getByLabel('固体体积（cm³）').fill(String(after - before));
+    await page.getByLabel('固体密度（g/cm³）').fill(density);
+    await page.getByLabel(/若气泡/).selectOption('low');
+    await page.getByRole('button', {name: '核对实验记录'}).click();
+    const history = page.locator('#displacementResults li');
+    await expect(history).toHaveCount(index + 1);
+    await expect(history.last()).toContainText(mass.toFixed(1) + ' g');
+    await expect(history.last()).toContainText(density + ' g/cm³');
     previousMass = mass;
   }
   await expect(page.locator('#completionStatus')).toContainText('密度练习（待完成）');
