@@ -5,6 +5,7 @@ from collections import Counter
 from pathlib import Path
 from check_reference_topic_evidence import check_reference_registry, check_reference_topic_map
 from check_physics_measurement_evidence import check_measurement_evidence
+from check_chemistry_composition_evidence import check_composition
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -92,7 +93,8 @@ def check_crosswalk(path: Path) -> None:
     else:
         label = "content requirements"
     print(f"{path.relative_to(ROOT)} ({data['baseline_status']}): {len(requirements)} {label}, "
-          f"{counts['verified']} verified, {counts['partial']} partial, {counts['missing']} missing")
+          f"{counts['verified']} verified, {counts['partial']} partial, {counts['missing']} missing, "
+          f"{counts['unmapped']} unmapped, {counts['not-applicable']} not applicable")
 
 
 def check_canonical_subsets() -> None:
@@ -256,6 +258,7 @@ def main() -> None:
     for path in paths:
         check_crosswalk(path)
     check_measurement_evidence()
+    check_composition()
     check_canonical_subsets()
     check_high_information_technology_baseline()
     check_high_math_logic_baseline()

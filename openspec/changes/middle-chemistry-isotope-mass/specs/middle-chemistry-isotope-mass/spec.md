@@ -23,3 +23,12 @@ The page SHALL present the table of the first twenty elements with group-aligned
 
 - **WHEN** the learner opens the model in a narrow viewport, as a local file, or under a site subpath
 - **THEN** the learner can operate the comparison, read its feedback and return to the existing activities
+
+### Requirement: Preserve the evidence boundary of the selected composition topic
+
+The curriculum record SHALL preserve the source edition, reviewed printed pages, separate content and academic requirements, and current learner-visible materials for each bounded judgment.
+
+#### Scenario: Compare a simulated observation with a required experiment
+
+- **WHEN** a learner runs the existing water illustration and reads its supplied conclusion
+- **THEN** the record can cite a composition example while retaining hands-on execution and independent reasoning as outstanding evidence
