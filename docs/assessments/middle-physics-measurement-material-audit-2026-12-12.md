@@ -34,3 +34,5 @@
 ## 发布验收
 
 固定提交 `7cbad11` 的默认功能测试通过 4101 项，另有 15 个既有配置跳过。开发站和发布包各 423 页加载通过，发布契约 22 项及全部 77 组发布检查通过。主分支七项 CI 和部署成功，线上 40 个所审主题与依赖都与提交字节一致，716 个站点文件与父版本相同。[源提交的 CI 与部署](https://github.com/houjibo/knowledge-visual/actions/runs/48832272102)
+
+归档文档 `97992ba` 的七项 CI、部署版本和 40 个当前材料文件已独立复核。[归档文档发布](https://github.com/houjibo/knowledge-visual/actions/runs/48838397372)
