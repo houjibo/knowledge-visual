@@ -9,6 +9,7 @@ from check_chemistry_composition_evidence import check_composition
 from check_primary_science_evidence import check_primary_science
 from check_high_math_required_scope import check_required_scope
 from check_high_physics_required_scope import check_required_physics
+from check_primary_math_number_scope import check_primary_math_numbers
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -265,6 +266,7 @@ def main() -> None:
     check_primary_science()
     check_required_scope()
     check_required_physics()
+    check_primary_math_numbers()
     check_canonical_subsets()
     check_high_information_technology_baseline()
     check_high_math_logic_baseline()
