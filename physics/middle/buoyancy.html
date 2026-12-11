@@ -37,6 +37,15 @@
   .slider-row label { flex: 0 0 110px; color: #cbd5e1; }
   .slider-row input[type=range] { flex: 1; accent-color: var(--primary); }
   .slider-row .val { flex: 0 0 75px; text-align: right; font-family: monospace; color: var(--primary); font-weight: 600; }
+  .slider-row input[type=range] { min-width: 0; }
+  .slider-row input[type=range]:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; border-radius: 4px; }
+  @media (max-width: 600px) {
+    header { padding-top: 40px; }
+    .slider-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+    .slider-row label { min-width: 0; }
+    .slider-row .val { justify-self: end; white-space: nowrap; }
+    .slider-row input[type=range] { grid-column: 1 / -1; grid-row: 2; width: 100%; margin: 0; }
+  }
   .card { background: rgba(255,255,255,0.04); border-radius: 10px; padding: 12px; margin: 8px 0; font-size: 13px; line-height: 1.7; border-left: 3px solid var(--primary); }
   .card .ct { font-weight: 600; color: #67e8f9; margin-bottom: 4px; }
   .result-box { background: linear-gradient(135deg, rgba(59,130,246,0.15), rgba(6,182,212,0.15)); border: 1px solid rgba(59,130,246,0.3); border-radius: 12px; padding: 14px; margin: 10px 0; }
@@ -67,7 +76,8 @@
   .legend .l-o::before { background: var(--object); }
   footer { text-align: center; color: #64748b; font-size: 12px; margin-top: 16px; }
   .liquid-selector { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
-  .liquid-btn { padding: 6px 12px; border-radius: 8px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); cursor: pointer; font-size: 12px; color: #e2e8f0; transition: all .2s; }
+  .liquid-btn { font-family: inherit; padding: 6px 12px; border-radius: 8px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); cursor: pointer; font-size: 12px; color: #e2e8f0; transition: all .2s; }
+  .liquid-btn:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
   .liquid-btn.active { background: var(--liquid); border-color: var(--liquid); }
   .info-table { width: 100%; font-size: 12px; border-collapse: collapse; margin: 10px 0; }
   .info-table th, .info-table td { padding: 6px 8px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1); }
@@ -495,6 +505,10 @@ function drawQuiz() {
 
 // 面板内容
 function updatePanel() {
+  // Rebuilding parameter markup must retain the learner's active control.
+  const focusedControl = panel.contains(document.activeElement) ? document.activeElement : null;
+  const focusedId = focusedControl && focusedControl.id;
+  const focusedDensity = focusedControl && focusedControl.classList.contains('liquid-btn') ? focusedControl.dataset.density : null;
   if (mode === 'cause') {
     panel.innerHTML = `
       <h3>💡 浮力产生的原因</h3>
@@ -506,12 +520,12 @@ function updatePanel() {
         F<sub>浮</sub> = F<sub>向上</sub> - F<sub>向下</sub>
       </div>
       <div class="slider-row">
-        <label>物体深度 h</label>
+        <label for="depthSlider">物体深度 h</label>
         <input type="range" min="20" max="200" value="${state.depth}" id="depthSlider">
         <span class="val" id="depthVal">${state.depth} cm</span>
       </div>
       <div class="slider-row">
-        <label>物体边长 a</label>
+        <label for="sizeSlider">物体边长 a</label>
         <input type="range" min="30" max="100" value="${state.objectSize}" id="sizeSlider">
         <span class="val" id="sizeVal">${state.objectSize} cm</span>
       </div>
@@ -554,18 +568,18 @@ function updatePanel() {
       <div class="liquid-selector">
         <span style="font-size: 12px; color: #94a3b8; margin-right: 8px;">选择液体：</span>
         ${liquids.map(l => `
-          <div class="liquid-btn ${state.liquidDensity === l.density ? 'active' : ''}" data-density="${l.density}">
+          <button type="button" class="liquid-btn ${state.liquidDensity === l.density ? 'active' : ''}" data-density="${l.density}" aria-pressed="${state.liquidDensity === l.density}">
             ${l.name} (${l.density})
-          </div>
+          </button>
         `).join('')}
       </div>
       <div class="slider-row">
-        <label>物体体积 V</label>
+        <label for="volumeSlider">物体体积 V</label>
         <input type="range" min="50" max="300" value="${state.objectVolume}" id="volumeSlider">
         <span class="val" id="volumeVal">${state.objectVolume} cm³</span>
       </div>
       <div class="slider-row">
-        <label>浸入比例</label>
+        <label for="submergedSlider">浸入比例</label>
         <input type="range" min="0" max="100" value="${state.submergedRatio * 100}" id="submergedSlider">
         <span class="val" id="submergedVal">${(state.submergedRatio * 100).toFixed(0)}%</span>
       </div>
@@ -624,7 +638,7 @@ function updatePanel() {
         物体在液体中的浮沉取决于<b>浮力与重力的关系</b>，或<b>物体密度与液体密度的关系</b>。
       </div>
       <div class="slider-row">
-        <label>物体密度 ρ</label>
+        <label for="densitySlider">物体密度 ρ</label>
         <input type="range" min="0.3" max="2.0" step="0.1" value="${state.objectDensity}" id="densitySlider">
         <span class="val" id="densityVal">${state.objectDensity.toFixed(1)} g/cm³</span>
       </div>
@@ -670,21 +684,21 @@ function updatePanel() {
     const status = state.objectDensity < state.liquidDensity ? '漂浮' : 
                    state.objectDensity === state.liquidDensity ? '悬浮' : '下沉';
     panel.innerHTML = `
-      <h3>🧪 互动实验：自制密度计</h3>
+      <h3>🧪 互动实验：密度与浮沉</h3>
       <div class="card">
         <div class="ct">实验目标</div>
-        通过改变液体密度和物体密度，观察浮沉现象，理解密度计原理。
+        设置液体和物体的密度，观察漂浮、悬浮和下沉，理解密度差与浮沉的关系。
       </div>
       <div class="liquid-selector">
         <span style="font-size: 12px; color: #94a3b8; margin-right: 8px;">液体：</span>
         ${liquids.map(l => `
-          <div class="liquid-btn ${state.liquidDensity === l.density ? 'active' : ''}" data-density="${l.density}">
+          <button type="button" class="liquid-btn ${state.liquidDensity === l.density ? 'active' : ''}" data-density="${l.density}" aria-pressed="${state.liquidDensity === l.density}">
             ${l.name}
-          </div>
+          </button>
         `).join('')}
       </div>
       <div class="slider-row">
-        <label>物体密度</label>
+        <label for="expDensitySlider">物体密度</label>
         <input type="range" min="0.3" max="2.0" step="0.1" value="${state.objectDensity}" id="expDensitySlider">
         <span class="val" id="expDensityVal">${state.objectDensity.toFixed(1)} g/cm³</span>
       </div>
@@ -797,6 +811,9 @@ function showBuoyancyToast(msg) {
       };
     });
   }
+  const restoredControl = focusedId ? document.getElementById(focusedId)
+    : focusedDensity !== null ? panel.querySelector('.liquid-btn[data-density="' + focusedDensity + '"]') : null;
+  if (restoredControl && panel.contains(restoredControl)) restoredControl.focus({preventScroll: true});
 }
 
 // 动画循环

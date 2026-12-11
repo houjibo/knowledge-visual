@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：388；已登记部分交互证据：258；尚未登记：130。
+主题总数：389；已登记部分交互证据：259；尚未登记：130。
 
 ## 已登记部分交互证据
 
@@ -127,8 +127,10 @@
   - 桌面与移动浏览器验证两个独立学科入口、旧主题地址跳转、四个首批主题的核心计算、正确/错误反馈、完成记录或存储失败、重置、键盘操作、旧进度迁移及 320px 窄屏；标准课程覆盖、真实设备和整页屏幕阅读器仍未验收。 [split-subjects-learning.spec.js](../../tests/browser/split-subjects-learning.spec.js)
 - [顺序查找实验室 · 小学计算机](../../computer/primary/sequential-search.html)
   - 桌面与移动模拟视口验证逐张比较、命中早停和未找到完整扫描、预测与两类完成、连续/暂停、参数重置、异常存储、键盘320px、减少动态、file及发布子路径；真实设备与真实学习者效果仍需后续核验。 [primary-computer-sequential-search.spec.js](../../tests/browser/primary-computer-sequential-search.spec.js)
+- [平均查找成本实验室 · 大学计算机](../../computer/uni/search-average.html)
+  - 桌面/移动模拟视口核0—8完整2n+1目标的0—100显式整数权重、总质量/精确概率，全部/成功/缺失均值与逐项总期望贡献，等价分数、空白/零分母/错误答案、草稿/范围/贡献目标失效，空数组及零条件质量、完整域/正质量支持集和n8不同缺失间隙成本；同规模两种归一化分布、至少一组混合质量和不同期望比较才记录，权重缩放/同方向/不同规模均不能替代；旧栈/成本记录保留、缺失/异常模型与历史记录分判、读取/保存失败及重试，原生未预置发现路径、大学3/首页32/搜索、键盘/320内部横向滚动、file与单次桌面发布子路径。仅指定算法和假想有限查询分布，不代表一般渐近平均、真实工作负载/实测耗时/空间成本、开放实现、真实设备/完整辅助技术或学习达成。 [university-search-average-cost.spec.js](../../tests/browser/university-search-average-cost.spec.js)
 - [查找成本分析实验室 · 大学计算机](../../computer/uni/search-cost.html)
-  - 桌面/移动模拟视口核0—256有限规模、顺序/下取中点二分的主动检查次数预测与真实位置/候选区间，成功/缺失/合并情形及独立见证、改草稿/重提交失效、空/单点和7→8整数台阶、256当前行表内定位/回7不跳整页；原生键盘/数字上箭头/tap及320、两不同规模且含成功缺失才记录、旧栈保留/目录2主题/首页31和发现、写失败重试/损坏记录/资源缺失或残缺、file与单次桌面发布子路径。平均分布/开放程序/自主一般证明、真实时间/排序成本、实机/完整辅助技术和学习达成未核。 [university-search-cost-analysis.spec.js](../../tests/browser/university-search-cost-analysis.spec.js)
+  - 桌面/移动模拟视口核0—256有限规模、顺序/下取中点二分的主动检查次数预测与真实位置/候选区间，成功/缺失/合并情形及独立见证、改草稿/重提交失效、空/单点和7→8整数台阶、256当前行表内定位/回7不跳整页；原生键盘/数字上箭头/tap及320、两不同规模且含成功缺失才记录、旧栈保留/目录3主题/首页32和发现、写失败重试/损坏记录/资源缺失或残缺、file与单次桌面发布子路径。平均分布/开放程序/自主一般证明、真实时间/排序成本、实机/完整辅助技术和学习达成未核。 [university-search-cost-analysis.spec.js](../../tests/browser/university-search-cost-analysis.spec.js)
 - [栈与队列对照实验室 · 大学计算机](../../computer/uni/stack-queue.html)
   - 桌面与移动视口核对同一到达流的栈/队列取出、两轮正确预测、边界、重置、异常存储、键盘、320px、file直开与发布子路径；真实学习者、屏幕阅读器和设备矩阵仍需核查。 [university-computer-stack-queue.spec.js](../../tests/browser/university-computer-stack-queue.spec.js)
 - [复数 · 高中数学互动可视化](../../math/high/complex-numbers.html)
@@ -548,6 +550,7 @@
   - 测验重复计分、四题通关、刷新与写入失败；不代表整页模拟或内容已验收。 [physics-chemistry-quizzes.spec.js](../../tests/browser/physics-chemistry-quizzes.spec.js)
 - [浮力 · 初中物理互动可视化](../../physics/middle/buoyancy.html)
   - 桌面及移动视口逐个验证三个主题模式入口的键盘切换、状态和面板变化，并验证移动触摸返回；真实设备及模式内控件未全面验收。 [middle-physics-mode-keyboard-access.spec.js](../../tests/browser/middle-physics-mode-keyboard-access.spec.js)
+  - 三个选定页实际标题文字与导航分离；运动三参数模式和浮力四参数模式/六范围控件的完整标签、数值/单位、面板内边界及原生键盘，320/390/500/768/1000/1280视口；浮力连续键盘与液体原生按钮保持焦点/选中状态，并核给定密度浮沉和既有浮力显示。仅局部布局、控件和给定量观察，不证明未知量实测、浮力整页练习可靠性、课程覆盖、全站导航或完整辅助技术。 [middle-physics-measurement-responsive.spec.js](../../tests/browser/middle-physics-measurement-responsive.spec.js)
 - [电流和电路 · 初中物理互动可视化](../../physics/middle/current-circuits.html)
   - 测验重复计分、四题通关、刷新与写入失败；不代表整页模拟或内容已验收。 [physics-chemistry-quizzes.spec.js](../../tests/browser/physics-chemistry-quizzes.spec.js)
   - 串并联画布路径、开关断开闭合、电流读数、支路路径与动画暂停；短路说明 Enter/空格展开收起因果流程，练习和测验限定模型边界并提醒勿实操，320 像素视口无横向溢出；全部题目与整页无障碍未全面验收。 [current-circuit-topology.spec.js](../../tests/browser/current-circuit-topology.spec.js)
@@ -568,10 +571,10 @@
   - 温升与温度计绘制、零时火焰、理想气体速度比例、暂停与测验回归；真实扩散及全部内容未全面验收。 [internal-energy-model.spec.js](../../tests/browser/internal-energy-model.spec.js)
 - [质量与密度 · 初中物理互动可视化](../../physics/middle/mass-density.html)
   - 桌面与移动视口检查原生章节和练习键盘操作、320px、密度参考差值与高值、质量刻度、立方体体积比例；另检查天平归零、调平、放物、有限砝码与八个可解目标、误读恢复、两任务任意顺序和本机存储重试，覆盖画布不可用、file直开及发布子路径；真实设备、整页屏幕阅读器与材料鉴定未验收。 [middle-mass-density-learning-reliability.spec.js](../../tests/browser/middle-mass-density-learning-reliability.spec.js)
-  - 两选定页实际标题文字与导航分离，运动概念/匀速/图像三个参数模式的标签/数值/单位、面板内边界和原生键盘；320/390/500/768/1000/1280视口。只核局部布局和控件，不证明实物测量、课程覆盖或全站导航达标。 [middle-physics-measurement-responsive.spec.js](../../tests/browser/middle-physics-measurement-responsive.spec.js)
+  - 三个选定页实际标题文字与导航分离；运动三参数模式和浮力四参数模式/六范围控件的完整标签、数值/单位、面板内边界及原生键盘，320/390/500/768/1000/1280视口；浮力连续键盘与液体原生按钮保持焦点/选中状态，并核给定密度浮沉和既有浮力显示。仅局部布局、控件和给定量观察，不证明未知量实测、浮力整页练习可靠性、课程覆盖、全站导航或完整辅助技术。 [middle-physics-measurement-responsive.spec.js](../../tests/browser/middle-physics-measurement-responsive.spec.js)
 - [机械运动 · 初中物理互动可视化](../../physics/middle/motion.html)
   - 模式、时钟、调速、三车对比与平均速度的部分场景；测验及教学内容尚未全面核验。 [motion-controls.spec.js](../../tests/browser/motion-controls.spec.js)、[motion-simulation.spec.js](../../tests/browser/motion-simulation.spec.js)、[motion-real-clock.spec.js](../../tests/browser/motion-real-clock.spec.js)、[uniform-comparison.spec.js](../../tests/browser/uniform-comparison.spec.js)、[motion-average-speed.spec.js](../../tests/browser/motion-average-speed.spec.js)、[start-here.spec.js](../../tests/browser/start-here.spec.js)
-  - 两选定页实际标题文字与导航分离，运动概念/匀速/图像三个参数模式的标签/数值/单位、面板内边界和原生键盘；320/390/500/768/1000/1280视口。只核局部布局和控件，不证明实物测量、课程覆盖或全站导航达标。 [middle-physics-measurement-responsive.spec.js](../../tests/browser/middle-physics-measurement-responsive.spec.js)
+  - 三个选定页实际标题文字与导航分离；运动三参数模式和浮力四参数模式/六范围控件的完整标签、数值/单位、面板内边界及原生键盘，320/390/500/768/1000/1280视口；浮力连续键盘与液体原生按钮保持焦点/选中状态，并核给定密度浮沉和既有浮力显示。仅局部布局、控件和给定量观察，不证明未知量实测、浮力整页练习可靠性、课程覆盖、全站导航或完整辅助技术。 [middle-physics-measurement-responsive.spec.js](../../tests/browser/middle-physics-measurement-responsive.spec.js)
 - [欧姆定律 · 初中物理互动可视化](../../physics/middle/ohms-law.html)
   - 测验重复计分、四题通关、刷新与写入失败；不代表整页模拟或内容已验收。 [physics-chemistry-quizzes.spec.js](../../tests/browser/physics-chemistry-quizzes.spec.js)
   - 理想电路的串并联路径、滑块边界、工作点、记录上限及清空；未全面验收实物电表模型和无障碍。 [ohms-law-lab.spec.js](../../tests/browser/ohms-law-lab.spec.js)

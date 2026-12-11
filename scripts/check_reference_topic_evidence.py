@@ -140,6 +140,11 @@ def audit_rows(root: Path, rows: list[dict], expected: dict, *, outcome: bool) -
 
 
 def check_reference_topic_map(path: Path, data: dict, root: Path) -> None:
+    if data.get("knowledge_unit") in {"AL-Strategies", "AL-Complexity"}:
+        # Keep the original Foundational contract and its source-tree import independent.
+        from check_analysis_topic_evidence import check_analysis_topic_map
+        check_analysis_topic_map(path, data, root)
+        return
     assert data.get("dimension") == "reference-topic-evidence", "reference audit dimension changed"
     assert data.get("knowledge_unit") == "AL-Foundational", "reference scope changed"
     assert data.get("additive_to_content_requirements") is False, "reference topics are non-additive"
