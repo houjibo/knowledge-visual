@@ -50,14 +50,19 @@
     /* 写算式 */
     .write-area { text-align: center; padding: 16px; }
     .write-problem { font-size: 17px; font-weight: 600; margin: 12px 0; color: #1D1D1F; line-height: 1.6; text-align: left; padding: 0 8px; }
-    .write-visual { font-size: 36px; letter-spacing: 4px; margin: 16px 0; }
+    .write-visual { overflow-wrap: anywhere; font-size: 36px; letter-spacing: 4px; margin: 16px 0; }
     .write-formula { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 20px 0; flex-wrap: wrap; }
     .write-input { width: 56px; height: 56px; border: 3px solid #E5E5EA; border-radius: 12px; font-size: 24px; font-weight: 700; text-align: center; outline: none; color: #E65100; }
     .write-input:focus { border-color: #E65100; }
     .write-symbol { font-size: 24px; font-weight: 700; color: #6E6E73; }
     .write-check { display: block; margin: 16px auto; padding: 14px 32px; border: none; background: #E65100; color: white; border-radius: 12px; font-size: 18px; font-weight: 600; cursor: pointer; transition: all 0.2s ease; }
+    .write-check[hidden] { display: none; }
+    .write-check:focus-visible { outline: 3px solid #883800; outline-offset: 2px; }
     .write-check:active { transform: scale(0.95); }
     .write-feedback { font-size: 18px; font-weight: 600; margin: 12px 0; min-height: 28px; }
+    .write-feedback[data-result="correct"] { color: #176a34; }
+    .write-feedback[data-result="wrong"] { color: #a32826; }
+    .write-feedback[data-result="invalid"] { color: #875000; }
     .write-score { display: flex; justify-content: center; gap: 20px; margin: 12px 0; font-size: 16px; }
 
     /* 选择题 */
@@ -137,16 +142,17 @@
           <span>❌ 错误: <b id="write-wrong">0</b></span>
         </div>
         <div class="write-problem" id="write-problem"></div>
-        <div class="write-visual" id="write-visual"></div>
+        <div class="write-visual" id="write-visual" aria-hidden="true"></div>
         <div class="write-formula" id="write-formula">
-          <input type="number" class="write-input" id="write-num1" placeholder="?">
+          <input type="number" class="write-input" id="write-num1" aria-label="总数（被除数）" min="1" step="1" inputmode="numeric" placeholder="?">
           <span class="write-symbol">÷</span>
-          <input type="number" class="write-input" id="write-num2" placeholder="?">
+          <input type="number" class="write-input" id="write-num2" aria-label="题目给出的数量（除数）" min="1" step="1" inputmode="numeric" placeholder="?">
           <span class="write-symbol">=</span>
-          <input type="number" class="write-input" id="write-num3" placeholder="?">
+          <input type="number" class="write-input" id="write-num3" aria-label="求出的数量（商）" min="1" step="1" inputmode="numeric" placeholder="?">
         </div>
-        <button class="write-check" id="write-check">检查答案</button>
-        <div class="write-feedback" id="write-feedback"></div>
+        <button type="button" class="write-check" id="write-check">检查答案</button>
+        <div class="write-feedback" id="write-feedback" role="status" aria-live="polite" aria-atomic="true"></div>
+        <button type="button" class="write-check" id="write-next" hidden>下一题</button>
       </div>
     </div>
 
@@ -300,53 +306,67 @@
 
     // ========== 写算式 ==========
     let writeCorrect = 0, writeWrong = 0;
-    let writeAnswer = [];
-    function genWriteProblem() {
-      const divisor = randInt(2, 5);
-      const quotient = randInt(1, 5);
-      const total = divisor * quotient;
-      const emoji = emojis[randInt(0, emojis.length - 1)];
+    let writeRound;
+    const writeInputs = Array.from(document.querySelectorAll('#write-formula input'));
+    const writeCheck = document.getElementById('write-check');
+    const writeNext = document.getElementById('write-next');
+    const writeFeedback = document.getElementById('write-feedback');
 
-      writeAnswer = [total, divisor, quotient];
-
-      const types = [
-        `把 ${total} 个${emoji}平均分给 ${divisor} 人，每人分几个？`,
-        `${total} 个${emoji}，每 ${quotient} 个一份，能分几份？`,
-        `有 ${total} 个${emoji}，平均分成 ${divisor} 份，每份几个？`
-      ];
-      document.getElementById('write-problem').textContent = types[randInt(0, types.length - 1)];
-      document.getElementById('write-visual').textContent = Array(total).fill(emoji).join('');
-
-      document.getElementById('write-num1').value = '';
-      document.getElementById('write-num2').value = '';
-      document.getElementById('write-num3').value = '';
-      document.getElementById('write-feedback').textContent = '';
-      document.getElementById('write-feedback').className = 'write-feedback';
+    function makeWritingProblem(groups, each, item, kind) {
+      const total = groups * each;
+      if (kind === 1) {
+        return {total, divisor: each, quotient: groups, unit: '份',
+          prompt: total + ' 个' + item + '，每 ' + each + ' 个一份，能分几份？',
+          meaning: '每份 ' + each + ' 个，求能分成几份。'};
+      }
+      const prompt = kind === 0
+        ? '把 ' + total + ' 个' + item + '平均分给 ' + groups + ' 人，每人分几个？'
+        : '有 ' + total + ' 个' + item + '，平均分成 ' + groups + ' 份，每份几个？';
+      return {total, divisor: groups, quotient: each, unit: '个', prompt,
+        meaning: kind === 0 ? '平均分给 ' + groups + ' 人，求每人分到几个。' : '平均分成 ' + groups + ' 份，求每份几个。'};
     }
-    document.getElementById('write-check').addEventListener('click', () => {
-      const a = parseInt(document.getElementById('write-num1').value);
-      const b = parseInt(document.getElementById('write-num2').value);
-      const c = parseInt(document.getElementById('write-num3').value);
 
-      if (isNaN(a) || isNaN(b) || isNaN(c)) {
-        document.getElementById('write-feedback').textContent = '⚠️ 请把三个空都填上哦！';
-        document.getElementById('write-feedback').style.color = '#FF9500';
+    function genWriteProblem() {
+      const groups = randInt(2, 5);
+      const each = randInt(1, 5);
+      const item = emojis[randInt(0, emojis.length - 1)];
+      writeRound = makeWritingProblem(groups, each, item, randInt(0, 2));
+      document.getElementById('write-problem').textContent = writeRound.prompt;
+      document.getElementById('write-visual').textContent = item.repeat(writeRound.total);
+      for (const field of writeInputs) {
+        field.value = '';
+        field.readOnly = false;
+      }
+      writeCheck.hidden = false;
+      writeNext.hidden = true;
+      writeFeedback.textContent = '';
+      delete writeFeedback.dataset.result;
+    }
+
+    writeCheck.addEventListener('click', () => {
+      if (writeCheck.hidden) return;
+      const values = writeInputs.map(field => field.valueAsNumber);
+      if (!values.every(n => Number.isInteger(n) && n > 0)) {
+        writeFeedback.dataset.result = 'invalid';
+        writeFeedback.textContent = '请在三个空里各填一个大于零的整数。';
         return;
       }
-
-      if (a === writeAnswer[0] && b === writeAnswer[1] && c === writeAnswer[2]) {
-        document.getElementById('write-feedback').innerHTML = '✅ 完全正确！太厉害了！';
-        document.getElementById('write-feedback').style.color = '#34C759';
-        writeCorrect++;
-        document.getElementById('write-correct').textContent = writeCorrect;
-        setTimeout(genWriteProblem, 1500);
-      } else {
-        document.getElementById('write-feedback').innerHTML = `❌ 再想想～ 正确答案是 ${writeAnswer[0]} ÷ ${writeAnswer[1]} = ${writeAnswer[2]}`;
-        document.getElementById('write-feedback').style.color = '#FF3B30';
-        writeWrong++;
-        document.getElementById('write-wrong').textContent = writeWrong;
-        setTimeout(genWriteProblem, 2500);
-      }
+      const {total, divisor, quotient, unit, meaning} = writeRound;
+      const correct = values[0] === total && values[1] === divisor && values[2] === quotient;
+      if (correct) document.getElementById('write-correct').textContent = ++writeCorrect;
+      else document.getElementById('write-wrong').textContent = ++writeWrong;
+      writeFeedback.dataset.result = correct ? 'correct' : 'wrong';
+      writeFeedback.textContent = (correct ? '✅ 完全正确！' : '再看题意。') + meaning +
+        total + ' ÷ ' + divisor + ' = ' + quotient + '（' + unit + '）。' +
+        '验算用 ' + divisor + ' × ' + quotient + ' = ' + total + '。';
+      for (const field of writeInputs) field.readOnly = true;
+      writeCheck.hidden = true;
+      writeNext.hidden = false;
+      writeNext.focus({preventScroll: true});
+    });
+    writeNext.addEventListener('click', () => {
+      genWriteProblem();
+      writeInputs[0].focus();
     });
     genWriteProblem();
 

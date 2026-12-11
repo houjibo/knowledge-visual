@@ -37,7 +37,7 @@ function expectedWriteAnswer(prompt) {
   if (match) return [Number(match[1]), Number(match[2]), Number(match[1]) / Number(match[2])];
 
   match = prompt.match(/(\d+)\s*个.*?每\s*(\d+)\s*个一份/);
-  if (match) return [Number(match[1]), Number(match[1]) / Number(match[2]), Number(match[2])];
+  if (match) return [Number(match[1]), Number(match[2]), Number(match[1]) / Number(match[2])];
 
   match = prompt.match(/有\s*(\d+)\s*个.*?平均分成\s*(\d+)\s*份/);
   if (match) return [Number(match[1]), Number(match[2]), Number(match[1]) / Number(match[2])];
