@@ -43,6 +43,7 @@ test('同一元素的两种氯原子保留表值，质量数随中子数改变',
 
 test('周期表的氦与氖同族，点选与键盘读取同一份核素和元素数据', async ({page}) => {
   await page.getByRole('button', {name: /周期表探索/}).press('Enter');
+  await expect(page.locator('.legend')).toBeHidden();
   const picker = page.getByLabel('选择周期表元素');
   const detail = page.locator('.element-detail');
   await picker.selectOption('Cl');
