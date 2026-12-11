@@ -185,20 +185,20 @@ test('same scale cannot substitute for distinct scales even after found and miss
   await expect(page.locator('#progress-status')).toContainText('本机已记录完成');
 });
 
-test('existing stack record, two-card directory and homepage31 progress survive new completion', async ({page}) => {
+test('existing stack record, three-card directory and homepage32 progress survive new completion', async ({page}) => {
   test.skip(!!process.env.KV_PUBLISHED_BASE_URL, '本机既有记录预置仅在本地执行');
   await page.addInitScript(k => { if (localStorage.getItem(k) === null) localStorage.setItem(k, JSON.stringify({'stack-queue': true})); }, key);
   await page.goto(topic); await first(page); await second(page);
   expect(await page.evaluate(k => JSON.parse(localStorage.getItem(k)), key)).toEqual({'stack-queue': true, 'search-cost': true});
   await page.locator('footer a[href="index.html"]').click();
-  await expect(page.locator('#stage-progress')).toContainText('2/2');
+  await expect(page.locator('#stage-progress')).toContainText('2/3');
   await expect(page.locator('[data-topic-slug="stack-queue"] [data-completion]')).toContainText('已完成');
   await expect(page.locator('[data-topic-slug="search-cost"] [data-completion]')).toContainText('已完成');
   await page.locator('[data-topic-slug="stack-queue"]').click();
   await expect(page.locator('h1')).toHaveText('栈与队列对照实验室');
   await expect(page.locator('#progress-status')).toContainText('本机已记录完成');
   await page.locator('nav a[href="../../index.html"]').click();
-  await expect(page.locator('[data-subject="computer"] .sp-label')).toHaveText('已学 2/31');
+  await expect(page.locator('[data-subject="computer"] .sp-label')).toHaveText('已学 2/32');
   await page.getByRole('searchbox', {name: '关键词'}).fill('查找成本');
   await page.locator('#site-results a[href="computer/uni/search-cost.html"]').click();
   await expect(page.locator('h1')).toHaveText('查找成本分析实验室');
@@ -268,6 +268,6 @@ test('built project subpath includes new assets and native search-cost task', as
     await expect(page.locator('#analysis-status')).toContainText('均正确');
     await page.locator('footer a[href="index.html"]').click();
     await expect(page.locator('[data-topic-slug="search-cost"]')).toBeVisible();
-    await expect(page.locator('#stage-progress')).toContainText('0/2');
+    await expect(page.locator('#stage-progress')).toContainText('0/3');
   } finally { await release.close(); }
 });

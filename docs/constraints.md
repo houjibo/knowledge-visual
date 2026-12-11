@@ -28,3 +28,7 @@ CI 将 core 检查与 desktop/mobile 功能矩阵分开，保留 `test:browser` 
 参考框架证据映射与全国课标要求分开校验：`scripts/check_reference_topic_evidence.py`保留来源主题父子、示例结果和技能上下文，禁止加总为课程覆盖率或达成率；当前相同来源单元跨导航共享一份记录。`tests/reference_topic_evidence_test.py`用独立变异拒绝来源删漏、父项无依据升级、内部实现冒认可见教学及空技能猜填，纳入默认静态门禁。这些检查验证记录一致性，教学范围仍需实际来源和页面审查。
 
 来源组织与材料证据分别检查：`scripts/check_reference_source_trees.py`登记固定AL-Foundational、AL-Strategies、AL-Complexity、AL-Models和AL-SEP五单位来源树，保留三级路径、跨页示例结果、原样技能/共享课时组及来源疑点；`tests/reference_source_trees_test.py`的独立变异拒绝删漏、编号静默改写和覆盖/技能冒认，纳入默认静态。Models跨页非核心主题与嵌套示例、SEP正文7个CS主题/核心表6行及共享课时分别保留，不以编号强行合并。来源数不构成课程分母；校验记录一致性不能代替人工读源、逐项可见教学审计或真实学习者达成。
+
+策略与复杂度材料审计由`scripts/check_analysis_topic_evidence.py`通过显式来源单位路由登记，保留原Foundational契约；`tests/analysis_topic_evidence_test.py`核父项自身语义、示例与技能独立、选定材料/观察记录指纹和unmapped的范围限制，纳入默认静态。来源组织JSON仍保持空覆盖，审计定位数不能加总为课程分母或达成率。
+
+材料字节改变后须保留历史观察本体，并用当前审查记录显式绑定新材料、原生结果/配置跳过、实际审图及源定位自身语义。平均查找片的当前复审只补复杂度框架四个既有partial定位；守卫须拒绝从有限期望推一般渐近平均、示例解释或技能达成，即使修改者同时重算当前记录指纹。
