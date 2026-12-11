@@ -90,6 +90,43 @@
     .tabs { gap: 6px; }
     .tab { padding: 8px 12px; font-size: 13px; }
   }
+  .sort-lab { padding: clamp(14px, 3vw, 28px); background: var(--card); border: 1px solid var(--border); border-radius: 16px; }
+  .sort-lab h2 { font-size: clamp(1.25rem, 3vw, 1.65rem); }
+  .sort-lab p { line-height: 1.65; }
+  .sort-lab .sort-instruction { margin: 4px 0 12px; color: #cbd5e1; }
+  .sort-rules, .sort-actions, .sort-options { display: flex; gap: 8px; flex-wrap: wrap; }
+  .sort-rules { padding: 0; border: 0; margin-bottom: 14px; }
+  .sort-rules legend { margin-bottom: 6px; font-weight: 700; }
+  .sort-choice { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 6px 12px; border-radius: 8px; border: 1px solid #52677e; cursor: pointer; }
+  .sort-choice:has(input:checked) { background: #123d56; border-color: #7dd3fc; color: #e0f2fe; }
+  .sort-choice:focus-within, .sort-actions button:focus-visible { outline: 3px solid white; outline-offset: 2px; }
+  .sort-choice input { width: 16px; height: 16px; accent-color: #38bdf8; }
+  .sort-samples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr)); gap: 10px; }
+  .sort-sample { padding: 12px; border: 1px solid #3c4e65; border-radius: 12px; background: #14263b; }
+  .sort-sample-head { display: flex; align-items: center; gap: 12px; }
+  .sort-sample h3 { font-size: 1rem; }
+  .sort-piece { width: 54px; height: 54px; display: grid; place-items: center; flex: none; border: 2px solid #f1f5f9; color: white; font-weight: 700; }
+  .sort-piece.round { border-radius: 50%; }
+  .sort-piece.red { background: #ab3040; }
+  .sort-piece.blue { background: #185b9e; }
+  .sort-options { margin-top: 10px; }
+  .sort-options:empty { display: none; }
+  .sort-actions { margin: 14px 0 6px; }
+  .sort-actions button { font: inherit; font-weight: 650; cursor: pointer; border-radius: 8px; min-height: 44px; padding: 8px 14px; border: 1px solid #557087; background: transparent; color: var(--light); }
+  .sort-actions button:first-child { background: #7dd3fc; color: #082f49; border-color: #7dd3fc; }
+  .sort-actions button:disabled { opacity: .48; cursor: default; }
+  #sortFeedback { min-height: 1.7em; color: #fde68a; }
+  .sort-records { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 10px; margin-top: 8px; }
+  .sort-records article { border-left: 3px solid #38bdf8; padding: 8px 12px; background: #102b40; }
+  .sort-records h3 { font-size: 1rem; }
+  #sortComparison { margin-top: 10px; }
+  @media (max-width: 480px) {
+    .sort-sample { padding: 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .sort-sample-head, .sort-options { gap: 6px; }
+    .sort-options { margin: 0; }
+    .sort-options .sort-choice { padding: 5px; }
+    .sort-piece { width: 38px; height: 38px; font-size: 14px; }
+  }
 </style>
 </head>
 <body>
@@ -110,6 +147,7 @@
 
   <div class="tabs">
     <button type="button" class="tab active" data-mode="learn" aria-pressed="true">📖 探究</button>
+    <button type="button" class="tab" data-mode="sort" aria-pressed="false">分一分</button>
     <button type="button" class="tab" data-mode="practice" aria-pressed="false">🧪 计算</button>
     <button type="button" class="tab" data-mode="quiz" aria-pressed="false">🎯 测验</button>
   </div>
@@ -156,6 +194,24 @@
       </div>
     </div>
   </div>
+
+  <section class="mode-section hidden sort-lab" id="sec-sort" aria-labelledby="sortHeading">
+    <h2 id="sortHeading">给小片分组</h2>
+    <p class="sort-instruction">看这四块小片。选一种分法，再给每块小片找组。</p>
+    <fieldset class="sort-rules">
+      <legend>你想怎样分？</legend>
+      <label class="sort-choice"><input type="radio" name="sort-rule" value="color">按颜色</label>
+      <label class="sort-choice"><input type="radio" name="sort-rule" value="shape">按形状</label>
+    </fieldset>
+    <div class="sort-samples" id="sortSamples"></div>
+    <div class="sort-actions">
+      <button type="button" id="sortCheck" disabled>核对分组</button>
+      <button type="button" id="sortReset" disabled>重做这一种</button>
+    </div>
+    <p id="sortFeedback" role="status" aria-live="polite">先选一种分法。</p>
+    <div class="sort-records" id="sortRecords" aria-label="我的分类记录"></div>
+    <p id="sortComparison" hidden>同一块木片，按颜色进了红色组，按形状进了圆形组。换一件身边的物品，你会怎样分？把理由说给同伴听。</p>
+  </section>
 
   <!-- ==================== 计算模式 ==================== -->
   <div class="mode-section hidden" id="sec-practice">
@@ -215,6 +271,7 @@ let mode = 'learn';
 const tabs = document.querySelectorAll('.tab');
 const sections = {
   learn: document.getElementById('sec-learn'),
+  sort: document.getElementById('sec-sort'),
   practice: document.getElementById('sec-practice'),
   quiz: document.getElementById('sec-quiz')
 };
@@ -284,6 +341,108 @@ function draw() {
   ctx.fillText('性质会随材料、加工和环境改变，本图不提供实测排名。', 60, 420);
 }
 draw();
+
+/* 按同一个标准给四件物体分组。每种标准保留学生自己的分配。 */
+(() => {
+  const samples = [
+    {id: 'wood', name: '木片', color: '红色', shape: '圆形'},
+    {id: 'paper', name: '纸片', color: '蓝色', shape: '圆形'},
+    {id: 'cloth', name: '布片', color: '红色', shape: '正方形'},
+    {id: 'plastic', name: '塑料片', color: '蓝色', shape: '正方形'}
+  ];
+  const rules = {
+    color: {name: '颜色', groups: ['红色', '蓝色']},
+    shape: {name: '形状', groups: ['圆形', '正方形']}
+  };
+  const choices = {color: {}, shape: {}};
+  const checked = new Set();
+  let rule = '';
+  const cards = document.getElementById('sortSamples');
+  const feedback = document.getElementById('sortFeedback');
+  const check = document.getElementById('sortCheck');
+  const reset = document.getElementById('sortReset');
+  const records = document.getElementById('sortRecords');
+
+  cards.innerHTML = samples.map(sample => {
+    const hue = sample.color === '红色' ? 'red' : 'blue';
+    const outline = sample.shape === '圆形' ? 'round' : 'square';
+    return `<div class="sort-sample" role="group" aria-labelledby="sort-name-${sample.id}">
+      <div class="sort-sample-head">
+        <span class="sort-piece ${hue} ${outline}" role="img" aria-label="${sample.color}，正面是${sample.shape}">${sample.color[0]}</span>
+        <h3 id="sort-name-${sample.id}">${sample.name}</h3>
+      </div>
+      <div class="sort-options" id="sort-options-${sample.id}"></div>
+    </div>`;
+  }).join('');
+
+  function renderOptions() {
+    for (const sample of samples) {
+      document.getElementById('sort-options-' + sample.id).innerHTML = rules[rule].groups.map(group =>
+        `<label class="sort-choice"><input type="radio" name="${sample.id}" value="${group}"
+           ${choices[rule][sample.id] === group ? 'checked' : ''}>${group}</label>`
+      ).join('');
+    }
+  }
+
+  function renderRecords() {
+    records.replaceChildren();
+    for (const key of Object.keys(rules)) {
+      if (!checked.has(key)) continue;
+      const record = document.createElement('article');
+      const title = document.createElement('h3');
+      title.textContent = '按' + rules[key].name + '的记录';
+      record.append(title);
+      for (const group of rules[key].groups) {
+        const names = samples.filter(s => choices[key][s.id] === group).map(s => s.name);
+        const line = document.createElement('p');
+        line.textContent = group + '组：' + names.join('、');
+        record.append(line);
+      }
+      records.append(record);
+    }
+    document.getElementById('sortComparison').hidden = checked.size !== 2;
+  }
+
+  document.querySelector('.sort-rules').addEventListener('change', event => {
+    rule = event.target.value;
+    check.disabled = false;
+    reset.disabled = false;
+    renderOptions();
+    feedback.textContent = checked.has(rule) ? '这次分组已记下，可以修改。' : '现在按' + rules[rule].name + '分。';
+  });
+
+  cards.addEventListener('change', event => {
+    choices[rule][event.target.name] = event.target.value;
+    checked.delete(rule);
+    renderRecords();
+    feedback.textContent = '分好后，点「核对分组」。';
+  });
+
+  check.addEventListener('click', () => {
+    const current = choices[rule];
+    const unassigned = samples.find(sample => !current[sample.id]);
+    if (unassigned) {
+      feedback.textContent = unassigned.name + '还没有分组。看看它的' + rules[rule].name + '。';
+      return;
+    }
+    const different = samples.find(sample => current[sample.id] !== sample[rule]);
+    if (different) {
+      feedback.textContent = `你把${different.name}放进了${current[different.id]}组。看看它的${rules[rule].name}，是${different[rule]}。再试一次。`;
+      return;
+    }
+    checked.add(rule);
+    renderRecords();
+    feedback.textContent = checked.size === 2 ? '两次都分好了，比较下面的记录。' : '四块都分对了！换一种分法试试。';
+  });
+
+  reset.addEventListener('click', () => {
+    choices[rule] = {};
+    checked.delete(rule);
+    renderOptions();
+    renderRecords();
+    feedback.textContent = '重新按' + rules[rule].name + '分，给每块小片选一组。';
+  });
+})();
 
 /* ============================================================
  * 计算模式
