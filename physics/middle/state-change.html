@@ -25,7 +25,7 @@
   header p { color: #94a3b8; font-size: 1rem; }
 
   .tabs { display: flex; gap: 10px; justify-content: center; margin-bottom: 20px; flex-wrap: wrap; }
-  .tab { padding: 12px 22px; border-radius: 999px; background: rgba(255,255,255,0.08); cursor: pointer; transition: all .25s; border: 2px solid rgba(255,255,255,0.1); font-size: 15px; user-select: none; font-weight: 500; }
+  .tab { color: inherit; font-family: inherit; padding: 12px 22px; border-radius: 999px; background: rgba(255,255,255,0.08); cursor: pointer; transition: all .25s; border: 2px solid rgba(255,255,255,0.1); font-size: 15px; user-select: none; font-weight: 500; }
   .tab.active { background: var(--primary); border-color: var(--primary); box-shadow: 0 4px 24px rgba(59,130,246,.4); }
   .tab:hover:not(.active) { background: rgba(255,255,255,0.15); }
 
@@ -104,9 +104,27 @@
 
   .progress-bar { height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; margin-top: 10px; overflow: hidden; }
   .progress-fill { height: 100%; border-radius: 3px; transition: width .3s; }
+  .kv-nav { position: absolute !important; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
+  .stage > *, .slider-row input { min-width: 0; }
+  #curvePhase { font-family: inherit; font-size: .9rem; overflow-wrap: anywhere; }
+  #curveStatus { margin: 12px 0; color: #bae6fd; line-height: 1.6; }
+  .curve-controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+  @media (max-width: 600px) {
+    header { padding-top: 40px; }
+    header h1 { font-size: 1.9rem; }
+    .tab { padding: 10px 12px; }
+    .slider-row { display: grid; grid-template-columns: minmax(0,1fr) auto; }
+    .slider-row label, .slider-row .val { min-width: 0; }
+    .slider-row input[type=range] { grid-row: 2; grid-column: 1 / -1; width: 100%; }
+    .panel { max-height: none; overflow: visible; }
+    .data-display { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .data-display .data-item:last-child { grid-column: 1 / -1; }
+  }
 </style>
 <script src="assets/touch.js"></script>
 <script src="assets/common.js"></script>
+<script src="assets/state-change-curve-model.js"></script>
 </head>
 <body>
 <div class="container">
@@ -116,10 +134,10 @@
   </header>
 
   <div class="tabs">
-    <div class="tab active" onclick="switchTab(0)">🌡️ 温度计</div>
-    <div class="tab" onclick="switchTab(1)">📈 熔化与凝固</div>
-    <div class="tab" onclick="switchTab(2)">🔬 物态变化</div>
-    <div class="tab" onclick="switchTab(3)">🎯 知识闯关</div>
+    <button type="button" class="tab active" aria-pressed="true" onclick="switchTab(0)">🌡️ 温度计</button>
+    <button type="button" class="tab" aria-pressed="false" onclick="switchTab(1)">📈 熔化与凝固</button>
+    <button type="button" class="tab" aria-pressed="false" onclick="switchTab(2)">🔬 物态变化</button>
+    <button type="button" class="tab" aria-pressed="false" onclick="switchTab(3)">🎯 知识闯关</button>
   </div>
 
   <div class="stage">
@@ -171,8 +189,10 @@ function tempToColor(t) {
 
 /* ===== Tab 切换 ===== */
 function switchTab(idx) {
+  if (currentTab === 1) pauseCurve();
   currentTab = idx;
-  document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', i === idx));
+  if (idx !== 1) { canvas.width = 760; canvas.height = 540; }
+  document.querySelectorAll('.tab').forEach((t, i) => { t.classList.toggle('active', i === idx); t.setAttribute('aria-pressed', String(i === idx)); });
   if (animId) { cancelAnimationFrame(animId); animId = null; }
   if (idx === 0) initThermometer();
   else if (idx === 1) initMeltFreeze();
@@ -214,14 +234,14 @@ function renderThermPanel() {
       温度降低 → 液体分子运动<span class="hl2">减慢</span>，间距<span class="hl2">减小</span>，体积收缩
     </div>
     <div class="slider-row">
-      <label>目标温度</label>
-      <input type="range" min="-20" max="110" value="${thermTarget}" oninput="thermTarget=+this.value; document.getElementById('thermVal').textContent=this.value+'°C'">
+      <label for="thermTarget">目标温度</label>
+      <input id="thermTarget" type="range" min="-20" max="110" value="${thermTarget}" oninput="thermTarget=+this.value; document.getElementById('thermVal').textContent=this.value+'°C'">
       <span class="val" id="thermVal">${thermTarget}°C</span>
     </div>
     <div class="data-display">
       <div class="data-item hot"><div class="label">当前温度</div><div class="value" id="thermCur">${thermTemp.toFixed(1)}<span class="unit">°C</span></div></div>
       <div class="data-item cool"><div class="label">液柱高度</div><div class="value" id="thermH">--<span class="unit">%</span></div></div>
-      <div class="data-item warm"><div class="label">分子速度</div><div class="value" id="thermV">--<span class="unit">m/s</span></div></div>
+      <div class="data-item warm"><div class="label">分子运动示意</div><div class="value" id="thermV">--<span class="unit">相对快慢</span></div></div>
     </div>
     <div class="concept-box" style="border-left-color: var(--warm);">
       <b>📏 常见温度计</b><br>
@@ -346,7 +366,7 @@ function drawThermFrame() {
   const spEl = document.getElementById('thermV');
   if (hEl) hEl.innerHTML = (fillRatio * 100).toFixed(0) + '<span class="unit">%</span>';
   if (vEl) vEl.innerHTML = thermTemp.toFixed(1) + '<span class="unit">°C</span>';
-  if (spEl) spEl.innerHTML = (speed * 500).toFixed(0) + '<span class="unit">m/s</span>';
+  if (spEl) spEl.innerHTML = speed.toFixed(2) + '<span class="unit">相对快慢</span>';
 
   animId = requestAnimationFrame(drawThermFrame);
 }
@@ -354,211 +374,138 @@ function drawThermFrame() {
 /* ==========================================
    TAB 1: 熔化与凝固曲线
    ========================================== */
-let meltMode = 'heat'; // heat / cool
-let meltTime = 0;
-let meltTemp = -10;
-let meltCurveData = [];
-let meltPaused = false;
-let meltSpeed = 1;
+const curveModel = window.StateChangeCurveModel;
+let curveState = curveModel ? curveModel.create() : null;
+let curveLastNow = null;
 
-function initMeltFreeze() {
-  meltMode = 'heat';
-  meltTime = 0;
-  meltTemp = -10;
-  meltCurveData = [];
-  meltPaused = false;
-  meltSpeed = 1;
-  renderMeltPanel();
-  drawMeltFrame();
+function settleCurve(now = performance.now()) {
+  if (!curveState || !curveState.playing) return;
+  if (curveLastNow !== null) curveState = curveModel.advance(curveState, Math.max(0, (now - curveLastNow) / 1000));
+  curveLastNow = curveState.playing ? now : null;
 }
-
+function pauseCurve() {
+  settleCurve();
+  if (curveState) curveState = {...curveState, playing: false};
+  curveLastNow = null;
+  if (animId !== null) cancelAnimationFrame(animId);
+  animId = null;
+  if (currentTab === 1 && curveState) updateCurve();
+}
+function curveAction(action, value) {
+  if (!curveState) return;
+  settleCurve();
+  if (animId !== null) cancelAnimationFrame(animId);
+  animId = null;
+  if (action === 'toggle') {
+    if (curveState.time < 18) curveState = {...curveState, playing: !curveState.playing};
+  } else if (action === 'next') curveState = curveModel.next(curveState);
+  else if (action === 'reset') curveState = {...curveModel.create(curveState.mode), speed: curveState.speed};
+  else if (action === 'mode') curveState = {...curveModel.create(value), speed: curveState.speed};
+  else if (action === 'speed') {
+    const speed = Number(value);
+    if (Number.isFinite(speed) && speed >= .3 && speed <= 3) curveState = {...curveState, speed};
+  }
+  curveLastNow = curveState.playing ? performance.now() : null;
+  updateCurve();
+  if (curveState.playing) animId = requestAnimationFrame(drawMeltFrame);
+}
+function sizeCurve() {
+  canvas.width = Math.round(canvas.clientWidth);
+  canvas.height = canvas.width < 500 ? 380 : 540;
+}
+window.addEventListener('resize', () => { if (currentTab === 1 && curveState) { sizeCurve(); updateCurve(); } });
+function initMeltFreeze() {
+  sizeCurve();
+  if (!curveState) {
+    panel.innerHTML = '<h3>📈 熔化与凝固曲线</h3><p role="status">曲线模型未能加载，请检查资源后重新载入。纯水在标准大气压下的熔化、凝固温度为0°C，沸腾、液化温度为100°C；相变时持续吸热或放热，温度保持不变。</p>';
+    clearCanvas(); return;
+  }
+  renderMeltPanel();
+  updateCurve();
+}
 function renderMeltPanel() {
   panel.innerHTML = `
     <h3>📈 熔化与凝固曲线</h3>
+    <div class="concept-box"><b>纯水 · 标准大气压</b><br>
+      熔化和凝固在 <span class="hl2">0°C</span>，沸腾和液化在 <span class="hl">100°C</span> 出现恒温平台。相变时持续吸热或放热，温度不变；相变完成后温度才继续变化。<br>
+      <b>教学示意：</b>阶段时长、斜率与演示秒数用于看清过程，不是实测数据，也不代表真实实验的时间尺度。温度相同不代表物态相同，请结合阶段判断。</div>
     <div class="mode-switch">
-      <div class="mode-btn ${meltMode === 'heat' ? 'active' : ''}" onclick="setMeltMode('heat')">🔥 加热（熔化）</div>
-      <div class="mode-btn ${meltMode === 'cool' ? 'active' : ''}" onclick="setMeltMode('cool')">❄️ 冷却（凝固）</div>
+      <button type="button" id="curveHeat" class="mode-btn" onclick="curveAction('mode','heat')">🔥 加热（熔化）</button>
+      <button type="button" id="curveCool" class="mode-btn" onclick="curveAction('mode','cool')">❄️ 冷却（凝固）</button>
     </div>
-    <div class="concept-box">
-      <b>冰（晶体）的熔化</b><br>
-      冰在 <span class="hl">0°C</span> 时开始熔化，熔化过程中温度<span class="hl">保持不变</span>，<br>
-      直到全部变为水后温度才继续升高。<br>
-      <span class="formula">熔化条件：达到熔点 + 继续吸热</span>
+    <div class="curve-controls">
+      <button type="button" id="curveToggle" class="btn-action" onclick="curveAction('toggle')">▶ 开始</button>
+      <button type="button" id="curveNext" class="btn-action secondary" onclick="curveAction('next')">下一阶段</button>
+      <button type="button" id="curveReset" class="btn-action secondary" onclick="curveAction('reset')">重置本方向</button>
     </div>
-    <div style="display:flex; gap:10px; margin:12px 0;">
-      <button class="btn-action" onclick="meltPaused=!meltPaused">${meltPaused ? '▶ 继续' : '⏸ 暂停'}</button>
-      <button class="btn-action secondary" onclick="meltTime=0;meltCurveData=[];meltTemp=${meltMode==='heat'?-10:110}">🔄 重置</button>
-    </div>
-    <div class="slider-row">
-      <label>加热速度</label>
-      <input type="range" min="0.3" max="3" step="0.1" value="${meltSpeed}" oninput="meltSpeed=+this.value; document.getElementById('speedVal').textContent=this.value+'x'">
-      <span class="val" id="speedVal">${meltSpeed}x</span>
-    </div>
+    <div class="slider-row"><label for="curveSpeed">演示倍率</label>
+      <input id="curveSpeed" type="range" min="0.3" max="3" step="0.1" value="${curveState.speed}" oninput="curveAction('speed',this.value)">
+      <span class="val" id="speedVal">${curveState.speed}×</span></div>
+    <p id="curveStatus" role="status"></p>
     <div class="data-display">
-      <div class="data-item hot"><div class="label">当前温度</div><div class="value">${meltTemp.toFixed(1)}<span class="unit">°C</span></div></div>
-      <div class="data-item cool"><div class="label">时间</div><div class="value">${meltTime.toFixed(0)}<span class="unit">s</span></div></div>
-      <div class="data-item warm"><div class="label">状态</div><div class="value" style="font-size:1rem;">${getStateName(meltTemp, meltMode)}</div></div>
+      <div class="data-item hot"><div class="label">当前温度</div><div class="value"><span id="curveTemperature"></span><span class="unit">°C</span></div></div>
+      <div class="data-item cool"><div class="label">演示时间</div><div class="value"><span id="curveTime"></span><span class="unit">演示秒</span></div></div>
+      <div class="data-item warm"><div class="label">当前阶段</div><div class="value" id="curvePhase"></div></div>
     </div>
-    <div class="concept-box" style="border-left-color: var(--cool);">
-      <b>📊 曲线解读</b><br>
-      • <span class="hl2">AB段</span>：固态升温（冰升温到0°C）<br>
-      • <span class="hl">BC段</span>：熔化过程（温度不变 = 熔点）<br>
-      • <span class="hl3">CD段</span>：液态升温（水升温到100°C）<br>
-      • <span class="hl">DE段</span>：沸腾过程（温度不变 = 沸点）
-    </div>
-  `;
+    <div class="concept-box" style="border-left-color:var(--cool)"><b>完整五阶段 · A到F</b><div id="curveExplanation"></div><br>
+      水蒸气是气态的水；常见“白气”是小液滴。该图只表示纯水的理想过程，不适用于所有物质或其他气压。切换页面模式会暂停；回到曲线后可继续。观察动画不会写入知识闯关记录。</div>`;
 }
-
-function getStateName(t, mode) {
-  if (mode === 'heat') {
-    if (t < 0) return '🧊 固态';
-    if (t >= 0 && t < 100) return t === 0 ? '🧊→💧 熔化中' : '💧 液态';
-    return t === 100 ? '💧→☁️ 沸腾中' : '☁️ 气态';
-  } else {
-    if (t > 100) return '☁️ 气态';
-    if (t > 0 && t <= 100) return t === 100 ? '💧→☁️ 沸腾中' : '💧 液态';
-    return t === 0 ? '💧→🧊 凝固中' : '🧊 固态';
+function setCurveText(id, text) {
+  const element = document.getElementById(id);
+  if (element.textContent !== text) element.textContent = text;
+}
+function updateCurve() {
+  if (currentTab !== 1 || !curveState) return;
+  const s = curveModel.sample(curveState.mode, curveState.time);
+  setCurveText('curveTemperature', s.temperature.toFixed(1));
+  setCurveText('curveTime', curveState.time.toFixed(2));
+  setCurveText('curvePhase', s.label);
+  setCurveText('curveStatus', s.complete ? '演示完成 · 可重置或切换方向' : curveState.playing ? '播放中 · 可随时暂停' : curveState.time === 0 ? '尚未开始 · 可开始或逐阶段观察' : '已暂停 · 可继续或查看下一阶段');
+  const toggle = document.getElementById('curveToggle');
+  setCurveText('curveToggle', s.complete ? '演示完成' : curveState.playing ? '⏸ 暂停' : curveState.time === 0 ? '▶ 开始' : '▶ 继续');
+  toggle.disabled = s.complete;
+  document.getElementById('curveNext').disabled = s.complete;
+  setCurveText('speedVal', curveState.speed + '×');
+  for (const [id, mode] of [['curveHeat','heat'],['curveCool','cool']]) {
+    const button = document.getElementById(id), active = curveState.mode === mode;
+    button.classList.toggle('active', active);
+    if (button.getAttribute('aria-pressed') !== String(active)) button.setAttribute('aria-pressed', String(active));
   }
+  const explanations = curveState.mode === 'heat' ? ['AB：固态升温至0°C','BC：熔化，持续吸热，0°C固液共存','CD：液态升温至100°C','DE：沸腾，持续吸热，100°C液气共存','EF：气态继续升温'] : ['AB：气态降温至100°C','BC：液化，持续放热，100°C液气共存','CD：液态降温至0°C','DE：凝固，持续放热，0°C固液共存','EF：固态继续降温'];
+  setCurveText('curveExplanation', explanations.join('；') + '。');
+  drawCurve(s);
 }
-
-function setMeltMode(m) {
-  meltMode = m;
-  meltTime = 0;
-  meltCurveData = [];
-  meltTemp = m === 'heat' ? -10 : 110;
-  renderMeltPanel();
+function drawMeltFrame(now) {
+  animId = null;
+  if (currentTab !== 1 || !curveState || !curveState.playing) return;
+  settleCurve(now); updateCurve();
+  if (curveState.playing) animId = requestAnimationFrame(drawMeltFrame);
 }
-
-function drawMeltFrame() {
-  if (currentTab !== 1) return;
+function drawCurve(s) {
   clearCanvas();
-  const W = canvas.width, H = canvas.height;
-
-  if (!meltPaused) {
-    meltTime += 0.5 * meltSpeed;
-
-    if (meltMode === 'heat') {
-      // 加热曲线逻辑
-      if (meltTemp < 0) { meltTemp += 0.15 * meltSpeed; }
-      else if (meltTemp < 0.5 && meltTime < 80) { meltTemp = 0; } // 熔化平台
-      else if (meltTemp < 100) { meltTemp += 0.12 * meltSpeed; }
-      else if (meltTemp < 100.5 && meltTime < 200) { meltTemp = 100; } // 沸腾平台
-      else { meltTemp = Math.min(120, meltTemp + 0.05 * meltSpeed); }
-    } else {
-      // 冷却曲线逻辑
-      if (meltTemp > 100) { meltTemp -= 0.15 * meltSpeed; }
-      else if (meltTemp > 99.5 && meltTime < 80) { meltTemp = 100; }
-      else if (meltTemp > 0) { meltTemp -= 0.12 * meltSpeed; }
-      else if (meltTemp > -0.5 && meltTime < 200) { meltTemp = 0; }
-      else { meltTemp = Math.max(-20, meltTemp - 0.05 * meltSpeed); }
-    }
-    meltCurveData.push({ t: meltTime, temp: meltTemp });
-    if (meltCurveData.length > 600) meltCurveData.shift();
+  const W=canvas.width, H=canvas.height, narrow=W<500;
+  const ox=narrow?48:82, oy=H-80, gw=W-ox-18, gh=H-145;
+  const x=t=>ox+t/18*gw, y=t=>oy-(t+20)/150*gh;
+  ctx.save(); ctx.font=(narrow?'11px':'14px')+' sans-serif'; ctx.textAlign='right';
+  for (let t=-20;t<=120;t+=20) {
+    ctx.strokeStyle=t===0||t===100?'#64748b':'#334155';ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(ox,y(t));ctx.lineTo(ox+gw,y(t));ctx.stroke();
+    ctx.fillStyle='#cbd5e1';ctx.fillText(t+'°C',ox-10,y(t)+5);
   }
-
-  // 绘制坐标系
-  const ox = 80, oy = H - 60;
-  const gw = W - 120, gh = H - 100;
-
-  // 网格
-  ctx.save();
-  ctx.strokeStyle = 'rgba(255,255,255,0.06)';
-  ctx.lineWidth = 1;
-  for (let i = 0; i <= 10; i++) {
-    const y = oy - (i / 10) * gh;
-    ctx.beginPath(); ctx.moveTo(ox, y); ctx.lineTo(ox + gw, y); ctx.stroke();
-  }
-  for (let i = 0; i <= 12; i++) {
-    const x = ox + (i / 12) * gw;
-    ctx.beginPath(); ctx.moveTo(x, oy); ctx.lineTo(x, oy - gh); ctx.stroke();
-  }
-  ctx.restore();
-
-  // 轴
-  ctx.save();
-  ctx.strokeStyle = '#475569';
-  ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(ox, oy - gh); ctx.lineTo(ox, oy); ctx.lineTo(ox + gw, oy); ctx.stroke();
-
-  // Y轴标签（温度）
-  ctx.font = '12px monospace';
-  ctx.fillStyle = '#94a3b8';
-  ctx.textAlign = 'right';
-  for (let t = -20; t <= 120; t += 20) {
-    const ratio = (t + 20) / 140;
-    const y = oy - ratio * gh;
-    ctx.fillText(t + '°C', ox - 8, y + 4);
-    // 特殊标注
-    if (t === 0) { ctx.fillStyle = '#06b6d4'; ctx.fillText('熔点', ox - 40, y + 4); ctx.fillStyle = '#94a3b8'; }
-    if (t === 100) { ctx.fillStyle = '#ef4444'; ctx.fillText('沸点', ox - 40, y + 4); ctx.fillStyle = '#94a3b8'; }
-  }
-
-  // X轴标签
-  ctx.textAlign = 'center';
-  const maxT = Math.max(60, meltTime + 10);
-  for (let i = 0; i <= 5; i++) {
-    const tv = (i / 5) * maxT;
-    const x = ox + (tv / maxT) * gw;
-    ctx.fillText(tv.toFixed(0) + 's', x, oy + 20);
-  }
-
-  // 标题
-  ctx.font = 'bold 14px sans-serif';
-  ctx.fillStyle = '#e2e8f0';
-  ctx.textAlign = 'center';
-  ctx.fillText(meltMode === 'heat' ? '🔥 加热曲线（冰→水→水蒸气）' : '❄️ 冷却曲线（水蒸气→水→冰）', ox + gw / 2, 25);
-  ctx.restore();
-
-  // 绘制曲线
-  if (meltCurveData.length > 1) {
-    ctx.save();
-    ctx.beginPath();
-    meltCurveData.forEach((d, i) => {
-      const x = ox + (d.t / maxT) * gw;
-      const ratio = (d.temp + 20) / 140;
-      const y = oy - ratio * gh;
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    });
-    ctx.strokeStyle = meltMode === 'heat' ? '#ef4444' : '#06b6d4';
-    ctx.lineWidth = 3;
-    ctx.stroke();
-
-    // 当前点
-    const last = meltCurveData[meltCurveData.length - 1];
-    const lx = ox + (last.t / maxT) * gw;
-    const ly = oy - ((last.temp + 20) / 140) * gh;
-    ctx.beginPath();
-    ctx.arc(lx, ly, 6, 0, Math.PI * 2);
-    ctx.fillStyle = '#fbbf24';
-    ctx.fill();
-    ctx.strokeStyle = '#fff';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-    ctx.restore();
-  }
-
-  // 状态指示（底部小图）
-  drawMiniState(meltTemp, ox + gw / 2, oy + 42);
-
-  // 更新面板
-  if (!meltPaused) renderMeltPanel();
-
-  animId = requestAnimationFrame(drawMeltFrame);
+  ctx.strokeStyle='#94a3b8';ctx.beginPath();ctx.moveTo(ox,60);ctx.lineTo(ox,oy);ctx.lineTo(ox+gw,oy);ctx.stroke();
+  ctx.textAlign='center';for(let t=0;t<=18;t+=3)ctx.fillText(String(t),x(t),oy+22);
+  ctx.fillText(narrow?'演示秒（非实验时间）':'演示时间（演示秒，非实验时间）',W/2,oy+46);
+  ctx.font=(narrow?'bold 12px':'bold 18px')+' sans-serif';ctx.fillStyle='#e2e8f0';
+  ctx.fillText(curveState.mode==='heat'?'加热：冰 → 水 → 水蒸气':'冷却：水蒸气 → 水 → 冰',W/2,30);
+  const points=curveModel.trace(curveState.mode,curveState.time);
+  ctx.strokeStyle=curveState.mode==='heat'?'#fb7185':'#22d3ee';ctx.lineWidth=4;ctx.beginPath();
+  points.forEach((p,i)=>i?ctx.lineTo(x(p.time),y(p.temperature)):ctx.moveTo(x(p.time),y(p.temperature)));ctx.stroke();
+  points.forEach((p,i)=>{ctx.fillStyle='#e2e8f0';ctx.beginPath();ctx.arc(x(p.time),y(p.temperature),4,0,Math.PI*2);ctx.fill();
+    if(p.time===0||i<points.length-1||s.progress===0||s.complete)ctx.fillText('ABCDEF'[i],x(p.time),y(p.temperature)-13);});
+  ctx.fillStyle='#fbbf24';ctx.beginPath();ctx.arc(x(s.time),y(s.temperature),6,0,Math.PI*2);ctx.fill();
+  ctx.font=(narrow?'12px':'18px')+' sans-serif';ctx.fillText(s.icon+' '+s.label,W/2,H-7);ctx.restore();
 }
-
-function drawMiniState(temp, x, y) {
-  ctx.save();
-  ctx.font = '20px sans-serif';
-  ctx.textAlign = 'center';
-  let emoji = '🧊';
-  if (temp > 0 && temp < 100) emoji = '💧';
-  if (temp >= 100) emoji = '☁️';
-  if (temp === 0) emoji = '🧊💧';
-  if (temp === 100) emoji = '💧☁️';
-  ctx.fillText(emoji, x, y);
-  ctx.restore();
-}
+document.addEventListener('visibilitychange', () => { if (document.hidden && currentTab === 1) pauseCurve(); });
 
 /* ==========================================
    TAB 2: 六种物态变化
