@@ -7,7 +7,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from check_physics_measurement_evidence import (ACADEMIC, ACTIVITIES, CONTENT, LEDGER, REVIEW, UPDATE, WALKS,
+from check_physics_measurement_evidence import (ACADEMIC, ACTIVITIES, ATOM_UPDATE, CONTENT, LEDGER, REVIEW, UPDATE, WALKS,
                                                 check_activity, check_map, check_material_parent,
                                                 check_measurement_evidence, record_path)
 
@@ -23,6 +23,7 @@ class PhysicsMeasurementEvidenceTest(unittest.TestCase):
         cls.maps = [read(ROOT / WALKS / name) for name in [CONTENT, ACADEMIC]]
         cls.review = read(ROOT / REVIEW)
         cls.update = read(ROOT / UPDATE)
+        cls.atom_update = read(ROOT / ATOM_UPDATE)
 
     def reject_map(self, academic, mutate):
         data = copy.deepcopy(self.maps[int(academic)])
@@ -31,7 +32,7 @@ class PhysicsMeasurementEvidenceTest(unittest.TestCase):
             check_map(data, self.ledger, academic)
 
     def reject_observation(self, key, mutate):
-        current = {**self.review['activities'], **self.update['activities']}
+        current = {**self.review['activities'], **self.update['activities'], **self.atom_update['activities']}
         entry = copy.deepcopy(current[key])
         report = read(record_path(ROOT, ACTIVITIES[key][0]))
         mutate(entry, report)
@@ -132,6 +133,19 @@ class PhysicsMeasurementEvidenceTest(unittest.TestCase):
         reject(lambda d: measured(d)['cleared'].update(measuredDensity='2.54'))
         reject(lambda d: measured(d)['history'].clear())
         reject(lambda d: d.update(liquid_density_verified=True))
+
+    def test_carbon_reobservation_requires_its_own_counts_and_images(self):
+        for mutate in (
+            lambda d: d['flows'][0]['observed'].update(carbon='氯-37'),
+            lambda d: d['flows'][0]['observed'].update(chlorine37=d['flows'][0]['observed']['chlorine35']),
+            lambda d: d['activities']['atom'].update(images=[i['sha256'] for i in d['images'] if i['state'] == 'explanation']),
+            lambda d: d['previous_review'].update(sha256='0' * 64),
+            lambda d: d.update(chemical_standard_verified=True),
+        ):
+            with self.subTest(mutation=mutate), self.assertRaises(AssertionError):
+                changed = copy.deepcopy(self.atom_update)
+                mutate(changed)
+                check_measurement_evidence(ROOT, maps=self.maps, review=self.review, atom_update=changed)
 
     def test_public_lineage_and_durable_observations(self):
         phase = read(record_path(ROOT, 'phase'))

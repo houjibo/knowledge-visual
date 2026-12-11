@@ -61,6 +61,7 @@
   - 桌面与移动浏览器核 A⇌B 三起点份额/速率/曲线、合成氨六类 Q/K 扰动与连续操作、重置、320px 键盘、文件直开及发布子路径；真实气体/动力学与实际设备未核。 [reaction-equilibrium-model.spec.js](../../tests/browser/reaction-equilibrium-model.spec.js)
 - [原子与元素 · 初中化学互动可视化](../../chemistry/middle/04-atom-element.html)
   - 桌面与移动视口逐个验证三个主题的模式键盘切换、选中状态及内容，并模拟触摸返回；真实设备与模式内部控件尚未全面验收。 [middle-chemistry-mode-keyboard-access.spec.js](../../tests/browser/middle-chemistry-mode-keyboard-access.spec.js)
+  - 比较氯-35、氯-37 的计数与共同表值，核对三种解释、前 20 号元素读数、氦的族位置、键盘与点击以及原有进度。桌面和 320 像素模拟视口，实体设备和实际学习成效待核。 [middle-chemistry-isotope-mass.spec.js](../../tests/browser/middle-chemistry-isotope-mass.spec.js)
 - [化学式与化合价 · 互动可视化](../../chemistry/middle/05-formula.html)
   - 桌面与移动视口逐个验证三个主题的模式键盘切换、选中状态及内容，并模拟触摸返回；真实设备与模式内部控件尚未全面验收。 [middle-chemistry-mode-keyboard-access.spec.js](../../tests/browser/middle-chemistry-mode-keyboard-access.spec.js)
 - [化学方程式 · 互动可视化](../../chemistry/middle/06-equation.html)

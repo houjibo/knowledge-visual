@@ -15,11 +15,13 @@ CONTENT = 'middle-physics-measurement-ce25.json'
 ACADEMIC = 'middle-physics-matter-ce25-academic.json'
 REVIEW = 'docs/assessments/middle-physics-measurement-material-evidence-2026-12-12.json'
 UPDATE = 'docs/assessments/middle-solid-density-material-update-2026-12-12.json'
+ATOM_UPDATE = 'docs/assessments/middle-chemistry-isotope-materials-2026-12-12.json'
 BASELINE = 'openspec/changes/curriculum-source-gap-baseline'
 LEDGER = BASELINE + '/ce25-middle-physics-source-ledger.json'
 CHANGE = 'middle-physics-measurement-material-audit'
 RECORDS = {
     'solid-density': UPDATE,
+    'isotope-mass': ATOM_UPDATE,
     'cross-stage': 'docs/assessments/middle-physics-measurement-observations-2026-12-12.json',
     'matter': 'docs/assessments/middle-physics-matter-observations-2026-12-12.json',
     'phase': 'openspec/changes/archive/2026-12-11-middle-state-change-curve-reliability/validation-snapshot.json',
@@ -41,7 +43,7 @@ ACTIVITIES = {
     'cube-volume': ('matter', 'volume', 'math/topics/volume/index.html'),
     'float-fraction': ('matter', 'density', 'science/sink-float.html'),
     'buoyancy': ('matter', 'buoyancy', 'physics/middle/buoyancy.html'),
-    'atom': ('matter', 'atom', 'chemistry/middle/04-atom-element.html'),
+    'atom': ('isotope-mass', 'atom', 'chemistry/middle/04-atom-element.html'),
     'water-cycle': ('matter', 'water', 'science/weather-water-cycle.html'),
     'balance': ('solid-density', 'balance', 'physics/middle/mass-density.html'),
     'solid-displacement': ('solid-density', 'solid-displacement', 'physics/middle/mass-density.html'),
@@ -95,7 +97,7 @@ def lesson_resources(root, page):
 
 def native_slice(name, topic, page, record):
     """Return two normal flows, observed images and their independently recorded release."""
-    if name in {'cross-stage', 'matter', 'solid-density'}:
+    if name in {'cross-stage', 'matter', 'solid-density', 'isotope-mass'}:
         flows = [f for f in record['flows'] if f['topic'] == topic]
         revisions = {rev for f in flows for rev in (f['before'], f['after'])}
         images = [i for i in record['images'] if i['topic'] == topic]
@@ -106,7 +108,9 @@ def native_slice(name, topic, page, record):
             assert supplement['question'] == next(f['observed']['question'] for f in flows if f['width'] == 1280)
             assert supplement['feedback'] and not supplement['errors']
             assert {i['state'] for i in images if i['width'] == 1280} == {'ruler', 'estimate-settled'}
-        if name == 'solid-density':
+        if name == 'isotope-mass':
+            images = [i for i in images if i['state'] == 'carbon']
+        if name in {'solid-density', 'isotope-mass'}:
             assert record['environment'] == 'clean-local-checkout' and not record['errors']
             assert revisions == {record['observed_revision']}
         else:
@@ -171,7 +175,7 @@ def check_map(data, ledger, academic):
     assert set(data) == fields, 'unexpected fields can introduce unsupported coverage or attainment'
     source_rows = ledger['topic_academic_paragraphs' if academic else 'content_nodes']
     assert data['schema_version'] == 1 and data['id'] == ('CE25-PHY-MAT-ACA' if academic else 'CE25-PHY-MEAS') and data['baseline_status'] == 'current'
-    assert data['dimension'] == dimension and data['source_ledger'] == LEDGER and data['evidence_review'] == UPDATE
+    assert data['dimension'] == dimension and data['source_ledger'] == LEDGER and data['evidence_review'] == ATOM_UPDATE
     assert (data['source_url'], data['source_version'], data['source_sha256']) == tuple(ledger['source'][k] for k in ['url', 'version', 'sha256'])
     assert data['attainment_claim'] is False and data['global_stage_mapping_complete'] is False and data['coverage_percentage'] is None
     selected = {k for k in DIRECT if ('/academic/' in k) == academic}
@@ -281,7 +285,25 @@ def check_solid_update(root, review, update):
         assert observed['cleared'] == dict.fromkeys(('initialLevel', 'finalLevel', 'measuredVolume', 'measuredDensity', 'bubbleEffect'), '')
 
 
-def check_measurement_evidence(root=ROOT, *, maps=None, review=None, update=None):
+def check_atom_update(root, atom_update):
+    assert set(atom_update) == {'environment', 'observed_revision', 'flows', 'images', 'errors', 'previous_review', 'activities'}
+    assert atom_update['previous_review'] == {'path': UPDATE, 'sha256': digest(local_file(root, UPDATE))}
+    assert set(atom_update['activities']) == {'atom'}
+    expected = {(state, width) for state in ('carbon', 'chlorine-37', 'explanation', 'table-helium', 'table-reading')
+                for width in (320, 1280)}
+    assert {(i['state'], i['width']) for i in atom_update['images']} == expected
+    assert len(atom_update['images']) == len(expected) and len(atom_update['flows']) == 2
+    assert all(i['topic'] == 'atom' and i['actually_viewed'] is True and i['review'].strip() for i in atom_update['images'])
+    for flow in atom_update['flows']:
+        observed = flow['observed']
+        assert all(text in observed['carbon'] for text in ('碳-12', '质子数 6', '中子数 6', '电子数 6', '6 + 6 = 12', '12.011'))
+        assert observed['shells'] == '第1层 2 个，第2层 4 个'
+        for key, sum_text in [('chlorine35', '17 + 18 = 35'), ('chlorine37', '17 + 20 = 37')]:
+            assert sum_text in observed[key] and '35.45' in observed[key] and '电子数 17' in observed[key]
+        assert '所占比例' in observed['answers']['average'] and '氦-4' in observed['helium']
+
+
+def check_measurement_evidence(root=ROOT, *, maps=None, review=None, update=None, atom_update=None):
     ledger = json.loads(local_file(root, LEDGER).read_text())
     if maps is None:
         maps = [json.loads(local_file(root, f'{WALKS}/{p}').read_text()) for p in (CONTENT, ACADEMIC)]
@@ -289,6 +311,9 @@ def check_measurement_evidence(root=ROOT, *, maps=None, review=None, update=None
         review = json.loads(local_file(root, REVIEW).read_text())
     if update is None:
         update = json.loads(local_file(root, UPDATE).read_text())
+    if atom_update is None:
+        atom_update = json.loads(local_file(root, ATOM_UPDATE).read_text())
+    check_atom_update(root, atom_update)
     check_solid_update(root, review, update)
     assert len(maps) == 2
     assert all(data['review_date'] == review['review_date'] for data in maps), 'maps and material review have different dates'
@@ -302,7 +327,7 @@ def check_measurement_evidence(root=ROOT, *, maps=None, review=None, update=None
         'stage_quality_context': len(ledger['stage_quality_context']), 'additive': False,
         'attainment_claim': False, 'global_stage_mapping_complete': False,
     }
-    assert set(review['record_sha256']) == set(RECORDS) - {'solid-density'}
+    assert set(review['record_sha256']) == set(RECORDS) - {'solid-density', 'isotope-mass'}
     assert set(review['activities']) == set(ACTIVITIES) - {'solid-displacement'}
     records = {}
     for name, expected in review['record_sha256'].items():
@@ -310,6 +335,7 @@ def check_measurement_evidence(root=ROOT, *, maps=None, review=None, update=None
         assert digest(file) == expected, f'{name}: source observation changed'
         records[name] = json.loads(file.read_text())
     records['solid-density'] = update
+    records['isotope-mass'] = atom_update
     check_comparisons(records, maps)
     check_material_parent(review['material_parent'], records['phase'])
     prior = {p['path']: p['sha256'] for p in records['static-review']['topics']}
@@ -322,7 +348,7 @@ def check_measurement_evidence(root=ROOT, *, maps=None, review=None, update=None
         if name == update['updated_topic']['page']:
             expected = update['updated_topic']['current_sha256']
         assert expected == digest(local_file(root, name)), f'static material changed: {name}'
-    current = {**review['activities'], **update['activities']}
+    current = {**review['activities'], **update['activities'], **atom_update['activities']}
     for key, entry in current.items():
         check_activity(root, key, entry, records[ACTIVITIES[key][0]])
     print('CE25 physics materials: 6 selected content items, 4 separate academic paragraphs, 20 reviewed topic files; bounded native observations')
