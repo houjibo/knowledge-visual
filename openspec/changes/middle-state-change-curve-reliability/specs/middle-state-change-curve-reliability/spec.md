@@ -8,11 +8,16 @@ The page SHALL present bounded heating and cooling diagrams for pure water at st
 - **THEN** the diagram retains a boiling plateau with liquid/gas coexistence before gas warming, and cooling separately retains condensation and freezing plateaus
 
 ### Requirement: Keep native controls stable and readings visible
-The curve controls SHALL remain the same operable native elements during frame updates, preserve keyboard focus, use elapsed browser time for playback, stop advancing while paused or away, and keep associated labels and complete values inside the panel at 320px and supported wider widths.
+The curve controls SHALL remain the same operable native elements during frame updates, preserve keyboard focus, update status and control text only when its visible meaning changes, use elapsed browser time for playback, stop advancing while paused or away, and keep associated labels and complete values inside the panel at 320px and supported wider widths.
 
 #### Scenario: Pause during active playback
 - **WHEN** a learner clicks or uses Enter/Space on pause while the curve is playing
 - **THEN** the control remains attached, time stops, and continue/reset/mode/next-stage operations behave explicitly without hidden time advances
+
+
+#### Scenario: Unchanged playback status across frames
+- **WHEN** playback advances while the status text remains the same
+- **THEN** the existing status text is retained without redundant child/text mutations, while real start/pause/completion and phase changes still update their messages
 
 ### Requirement: Distinguish a teaching diagram from experiments and completion
 The page SHALL state its pure-water and pressure assumptions and non-quantitative timing limits, SHALL describe particle motion qualitatively, SHALL preserve existing practice/history behavior, and SHALL report an unavailable curve dependency truthfully while retaining readable learning content.
