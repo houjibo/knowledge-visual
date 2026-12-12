@@ -14,3 +14,9 @@
 独立数值检查覆盖普通图的 1302 个组合和深入图的 27060 条可调轨迹。浏览器回归读取真实画布像素，检查曲线在哪一侧、位移切线的斜率，以及速度图两块着色的面积比例。与原有运动测验、机械能和牛顿定律一起运行，共 32 项通过。[模型回归](../../tests/motion-graphs.test.js) · [浏览器回归](../../tests/browser/high-motion-signed-graphs.spec.js)
 
 课标 1.1.3 与必修 1 学业第一段仍有部分材料。下一步需要学生从实际时间与位置数据独立作图、解释运动，并分析测量误差。[内容映射](../plans/curriculum-crosswalks/high-physics-mechanical-motion-hs25.json) · [学业映射](../plans/curriculum-crosswalks/high-physics-mechanical-motion-hs25-academic.json)
+
+## 公开验收
+
+固定提交 `67467f2` 的功能回归通过 4161 项，另有 15 项按既有配置跳过。开发站和发布包各加载 423 页，发布契约 22 项，发布检查 84 组。主分支七项 CI 成功，67 个关联文件与线上字节逐一吻合。桌面和 320 像素视口共通过 12 个正常操作用例，另走完 2 条观察流程，实际查看 12 张新画面。[源提交的检查和发布](https://github.com/houjibo/knowledge-visual/actions/runs/48923542077)
+
+归档文档 `2b066b6` 的独立七项 CI 已通过，67 个公开文件与该提交吻合。[归档文档的检查和发布](https://github.com/houjibo/knowledge-visual/actions/runs/48926036131)
