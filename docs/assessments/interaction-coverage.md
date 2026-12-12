@@ -620,6 +620,7 @@
   - 简化三能级反转、阈值目标可达及键盘滑杆；不表示真实激光输出或全部知识已核验。 [laser-population-inversion-model.spec.js](../../tests/browser/laser-population-inversion-model.spec.js)、[university-physics-quiz-accessibility.spec.js](../../tests/browser/university-physics-quiz-accessibility.spec.js)
 - [力学基础 · 互动可视化](../../physics/uni/mechanics.html)
   - 核三个运动模型的参数方程、带符号位置和实际着色点、速度图与等比例抛体轴，检查暂停定位、模型终点、跨主题返回、四种宽度与键盘。其他力学模式的内容、练习计数和真实设备继续待审。 [university-mechanics-motion-display.spec.js](../../tests/browser/university-mechanics-motion-display.spec.js)
+  - 核五题首次计分、重复与订正、三题边界、物理条件、缺题焦点、键盘、刷新与两种存储故障。开放解释和真实学习者表现继续待核。 [university-mechanics-quiz-reliability.spec.js](../../tests/browser/university-mechanics-quiz-reliability.spec.js)
 - [相变与临界现象 · 大学物理互动可视化](../../physics/uni/phase-transitions.html)
   - 五个大学物理主题的顶层模式键盘切换、可见面板与焦点；未核验主题内容或内部交互。 [university-physics-mode-accessibility.spec.js](../../tests/browser/university-physics-mode-accessibility.spec.js)
   - 五个大学物理同构测验键盘答题、修改答案、计分及保存异常重试；不代表教学内容或其他交互已全面核验。 [university-physics-quiz-accessibility.spec.js](../../tests/browser/university-physics-quiz-accessibility.spec.js)

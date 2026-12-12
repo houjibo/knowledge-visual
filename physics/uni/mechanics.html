@@ -92,6 +92,10 @@
     .slider-row input { grid-column: 1 / -1; grid-row: 2; }
     .slider-row .val { text-align: right; }
   }
+
+  button.quiz-opt { color: var(--light); font-family: inherit; text-align: left; line-height: 1.6; width: 100%; }
+  .quiz-nav { flex-wrap: wrap; }
+  .quiz-controls [hidden] { display: none; }
 </style>
 </head>
 <body>
@@ -99,6 +103,7 @@
   <header>
     <h1>⚛️ 力学基础 Interactive</h1>
     <p>质点运动学 · 牛顿定律 · 动量守恒 · 能量守恒</p>
+    <p id="done-mark" class="kin-note" aria-live="polite"></p>
   </header>
 
   <div class="tabs">
@@ -123,6 +128,7 @@
 <script src="assets/common.js"></script>
 <script src="assets/kinematics-model.js"></script>
 <script src="assets/mechanics-kinematics.js"></script>
+<script src="assets/mechanics-quiz-model.js"></script>
 <script>
 const canvas = document.getElementById('mainCanvas');
 const ctx = canvas.getContext('2d');
@@ -131,24 +137,6 @@ const legendEl = document.getElementById('legend');
 let currentMode = 'kinematics';
 let animFrame = 0;
 let animId = null;
-
-// 进度追踪：累计答对 3 题点亮知识地图（本页共 5 题）
-let totalCorrect = 0;
-function bumpTotalCorrect() {
-  totalCorrect++;
-  if (totalCorrect >= 3 && typeof PageProgress !== 'undefined' && !PageProgress.isDone('mechanics')) {
-    PageProgress.markDone('mechanics');
-    if (typeof showToast === 'function') {
-      showToast('🎉 「力学基础」知识地图已点亮！');
-    } else {
-      const t = document.createElement('div');
-      t.textContent = '🎉 「力学基础」知识地图已点亮！';
-      t.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#10b981;color:#fff;padding:10px 18px;border-radius:10px;z-index:9999;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,.3)';
-      document.body.appendChild(t);
-      setTimeout(() => t.remove(), 2500);
-    }
-  }
-}
 
 const C = {
   motion: '#3b82f6', force: '#ef4444', energy: '#10b981', momentum: '#f59e0b',
@@ -855,85 +843,104 @@ function animateEnergy() {
 // ===== MODE 5: Quiz =====
 const quizData = [
   {
-    q: '一个物体做匀加速直线运动，初速度为2m/s，加速度为1m/s²，2秒后的速度是？',
-    opts: ['2 m/s', '3 m/s', '4 m/s', '5 m/s'],
-    ans: 2,
-    explain: 'v = v₀ + at = 2 + 1×2 = 4 m/s'
+    q: '一个物体做匀加速直线运动，初速度为2 m/s，加速度为1 m/s²，2秒后的速度是？',
+    opts: ['2 m/s', '3 m/s', '4 m/s', '5 m/s'], ans: 2,
+    hint: '把初速度、加速度与经历时间代入 v = v₀ + at。',
+    explain: 'v = v₀ + at = 2 + 1×2 = 4 m/s。'
   },
   {
-    q: '关于牛顿第一定律，下列说法正确的是？',
-    opts: ['物体不受力时一定静止', '力是维持物体运动的原因', '物体具有保持原来运动状态的性质', '以上都不对'],
-    ans: 2,
-    explain: '牛顿第一定律指出物体具有惯性，即保持原来运动状态的性质。不受力时物体可以静止或匀速直线运动。'
+    q: '在惯性参考系中，关于牛顿第一定律，下列说法正确的是？',
+    opts: ['物体不受力时一定静止', '力是维持物体运动的原因', '物体具有保持原来运动状态的性质', '物体只有静止时才有惯性'], ans: 2,
+    hint: '合外力为零时，物体也可以保持匀速直线运动。',
+    explain: '物体具有惯性。在惯性参考系中，合外力为零时，静止或匀速直线运动的状态保持不变。'
   },
   {
-    q: '两个质量分别为m和2m的物体发生完全非弹性碰撞，碰前m以速度v运动，2m静止。碰后共同速度是？',
-    opts: ['v', 'v/2', 'v/3', '2v/3'],
-    ans: 2,
-    explain: '动量守恒：mv = (m+2m)v\'，所以v\' = v/3'
+    q: '在惯性参考系中，m和2m两物体发生完全非弹性碰撞。碰撞期间系统所受外力冲量可忽略，碰前m以速度v运动，2m静止。碰后共同速度约为？',
+    opts: ['v', 'v/2', 'v/3', '2v/3'], ans: 2,
+    hint: '取两物体为系统，比较碰前总动量和碰后共同运动的总动量。',
+    explain: '忽略碰撞期间的外力冲量，mv ≈ (m+2m)v′，所以 v′ ≈ v/3。完全非弹性碰撞后的两物体共同运动。'
   },
   {
-    q: '一个物体从高度h处自由落下，落地时的速度是？（不计空气阻力）',
-    opts: ['√(gh)', '√(2gh)', '2√(gh)', 'gh'],
-    ans: 1,
-    explain: '由能量守恒：mgh = ½mv²，所以v = √(2gh)'
+    q: '物体从静止在高度h处自由下落，近地面g视为常量，不计空气阻力。落地前的速率是？',
+    opts: ['√(gh)', '√(2gh)', '2√(gh)', 'gh'], ans: 1,
+    hint: '由 h = ½gt² 与速率 gt 消去时间，也可用机械能守恒。',
+    explain: '由 mgh = ½mv²，速率 v = √(2gh)。速率取非负值，速度的方向还要依所选坐标说明。'
   },
   {
-    q: '关于动量守恒的条件，下列说法正确的是？',
-    opts: ['系统不受任何外力', '系统所受合外力为零', '系统内力远大于外力', '系统必须是两个物体'],
-    ans: 1,
-    explain: '动量守恒的条件是系统所受合外力为零，或者内力远大于外力（近似守恒）。'
+    q: '在惯性参考系中，对固定的一组物体，保证总动量在整个时段保持不变的一般条件是？',
+    opts: ['每个物体都必须静止', '整个时段内系统所受合外力始终为零', '系统内力的数值大于外力', '只要求时段起、末的动量相等'], ans: 1,
+    hint: '区分整个时段动量不变与只比较时段起、末两个状态。',
+    explain: '固定粒子系统满足 dP/dt = F外。整个时段合外力为零，总动量才在该时段保持不变。外力冲量为零只保证起、末动量相等，不能据此断言中间始终不变。'
   }
 ];
-
-let quizIdx = 0;
-let quizAnswered = false;
-
-function renderQuiz() {
-  legendEl.innerHTML = '';
-  quizIdx = 0;
-  quizAnswered = false;
-  drawQuizCanvas();
-  showQuiz();
+let quizIdx=0, quizState=MechanicsQuiz.create(quizData.map(q=>q.ans));
+let quizSubmitted=false, quizCanSave=false, quizSaved=PageProgress.isDone('mechanics'), quizWriteFailed=false, quizNotice='';
+function syncMechanicsCompletion() {
+  document.getElementById('done-mark').textContent=quizSaved?'✓ 已完成':quizWriteFailed?'进度未保存，可在练习中重试':'';
 }
+syncMechanicsCompletion();
 
+function saveMechanicsProgress() {
+  if(!quizCanSave||quizSaved) return;
+  quizSaved=PageProgress.markDone('mechanics')===true;
+  quizWriteFailed=!quizSaved;
+  syncMechanicsCompletion();
+}
+function refreshQuiz() {
+  const summary=MechanicsQuiz.summarize(quizState),q=quizData[quizIdx],current=quizState.choices[quizIdx],first=quizState.first[quizIdx];
+  document.getElementById('quizScore').textContent=`本轮首次答对 ${summary.correct}/5，已作答 ${summary.answered}/5。`;
+  document.querySelectorAll('#quizOpts button').forEach((button,index)=>{
+    const selected=current===index;
+    button.setAttribute('aria-pressed',String(selected));
+    button.classList.toggle('correct',selected&&index===q.ans);
+    button.classList.toggle('wrong',selected&&index!==q.ans);
+  });
+  document.getElementById('quizFb').textContent=current===null?'':current===q.ans
+    ?(first===q.ans?'✅ 正确。':'✅ 订正正确。本题首次计分保留。')+' '+q.explain
+    :'再想想。'+q.hint+(first===q.ans?' 本题首次答对记录已保留。':' 本题首次答错，本轮首次计分保留。');
+  document.getElementById('quizResult').textContent=quizNotice||(quizSubmitted
+    ?`本轮首次答对 ${summary.correct}/5。`+(summary.qualified?'已达到完成条件。'+(quizSaved?'进度已保存。':'进度未保存，请重试。'):'本轮未达3题，可继续订正或重新开始一轮练习。'):'');
+  document.getElementById('quizSave').hidden=!quizCanSave||quizSaved;
+}
+function renderQuiz() {
+  legendEl.innerHTML='';
+  drawQuizCanvas();showQuiz();
+}
 function showQuiz() {
-  const q = quizData[quizIdx];
-  panel.innerHTML = `
-    <h3>🎯 互动练习 (${quizIdx + 1}/${quizData.length})</h3>
+  const q=quizData[quizIdx];
+  panel.innerHTML=`
+    <h3>🎯 互动练习 (${quizIdx+1}/5)</h3>
+    <p class="kin-note">五题均回答后核对本轮，首次答对3道不同题即可保存完成记录。订正更新反馈，保留本轮首次计分。</p>
+    <p id="quizScore" class="kin-note"></p>
     <div class="quiz">
       <div class="quiz-q">${q.q}</div>
-      <div class="quiz-opts" id="quizOpts">
-        ${q.opts.map((o, i) => `<div class="quiz-opt" data-idx="${i}">${String.fromCharCode(65 + i)}. ${o}</div>`).join('')}
-      </div>
-      <div class="quiz-feedback" id="quizFb"></div>
-      <div class="quiz-nav">
-        <button id="prevQ" ${quizIdx === 0 ? 'disabled' : ''}>← 上一题</button>
-        <button id="nextQ" ${quizIdx === quizData.length - 1 ? 'disabled' : ''}>下一题 →</button>
-      </div>
+      <div class="quiz-opts" id="quizOpts">${q.opts.map((option,index)=>`<button type="button" class="quiz-opt" data-idx="${index}" aria-pressed="false">${String.fromCharCode(65+index)}. ${option}</button>`).join('')}</div>
+      <div class="quiz-feedback" id="quizFb" role="status"></div>
+      <div class="quiz-nav"><button type="button" id="prevQ" ${quizIdx===0?'disabled':''}>← 上一题</button><button type="button" id="nextQ" ${quizIdx===4?'disabled':''}>下一题 →</button></div>
     </div>
-  `;
-  quizAnswered = false;
-  document.querySelectorAll('.quiz-opt').forEach(opt => {
-    opt.addEventListener('click', () => {
-      if (quizAnswered) return;
-      quizAnswered = true;
-      const idx = parseInt(opt.dataset.idx);
-      const correct = idx === q.ans;
-      opt.classList.add(correct ? 'correct' : 'wrong');
-      if (!correct) {
-        document.querySelectorAll('.quiz-opt')[q.ans].classList.add('correct');
-      }
-      document.getElementById('quizFb').textContent = correct ? '✅ 正确！' : `❌ 正确答案是 ${String.fromCharCode(65 + q.ans)}。${q.explain}`;
-      if (correct) bumpTotalCorrect();
-    });
+    <div class="quiz-nav quiz-controls"><button type="button" id="quizSubmit">核对本轮</button><button type="button" id="quizRestart">重新开始本轮</button><button type="button" id="quizSave" hidden>重试保存进度</button></div>
+    <p id="quizResult" class="kin-note" role="status"></p>`;
+  document.querySelectorAll('#quizOpts button').forEach(button=>button.addEventListener('click',()=>{
+    quizState=MechanicsQuiz.choose(quizState,quizIdx,Number(button.dataset.idx));quizNotice='';refreshQuiz();
+  }));
+  function focusNavigation(id) {
+    const button=document.getElementById(id);
+    (button.disabled?document.querySelector('#quizOpts button'):button).focus({preventScroll:true});
+  }
+  document.getElementById('prevQ').addEventListener('click',()=>{if(quizIdx>0){quizIdx--;showQuiz();focusNavigation('prevQ');}});
+  document.getElementById('nextQ').addEventListener('click',()=>{if(quizIdx<4){quizIdx++;showQuiz();focusNavigation('nextQ');}});
+  document.getElementById('quizSubmit').addEventListener('click',()=>{
+    const summary=MechanicsQuiz.summarize(quizState);
+    if(!summary.canSubmit) {
+      quizNotice=`请先完成五道题，还有 ${5-summary.answered} 道未答。`;quizIdx=quizState.first.indexOf(null);showQuiz();document.querySelector('#quizOpts button').focus();return;
+    }
+    quizSubmitted=true;quizNotice='';quizCanSave=quizCanSave||summary.qualified;saveMechanicsProgress();refreshQuiz();
   });
-  document.getElementById('prevQ')?.addEventListener('click', () => {
-    if (quizIdx > 0) { quizIdx--; showQuiz(); }
+  document.getElementById('quizRestart').addEventListener('click',()=>{
+    quizIdx=0;quizState=MechanicsQuiz.create(quizData.map(q=>q.ans));quizSubmitted=false;quizNotice='';showQuiz();document.querySelector('#quizOpts button').focus();
   });
-  document.getElementById('nextQ')?.addEventListener('click', () => {
-    if (quizIdx < quizData.length - 1) { quizIdx++; showQuiz(); }
-  });
+  document.getElementById('quizSave').addEventListener('click',()=>{saveMechanicsProgress();refreshQuiz();});
+  refreshQuiz();
 }
 
 function drawQuizCanvas() {
