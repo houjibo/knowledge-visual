@@ -1,9 +1,13 @@
 const {test, expect} = require('@playwright/test');
 
+const url = process.env.KV_PUBLISHED_BASE_URL
+  ? new URL('chemistry/high/12-experiment.html', process.env.KV_PUBLISHED_BASE_URL).href
+  : '/chemistry/high/12-experiment.html';
+
 test('高中化学实验四模式页签具备语义、唯一停靠点和方向键导航', async ({page}) => {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
-  await page.goto('/chemistry/high/12-experiment.html');
+  await page.goto(url);
 
   const tablist = page.getByRole('tablist', {name: '化学实验模式'});
   const tabs = tablist.getByRole('tab');
@@ -46,7 +50,7 @@ test('高中化学实验四模式页签具备语义、唯一停靠点和方向�
 });
 
 test('Enter、Space、鼠标或触屏可激活模式且实验内容保持可用', async ({page}, testInfo) => {
-  await page.goto('/chemistry/high/12-experiment.html');
+  await page.goto(url);
   const tabs = page.getByRole('tablist', {name: '化学实验模式'}).getByRole('tab');
   const panel = page.getByRole('tabpanel');
 
@@ -76,9 +80,36 @@ test('Enter、Space、鼠标或触屏可激活模式且实验内容保持可用'
 
 test('320px 窄屏四个模式页签均可见且无横向溢出', async ({page}) => {
   await page.setViewportSize({width: 320, height: 844});
-  await page.goto('/chemistry/high/12-experiment.html');
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.goto(url);
   const tabs = page.getByRole('tablist', {name: '化学实验模式'}).getByRole('tab');
   await expect(tabs).toHaveCount(4);
-  for (let i = 0; i < 4; i++) await expect(tabs.nth(i)).toBeVisible();
+  for (let i = 0; i < 4; i++) {
+    await tabs.nth(i).press('Enter');
+    await expect(tabs.nth(i)).toBeVisible();
+    expect(await page.evaluate(() => ({content: document.documentElement.scrollWidth, viewport: innerWidth})))
+      .toEqual({content: 320, viewport: 320});
+    const panel = await page.locator('#panel').boundingBox();
+    const canvas = await page.locator('#mainCanvas').boundingBox();
+    expect(panel.x + panel.width).toBeLessThanOrEqual(320);
+    expect(canvas.x + canvas.width).toBeLessThanOrEqual(320);
+  }
+});
+
+test('定量模式在四种屏宽中用原生滑块调整并完整显示数值', async ({page}) => {
+  for (const width of [320, 390, 768, 1280]) {
+    await page.setViewportSize({width, height: 844});
+    await page.goto(url);
+    await page.locator('#tab-quant').press('Enter');
+    const sliders = page.locator('#quantData input[type="range"]');
+    await sliders.nth(0).press('ArrowRight');
+    await sliders.nth(1).press('ArrowLeft');
+    await expect(page.locator('#acidConc')).toHaveText('0.11 mol/L');
+    await expect(page.locator('#baseVol')).toHaveText('19.0 mL');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    for (const selector of ['#acidConc', '#baseVol', '#dropSpeedVal']) {
+      const bounds = await page.locator(selector).boundingBox();
+      expect(bounds.x).toBeGreaterThanOrEqual(0);
+      expect(bounds.x + bounds.width).toBeLessThanOrEqual(width);
+    }
+  }
 });
