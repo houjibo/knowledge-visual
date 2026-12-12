@@ -8,7 +8,7 @@
 
 | 本站适用学科 | 2025 版附件页 | 当前迁移判断 |
 | --- | --- | --- |
-| 小学、初中数学 | [数学标准及 PDF](https://fxzx.qpedu.cn/jhzx/kcjs/kcbz/511597.htm) | [有理数五条内容要求](../assessments/middle-ce25-content-recheck-2026-11-13.md)与[一段学业要求及阶段质量视角](../assessments/middle-math-ce25-academic-quality-2026-11-13.md)已核到 `CE25`；小学各学段及其余初中范围仍待重核。 |
+| 小学、初中数学 | [数学标准及 PDF](https://fxzx.qpedu.cn/jhzx/kcjs/kcbz/511597.htm) | [有理数五条内容要求](../assessments/middle-ce25-content-recheck-2026-11-13.md)与[一段学业要求及阶段质量视角](../assessments/middle-math-ce25-academic-quality-2026-11-13.md)已核到 `CE25`；[小学数学万以内数的认识](../assessments/primary-math-place-value-2026-12-12.md)已核第一学段数与运算，其他小学主题及其余初中范围待审。 |
 | 初中物理 | [物理标准及 PDF](https://fxzx.qpedu.cn/jhzx/kcjs/kcbz/511641.htm) | [12月7日准备](../assessments/middle-physics-source-preparation-2026-12-07.md)保留504；[12月11日恢复](../assessments/middle-physics-ce25-source-recovery-2026-12-11.md)已取得67页CE25镜像，实读封面/目录与实验原页，21内容编号及四段学业分别对照。完整内容、跨学科、质量与页面证据仍待，不用局部相同推整版不变。 |
 | 初中化学 | [化学标准及 PDF](https://fxzx.qpedu.cn/jhzx/kcjs/kcbz/511628.htm) | [初中化学原子与元素复核](../assessments/middle-chemistry-isotope-mass-2026-12-12.md)据转载扫描核对了主题三印刷页 23–25。其他主题、阶段质量和整本文件一致性待核。 |
 | 小学科学 | [科学标准及 PDF](https://fxzx.qpedu.cn/jhzx/kcjs/kcbz/511667.htm) | [小学科学学段与物体分类](../assessments/primary-science-materials-ce25-2026-12-12.md)已从转载原页核对小学三个学段编号及附录4。首片审低年级物质与性质，其他专题材料及质量待审。 |
