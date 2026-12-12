@@ -104,8 +104,8 @@
       const top=214,bottom=h-45,t=value=>left+(right-left)*value/m.duration,v=value=>bottom-(bottom-top)*(value-m.velocityAxis.min)/(m.velocityAxis.max-m.velocityAxis.min);
       text('v–t 图，v (m/s)',left,187);line(left,top,left,bottom);line(left,v(0),right,v(0));
       ticks(m.velocityAxis,(value,paint)=>{if(paint){line(left-4,v(value),right,v(value),'#334155');text(tick(value,m.velocityAxis.step),left-8,v(value),'right');}return v(value);},24);
-      for(let i=0;i<=5;i++) {line(t(i),bottom,t(i),bottom+4);text(String(i),t(i),h-16,'center');}
-      text('t (s)',right,bottom-12,'right');
+      for(let i=0;i<=5;i++) {line(t(i),bottom,t(i),bottom+4);text(String(i),t(i),h-26,'center');}
+      text('t (s)',right,h-7,'right');
       line(t(0),v(m.path[0].vx),t(m.duration),v(m.path.at(-1).vx),'#b56570',2);dot(t(m.time),v(m.vx),6,color.velocity);
     }
   }
