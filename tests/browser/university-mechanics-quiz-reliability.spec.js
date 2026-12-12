@@ -12,6 +12,8 @@ test.beforeEach(async({page},info)=>{if(info.project.name==='mobile')await page.
 
 test('同题往返和跨主题重答不会重复点亮完成记录',async({page})=>{
   await open(page);
+  const picture=await page.locator('#mainCanvas').evaluate(c=>c.toDataURL());
+  await page.waitForTimeout(150);expect(await page.locator('#mainCanvas').evaluate(c=>c.toDataURL())).toBe(picture);
   for(let i=0;i<3;i++) {await choose(page,2);await page.locator('#nextQ').click();await page.locator('#prevQ').click();}
   expect(await page.evaluate(k=>localStorage.getItem(k),key)).toBeNull();
   await expect(page.locator('#quizScore')).toContainText('首次答对 1/5');
