@@ -76,6 +76,30 @@
   .quiz-nav button { padding: 8px 18px; border-radius: 10px; border: none; cursor: pointer; font-size: 14px; background: var(--primary); color: white; transition: all .2s; font-weight: 500; }
   .quiz-nav button:disabled { opacity: 0.4; cursor: default; }
 
+  [hidden] { display: none !important; }
+  button { font-family: inherit; color: inherit; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #f8fafc; outline-offset: 3px; }
+  .stage > *, .panel, .canvas-wrap { min-width: 0; }
+  input { min-width: 0; }
+  .pv-control { display: grid; gap: 8px; margin: 16px 0; }
+  .pv-control input { width: 100%; accent-color: var(--primary); }
+  .pv-energy { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+  .pv-energy div { padding: 10px; border-radius: 8px; background: rgba(255,255,255,.06); }
+  .pv-energy dt { color: #cbd5e1; font-size: 13px; }
+  .pv-energy dd { color: #fbbf24; font-weight: 600; margin-top: 6px; overflow-wrap: anywhere; }
+  .pv-description { line-height: 1.8; font-size: 14px; overflow-wrap: anywhere; }
+  #pvLegend .l-heat::before { background: #ef4444; }
+  #pvLegend .l-cool::before { background: #06b6d4; }
+  #pvLegend .l-energy::before { background: #10b981; }
+  #pvLegend .l-work::before { background: #a855f7; }
+  @media (max-width: 600px) {
+    .container { padding: 12px; }
+    .canvas-wrap { padding: 10px; }
+    .panel { padding: 14px; max-height: none; }
+    .pv-energy { grid-template-columns: 1fr; }
+    .slider-row { flex-wrap: wrap; }
+    .slider-row input { flex-basis: 100%; }
+  }
   .section { display: none; }
   .section.active { display: block; }
 
@@ -94,20 +118,24 @@
   </header>
 
   <div class="tabs">
-    <div class="tab active" data-tab="0">🎈 气体状态方程</div>
-    <div class="tab" data-tab="1">⚡ 热力学第一定律</div>
-    <div class="tab" data-tab="2">🔬 反应热计算</div>
-    <div class="tab" data-tab="3">📝 知识测验</div>
+    <button type="button" class="tab active" aria-pressed="true" data-tab="0">🎈 气体状态方程</button>
+    <button type="button" class="tab" aria-pressed="false" data-tab="1">⚡ 热力学第一定律</button>
+    <button type="button" class="tab" aria-pressed="false" data-tab="2">🔬 反应热计算</button>
+    <button type="button" class="tab" aria-pressed="false" data-tab="3">📝 知识测验</button>
   </div>
 
   <div class="stage">
     <div class="canvas-wrap">
-      <canvas id="mainCanvas" width="700" height="500"></canvas>
-      <div class="legend">
+      <canvas id="mainCanvas" width="700" height="500" role="img" aria-label="理想气体分子运动示意"></canvas>
+      <div class="legend" id="generalLegend">
         <span class="l-heat">热量 Q</span>
         <span class="l-cool">温度 T</span>
         <span class="l-work">功 W</span>
         <span class="l-energy">内能 U</span>
+      </div>
+      <div class="legend" id="pvLegend" hidden>
+        <span class="l-heat">始态 A</span><span class="l-cool">终态 B</span>
+        <span class="l-energy">过程与方向</span><span class="l-work">面积 |W|</span>
       </div>
     </div>
 
@@ -152,7 +180,7 @@
         <h3>⚡ 热力学第一定律</h3>
         <div class="concept-box">
           <span class="hl4">能量守恒定律</span>在热力学中的表述：<br>
-          系统内能的变化等于吸收的热量减去对外做的功：<br>
+          封闭系统忽略整体动能、势能变化时，内能变化等于吸热减去对外做功：<br>
           <b>ΔU = Q - W</b><br>
           其中 <span class="hl">Q > 0</span> 表示吸热，<span class="hl3">W > 0</span> 表示系统对外做功。
         </div>
@@ -160,17 +188,37 @@
         <div class="formula-box">ΔU = Q - W</div>
 
         <div class="mode-switch">
-          <div class="mode-btn active" data-process="isothermal">等温过程</div>
-          <div class="mode-btn" data-process="adiabatic">绝热过程</div>
-          <div class="mode-btn" data-process="isobaric">等压过程</div>
-          <div class="mode-btn" data-process="isochoric">等容过程</div>
+          <button type="button" class="mode-btn active" aria-pressed="true" data-process="isothermal">等温过程</button>
+          <button type="button" class="mode-btn" aria-pressed="false" data-process="adiabatic">绝热过程</button>
+          <button type="button" class="mode-btn" aria-pressed="false" data-process="isobaric">等压过程</button>
+          <button type="button" class="mode-btn" aria-pressed="false" data-process="isochoric">等容过程</button>
         </div>
 
+        <p class="pv-description">四个理想气体例子从 A（10.0 L，100.0 kPa）出发。先选过程，再改变终态，比较曲线与能量。它们是不同路径，终态不一定相同。</p>
+        <div class="pv-control" id="pvVolumeRow">
+          <label for="pvVolume">末体积 V₂：<output id="pvVolumeValue" for="pvVolume">30 L</output></label>
+          <input id="pvVolume" type="range" min="5" max="40" step="1" value="30">
+        </div>
+        <div class="pv-control" id="pvPressureRow" hidden>
+          <label for="pvPressure">末压强 P₂：<output id="pvPressureValue" for="pvPressure">150 kPa</output></label>
+          <input id="pvPressure" type="range" min="50" max="200" step="10" value="150">
+        </div>
+        <h4 id="pvProcessName"></h4>
+        <p class="pv-description" id="pvEnd"></p>
+        <dl class="pv-energy" aria-live="polite" aria-atomic="true">
+          <div><dt>对外功 W</dt><dd id="pvWork"></dd></div>
+          <div><dt>内能变化 ΔU</dt><dd id="pvDeltaU"></dd></div>
+          <div><dt>吸热 Q</dt><dd id="pvHeat"></dd></div>
+        </dl>
+        <p class="pv-description" id="pvDirection"></p>
+        <div class="formula-box" id="pvFormula"></div>
+        <p class="pv-description">1 kPa·L = 1 J；1000 J = 1 kJ。阴影大小为 |W|，正负看过程方向。等容过程没有面积，体积功为零。</p>
+        <div class="concept-box pv-description" id="pvConditions"></div>
         <div class="info-grid">
-          <div><b>🌡️ 等温过程</b><br>温度不变，ΔU = 0，Q = W<br>气体缓慢膨胀时近似等温</div>
-          <div><b>🔒 绝热过程</b><br>无热交换，Q = 0，ΔU = -W<br>快速压缩/膨胀近似绝热</div>
-          <div><b>📊 等压过程</b><br>压强不变，W = PΔV<br>敞口容器中的反应近似等压</div>
-          <div><b>📦 等容过程</b><br>体积不变，W = 0，ΔU = Q<br>密闭刚性容器中的过程</div>
+          <div><b>等温</b><br>固定组成理想气体的内能只随温度变化，故 ΔU=0。需与环境换热维持温度，缓慢本身不足以保证等温。</div>
+          <div><b>绝热</b><br>Q=0。只有可逆理想气体、热容近似不变时才用 PV^γ=常量；绝热本身不保证这条曲线。</div>
+          <div><b>等压</b><br>机械平衡下 P 不变，体积功 W=P(V₂−V₁)。压缩时 W 为负。</div>
+          <div><b>等容</b><br>刚性容器 V 不变，体积功为零；仅有体积功时 ΔU=Q。</div>
         </div>
       </div>
 
@@ -233,6 +281,7 @@
 </div>
 
 <script src="assets/common.js"></script>
+<script src="assets/pv-work-model.js"></script>
 <script>
 const canvas = document.getElementById('mainCanvas');
 const ctx = canvas.getContext('2d');
@@ -245,7 +294,7 @@ function resize() {
   ctx.setTransform(r, 0, 0, r, 0, 0);
 }
 resize();
-window.addEventListener('resize', resize);
+window.addEventListener('resize', () => { if (currentTab === 1) canvas.style.height = cW() < 480 ? '340px' : '450px';resize();if (currentTab === 1) drawThermodynamicProcess(); });
 const cW = () => canvas.getBoundingClientRect().width;
 const cH = () => canvas.getBoundingClientRect().height;
 
@@ -369,109 +418,58 @@ function drawGasSimulation() {
 }
 
 function drawThermodynamicProcess() {
-  const w = cW(), h = cH();
+  const m = ChemicalPVModel.calculate(currentProcess, Number(document.getElementById('pvVolume').value), Number(document.getElementById('pvPressure').value));
+  const w = cW(), h = cH(), left = 42, right = w - 18, top = 70, bottom = h - 46;
+  const x = v => left + (right - left) * v / 40;
+  const y = p => bottom - (bottom - top) * p / 300;
   ctx.clearRect(0, 0, w, h);
-
-  // Draw PV diagram
-  const margin = 60;
-  const graphW = w - margin * 2;
-  const graphH = h - margin * 2;
-
-  // Axes
-  ctx.strokeStyle = 'rgba(255,255,255,0.5)';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(margin, margin);
-  ctx.lineTo(margin, h - margin);
-  ctx.lineTo(w - margin, h - margin);
-  ctx.stroke();
-
-  // Labels
-  ctx.fillStyle = '#fbbf24';
-  ctx.font = 'bold 16px "PingFang SC", sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('V (体积)', w / 2, h - 20);
-  ctx.save();
-  ctx.translate(20, h / 2);
-  ctx.rotate(-Math.PI / 2);
-  ctx.fillText('P (压强)', 0, 0);
-  ctx.restore();
-
-  // Draw process curve
-  const P0 = 100; // Initial pressure (kPa)
-  const V0 = 10;  // Initial volume (L)
-  const V1 = 30;  // Final volume (L)
-
-  ctx.strokeStyle = '#10b981';
-  ctx.lineWidth = 3;
-  ctx.beginPath();
-
-  let points = [];
-  for (let i = 0; i <= 100; i++) {
-    const t = i / 100;
-    const V = V0 + t * (V1 - V0);
-    let P;
-
-    if (currentProcess === 'isothermal') {
-      P = P0 * V0 / V; // PV = const
-    } else if (currentProcess === 'adiabatic') {
-      P = P0 * Math.pow(V0 / V, 1.4); // PV^γ = const
-    } else if (currentProcess === 'isobaric') {
-      P = P0; // P = const
-    } else { // isochoric
-      P = P0 + t * 50; // V = const, P increases
-    }
-
-    const x = margin + ((V - 5) / 45) * graphW;
-    const y = h - margin - ((P - 0) / 150) * graphH;
-    points.push({x, y, P, V});
-
-    if (i === 0) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
+  ctx.font = '12px "PingFang SC", sans-serif';
+  ctx.lineWidth = 1;
+  for (const v of [0, 10, 20, 30, 40]) {
+    ctx.strokeStyle = 'rgba(148,163,184,.22)';ctx.beginPath();ctx.moveTo(x(v), top);ctx.lineTo(x(v), bottom);ctx.stroke();
+    ctx.fillStyle = '#cbd5e1';ctx.textAlign = 'center';ctx.fillText(String(v), x(v), bottom + 20);
   }
-  ctx.stroke();
-
-  // Draw points
-  ctx.fillStyle = '#ef4444';
-  ctx.beginPath();
-  ctx.arc(points[0].x, points[0].y, 6, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = '#06b6d4';
-  ctx.beginPath();
-  ctx.arc(points[100].x, points[100].y, 6, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Labels
-  ctx.fillStyle = '#f1f5f9';
-  ctx.font = '14px "PingFang SC", sans-serif';
-  ctx.textAlign = 'left';
-  ctx.fillText('始态', points[0].x + 10, points[0].y - 10);
-  ctx.fillText('终态', points[100].x + 10, points[100].y - 10);
-
-  // Process info
-  const processNames = {
-    isothermal: '等温过程 (T = const)',
-    adiabatic: '绝热过程 (Q = 0)',
-    isobaric: '等压过程 (P = const)',
-    isochoric: '等容过程 (V = const)'
-  };
-  ctx.fillStyle = '#fbbf24';
-  ctx.font = 'bold 18px "PingFang SC", sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText(processNames[currentProcess], w / 2, 30);
-
-  // Calculate and display work
-  let W = 0;
-  if (currentProcess === 'isothermal') {
-    W = P0 * V0 * Math.log(V1 / V0);
-  } else if (currentProcess === 'isobaric') {
-    W = P0 * (V1 - V0);
-  } else if (currentProcess === 'adiabatic') {
-    W = (P0 * V0 - P0 * Math.pow(V0 / V1, 0.4) * V1) / 0.4;
+  for (const p of [0, 100, 200, 300]) {
+    ctx.strokeStyle = 'rgba(148,163,184,.22)';ctx.beginPath();ctx.moveTo(left, y(p));ctx.lineTo(right, y(p));ctx.stroke();
+    ctx.fillStyle = '#cbd5e1';ctx.textAlign = 'right';ctx.fillText(String(p), left - 7, y(p) + 4);
   }
-  ctx.fillStyle = '#a855f7';
-  ctx.font = '14px "PingFang SC", sans-serif';
-  ctx.fillText(`W = ${W.toFixed(1)} kJ`, w / 2, 55);
+  ctx.strokeStyle = '#cbd5e1';ctx.beginPath();ctx.moveTo(left, top);ctx.lineTo(left, bottom);ctx.lineTo(right, bottom);ctx.stroke();
+  ctx.font = 'bold 14px sans-serif';ctx.textAlign = 'left';ctx.fillText('P / kPa', left, 23);
+  ctx.textAlign = 'right';ctx.fillText('V / L', right, h - 8);
+  const a = m.points[0], b = m.points[100];
+  if (m.workJ !== 0) {
+    ctx.beginPath();ctx.moveTo(x(a.volumeL), bottom);
+    m.points.forEach(p => ctx.lineTo(x(p.volumeL), y(p.pressureKPa)));
+    ctx.lineTo(x(b.volumeL), bottom);ctx.closePath();ctx.fillStyle = 'rgba(168,85,247,.22)';ctx.fill();
+  }
+  ctx.beginPath();m.points.forEach((p, i) => i ? ctx.lineTo(x(p.volumeL), y(p.pressureKPa)) : ctx.moveTo(x(p.volumeL), y(p.pressureKPa)));
+  ctx.strokeStyle = '#10b981';ctx.lineWidth = 3;ctx.stroke();
+  const p = m.points[48], q = m.points[55], dx = x(q.volumeL) - x(p.volumeL), dy = y(q.pressureKPa) - y(p.pressureKPa);
+  if (Math.hypot(dx, dy) > .1) {
+    const angle = Math.atan2(dy, dx), tx = x(q.volumeL), ty = y(q.pressureKPa);
+    ctx.beginPath();ctx.moveTo(tx - 8 * Math.cos(angle - .5), ty - 8 * Math.sin(angle - .5));ctx.lineTo(tx, ty);ctx.lineTo(tx - 8 * Math.cos(angle + .5), ty - 8 * Math.sin(angle + .5));ctx.stroke();
+  }
+  for (const [p, color, label, offset] of [[a, '#ef4444', 'A', 17], [b, '#06b6d4', 'B', -10]]) {
+    ctx.beginPath();ctx.arc(x(p.volumeL), y(p.pressureKPa), label === 'B' && a.volumeL === b.volumeL && a.pressureKPa === b.pressureKPa ? 4 : 6, 0, Math.PI * 2);ctx.fillStyle = color;ctx.fill();
+    ctx.fillStyle = '#f8fafc';ctx.textAlign = 'left';ctx.font = 'bold 13px sans-serif';
+    ctx.fillText(label, Math.min(right - 10, x(p.volumeL) + 9), y(p.pressureKPa) + offset);
+  }
+  ctx.fillStyle = '#d8b4fe';ctx.textAlign = 'center';ctx.font = 'bold 14px sans-serif';
+  ctx.fillText('W = ' + ChemicalPVModel.formatEnergy(m.workJ), w / 2, 48);
+  document.getElementById('pvVolumeRow').hidden = currentProcess === 'isochoric';
+  document.getElementById('pvPressureRow').hidden = currentProcess !== 'isochoric';
+  document.getElementById('pvVolumeValue').textContent = document.getElementById('pvVolume').value + ' L';
+  document.getElementById('pvPressureValue').textContent = document.getElementById('pvPressure').value + ' kPa';
+  document.getElementById('pvProcessName').textContent = m.name;
+  document.getElementById('pvEnd').textContent = '终态 B：' + m.endVolume.toFixed(1) + ' L，' + m.endPressure.toFixed(1) + ' kPa。';
+  document.getElementById('pvWork').textContent = ChemicalPVModel.formatEnergy(m.workJ);
+  document.getElementById('pvDeltaU').textContent = ChemicalPVModel.formatEnergy(m.deltaUJ);
+  document.getElementById('pvHeat').textContent = ChemicalPVModel.formatEnergy(m.heatJ);
+  document.getElementById('pvDirection').textContent = m.workJ > 0 ? '膨胀：气体对外做功，W > 0。' : m.workJ < 0 ? '压缩：外界对气体做功，W < 0。' : '无体积变化，体积功 W = 0。';
+  const formulas = {isothermal: 'W = P₁V₁ ln(V₂/V₁)，ΔU = 0，Q = W', adiabatic: 'PV^γ = 常量，W = (P₁V₁ − P₂V₂)/(γ − 1)，Q = 0', isobaric: 'W = P(V₂ − V₁)，Q = ΔU + W', isochoric: 'V₂ = V₁，W = 0，Q = ΔU'};
+  document.getElementById('pvFormula').textContent = formulas[currentProcess];
+  document.getElementById('pvConditions').textContent = '本图条件：固定组成理想气体，可逆准静态过程，只计体积功；热容近似不变，γ = Cₚ/Cᵥ = 1.4。图用系统压强 P，机械平衡时与外压相等。ΔU = Δ(PV)/(γ − 1)，Q = ΔU + W。不可逆体积功需用外压，不能直接套本图面积。';
+  canvas.setAttribute('aria-label', m.name + '的P–V图。始态10.0 L，100.0 kPa；' + document.getElementById('pvEnd').textContent + '对外功' + ChemicalPVModel.formatEnergy(m.workJ));
 }
 
 function drawReactionHeat() {
@@ -586,22 +584,30 @@ function drawReactionHeat() {
 // Tab switching
 document.querySelectorAll('.tab').forEach(tab => {
   tab.addEventListener('click', () => {
-    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-    tab.classList.add('active');
+    document.querySelectorAll('.tab').forEach(t => { t.classList.remove('active');t.setAttribute('aria-pressed', 'false'); });
+    tab.classList.add('active');tab.setAttribute('aria-pressed', 'true');
     currentTab = parseInt(tab.dataset.tab);
     document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
     document.querySelector(`.section[data-section="${currentTab}"]`).classList.add('active');
+    canvas.width = 700;canvas.height = 500;
+    canvas.style.height = currentTab === 1 ? (cW() < 480 ? '340px' : '450px') : '';
+    document.getElementById('generalLegend').hidden = currentTab === 1;
+    document.getElementById('pvLegend').hidden = currentTab !== 1;
+    if (currentTab !== 1) canvas.setAttribute('aria-label', ['理想气体分子运动示意', '', '反应焓示意', '测验装饰图'][currentTab]);
+    resize();redraw();
   });
 });
 
 // Process buttons
 document.querySelectorAll('.mode-btn[data-process]').forEach(btn => {
   btn.addEventListener('click', () => {
-    document.querySelectorAll('.mode-btn[data-process]').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    currentProcess = btn.dataset.process;
+    document.querySelectorAll('.mode-btn[data-process]').forEach(b => { b.classList.remove('active');b.setAttribute('aria-pressed', 'false'); });
+    btn.classList.add('active');btn.setAttribute('aria-pressed', 'true');
+    currentProcess = btn.dataset.process;drawThermodynamicProcess();
   });
 });
+
+['pvVolume', 'pvPressure'].forEach(id => document.getElementById(id).addEventListener('input', drawThermodynamicProcess));
 
 // Sliders
 document.getElementById('tempSlider').addEventListener('input', e => {
@@ -637,16 +643,18 @@ function updateCalcResult() {
       : `❄️ 该反应为<span style="color:#06b6d4;font-weight:600;">吸热反应</span>，吸收 ${deltaH} kJ/mol 能量。`);
 }
 
-// Animation loop
+// Only the existing gas and reaction illustrations require animation.
+let animationFrame = 0;
 function animate() {
-  if (currentTab === 0) {
-    drawGasSimulation();
-  } else if (currentTab === 1) {
-    drawThermodynamicProcess();
-  } else if (currentTab === 2) {
-    drawReactionHeat();
-  }
-  requestAnimationFrame(animate);
+  if (currentTab === 0) drawGasSimulation();
+  else if (currentTab === 2) drawReactionHeat();
+  else return;
+  animationFrame = requestAnimationFrame(animate);
+}
+function redraw() {
+  cancelAnimationFrame(animationFrame);
+  if (currentTab === 1) drawThermodynamicProcess();
+  else animate();
 }
 animate();
 
