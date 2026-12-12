@@ -7,6 +7,7 @@ from check_reference_topic_evidence import check_reference_registry, check_refer
 from check_physics_measurement_evidence import check_measurement_evidence
 from check_chemistry_composition_evidence import check_composition
 from check_primary_science_evidence import check_primary_science
+from check_primary_science_life_source import check_life_source, read as read_life_source
 from check_high_math_required_scope import check_required_scope
 from check_high_physics_required_scope import check_required_physics
 from check_high_chemistry_required_scope import check_required_chemistry
@@ -268,6 +269,7 @@ def main() -> None:
     check_measurement_evidence()
     check_composition()
     check_primary_science()
+    check_life_source(read_life_source())
     check_required_scope()
     check_required_physics()
     check_required_chemistry()
