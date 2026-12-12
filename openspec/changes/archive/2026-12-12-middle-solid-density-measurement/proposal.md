@@ -1,6 +1,6 @@
 ## Why
 
-学生已经可以用天平称出未知固体的质量。现有密度练习给定另一组质量和体积，缺少将同一样品的原始读数用于密度测定的任务。[测量材料审计](../../../docs/assessments/middle-physics-measurement-material-audit-2026-12-12.md)
+学生已经可以用天平称出未知固体的质量。现有密度练习给定另一组质量和体积，缺少将同一样品的原始读数用于密度测定的任务。[测量材料审计](../../../../docs/assessments/middle-physics-measurement-material-audit-2026-12-12.md)
 
 ## What Changes
 
