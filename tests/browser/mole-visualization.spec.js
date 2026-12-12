@@ -14,7 +14,7 @@ test('物质的量图示在整个范围随数值变化', async ({page}) => {
     };
   });
   await page.goto('/chemistry/high/mole-concept.html');
-  const slider = page.getByLabel('物质的量 n');
+  const slider = page.getByRole('slider', {name: '物质的量 n', exact: true});
   await slider.fill('0.5');
   expect(await page.evaluate(() => window.moleDots)).toBe(18);
   await expect(page.locator('#infoN')).toHaveText('3.01×10²³');

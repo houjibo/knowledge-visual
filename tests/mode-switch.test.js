@@ -35,11 +35,13 @@ function check(file, modes, physics) {
   }
   assert.ok(source.length > 0, `${file}: switch handler missing`);
   vm.runInNewContext(source, context);
-  tabs[1].state.click();
-  assert.deepEqual(tabs.map(t => t.state.pressed), modes.map((_, i) => String(i === 1)), `${file}: selected state`);
-  assert.deepEqual(modes.map(name => sections[name].hidden), modes.map((_, i) => i !== 1), `${file}: visible section`);
+  for (const [index, tab] of tabs.entries()) {
+    tab.state.click();
+    assert.deepEqual(tabs.map(t => t.state.pressed), modes.map((_, i) => String(i === index)), `${file}: selected state`);
+    assert.deepEqual(modes.map(name => sections[name].hidden), modes.map((_, i) => i !== index), `${file}: visible section`);
+  }
 }
 check('physics/middle/motion.html', ['concept', 'uniform', 'graphs', 'quiz'], true);
-check('chemistry/high/mole-concept.html', ['learn', 'practice', 'quiz'], false);
+check('chemistry/high/mole-concept.html', ['learn', 'practice', 'concentration', 'quiz'], false);
 check('science/sink-float.html', ['learn', 'practice', 'quiz'], false);
 console.log('Pilot mode switching scenarios passed');
