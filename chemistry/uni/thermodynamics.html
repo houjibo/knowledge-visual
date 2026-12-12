@@ -72,7 +72,10 @@
   .quiz-opt.correct { background: rgba(16,185,129,0.3); border-color: #10b981; }
   .quiz-opt.wrong { background: rgba(239,68,68,0.3); border-color: #ef4444; }
   .quiz-feedback { margin-top: 12px; font-size: 14px; color: #fbbf24; min-height: 22px; line-height: 1.6; }
-  .quiz-nav { display: flex; gap: 10px; margin-top: 14px; }
+  .quiz-nav { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+  .quiz-opt { width: 100%; text-align: left; color: inherit; font: inherit; overflow-wrap: anywhere; }
+  #quizScore, #quizResult, #quizHelp { line-height: 1.8; font-size: 14px; }
+  #quizScore, #quizResult { margin-top: 14px; }
   .quiz-nav button { padding: 8px 18px; border-radius: 10px; border: none; cursor: pointer; font-size: 14px; background: var(--primary); color: white; transition: all .2s; font-weight: 500; }
   .quiz-nav button:disabled { opacity: 0.4; cursor: default; }
 
@@ -308,20 +311,25 @@
       <!-- Section 3: 知识测验 -->
       <div class="section" data-section="3">
         <h3>📝 知识测验</h3>
-        <div class="concept-box">
-          测试你对化学热力学的理解！<br>
-          共 6 道题目，涵盖状态方程、热力学定律和反应热计算。
+        <div class="concept-box" id="quizHelp">
+          六题概念练习，检查状态方程、功约定、理想气体和焓的条件。当前六题全部正确后，点击“核对本轮”保存本页练习记录；可以订正，首次成绩保留。提示可帮助完成练习，记录不代表课程掌握。刷新会重新开始本轮，已有记录保留。
         </div>
-
+        <p id="quizScore" role="status"></p>
         <div class="quiz" id="quiz3">
           <div class="quiz-q"></div>
-          <div class="quiz-opts"></div>
-          <div class="quiz-feedback"></div>
+          <div class="quiz-opts" role="group" aria-label="本题单选答案"></div>
+          <div class="quiz-feedback" id="quizFeedback" role="status"></div>
           <div class="quiz-nav">
-            <button onclick="quizPrev()">上一题</button>
-            <button onclick="quizNext()">下一题</button>
+            <button type="button" id="quizPrev">上一题</button>
+            <button type="button" id="quizNext">下一题</button>
           </div>
         </div>
+        <div class="quiz-nav">
+          <button type="button" id="quizSubmit">核对本轮</button>
+          <button type="button" id="quizRestart">重新开始本轮</button>
+          <button type="button" id="quizSave" hidden>重试保存进度</button>
+        </div>
+        <p id="quizResult" role="status"></p>
       </div>
     </div>
   </div>
@@ -331,6 +339,7 @@
 <script src="assets/pv-work-model.js"></script>
 <script src="assets/enthalpy-difference-model.js"></script>
 <script src="assets/formation-enthalpy-model.js"></script>
+<script src="assets/thermodynamics-quiz-model.js"></script>
 <script>
 const canvas = document.getElementById('mainCanvas');
 const ctx = canvas.getContext('2d');
@@ -718,84 +727,74 @@ function redraw() {
 }
 animate();
 
-// Quiz
+// Six finite practice questions: first answers and current corrections stay separate.
 const quizzes = [
-  { q: '理想气体状态方程 PV = nRT 中，R 的单位是？', opts: ['J/(mol·K)', 'Pa·L', 'kJ/mol', '无单位'], ans: 0, exp: 'R = 8.314 J/(mol·K)，是理想气体常数。' },
-  { q: '热力学第一定律的表达式是？', opts: ['ΔU = Q + W', 'ΔU = Q - W', 'Q = ΔU + W', 'W = Q + ΔU'], ans: 1, exp: 'ΔU = Q - W，系统内能变化等于吸收的热量减去对外做的功。' },
-  { q: '等温过程中，理想气体的内能变化 ΔU =？', opts: ['> 0', '< 0', '= 0', '不确定'], ans: 2, exp: '等温过程温度不变，理想气体内能只与温度有关，所以 ΔU = 0。' },
-  { q: '放热反应的焓变 ΔH 是？', opts: ['> 0', '< 0', '= 0', '无法判断'], ans: 1, exp: '放热反应释放能量，产物焓小于反应物焓，ΔH < 0。' },
-  { q: '盖斯定律说明反应热与什么无关？', opts: ['温度', '压强', '反应路径', '物质种类'], ans: 2, exp: '盖斯定律：反应热只与始末状态有关，与反应路径无关。' },
-  { q: '绝热过程中，系统与外界？', opts: ['无物质交换', '无热量交换', '无功交换', '无任何交换'], ans: 1, exp: '绝热过程 Q = 0，系统与外界无热量交换，但可以做功。' }
+  {q:'理想气体状态方程 PV = nRT 中，P用Pa、V用m³、n用mol、T用K，R的单位是？',opts:['J/(mol·K)','Pa·L','kJ/mol','无单位'],ans:0,hint:'由R = PV/(nT)核单位，Pa·m³ = J。',exp:'按所给SI单位，R约为8.314 J/(mol·K)。改变P、V的单位时须配套改变R的数值。'},
+  {q:'封闭系统忽略整体动能和势能变化，Q以吸热为正，W以系统对外做功为正。下列哪一式表示第一定律？',opts:['ΔU = Q + W','ΔU = Q − W','ΔU = W − Q','ΔU = −Q − W'],ans:1,hint:'吸热使能量增加，对外做功使能量减少；按题目功的符号列式。',exp:'该约定下ΔU = Q − W；等价移项式Q = ΔU + W也成立。若w以外界对系统做功为正，则w = −W，写成ΔU = Q + w。'},
+  {q:'组成和物质的量固定的理想气体，始末温度相同，其内能变化ΔU为？',opts:['一定大于0','一定小于0','等于0','一定等于对外做功W'],ans:2,hint:'先看内能在这些前提下由什么决定。',exp:'固定组成和物质的量的理想气体，U只随温度变化；始末温度相同给出ΔU = 0。这不意味着Q、W分别为零。'},
+  {q:'封闭系统忽略整体动能和势能变化，恒压且只有体积功，反应向外界放热（Qₚ < 0）。其焓变ΔH为？',opts:['大于0','小于0','一定等于0','只由反应快慢决定'],ans:1,hint:'在题给条件下先写出Qₚ与ΔH的关系，再判断符号。',exp:'恒压且只有体积功时Qₚ = ΔH；Qₚ < 0，所以ΔH < 0。额外的非体积功不能在这个关系中忽略。'},
+  {q:'各物质数量、组成及各自温度、压力、相态都确定，比较相同始态和终态的两条路径，焓变ΔH与哪项无关？',opts:['始末温度','始末相态','经过的路径','所取物质数量'],ans:2,hint:'焓是状态函数；先区分状态差与过程中的热量。',exp:'相同始末状态的ΔH相同。赫斯定律把各步ΔH相加得到总ΔH；一般过程热量Q不是状态函数，不能直接宣称与路径无关。'},
+  {q:'绝热过程的定义直接要求哪项成立？',opts:['一定没有物质交换','系统与外界无热量交换，Q = 0','系统不对外做功，W = 0','系统与外界没有任何能量交换'],ans:1,hint:'绝热限定的是热量交换，不是所有能量交换。',exp:'绝热指Q = 0；仍可通过功传递能量。封闭、绝热、刚性和孤立是不同条件，不能相互替代。'}
 ];
-
-let quizIdx = 0;
-function renderQuiz() {
-  const container = document.getElementById('quiz3');
-  const q = quizzes[quizIdx];
-  container.querySelector('.quiz-q').textContent = `Q${quizIdx + 1}/${quizzes.length}: ${q.q}`;
-  const optsDiv = container.querySelector('.quiz-opts');
-  optsDiv.innerHTML = '';
-  q.opts.forEach((opt, i) => {
-    const div = document.createElement('div');
-    div.className = 'quiz-opt';
-    div.textContent = opt;
-    div.onclick = () => {
-      if (optsDiv.querySelector('.correct') || optsDiv.querySelector('.wrong')) return;
-      div.classList.add(i === q.ans ? 'correct' : 'wrong');
-      if (i !== q.ans) optsDiv.children[q.ans].classList.add('correct');
-      container.querySelector('.quiz-feedback').textContent = (i === q.ans ? '✅ 正确！' : '❌ 错误。') + q.exp;
-    };
-    optsDiv.appendChild(div);
+let quizIdx=0,quizState=ThermodynamicsQuiz.create(quizzes.map(q=>q.ans));
+let quizSubmitted=false,quizCanSave=false,quizSavedThisCheck=false,quizHasRecord=PageProgress.isDone('thermodynamics'),quizWriteFailed=false,quizNotice='';
+function syncQuizCompletion(){
+  document.getElementById('done-mark').textContent=quizWriteFailed
+    ?(quizHasRecord?'已有练习记录；本轮未保存':'本轮进度未保存')
+    :quizSavedThisCheck?'✓ 本页练习完成':quizHasRecord?'已有练习记录（本轮单列）':'';
+}
+function saveQuizProgress(){
+  if(!quizCanSave||!ThermodynamicsQuiz.summarize(quizState).qualified||quizSavedThisCheck)return;
+  quizSavedThisCheck=PageProgress.markDone('thermodynamics')===true;
+  quizWriteFailed=!quizSavedThisCheck;
+  if(quizSavedThisCheck)quizHasRecord=true;
+  syncQuizCompletion();
+}
+function refreshQuiz(){
+  const summary=ThermodynamicsQuiz.summarize(quizState),q=quizzes[quizIdx],current=quizState.choices[quizIdx],first=quizState.first[quizIdx];
+  document.getElementById('quizScore').textContent=`本轮首次答对 ${summary.firstCorrect}/6，当前答对 ${summary.currentCorrect}/6，已作答 ${summary.answered}/6。`;
+  document.querySelectorAll('#quiz3 .quiz-opt').forEach((button,index)=>{
+    const selected=current===index;button.setAttribute('aria-pressed',String(selected));
+    button.classList.toggle('correct',selected&&index===q.ans);button.classList.toggle('wrong',selected&&index!==q.ans);
   });
-  container.querySelector('.quiz-feedback').textContent = '';
+  document.getElementById('quizFeedback').textContent=current===null?'':current===q.ans
+    ?(first===q.ans?'✅ 正确。':'✅ 订正正确，首次成绩保留。')+' '+q.exp
+    :'再想想。'+q.hint+(first===q.ans?' 本题首次答对记录保留。':' 本题首次答错，订正不会改写首次成绩。');
+  document.getElementById('quizResult').textContent=quizNotice||(quizSubmitted
+    ?`本轮首次答对 ${summary.firstCorrect}/6，当前答对 ${summary.currentCorrect}/6。`+(summary.qualified
+      ?(summary.firstCorrect===6?'首次作答全部正确。':'订正练习完成。')+(quizSavedThisCheck?'进度已保存。':'进度未保存，请重试。')
+      :`还有 ${6-summary.currentCorrect} 道需要订正，修改后请重新核对本轮。`):'');
+  document.getElementById('quizSave').hidden=!quizCanSave||quizSavedThisCheck;
+  syncQuizCompletion();
 }
-
-function quizNext() {
-  if (quizIdx < quizzes.length - 1) { quizIdx++; renderQuiz(); }
+function renderQuiz(){
+  const q=quizzes[quizIdx],options=document.querySelector('#quiz3 .quiz-opts');
+  document.querySelector('#quiz3 .quiz-q').textContent=`Q${quizIdx+1}/6: ${q.q}`;
+  options.replaceChildren();
+  q.opts.forEach((text,index)=>{
+    const button=document.createElement('button');button.type='button';button.className='quiz-opt';button.textContent=`${String.fromCharCode(65+index)}. ${text}`;button.setAttribute('aria-pressed','false');
+    button.addEventListener('click',()=>{
+      quizState=ThermodynamicsQuiz.choose(quizState,quizIdx,index);quizSubmitted=false;quizCanSave=false;quizSavedThisCheck=false;quizWriteFailed=false;quizNotice='';refreshQuiz();
+    });options.appendChild(button);
+  });
+  document.getElementById('quizPrev').disabled=quizIdx===0;document.getElementById('quizNext').disabled=quizIdx===5;refreshQuiz();
 }
-function quizPrev() {
-  if (quizIdx > 0) { quizIdx--; renderQuiz(); }
+function navigateQuiz(delta){
+  const next=quizIdx+delta;if(next<0||next>5)return;quizIdx=next;renderQuiz();
+  const button=document.getElementById(delta<0?'quizPrev':'quizNext');(button.disabled?document.querySelector('#quiz3 .quiz-opt'):button).focus({preventScroll:true});
 }
-
-// 进度追踪：每题首次答对记录，全部答对 → markDone
-const quizFirstTryCorrect = new Array(quizzes.length).fill(false);
-const quizTried = new Array(quizzes.length).fill(false);
-
-function checkAllDone() {
-  if (quizFirstTryCorrect.every(v => v) && typeof PageProgress !== 'undefined') {
-    PageProgress.markDone('thermodynamics');
-    document.getElementById('done-mark').textContent = '✓ 已完成';
-  }
-}
-
-// 包装 renderQuiz 注入追踪：在 opt click 内已加 correct/wrong class，借 answer 事件钩子
-document.addEventListener('click', (e) => {
-  const opt = e.target.closest('.quiz-opt');
-  if (!opt) return;
-  const container = opt.closest('.quiz');
-  if (!container || container.id !== 'quiz3') return;
-  if (quizTried[quizIdx]) return; // 本题已答过
-  quizTried[quizIdx] = true;
-  const opts = Array.from(container.querySelectorAll('.quiz-opt'));
-  const chosenIdx = opts.indexOf(opt);
-  if (chosenIdx === quizzes[quizIdx].ans) {
-    quizFirstTryCorrect[quizIdx] = true;
-  }
-  // 答错也允许 retry —— 重置本题标记让用户可再试一次才解锁
-  setTimeout(() => {
-    if (!quizFirstTryCorrect[quizIdx]) {
-      quizTried[quizIdx] = false; // 答错可再试
-    }
-    checkAllDone();
-  }, 50);
+document.getElementById('quizPrev').addEventListener('click',()=>navigateQuiz(-1));
+document.getElementById('quizNext').addEventListener('click',()=>navigateQuiz(1));
+document.getElementById('quizSubmit').addEventListener('click',()=>{
+  const summary=ThermodynamicsQuiz.summarize(quizState);
+  if(!summary.canSubmit){quizNotice=`请先回答六道题，还有 ${6-summary.answered} 道未答。`;quizIdx=quizState.first.indexOf(null);renderQuiz();document.querySelector('#quiz3 .quiz-opt').focus();return;}
+  quizSubmitted=true;quizNotice='';quizCanSave=summary.qualified;saveQuizProgress();refreshQuiz();
 });
-
+document.getElementById('quizSave').addEventListener('click',()=>{saveQuizProgress();refreshQuiz();});
+document.getElementById('quizRestart').addEventListener('click',()=>{
+  quizIdx=0;quizState=ThermodynamicsQuiz.create(quizzes.map(q=>q.ans));quizSubmitted=false;quizCanSave=false;quizSavedThisCheck=false;quizWriteFailed=false;quizNotice='';renderQuiz();document.querySelector('#quiz3 .quiz-opt').focus();
+});
 renderQuiz();
-
-// 进入时若已完成则回填角标
-if (typeof PageProgress !== 'undefined' && PageProgress.isDone('thermodynamics')) {
-  document.getElementById('done-mark').textContent = '✓ 已完成';
-}
 </script>
   <script src="assets/nav.js" data-home="../../index.html" data-back="index.html" data-label="大学化学"></script>
 </body>
