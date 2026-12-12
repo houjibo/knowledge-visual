@@ -22,7 +22,7 @@ The practice SHALL state the relevant inertial frame and collision impulse condi
 
 ### Requirement: Provide native answer controls and truthful save recovery
 
-The practice SHALL provide keyboard answer buttons, retain feedback and focus when navigating, show a failed progress write, and permit retry after storage recovers without overwriting an invalid original record or unrelated progress.
+The practice SHALL provide keyboard answer buttons, retain feedback and focus when navigating, keep its nonessential decoration static, show a failed progress write, and permit retry after storage recovers without overwriting an invalid original record or unrelated progress.
 
 #### Scenario: Retry saving a qualified round
 
