@@ -24,3 +24,7 @@
 必修 1 的学业要求还有力学实验。固定力 14 N，将质量由 2 kg 调至 4 kg，模型加速度由 7 降为 3.5 m/s²。模拟能用于控制变量的比较。学生自己设计实验、操作器材、分析误差及交流结果仍待取得直接证据。兴趣与安全意识段保留待映射状态。[内容映射](../plans/curriculum-crosswalks/high-physics-mechanical-motion-hs25.json) · [学业映射](../plans/curriculum-crosswalks/high-physics-mechanical-motion-hs25-academic.json)
 
 此次公开观察固定在 `0a76e8a`。四个页面分别在 1280 和 320 像素宽度完成正常操作，逐张查看 12 幅图。材料记录保留实际读取的页面版本、输入输出、截图指纹以及画布取样位置。接续先修带符号的运动图，再逐项审必修 1 第二主题及实验。[学习页面](../../physics/high/motion.html) · [操作和取样记录](high-physics-motion-materials-2026-12-12.json)
+
+## 公开验收
+
+固定提交 `d2fed72` 的功能回归通过 4149 项，另有 15 项按既有配置跳过。开发站和发布包各加载 423 页，发布契约 22 项，发布检查 83 组。主分支七项 CI 成功，66 个关联文件与线上字节逐一吻合。桌面和 320 像素视口共通过 8 个正常操作用例，另走完 8 条观察流程，实际查看 12 张新画面。[源提交的检查和发布](https://github.com/houjibo/knowledge-visual/actions/runs/48916288119)
