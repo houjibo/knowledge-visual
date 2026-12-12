@@ -107,6 +107,14 @@
   .enthalpy-input input[aria-invalid="true"] { border-color: #fca5a5; }
   .enthalpy-error { min-height: 22px; margin-top: 6px; color: #fca5a5; font-size: 14px; }
   #enthalpyResult { font-size: 18px; color: #fbbf24; overflow-wrap: anywhere; }
+  .formation-data { width: 100%; border-collapse: collapse; font-size: 14px; margin: 14px 0; }
+  .formation-data th, .formation-data td { padding: 8px 5px; text-align: left; border-bottom: 1px solid #475569; }
+  .formation-data td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  .formation-select { display: block; width: 100%; max-width: 100%; margin: 8px 0 14px; padding: 10px; border-radius: 8px; font: inherit; color: var(--light); background: #1e293b; border: 1px solid #94a3b8; }
+  .formation-equation, #formationWorked, #formationFeedback { overflow-wrap: anywhere; white-space: pre-line; line-height: 1.8; }
+  .formation-links a { color: #7dd3fc; }
+  #formationForm button { padding: 10px 16px; border-radius: 8px; border: 2px solid #fbbf24; background: #f59e0b; color: #0f172a; font: inherit; font-weight: 600; cursor: pointer; }
+  #formationProgress { margin: 12px 0; font-size: 14px; }
   .section { display: none; }
   .section.active { display: block; }
 
@@ -232,6 +240,11 @@
 
       <!-- Section 2: 给定相对焓差 -->
       <div class="section" data-section="2">
+        <div class="mode-switch" role="group" aria-label="反应焓学习活动">
+          <button type="button" class="mode-btn active" data-enthalpy="relative" aria-pressed="true">相对焓差模型</button>
+          <button type="button" class="mode-btn" data-enthalpy="formation" aria-pressed="false">生成焓计算</button>
+        </div>
+        <div id="relativeEnthalpy">
         <h3>🔬 相对焓差与反应热条件</h3>
         <div class="concept-box pv-description">
           对同一给定体系，用<span class="hl4">相同参考零点</span>计始态与终态的相对焓，焓差为 ΔH = H₂ − H₁。
@@ -261,6 +274,35 @@
           <div><b>键焓估计</b><br>断键吸热，成键放热；用平均键焓估计反应焓时需说明适用物态与近似，不能当作精确生成焓数据。</div>
           <div><b>参考零点</b><br>两态同时加上同一参考常量，焓差不变。改变体系的物质数量或状态时，不能继续沿用同一组总量。</div>
         </div>
+        </div>
+        <div id="formationEnthalpy" hidden>
+          <h3>按生成焓数据独立计算</h3>
+          <p class="pv-description">先按给定物质的量分别求和，再算总焓变并判断吸放热。表内是每摩尔生成焓；本题按列出的数量计算总量，答案单位为 kJ。</p>
+          <label for="formationRecord">选择给定记录</label>
+          <select id="formationRecord" class="formation-select"></select>
+          <div class="formula-box formation-equation" id="formationEquation"></div>
+          <p class="pv-description" id="formationQuantity"></p>
+          <table class="formation-data"><caption>给定标准生成焓 ΔfH°（kJ/mol）</caption><thead><tr><th scope="col">物质与相态</th><th scope="col">ΔfH°</th></tr></thead><tbody id="formationDataRows"></tbody></table>
+          <p class="pv-description formation-links" id="formationSource">数据条件：298.15 K、1 bar。甲烷、二氧化碳和水取 NIST WebBook 所列 Chase（1998）评估，氧气按元素参考态零值。不同评估或舍入可能不同，按本表核算。<br>
+            <a href="https://webbook.nist.gov/cgi/cbook.cgi?ID=C74828&amp;Mask=1&amp;Units=SI" target="_blank" rel="noopener">甲烷</a> · <a href="https://webbook.nist.gov/cgi/cbook.cgi?ID=C124389&amp;Mask=1&amp;Units=SI" target="_blank" rel="noopener">二氧化碳</a> · <a href="https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&amp;Mask=3&amp;Units=SI" target="_blank" rel="noopener">水的两相</a> · <a href="https://cccbdb.nist.gov/exp2x.asp?casno=7782447&amp;charge=0" target="_blank" rel="noopener">氧气参考值</a>
+          </p>
+          <p class="pv-description">气态水使用标准气相参考值，不表示水在298.15 K、1 bar的稳定相是气体。这是给定热化学数据的计算练习，不模拟实际燃烧或汽化过程。</p>
+          <form id="formationForm">
+            <p class="pv-description" id="formationInputHelp">加权规则：物质的量（mol）× 生成焓（kJ/mol），各项相加得 kJ。本组答案在±1000 kJ内，最多两位小数。</p>
+            <div class="enthalpy-field"><label for="formationReactants">反应物加权和（kJ）</label><div class="enthalpy-input"><input id="formationReactants" type="text" inputmode="decimal" aria-describedby="formationInputHelp formationReactantsError"><span>kJ</span></div><p class="enthalpy-error" id="formationReactantsError"></p></div>
+            <div class="enthalpy-field"><label for="formationProducts">产物加权和（kJ）</label><div class="enthalpy-input"><input id="formationProducts" type="text" inputmode="decimal" aria-describedby="formationInputHelp formationProductsError"><span>kJ</span></div><p class="enthalpy-error" id="formationProductsError"></p></div>
+            <div class="enthalpy-field"><label for="formationDelta">总焓变 ΔH（kJ）</label><div class="enthalpy-input"><input id="formationDelta" type="text" inputmode="decimal" aria-describedby="formationInputHelp formationDeltaError"><span>kJ</span></div><p class="enthalpy-error" id="formationDeltaError"></p></div>
+            <label for="formationKind">恒压、只有体积功时的热效应</label>
+            <select id="formationKind" class="formation-select" aria-describedby="formationKindError"><option value="">先做自己的判断</option><option value="exothermic">放热</option><option value="endothermic">吸热</option><option value="zero">净焓变为零</option></select>
+            <p class="enthalpy-error" id="formationKindError"></p>
+            <button type="submit">核对这份记录</button>
+          </form>
+          <p id="formationProgress" aria-live="polite"></p>
+          <div class="calc-result" id="formationFeedback" role="status" aria-live="polite" data-solved="false"></div>
+          <div class="concept-box pv-description" id="formationWorked" hidden></div>
+          <p class="pv-description">图只在有效提交后按题目给定数据比较始末参考总焓，供订正；它不画反应机理或活化能。净热量等于ΔH还须恒压且只有体积功。</p>
+          <div class="concept-box pv-description">赫斯关系：液态水的燃烧记录 + 2 mol水的汽化记录 = 气态水的燃烧记录。分别核对前三份记录，再比较总和。<p id="formationHessNumbers" hidden></p></div>
+        </div>
       </div>
 
       <!-- Section 3: 知识测验 -->
@@ -288,6 +330,7 @@
 <script src="assets/common.js"></script>
 <script src="assets/pv-work-model.js"></script>
 <script src="assets/enthalpy-difference-model.js"></script>
+<script src="assets/formation-enthalpy-model.js"></script>
 <script>
 const canvas = document.getElementById('mainCanvas');
 const ctx = canvas.getContext('2d');
@@ -306,6 +349,10 @@ const cH = () => canvas.getBoundingClientRect().height;
 
 let currentTab = 0;
 let currentProcess = 'isothermal';
+let enthalpyActivity = 'relative';
+let formationId = FormationEnthalpyModel.records[0].id;
+const formationDrafts = Object.fromEntries(FormationEnthalpyModel.records.map(record => [record.id, {raw: {reactants: '', products: '', delta: '', kind: ''}, checked: false, solved: false, result: null}]));
+const formationFields = {reactants: 'formationReactants', products: 'formationProducts', delta: 'formationDelta', kind: 'formationKind'};
 let T = 300, V = 20, n = 2;
 
 
@@ -491,7 +538,11 @@ function updateCalcResult() {
   return m;
 }
 function drawReactionHeat() {
-  const m = updateCalcResult(), w = cW(), h = cH();
+  if (enthalpyActivity === 'formation') { drawFormationEnthalpy();return; }
+  paintEnthalpyComparison(updateCalcResult());
+}
+function paintEnthalpyComparison(m) {
+  const w = cW(), h = cH();
   ctx.clearRect(0, 0, w, h);ctx.fillStyle = '#e2e8f0';ctx.font = '14px sans-serif';ctx.textAlign = 'center';
   if (!m.valid) {
     ctx.fillText('请填写有效的始态与终态相对焓', w / 2, h / 2 - 12);
@@ -524,6 +575,84 @@ function drawReactionHeat() {
   ctx.font = '12px sans-serif';ctx.fillStyle = '#cbd5e1';ctx.fillText('按当前两态缩放 · 参考零点可能在图外', w / 2, h - 12);
   canvas.setAttribute('aria-label', '给定相对焓能级：始态' + EnthalpyDifferenceModel.format(m.initial.cents) + ' kJ，终态' + EnthalpyDifferenceModel.format(m.final.cents) + ' kJ；焓差' + EnthalpyDifferenceModel.format(m.deltaCents, true) + ' kJ。');
 }
+
+function drawFormationEnthalpy() {
+  const draft = formationDrafts[formationId];
+  if (draft.checked && draft.result.complete) {
+    const expected = draft.result.expected;
+    paintEnthalpyComparison(expected.diagram);
+    canvas.setAttribute('aria-label', '给定记录 ' + formationId + '，按表列生成焓与数量计算；始末差为' + FormationEnthalpyModel.format(expected.deltaCents, true) + ' kJ。图显示题目数据，供核对订正。');
+  } else {
+    const w = cW(), h = cH();ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = '#cbd5e1';ctx.font = '14px sans-serif';ctx.textAlign = 'center';
+    ctx.fillText('先按给定数据列式，再核对答案', w / 2, h / 2 - 12);
+    ctx.fillText('完成三项数值与热效应判断', w / 2, h / 2 + 16);
+    canvas.setAttribute('aria-label', '生成焓计算等待本记录的有效提交，未展示结果。');
+  }
+}
+function weightedText(terms) {
+  return terms.map(t => t.moles + ' mol × (' + FormationEnthalpyModel.format(FormationEnthalpyModel.species[t.id].centsPerMol) + ' kJ/mol)').join(' + ');
+}
+function renderFormation() {
+  const expected = FormationEnthalpyModel.calculate(formationId), draft = formationDrafts[formationId];
+  document.getElementById('formationEquation').textContent = expected.record.equation;
+  const quantities = terms => terms.map(t => t.moles + ' mol ' + FormationEnthalpyModel.species[t.id].label).join('，');
+  document.getElementById('formationQuantity').textContent = '反应物：' + quantities(expected.record.reactants) + '；产物：' + quantities(expected.record.products) + (expected.record.intermediate.length ? '；中间态：' + quantities(expected.record.intermediate) : '') + '。';
+  for (const [key, id] of Object.entries(formationFields)) document.getElementById(id).value = draft.raw[key];
+  renderFormationFeedback();
+}
+function renderFormationFeedback() {
+  const draft = formationDrafts[formationId], result = draft.result;
+  const hints = {reactants: '按各反应物的物质的量乘以生成焓后求和，不能漏掉系数。', products: '核对产物的相态和物质的量，逐项加权求和。', delta: '用产物加权和减去反应物加权和，保留正负号。', kind: '按总焓变的正、负或零判断；循环须看净值。'};
+  for (const [key, id] of Object.entries(formationFields)) {
+    const field = draft.checked ? result.fields[key] : null;
+    document.getElementById(id).setAttribute('aria-invalid', String(!!field && !field.correct));
+    document.getElementById(id + 'Error').textContent = !field || field.correct ? '' : field.valid ? hints[key] : field.message;
+  }
+  const feedback = document.getElementById('formationFeedback');feedback.dataset.solved = String(draft.solved);
+  feedback.textContent = !draft.checked ? '请填写三项数值并作判断，再核对这份记录。' : draft.solved ? '这份给定记录的三项数值与判断一致。可以换一份记录比较，也可修改后重新核对。' : result.complete ? '仍有项目需要订正，见字段提示；可参考下方算式后重新核对。' : '请先补全有效数值与判断。空白不代表零。';
+  const worked = document.getElementById('formationWorked');worked.hidden = !draft.checked || !result.complete;
+  if (!worked.hidden) {
+    const m = result.expected;
+    worked.textContent = '参考算式（供订正）：\n反应物：' + weightedText(m.record.reactants) + ' = ' + FormationEnthalpyModel.format(m.reactantCents) + ' kJ\n产物：' + weightedText(m.record.products) + ' = ' + FormationEnthalpyModel.format(m.productCents) + ' kJ\nΔH = (' + FormationEnthalpyModel.format(m.productCents) + ') − (' + FormationEnthalpyModel.format(m.reactantCents) + ') = ' + FormationEnthalpyModel.format(m.deltaCents, true) + ' kJ。' + (m.record.intermediate.length ? '\n汽化一腿：' + FormationEnthalpyModel.format(m.legCents[0], true) + ' kJ；冷凝一腿：' + FormationEnthalpyModel.format(m.legCents[1], true) + ' kJ；净值' + FormationEnthalpyModel.format(m.deltaCents) + ' kJ。始末相同不意味着每一步都没有热效应。' : '');
+  }
+  const solved = Object.values(formationDrafts).filter(d => d.solved).length;
+  document.getElementById('formationProgress').textContent = '已核对 ' + solved + '/4 给定记录；这只表示本组输入一致，不代表整个热力学主题完成。';
+  const hess = document.getElementById('formationHessNumbers');hess.hidden = !FormationEnthalpyModel.records.slice(0, 3).every(r => formationDrafts[r.id].solved);
+  hess.textContent = FormationEnthalpyModel.format(FormationEnthalpyModel.calculate('combustion-liquid').deltaCents) + ' + ' + FormationEnthalpyModel.format(FormationEnthalpyModel.calculate('two-water-vaporization').deltaCents) + ' = ' + FormationEnthalpyModel.format(FormationEnthalpyModel.calculate('combustion-vapor').deltaCents) + ' kJ。同一组给定数据的相态差额相符。';
+  if (currentTab === 2 && enthalpyActivity === 'formation') drawFormationEnthalpy();
+}
+function initFormation() {
+  const select = document.getElementById('formationRecord');
+  for (const record of FormationEnthalpyModel.records) {
+    const option = document.createElement('option');option.value = record.id;option.textContent = record.title;select.appendChild(option);
+  }
+  select.addEventListener('change', () => { formationId = select.value;renderFormation(); });
+  const rows = document.getElementById('formationDataRows');
+  for (const [id, data] of Object.entries(FormationEnthalpyModel.species)) {
+    const tr = document.createElement('tr');tr.dataset.species = id;
+    for (const text of [data.label, FormationEnthalpyModel.format(data.centsPerMol)]) { const td = document.createElement('td');td.textContent = text;tr.appendChild(td); }
+    rows.appendChild(tr);
+  }
+  for (const [key, id] of Object.entries(formationFields)) document.getElementById(id).addEventListener(key === 'kind' ? 'change' : 'input', e => {
+    const draft = formationDrafts[formationId];draft.raw[key] = e.target.value;draft.checked = false;draft.solved = false;draft.result = null;renderFormationFeedback();
+  });
+  document.getElementById('formationForm').addEventListener('submit', e => {
+    e.preventDefault();const draft = formationDrafts[formationId];draft.result = FormationEnthalpyModel.check(formationId, draft.raw);draft.checked = true;draft.solved = draft.result.solved;renderFormationFeedback();
+    const invalid = Object.keys(formationFields).find(key => !draft.result.fields[key].correct);
+    if (invalid) document.getElementById(formationFields[invalid]).focus();
+  });
+  document.querySelectorAll('[data-enthalpy]').forEach(button => button.addEventListener('click', () => {
+    enthalpyActivity = button.dataset.enthalpy;
+    document.querySelectorAll('[data-enthalpy]').forEach(b => { const on = b === button;b.classList.toggle('active', on);b.setAttribute('aria-pressed', String(on)); });
+    document.getElementById('relativeEnthalpy').hidden = enthalpyActivity !== 'relative';
+    document.getElementById('formationEnthalpy').hidden = enthalpyActivity !== 'formation';
+    if (enthalpyActivity === 'formation') renderFormation();
+    if (currentTab === 2) drawReactionHeat();
+  }));
+  renderFormation();
+}
+initFormation();
 
 // Tab switching
 document.querySelectorAll('.tab').forEach(tab => {

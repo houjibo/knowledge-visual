@@ -233,3 +233,5 @@
 [大学化学P–V图与体积功](university-chemistry-pv-work-2026-12-12.md)统一四种路径、有符号体积功和能量平衡，补终态操作、真实刻度及可逆理想气体条件。
 
 [大学化学相对焓差与有效输入](university-chemistry-reaction-enthalpy-2026-12-12.md)区分净零与吸放热、无效输入与数值零，统一比例能级，并单列下一片真实相态数据。
+
+[大学化学生成焓加权与赫斯关系](university-chemistry-formation-enthalpy-2026-12-12.md)提供四份按相态与物质数量加权的给定记录，保留订正和草稿，区分净零与非零循环两腿。
