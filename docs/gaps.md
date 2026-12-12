@@ -1,6 +1,6 @@
 # 项目差距与后续方向
 
-[高中物理必修范围与机械运动](assessments/high-physics-motion-hs25-2026-12-12.md)。三个必修模块有 42 项编号内容、12 段学业要求和 12 项必做实验。已审第一主题 4 项，各有部分材料。必修 1 的四个学业段中三段有部分材料，兴趣与安全意识段待取证。 下一片优先修正反向运动在普通图上的零轴截断以及深入图的参数与读数，再审相互作用与运动定律。
+[高中物理反向运动图与有向面积](assessments/high-motion-signed-graphs-2026-12-12.md)。普通位移图和速度图能画出负值，深入图同步参数旁注，三段运动单独读出 9 s、0 m/s 与 27 m。必修 1.1.3 和学业第一段仍有部分材料，学生实验与独立解题待补。 下一片轮换到小学数学，先核第一学段数与运算的原页和学业范围，再从学生真实可操作的任务取证。
 
 最后局部核查：2026-12-11；[STA-10百分位数估计](assessments/high-statistics-percentile-estimation-2026-12-10.md)、[CS2023首轮有限证据映射](assessments/university-cs2023-al-foundational-evidence-2026-12-10.md)、[生成树准确性](assessments/university-spanning-tree-validity-2026-12-10.md)、[欧拉迹完整性](assessments/university-euler-trail-integrity-2026-12-10.md)及[BFS有效起点与真实队列](assessments/university-bfs-queue-integrity-2026-12-10.md)已分别完成有限范围验收与实际归档；BFS归档提交64a4315的新七项与公网七文件已核；[图与树跨导航复核](assessments/university-cs2023-graph-tree-evidence-2026-12-10.md)已完成固定fb4c12c新七项/公网24文件验收并实际归档，归档后文档新发布另核。本页仍是分批局部审计，未完成19个学科阶段的完整映射或全站体验核验。
 
