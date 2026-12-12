@@ -9,6 +9,7 @@ from check_chemistry_composition_evidence import check_composition
 from check_primary_science_evidence import check_primary_science
 from check_high_math_required_scope import check_required_scope
 from check_high_physics_required_scope import check_required_physics
+from check_high_chemistry_required_scope import check_required_chemistry
 from check_primary_math_number_scope import check_primary_math_numbers
 from check_primary_information_scope import check_primary_information
 
@@ -267,6 +268,7 @@ def main() -> None:
     check_primary_science()
     check_required_scope()
     check_required_physics()
+    check_required_chemistry()
     check_primary_math_numbers()
     check_primary_information()
     check_canonical_subsets()
