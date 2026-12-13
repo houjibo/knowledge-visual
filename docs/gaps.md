@@ -1,6 +1,6 @@
 # 项目差距与后续方向
 
-[小学数字编码中的商品标签](assessments/primary-digital-code-labels-2026-12-12.md)。数学目录的三个文具标签可按完整 13 位编号查包装，试改末位并由算式订正，实际条纹能解回印出的编号。 接续核对现行信息科技小学原页，以及学生自主制定编号、处理重复编号的任务。身份证模式的示例需另核依据。
+[中小学人工智能通识指南与小学分类活动](assessments/school-ai-guide-primary-scope-2026-12-12.md)。两份同文指南逐段核定三个学段各四个培养目标。小学水果活动的四张练习图都复用了训练图，颜色两张正确、形状四张正确。 下一片让学生先作独立判断、再比较人和单特征规则的依据，加入与训练示意图区分的情境。小学信息科技修订本原页仍待取得。
 
 最后局部核查：2026-12-11；[STA-10百分位数估计](assessments/high-statistics-percentile-estimation-2026-12-10.md)、[CS2023首轮有限证据映射](assessments/university-cs2023-al-foundational-evidence-2026-12-10.md)、[生成树准确性](assessments/university-spanning-tree-validity-2026-12-10.md)、[欧拉迹完整性](assessments/university-euler-trail-integrity-2026-12-10.md)及[BFS有效起点与真实队列](assessments/university-bfs-queue-integrity-2026-12-10.md)已分别完成有限范围验收与实际归档；BFS归档提交64a4315的新七项与公网七文件已核；[图与树跨导航复核](assessments/university-cs2023-graph-tree-evidence-2026-12-10.md)已完成固定fb4c12c新七项/公网24文件验收并实际归档，归档后文档新发布另核。本页仍是分批局部审计，未完成19个学科阶段的完整映射或全站体验核验。
 
