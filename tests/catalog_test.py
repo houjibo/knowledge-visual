@@ -28,8 +28,8 @@ class CatalogTest(unittest.TestCase):
                 'ai/primary/feature-classification-lab.html': '<title>特征线索分类实验室 · 小学人工智能</title>',
                 'ai/high/index.html': '<a href="classifier-lab.html">机器学习 分类边界</a>'
                                       '<a href="train-test-generalization.html">训练集与测试集实验室</a>',
-                'ai/high/classifier-lab.html': '<title>分类边界实验室</title>',
-                'ai/high/train-test-generalization.html': '<title>训练与测试集实验室 · 高中人工智能</title>',
+                'ai/high/classifier-lab.html': '<title>分类边界实验室</title><svg><title>合成样本分类图</title></svg>',
+                'ai/high/train-test-generalization.html': '<title>训练与测试集实验室 · 高中人工智能</title><svg><title>留出样本与阈值</title></svg>',
                 'simulation-world/index.html': '<title>模拟世界</title><a href="solar-system.html">太阳系模拟</a><a href="gear-transmission.html">机械传动 · 工业应用</a>',
                 'simulation-world/solar-system.html': '<title>太阳系模拟 · 模拟世界</title>',
                 'simulation-world/gear-transmission.html': '<title>齿轮传动模拟 · 模拟世界</title>',
@@ -54,9 +54,11 @@ class CatalogTest(unittest.TestCase):
             classifier = next(x for x in entries if x['subject'] == 'ai')
             self.assertEqual(classifier['stage'], 'high')
             self.assertIn('机器学习 分类边界', classifier['aliases'])
+            self.assertEqual(classifier['title'], '分类边界实验室')
             train_test = next(x for x in entries if x['path'] == 'ai/high/train-test-generalization.html')
             self.assertEqual(train_test['subject'], 'ai')
             self.assertEqual(train_test['stage'], 'high')
+            self.assertEqual(train_test['title'], '训练与测试集实验室 · 高中人工智能')
             self.assertIn('训练集与测试集实验室', train_test['aliases'])
             feature_classification = next(x for x in entries if x['path'] == 'ai/primary/feature-classification-lab.html')
             self.assertEqual(feature_classification['subject'], 'ai')

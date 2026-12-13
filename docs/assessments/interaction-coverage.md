@@ -8,11 +8,11 @@
 
 ## 已登记部分交互证据
 
-- [分类边界实验室 · 高中人工智能合成二维样本分类图](../../ai/high/classifier-lab.html)
+- [分类边界实验室 · 高中人工智能](../../ai/high/classifier-lab.html)
   - 桌面与移动浏览器验证两个独立学科入口、旧主题地址跳转、四个首批主题的核心计算、正确/错误反馈、完成记录或存储失败、重置、键盘操作、旧进度迁移及 320px 窄屏；标准课程覆盖、真实设备和整页屏幕阅读器仍未验收。 [split-subjects-learning.spec.js](../../tests/browser/split-subjects-learning.spec.js)
 - [分类阈值与误报漏报实验室 · 高中人工智能](../../ai/high/threshold-errors.html)
   - 桌面与移动视口核对虚构工件分值、阈值4/9/13、四格结果、精确率和召回率、先预测后揭晓、两种目标判断、保存失败与损坏、首页搜索、320px键盘、file直开及发布子路径；真实模型、设备、完整屏幕阅读器和学习效果未验收。 [high-ai-threshold-errors.spec.js](../../tests/browser/high-ai-threshold-errors.spec.js)
-- [训练与测试集实验室 · 高中人工智能训练集和留出测试集样本及分类阈值](../../ai/high/train-test-generalization.html)
+- [训练与测试集实验室 · 高中人工智能](../../ai/high/train-test-generalization.html)
   - 桌面与移动浏览器验证固定样本下训练/测试准确率、测试标签揭示、调参警示、键盘阈值、进度存储拒绝和高中目录计数；现实数据代表性、真实设备和整页屏幕阅读器未验收。 [high-ai-train-test-visualization.spec.js](../../tests/browser/high-ai-train-test-visualization.spec.js)
 - [AI 应用识别实验室 · 初中人工智能](../../ai/middle/ai-application-recognition.html)
   - 桌面与移动验证去品牌化案例中 AI 应用与固定自动化的区分（是否从数据学习/适应新情况）、学习/生活/工作多影响域归类、AI 可可靠辅助与需人类复核任务的能力边界、无真实服务与外部请求、损坏/拒写进度恢复、首页 AI 学科计数、320px键盘、文件直开和发布子路径；案例为本地脚本而非真实应用，真实应用调研、平台实测、学习者迁移和整页屏幕阅读器未验收。 [middle-ai-application-recognition.spec.js](../../tests/browser/middle-ai-application-recognition.spec.js)
@@ -30,7 +30,7 @@
   - 桌面与移动验证虚构城市案例的智慧社会系统六要素匹配（感知/网络/平台/决策/应用/制度）、系统与单一自动化设备边界（感应门、定时路灯反例）、自主可控做法与单一厂商锁定风险、无真实平台与外部请求、损坏/拒写进度恢复、首页 AI 学科计数、320px键盘、文件直开和发布子路径；案例为本地脚本而非真实城市系统，真实系统调研、平台运维、学习者迁移和整页屏幕阅读器未验收。 [middle-ai-smart-society-system.spec.js](../../tests/browser/middle-ai-smart-society-system.spec.js)
 - [特征线索分类实验室 · 小学人工智能](../../ai/primary/feature-classification-lab.html)
   - 桌面与窄屏验证独立分类、观察依据、两条多数规则的票数、修改判断与标签揭示，并核对四张复习图的来源、键盘、原有进度和文件及发布子路径。真实图像、学习迁移、实机与整页读屏待核。 [primary-ai-feature-classification.spec.js](../../tests/browser/primary-ai-feature-classification.spec.js)
-- [神经元前向计算器 · 大学人工智能双输入单输出神经元示意图](../../ai/uni/neuron-forward-pass.html)
+- [神经元前向计算器 · 大学人工智能](../../ai/uni/neuron-forward-pass.html)
   - 桌面与移动浏览器验证两个独立学科入口、旧主题地址跳转、四个首批主题的核心计算、正确/错误反馈、完成记录或存储失败、重置、键盘操作、旧进度迁移及 320px 窄屏；标准课程覆盖、真实设备和整页屏幕阅读器仍未验收。 [split-subjects-learning.spec.js](../../tests/browser/split-subjects-learning.spec.js)
 - [元素周期律 · 互动可视化](../../chemistry/high/02-periodic.html)
   - 桌面与移动视口验证三个主题页签的 ARIA 关系、唯一 Tab 停靠点、左右方向键循环、Home/End、Enter/Space、指针选择、内容同步及 320px 无横向溢出；真实设备、屏幕阅读器以及周期表、趋势图和测验的全部化学内容未验收。 [chemistry-periodic-tabs-accessibility.spec.js](../../tests/browser/chemistry-periodic-tabs-accessibility.spec.js)

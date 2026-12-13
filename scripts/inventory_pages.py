@@ -2,9 +2,11 @@
 """Create a deterministic static inventory; it does not execute page scripts."""
 import argparse
 from collections import deque
+from html import unescape
 from html.parser import HTMLParser
 import json
 from pathlib import Path
+import re
 import sys
 from urllib.parse import unquote, urlsplit
 
@@ -14,29 +16,46 @@ SIGNALS = ('button', 'input', 'select', 'textarea', 'canvas', 'svg')
 
 
 class PageParser(HTMLParser):
+    # HTML title is RCDATA: apparent child tags remain literal text. Decode
+    # character references once after joining chunks, including split feeds.
+    CDATA_CONTENT_ELEMENTS = (*HTMLParser.CDATA_CONTENT_ELEMENTS, 'title')
+
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.signals = {tag: 0 for tag in SIGNALS}
         self.title = []
         self.in_title = False
+        self.title_seen = False
+        self.title_exclusions = []
         self.links = []
 
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
         if tag in self.signals:
             self.signals[tag] += 1
-        if tag == 'title':
+        if tag in {'svg', 'math', 'template'}:
+            self.title_exclusions.append(tag)
+        if tag == 'title' and not self.title_exclusions and not self.title_seen:
             self.in_title = True
+            self.title_seen = True
         if tag == 'a' and attributes.get('href'):
             self.links.append(attributes['href'])
 
     def handle_endtag(self, tag):
         if tag == 'title':
             self.in_title = False
+        if tag in self.title_exclusions:
+            # Recover the enclosing scope without confusing nested templates.
+            index = len(self.title_exclusions) - 1 - self.title_exclusions[::-1].index(tag)
+            del self.title_exclusions[index:]
 
     def handle_data(self, data):
         if self.in_title:
             self.title.append(data)
+
+    @property
+    def document_title(self):
+        return re.sub(r'[\t\n\f\r ]+', ' ', unescape(''.join(self.title))).strip(' \t\n\f\r')
 
 
 def build_inventory(root):
@@ -91,7 +110,7 @@ def build_inventory(root):
             stage = parts[1]
         pages.append({
             'path': name,
-            'title': ' '.join(''.join(page.title).split()),
+            'title': page.document_title,
             'kind': kind,
             'subject': parts[0] if parts[0] in {'math', 'physics', 'chemistry', 'science', 'computer', 'ai', 'simulation-world'} else None,
             'stage': stage if kind != 'compatibility' else None,

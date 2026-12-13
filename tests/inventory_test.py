@@ -16,6 +16,29 @@ check_spec.loader.exec_module(check_site)
 
 
 class InventoryTest(unittest.TestCase):
+    def test_document_title_excludes_graphic_and_template_labels(self):
+        # Expectations independently checked with Chromium DOMParser.title.
+        fixtures = [
+            ('<head><title>课程 &amp; 图</title></head><body><svg><title>图名</title></svg></body>', '课程 & 图'),
+            ('<svg><title>图名</title></svg><title>课程名</title>', '课程名'),
+            ('<math><title>公式说明</title></math><title>课程名</title>', '课程名'),
+            ('<head><template><title>模板名</title></template><title>课程名</title></head>', '课程名'),
+            ('<template><template><title>内</title></template><title>外</title></template><title>课程名</title>', '课程名'),
+            ('<title>第一名</title><title>第二名</title>', '第一名'),
+            ('<title></title><title>第二名</title>', ''),
+            ('<title> A <b> B </b> &amp; &#x795E; &amp;lt; </title>', 'A <b> B </b> & 神 &lt;'),
+            ('<title> A&nbsp;B\n C </title>', 'A\u00a0B C'),
+            ('<svg><title>图名</title></svg>', ''),
+        ]
+        for html, expected in fixtures:
+            with self.subTest(html=html):
+                for chunk_size in (1, 7, len(html)):
+                    parser = inventory.PageParser()
+                    for start in range(0, len(html), chunk_size):
+                        parser.feed(html[start:start + chunk_size])
+                    parser.close()
+                    self.assertEqual(parser.document_title, expected)
+
     def test_math_conflict_list_detects_new_collision(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

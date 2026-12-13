@@ -57,8 +57,12 @@ def current_reaudit(snapshot, hashes, root, unit, topics, results, prior_hashes)
     assert type(visual.get('files')) is int and visual['files'] > 0 and visual.get('all_actually_viewed') is True and re.fullmatch(r'[0-9a-f]{64}', visual.get('manifest_sha256', '')), 'reaudit visual result missing actual review'
     runtime = visual.get('runtime_hashes')
     assert isinstance(runtime, dict) and {p for p in AVERAGE_MATERIALS if not p.startswith('tests/')} <= set(runtime), 'reaudit visual result missing lesson resources'
+    shared_catalog_changes = []
     for name, checksum in runtime.items():
-        assert hashlib.sha256(local_file(root, name).read_bytes()).hexdigest() == checksum, 'reaudit runtime changed; re-audit'
+        if name == 'assets/topic-catalog.js' and hashlib.sha256(local_file(root, name).read_bytes()).hexdigest() != checksum:
+            shared_catalog_changes.append((name, checksum))
+        else:
+            assert hashlib.sha256(local_file(root, name).read_bytes()).hexdigest() == checksum, 'reaudit runtime changed; re-audit'
 
     baseline = record.get('previous_material_map_states', {}).get(unit, {})
     assert baseline.get('topic_audits') == {key: row['status'] for key, row in topics.items()} and baseline.get('illustrative_outcome_audits') == {key: row['status'] for key, row in results.items()}, 'reaudit status baseline changed without a separate source review'
@@ -77,6 +81,12 @@ def current_reaudit(snapshot, hashes, root, unit, topics, results, prior_hashes)
         assert isinstance(evidence, list) and AVERAGE_MATERIALS <= set(evidence) <= set(hashes), 'reaudit own-source evidence missing/beyond reviewed material'
         if unit == 'AL-Complexity':
             assert all(topics[key].get(k) == review.get(k) for k in ['source_parent_key', 'source_semantics', 'status', 'observed', 'gap', 'evidence']), 'reaudit own-source row binding changed'
+    # Validate the original semantic review first, then the separate metadata-only
+    # resource repair. The dated review body and its source conclusions stay fixed.
+    if shared_catalog_changes:
+        from check_catalog_title_evidence import check_shared_catalog_rebinding
+        for name, checksum in shared_catalog_changes:
+            check_shared_catalog_rebinding(root, link['path'], link['sha256'], name, checksum)
     return record
 
 
