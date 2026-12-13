@@ -1,3 +1,6 @@
+## Purpose
+建立大学物理参考来源索引，明确课程与教材编号、已核页码和国内要求文本获取边界，并把页面操作观察转成可验证的小步补齐任务。
+
 ## ADDED Requirements
 
 ### Requirement: Preserve separate course and textbook source organization
