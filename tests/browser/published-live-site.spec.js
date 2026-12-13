@@ -95,6 +95,9 @@ test('公网发布版本、万有引力及计算机和人工智能交互可用',
   await expect(page.locator('#progress-status')).toContainText('已保存');
   await page.goto(new URL('computer/primary/index.html', base).href);
   await page.locator('[data-topic-slug="safe-sharing"]').click();
+  // Navigation can resolve before showTask() resets the form and binds the activity.
+  await page.waitForLoadState('domcontentloaded');
+  await expect(page.locator('#task-prompt')).not.toBeEmpty();
   await page.getByRole('checkbox', {name: /^小禾的记录/}).check();
   await page.getByRole('button', {name: '问问小禾'}).click();
   await page.getByRole('checkbox', {name: /写上“小禾记录”/}).check();
