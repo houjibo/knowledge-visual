@@ -245,3 +245,5 @@
 [大学化学相对焓差与有效输入](university-chemistry-reaction-enthalpy-2026-12-12.md)区分净零与吸放热、无效输入与数值零，统一比例能级，并单列下一片真实相态数据。
 
 [大学化学生成焓加权与赫斯关系](university-chemistry-formation-enthalpy-2026-12-12.md)提供四份按相态与物质数量加权的给定记录，保留订正和草稿，区分净零与非零循环两腿。
+
+[初中化学反应要求与方程式页材料](middle-chemistry-reaction-scope-2026-12-13.md)分开记录七个内容、六段学业、版本差异和实际小数误完成，后续修复各自验证。
