@@ -26,7 +26,7 @@ class CalculusScopeTest(unittest.TestCase):
         data = copy.deepcopy(self.material)
         change(data)
         with self.assertRaisesRegex(AssertionError, message):
-            guard.check_calculus_material(data)
+            guard.check_calculus_material(data, bind_bytes=False)
 
     def test_actual_source_and_bounded_material(self):
         guard.check_source()
@@ -116,7 +116,7 @@ class CalculusScopeTest(unittest.TestCase):
         target = ROOT / 'math/uni/limit.html'
         with patch.object(Path, 'read_bytes', lambda path: b'changed lesson' if path == target else original(path)):
             with self.assertRaisesRegex(AssertionError, 'new review required'):
-                guard.check_current_materials()
+                guard.check_calculus_material()
             guard.check_calculus_material(bind_bytes=False)
 
 

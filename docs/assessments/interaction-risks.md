@@ -39,7 +39,7 @@
 - [math/uni/group-theory.html](../../math/uni/group-theory.html)：167 行（tab）、168 行（tab）、169 行（tab）、170 行（tab）
 - [math/uni/integral-transform.html](../../math/uni/integral-transform.html)：72 行（tab）、73 行（tab）、74 行（tab）、75 行（tab）、76 行（tab）
 - [math/uni/integral.html](../../math/uni/integral.html)：75 行（tab）、76 行（tab）、77 行（tab）、78 行（tab）、79 行（tab）
-- [math/uni/limit.html](../../math/uni/limit.html)：99 行（tab）、100 行（tab）、101 行（tab）、102 行（tab）
+- [math/uni/limit.html](../../math/uni/limit.html)：110 行（tab）、111 行（tab）、112 行（tab）、113 行（tab）
 - [math/uni/linear-systems.html](../../math/uni/linear-systems.html)：120 行（tab）、121 行（tab）、122 行（tab）、123 行（tab）、196 行（mode-btn）、197 行（mode-btn）、198 行（mode-btn）、199 行（mode-btn）、236 行（mode-btn）、237 行（mode-btn）、238 行（mode-btn）、239 行（mode-btn）
 - [math/uni/logic-set.html](../../math/uni/logic-set.html)：84 行（tab）、85 行（tab）、86 行（tab）、87 行（tab）、88 行（tab）
 - [math/uni/matrix.html](../../math/uni/matrix.html)：102 行（tab）、103 行（tab）、104 行（tab）、105 行（tab）
@@ -88,7 +88,7 @@
 - [math/topics/pie-charts/index.html](../../math/topics/pie-charts/index.html)：363 行
 - [math/topics/position-and-direction/index.html](../../math/topics/position-and-direction/index.html)：409 行、487 行、513 行
 - [math/uni/group-theory.html](../../math/uni/group-theory.html)：655 行
-- [math/uni/limit.html](../../math/uni/limit.html)：385 行
+- [math/uni/limit.html](../../math/uni/limit.html)：396 行
 - [math/uni/number-theory.html](../../math/uni/number-theory.html)：213 行、220 行、274 行、506 行、521 行
 - [math/uni/statistics.html](../../math/uni/statistics.html)：379 行、380 行
 - [math/uni/stochastic-process.html](../../math/uni/stochastic-process.html)：543 行

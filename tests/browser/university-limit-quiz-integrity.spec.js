@@ -88,6 +88,9 @@ test('极限练习正常操作：刷新清本轮，历史标记单列', async ({
   await fiveCorrect(page);
   await page.locator('#quizSave').press('Enter');
   const saved = await rawProgress(page);
+  await page.locator('a[title="返回大学数学"]').press('Enter');
+  await expect(page.locator('a[href="limit.html"] .progress-badge')).toBeVisible();
+  await page.locator('a[href="limit.html"]').press('Enter');
   await page.reload();
   await page.locator('[data-mode="quiz"]').click();
   await expect(page.locator('#quizSummary')).toContainText('当前核对正确0/8');

@@ -109,10 +109,11 @@ def check_calculus_material(data=None, bind_bytes=True):
 
 
 def check_current_materials():
-    return check_calculus_material()
+    from check_limit_quiz_evidence import check_current_limit_quiz
+    return check_current_limit_quiz()
 
 
 if __name__ == '__main__':
     check_source()
     check_current_materials()
-    print('University calculus:5 units/13 parts/102 indexed sessions; only two finite partial materials; known defects remain explicit')
+    print('University calculus:5 units/13 parts/102 indexed sessions; finite quiz repair reviewed separately, two partial materials and other gaps retained')

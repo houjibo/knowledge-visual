@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：390；已登记部分交互证据：264；尚未登记：126。
+主题总数：390；已登记部分交互证据：265；尚未登记：125。
 
 ## 已登记部分交互证据
 
@@ -514,6 +514,8 @@
   - 桌面与移动视口核验独立、相关、首列零、次列零、零矩阵、分数投影、秩揭示薄 QR、精确乘回、预测与揭示完成条件、无效输入、320px、键盘、文件直开及发布子路径；模型限 3×2 与 −5 到 5 整数，真实学习者及完整屏幕阅读器待核。 [university-gram-schmidt-qr.spec.js](../../tests/browser/university-gram-schmidt-qr.spec.js)
 - [投影与最小二乘 · 大学数学互动可视化](../../math/uni/least-squares.html)
   - 桌面与移动视口核验预测与揭示完成条件、精确投影和残差、相关列非唯一系数、零矩阵、零残差、零投影、候选误差、无效输入、320px、键盘、文件直开及发布子路径；模型限 3×2 与 −5 到 5 整数，真实学习者及完整屏幕阅读器待核。 [university-least-squares-projection.spec.js](../../tests/browser/university-least-squares-projection.spec.js)
+- [极限与连续 · 大学数学互动可视化](../../math/uni/limit.html)
+  - 八题当前独立计分、首答订正与解释、五题后显式记录、目录徽标和刷新历史分开；键盘与320px练习控件。拒写、损坏记录、旧记录及缺模型仅为本地诊断，其他三个极限模式及全课程准确性不在本组范围。 [university-limit-quiz-integrity.spec.js](../../tests/browser/university-limit-quiz-integrity.spec.js)
 - [线性方程组 · 大学数学互动可视化](../../math/uni/linear-systems.html)
   - 高斯消元有符号系数预览、增广矩阵、代回、无效输入重置和键盘及发布路径；不覆盖任意矩阵完整参数解或数值稳定性。 [university-linear-system-signed-input.spec.js](../../tests/browser/university-linear-system-signed-input.spec.js)
 - [行列式与矩阵 · 大学数学互动可视化](../../math/uni/matrix.html)
@@ -790,7 +792,6 @@
 - [Haar 基变换与图像系数截断 · 大学数学互动可视化](../../math/uni/haar-basis-compression.html)
 - [积分变换 · 傅里叶与拉普拉斯变换互动可视化](../../math/uni/integral-transform.html)
 - [积分 · 概念、方法与应用互动可视化](../../math/uni/integral.html)
-- [极限与连续 · 大学数学互动可视化](../../math/uni/limit.html)
 - [集合与逻辑入门 · 互动可视化](../../math/uni/logic-set.html)
 - [大学数学 - 重积分可视化](../../math/uni/multiple-integrals.html)
 - [多元函数微分 · 大学数学互动可视化](../../math/uni/multivariable.html)
