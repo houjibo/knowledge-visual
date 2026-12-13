@@ -1,13 +1,13 @@
 from pathlib import Path
 import sys,unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from check_equation_integrity_evidence import MATERIAL,read,check_current_equation_integrity
+from check_equation_integrity_evidence import MATERIAL,read,check_equation_integrity_material
 
 class EquationIntegrityEvidenceTest(unittest.TestCase):
     def bad(self,change):
         data=read(MATERIAL);change(data)
-        with self.assertRaises(AssertionError):check_current_equation_integrity(data,bind_bytes=False)
-    def test_current_material(self):check_current_equation_integrity()
+        with self.assertRaises(AssertionError):check_equation_integrity_material(data,bind_bytes=False)
+    def test_dated_material(self):check_equation_integrity_material(bind_bytes=False)
     def test_old_defect_body_not_rewritten(self):self.bad(lambda d:d['prior_review'].update(sha256='0'*64))
     def test_fraction_does_not_earn_credit(self):self.bad(lambda d:d['flows'][0]['states'][0].update(score='1/8'))
     def test_reducible_not_unbalanced(self):self.bad(lambda d:d['flows'][0]['states'][1].update(feedback='原子数尚不相等'))

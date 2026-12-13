@@ -45,7 +45,7 @@ def flows(items,revision,loaded):
         for name in SHOWN-{'directory-history'}:
             assert all(i['width']>=44 and i['height']>=44 for i in s[name]['geometry']['inputs'])
 
-def check_current_equation_integrity(data=None,bind_bytes=True):
+def check_equation_integrity_material(data=None,bind_bytes=True):
     d=read(MATERIAL)if data is None else data
     assert sha256((ROOT/PRIOR).read_bytes()).hexdigest()==PRIOR_SHA
     assert sha256((ROOT/SOURCE).read_bytes()).hexdigest()==SOURCE_SHA
@@ -86,6 +86,11 @@ def check_current_equation_integrity(data=None,bind_bytes=True):
     native=v['packaged_native'];assert native['environment']=='packaged-file-and-subpath' and native['observed_revision']==d['candidate_revision'] and native['images']==native['errors']==[]
     flows(native['flows'],d['candidate_revision'],loaded);assert {(f['width'],f['entry'])for f in native['flows']}=={(1280,'file'),(320,'HTTP subpath')}
     assert d['boundaries']==dict(national_curriculum_denominator=None,attainment_percentage=None,real_physical_experiment_observed=False,independent_worked_calculation_added=False,automatic_calculation_labels_repaired=False,whole_chemical_change_theme_mapped=False,real_learner_attainment=False)
+
+def check_current_equation_integrity():
+    check_equation_integrity_material(bind_bytes=False)
+    from check_mass_examples_evidence import check_current_mass_examples
+    check_current_mass_examples()
 
 if __name__=='__main__':
     check_current_equation_integrity()
