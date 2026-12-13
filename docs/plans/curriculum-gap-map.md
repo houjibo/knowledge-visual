@@ -1,6 +1,8 @@
 # 全站课程覆盖差距：首轮基线与任务计划
 
-[高中化学计算订正与窄屏操作](../assessments/high-chemistry-quantitative-interaction-2026-12-12.md)。三道计算可用鼠标、触屏与键盘反复订正。实验页四模式在320像素内完整排列，定量参数可见。主题1仍为各一项部分材料。
+[高中化学物质的量与溶液浓度](../assessments/high-chemistry-solution-concentration-2026-12-12.md)正在验收：三份给定数据支持自主计算物质的量、最终体积和浓度，并判断公式中体积的含义；真实配液、开放列式、误差与迁移仍待补。
+
+[高中化学计算订正与窄屏操作](../assessments/high-chemistry-quantitative-interaction-2026-12-12.md)已完成公开验收与归档。
 
 [高中化学必修范围与定量材料](../assessments/high-chemistry-required-scope-2026-12-12.md)。五主题26组编号内容、29条现行学业要求已定位，历史学业为28条。首主题五组内容和五条学业各有一项部分材料，其余材料待补证据。
 
