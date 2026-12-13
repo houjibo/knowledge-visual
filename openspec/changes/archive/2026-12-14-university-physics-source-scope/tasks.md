@@ -7,4 +7,4 @@
 
 - [x] 2.1 完成来源守卫、相关操作、发布包与本地静态验证。
 - [x] 2.2 固定集成提交 `9c83027` 完成全量本地检查、主线推送、七项 Actions 和当前公开版本核验；公开流程4项通过，资源字节吻合，截图8张已复审。
-- [ ] 2.3 实际归档并核归档检查和文档发布。
+- [x] 2.3 实际归档并核归档检查和文档发布。归档文档提交 `618a0648` 的静态检查退出码为 0，严格 OpenSpec 422 项通过；主线 [GitHub Actions](https://github.com/houjibo/knowledge-visual/actions/runs/49177445229) 七项全部成功，公开 `release-version.json` 精确指向该提交且 `site_files_modified=false`。
