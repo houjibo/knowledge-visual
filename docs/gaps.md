@@ -1,6 +1,6 @@
 # 项目差距与后续方向
 
-[小学人工智能水果分类中的独立判断](assessments/primary-ai-fruit-prediction-2026-12-12.md)。红色弯形卡在六张训练卡中没有出现。学生先记录判断和依据，再比较颜色与形状投票，核对标签后能修订原答案。原有四张图已标明来自训练卡。 下一轮回到初中数学核对现行课标与材料。小学人工智能接续自主采集、标注与复查，以及真实情境中的隐私判断。
+[初中数学函数范围与反比例图像](assessments/middle-inverse-function-boundary-2026-12-12.md)。第四学段函数 16 项编号内容已定位，反比例函数的前两项各有部分材料，其余 14 项待审。图像、点、坐标乘积与面积跟随同一系数，零分母单列。 下一片补固定路程情境里的取值范围和学生自主列式，再查函数列表描点与实际应用。
 
 最后局部核查：2026-12-11；[STA-10百分位数估计](assessments/high-statistics-percentile-estimation-2026-12-10.md)、[CS2023首轮有限证据映射](assessments/university-cs2023-al-foundational-evidence-2026-12-10.md)、[生成树准确性](assessments/university-spanning-tree-validity-2026-12-10.md)、[欧拉迹完整性](assessments/university-euler-trail-integrity-2026-12-10.md)及[BFS有效起点与真实队列](assessments/university-bfs-queue-integrity-2026-12-10.md)已分别完成有限范围验收与实际归档；BFS归档提交64a4315的新七项与公网七文件已核；[图与树跨导航复核](assessments/university-cs2023-graph-tree-evidence-2026-12-10.md)已完成固定fb4c12c新七项/公网24文件验收并实际归档，归档后文档新发布另核。本页仍是分批局部审计，未完成19个学科阶段的完整映射或全站体验核验。
 
