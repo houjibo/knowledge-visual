@@ -116,6 +116,15 @@ test('高中分类边界重新计算逐点预测和评价指标', async ({page})
   await expect(page.locator('#error-output')).toHaveText('1 / 8');
   await expect(page.locator('#sample-results')).toContainText('误分类');
   await expect(page.locator('#classifier-feedback')).toContainText('虚构样本');
+  expect(await page.evaluate(() => localStorage.getItem('kv-ai-high-progress'))).toBeNull();
+  for (const [id,sum,relation,category] of [['q1','9','lt','A'],['q2','10','eq','B'],['q3','13','gt','B']]) {
+    await page.locator('[data-question="'+id+'"]').click();
+    await page.locator('#practiceSum').fill(sum);
+    await page.locator('#practiceRelation').selectOption(relation);
+    await page.locator('#practiceClass').selectOption(category);
+    await page.locator('#practiceCheck').click();
+  }
+  await page.locator('#practiceFinish').click();
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('kv-ai-high-progress'))))
     .toEqual({'classifier-lab': true});
   await page.getByRole('button', {name: '重置边界'}).click();
