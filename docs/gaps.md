@@ -1,6 +1,6 @@
 # 项目差距与后续方向
 
-[初中数学函数范围与反比例图像](assessments/middle-inverse-function-boundary-2026-12-12.md)。第四学段函数 16 项编号内容已定位，反比例函数的前两项各有部分材料，其余 14 项待审。图像、点、坐标乘积与面积跟随同一系数，零分母单列。 下一片补固定路程情境里的取值范围和学生自主列式，再查函数列表描点与实际应用。
+[初中数学固定路程建模](assessments/middle-inverse-journey-model-2026-12-12.md)。观察车与测量船各有一次已知记录，学生自行列式、选择正速度范围并预测六个新速度下的用时。函数 16 项编号内容中有 4 项部分材料，12 项待审。 下一轮核高中化学现行必修原页与教材范围。初中数学接续学生自主描点、解释各支变化和其他定积情境。
 
 最后局部核查：2026-12-11；[STA-10百分位数估计](assessments/high-statistics-percentile-estimation-2026-12-10.md)、[CS2023首轮有限证据映射](assessments/university-cs2023-al-foundational-evidence-2026-12-10.md)、[生成树准确性](assessments/university-spanning-tree-validity-2026-12-10.md)、[欧拉迹完整性](assessments/university-euler-trail-integrity-2026-12-10.md)及[BFS有效起点与真实队列](assessments/university-bfs-queue-integrity-2026-12-10.md)已分别完成有限范围验收与实际归档；BFS归档提交64a4315的新七项与公网七文件已核；[图与树跨导航复核](assessments/university-cs2023-graph-tree-evidence-2026-12-10.md)已完成固定fb4c12c新七项/公网24文件验收并实际归档，归档后文档新发布另核。本页仍是分批局部审计，未完成19个学科阶段的完整映射或全站体验核验。
 
