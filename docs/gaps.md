@@ -1,6 +1,6 @@
 # 项目差距与后续方向
 
-[小学计算机机器人的路线订正](assessments/primary-robot-route-retry-2026-12-12.md)。学生现在能保留四右三上的自编程序回到起点，再逐步检验。七步用尽立即反馈，修改指令时停止旧路线。 下一片用虚构观察记录练习安全分享，随后核对编码与唯一标识。现行小学标准原页仍待核。
+[小学计算机的两张观察卡](assessments/primary-safe-sharing-2026-12-12.md)。学生为班级和家人选择不同的观察记录，问清同伴许可并留下署名。小学计算机现有 6 个主题，计算机共 33 个。 下一片核对三至四年级的编码和唯一标识，继续查证修订本小学原页及真实学习迁移。
 
 最后局部核查：2026-12-11；[STA-10百分位数估计](assessments/high-statistics-percentile-estimation-2026-12-10.md)、[CS2023首轮有限证据映射](assessments/university-cs2023-al-foundational-evidence-2026-12-10.md)、[生成树准确性](assessments/university-spanning-tree-validity-2026-12-10.md)、[欧拉迹完整性](assessments/university-euler-trail-integrity-2026-12-10.md)及[BFS有效起点与真实队列](assessments/university-bfs-queue-integrity-2026-12-10.md)已分别完成有限范围验收与实际归档；BFS归档提交64a4315的新七项与公网七文件已核；[图与树跨导航复核](assessments/university-cs2023-graph-tree-evidence-2026-12-10.md)已完成固定fb4c12c新七项/公网24文件验收并实际归档，归档后文档新发布另核。本页仍是分批局部审计，未完成19个学科阶段的完整映射或全站体验核验。
 
