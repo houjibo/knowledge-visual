@@ -6,8 +6,8 @@ class PredictionEvidenceTest(unittest.TestCase):
     def base(self):return json.loads((ROOT/PARENT).read_text())
     def bad(self,change):
         data=read_update();change(data)
-        with self.assertRaises(AssertionError):check_update(self.base(),data)
-    def test_current_reviewed_update(self):check_update(self.base(),read_update())
+        with self.assertRaises(AssertionError):check_update(self.base(),data,bind_bytes=False)
+    def test_dated_reviewed_update(self):check_update(self.base(),read_update(),bind_bytes=False)
     def test_given_threshold_not_replaced_by_another_with_same_class(self):self.bad(lambda d:d['given_points'][2].update(threshold=10))
     def test_automatic_evaluation_does_not_save_practice(self):self.bad(lambda d:d['flows'][0]['observed']['states'][0].update(stored='{"classifier-lab":true}'))
     def test_first_decimal_wrong_not_rewritten_to_current_correct(self):self.bad(lambda d:d['flows'][0]['observed']['states'][3].update(firstAnswer='本题首次完整答案：和9.0，正确。'))
@@ -16,6 +16,6 @@ class PredictionEvidenceTest(unittest.TestCase):
     def test_injected_flow_not_normal(self):self.bad(lambda d:d['flows'][0].update(faultInjection=True))
     def test_rules_not_real_model_training(self):self.bad(lambda d:d['boundaries'].update(real_training_observed=True))
     def test_guide_goal_status_not_upgraded(self):self.bad(lambda d:d.update(guide_goal_statuses_unchanged=['verified']*4))
-    def test_current_resource_must_match_actual_bytes(self):self.bad(lambda d:d['loaded_sha256'].update({'ai/high/assets/classifier-lab.js':'0'*64}))
+    def test_dated_loaded_resource_must_match_flow(self):self.bad(lambda d:d['loaded_sha256'].update({'ai/high/assets/classifier-lab.js':'0'*64}))
     def test_preserved_baseline_identity(self):self.bad(lambda d:d['parent_review'].update(sha256='0'*64))
 if __name__=='__main__':unittest.main()

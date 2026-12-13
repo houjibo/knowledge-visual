@@ -58,7 +58,11 @@ def check_update(base,data,bind_bytes=True):
     for f in native['flows']:assert f['before']==f['after']==data['observed_revision'] and f['normalNative'] and not f['faultInjection'] and {i['path']:i['sha256'] for i in f['loaded']}==data['loaded_sha256']
     return expected
 
-def check_prediction_update(base):return check_update(base,read_update())
+def check_prediction_update(base):
+    # M36 remains a dated observation; M37 binds its one changed page explicitly.
+    data=read_update();expected=check_update(base,data,bind_bytes=False)
+    from check_train_test_layout_evidence import check_train_test_update
+    return check_train_test_update(data,expected)
 if __name__=='__main__':
     check_prediction_update(json.loads((ROOT/PARENT).read_text()))
     print('Classifier update: exact current bytes, twenty reviewed images and independent/corrected/history states retained; guide statuses unchanged.')
