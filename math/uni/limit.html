@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>极限与连续 · 大学数学互动可视化</title>
 <script src="assets/common.js"></script>
+<script src="assets/limit-quiz-model.js"></script>
 <style>
   :root {
     --primary: #6366f1;
@@ -86,6 +87,16 @@
   .desc { font-size: 13px; color: #94a3b8; line-height: 1.7; margin: 10px 0; padding: 10px; background: rgba(255,255,255,0.03); border-radius: 8px; }
 
   footer { text-align: center; color: #475569; font-size: 12px; margin-top: 24px; }
+
+  .quiz-opt { width: 100%; min-height: 44px; color: inherit; font: inherit; text-align: left; }
+  .quiz-opt:focus-visible, .quiz-nav button:focus-visible, #quizSave:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
+  .quiz-first, .quiz-score, .quiz-save-status { font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+  .quiz-feedback { font-size: 14px; min-height: 44px; }
+  .quiz-nav { flex-wrap: wrap; }
+  .quiz-nav button { min-height: 44px; flex: 1 1 80px; }
+  .quiz-score p { margin: 6px 0; }
+  #quizSave { width: 100%; min-height: 44px; padding: 10px; border: 1px solid #818cf8; border-radius: 8px; background: #4f46e5; color: #fff; font: inherit; cursor: pointer; }
+  #quizSave:disabled { opacity: .6; cursor: default; }
 </style>
 </head>
 <body>
@@ -696,144 +707,121 @@
   }
 
   /* ========== 模式 4: 互动练习 ========== */
-  const quizBank = [
-    {
-      q: 'lim(x→0) sin(3x)/x = ?',
-      opts: ['1', '3', '0', '不存在'],
-      ans: 1,
-      explain: 'sin(3x)/x = 3·sin(3x)/(3x) → 3·1 = 3'
-    },
-    {
-      q: 'lim(x→∞) (3x²+2x)/(x²+1) = ?',
-      opts: ['0', '2', '3', '∞'],
-      ans: 2,
-      explain: '分子分母同除以 x²：(3+2/x)/(1+1/x²) → 3/1 = 3'
-    },
-    {
-      q: 'lim(x→0) (e^x - 1)/x = ?',
-      opts: ['0', '1', 'e', '不存在'],
-      ans: 1,
-      explain: '这是 e^x 在 x=0 处的导数定义，即 (e^x)\'|₀ = e⁰ = 1'
-    },
-    {
-      q: '函数 f(x) = |x|/x 在 x=0 处是什么间断点？',
-      opts: ['可去间断点', '跳跃间断点', '无穷间断点', '振荡间断点'],
-      ans: 1,
-      explain: '左极限 = -1，右极限 = 1，左右极限都存在但不相等，是跳跃间断点'
-    },
-    {
-      q: 'lim(x→0) x·sin(1/x) = ?',
-      opts: ['0', '1', '不存在', '∞'],
-      ans: 0,
-      explain: '|x·sin(1/x)| ≤ |x| → 0，由夹逼定理知极限为 0'
-    },
-    {
-      q: 'lim(x→1) ln(x)/(x-1) = ?',
-      opts: ['0', '1', 'e', '∞'],
-      ans: 1,
-      explain: 'L\'Hospital 法则：(1/x)/1 = 1/x → 1 (当 x→1)'
-    },
-    {
-      q: '若 lim(x→0) f(x)/x = 2，则 f(0) = ?（f 连续）',
-      opts: ['0', '1', '2', '不确定'],
-      ans: 0,
-      explain: 'f(x)/x → 2 且 x→0，则 f(x) → 0。因 f 连续，f(0) = lim f(x) = 0'
-    },
-    {
-      q: 'lim(n→∞) (1 + 1/n)^n = ?',
-      opts: ['1', '2', 'e', '∞'],
-      ans: 2,
-      explain: '这是自然常数 e 的经典定义，e ≈ 2.71828...'
-    }
-  ];
-  let quizIdx = 0;
-  let quizAnswered = false;
-  let quizScore = 0;
-  let quizTotal = 0;
+  const quizModel = window.KVLimitQuiz || null;
+  const quizBank = quizModel ? quizModel.questions : [];
+  let quizState = quizModel ? quizModel.create() : null;
+  let quizSaveState = 'idle';
+  let quizSaveRequested = false;
+  let quizHistoryAtStart = false;
+  try {
+    quizHistoryAtStart = typeof PageProgress !== 'undefined' && PageProgress.isDone('limit');
+  } catch (_) { /* 本轮答题不依赖历史记录可读。 */ }
 
-  function renderQuiz() {
+  function drawQuizCanvas() {
     clearCanvas();
     viewState.xMin = -3; viewState.xMax = 3;
     viewState.yMin = -2; viewState.yMax = 4;
     drawGrid();
-
-    const q = quizBank[quizIdx];
-
-    /* 画一些装饰 */
     const t = Date.now() / 2000;
     ctx.globalAlpha = 0.15;
     for (let i = 0; i < 5; i++) {
       const angle = t + i * Math.PI * 2 / 5;
-      const cx = W/2 + Math.cos(angle) * 150;
-      const cy = H/2 + Math.sin(angle) * 120;
       ctx.beginPath();
-      ctx.arc(cx, cy, 30 + 10 * Math.sin(t * 2 + i), 0, Math.PI * 2);
+      ctx.arc(W/2 + Math.cos(angle) * 150, H/2 + Math.sin(angle) * 120, 30 + 10 * Math.sin(t * 2 + i), 0, Math.PI * 2);
       ctx.fillStyle = ['#6366f1', '#3b82f6', '#10b981', '#fbbf24', '#ef4444'][i];
       ctx.fill();
     }
     ctx.globalAlpha = 1;
-
-    /* 中间大字 */
     ctx.fillStyle = '#e2e8f0';
     ctx.font = 'bold 28px "PingFang SC", sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText(`第 ${quizIdx + 1} / ${quizBank.length} 题`, W/2, H/2 - 20);
+    ctx.fillText(quizState ? `第 ${quizState.index + 1} / ${quizBank.length} 题` : '题目尚未载入', W/2, H/2 - 20);
     ctx.font = '18px "PingFang SC", sans-serif';
     ctx.fillStyle = '#94a3b8';
-    ctx.fillText(`得分：${quizScore} / ${quizTotal}`, W/2, H/2 + 20);
+    ctx.fillText(quizState ? `当前核对：${quizModel.summarize(quizState).currentCorrect} / ${quizBank.length}` : '可先使用其他模式', W/2, H/2 + 20);
+  }
 
+  function renderQuiz(focusId) {
+    drawQuizCanvas();
     legendEl.innerHTML = '';
-
+    if (!quizModel || !quizState) {
+      panel.innerHTML = '<h3>🏆 极限与连续 — 互动练习</h3><p id="quiz-unavailable" role="status">题目尚未载入，请刷新后再试。其他模式仍可使用。</p>';
+      return;
+    }
+    const q = quizBank[quizState.index], row = quizState.rows[quizState.index], stats = quizModel.summarize(quizState);
+    const first = row.first;
+    const currentCorrect = row.current === q.ans;
+    const firstText = first === null ? '本题尚无首答。' : `本题首答：${String.fromCharCode(65 + first.choice)}. ${q.opts[first.choice]}（${first.correct ? '首次答对' : '首次答错'}）；首答保留。`;
+    const feedback = first === null ? '先选择一个答案，再看核对与解释。' :
+      (row.current === null ? '当前选择已清空，首答与解释保留。' : currentCorrect ? '当前核对正确。' : '当前选择还需订正。') + '解释：' + q.explain;
+    const saved = quizSaveState === 'saved';
+    const saveText = saved ? '本机主题标记已记录；答案和首答只保留在本页。' : quizSaveState === 'failed' ?
+      '主题标记尚未保存。答题和首答仍保留，可重试记录。' : quizHistoryAtStart ?
+      '本机已有历史主题标记；本轮成绩单独计算。' : '本轮尚未记录主题标记。';
     panel.innerHTML = `
       <h3>🏆 极限与连续 — 互动练习</h3>
+      <p class="desc">同一题反复点击只算一道。首答与当前订正分别记录；当前至少${quizModel.requiredCorrect}道不同题核对正确后，可另行记录主题标记。</p>
       <div class="quiz">
-        <div class="quiz-q" style="font-size:15px; font-weight:600;">${q.q}</div>
-        <div class="quiz-opts" id="quizOpts">
-          ${q.opts.map((o, i) => `<div class="quiz-opt" data-oi="${i}">${String.fromCharCode(65+i)}. ${o}</div>`).join('')}
+        <p id="quizHeading" class="quiz-q" tabindex="-1">第${quizState.index + 1}/${stats.total}题：${q.q}</p>
+        <div class="quiz-opts" id="quizOpts" role="group" aria-labelledby="quizHeading">
+          ${q.opts.map((option, i) => `<button type="button" id="quizChoice${i}" class="quiz-opt ${row.current === i ? currentCorrect ? 'correct' : 'wrong' : ''}" data-oi="${i}" aria-pressed="${row.current === i}">${String.fromCharCode(65 + i)}. ${option}</button>`).join('')}
         </div>
-        <div class="quiz-feedback" id="quizFb"></div>
+        <p id="quizFirst" class="quiz-first">${firstText}</p>
+        <p id="quizFb" class="quiz-feedback" role="status" aria-live="polite">${feedback}</p>
         <div class="quiz-nav">
-          <button id="prevQ" ${quizIdx<=0?'disabled':''}>◀ 上一题</button>
-          <button id="nextQ" ${quizIdx>=quizBank.length-1?'disabled':''}>下一题 ▶</button>
-          <button id="resetQuiz">🔄 重置</button>
+          <button type="button" id="prevQ" ${quizState.index === 0 ? 'disabled' : ''}>上一题</button>
+          <button type="button" id="nextQ" ${quizState.index === stats.total - 1 ? 'disabled' : ''}>下一题</button>
+          <button type="button" id="resetQuiz" ${row.current === null ? 'disabled' : ''}>重答本题</button>
         </div>
-        <div class="quiz-score">进度：${quizIdx + 1} / ${quizBank.length} | 正确率：${quizTotal > 0 ? Math.round(quizScore/quizTotal*100) : 0}%${typeof PageProgress !== 'undefined' && PageProgress.isDone('limit') ? ' · ✅ 已记录完成' : ''}</div>
-      </div>
-    `;
-
-    quizAnswered = false;
-    panel.querySelectorAll('.quiz-opt').forEach(opt => {
-      opt.addEventListener('click', () => {
-        if (quizAnswered) return;
-        quizAnswered = true;
-        quizTotal++;
-        const oi = parseInt(opt.dataset.oi);
-        const fb = document.getElementById('quizFb');
-        if (oi === q.ans) {
-          opt.classList.add('correct');
-          quizScore++;
-          fb.innerHTML = `✅ 正确！${q.explain}`;
-          fb.style.color = '#10b981';
-        } else {
-          opt.classList.add('wrong');
-          panel.querySelectorAll('.quiz-opt')[q.ans].classList.add('correct');
-          fb.innerHTML = `❌ 错误。${q.explain}`;
-          fb.style.color = '#ef4444';
-        }
-        if (typeof PageProgress !== 'undefined' && quizScore >= Math.ceil(quizBank.length * 0.6) && !PageProgress.isDone('limit')) {
-          PageProgress.markDone('limit');
-        }
-        renderQuiz();
-      });
+        <div class="quiz-score" id="quizSummary">
+          <p>当前核对正确${stats.currentCorrect}/${stats.total}</p>
+          <p>首答正确${stats.firstCorrect}/${stats.firstAnswered}；已首答${stats.firstAnswered}/${stats.total}</p>
+          <p>首答错误后订正${stats.corrected}题</p>
+        </div>
+        <p id="quizSaveStatus" class="quiz-save-status" tabindex="-1" role="status" aria-live="polite">${saveText}</p>
+        <button type="button" id="quizSave" ${!stats.canRecord || saved ? 'disabled' : ''}>${saved ? '主题标记已记录' : quizSaveState === 'failed' ? '重试记录主题标记' : '记录本机主题标记'}</button>
+        <p class="desc">重答会清空本题当前选择，保留首答与解释。刷新会开始新的练习；本机只保存原有主题标记，不保存答案和首答。</p>
+      </div>`;
+    panel.querySelectorAll('.quiz-opt').forEach(button => button.addEventListener('click', () => {
+      quizState = quizModel.answer(quizState, Number(button.dataset.oi));
+      renderQuiz(button.id);
+    }));
+    panel.querySelector('#prevQ').addEventListener('click', () => {
+      if (quizState.index === 0) return;
+      quizState = quizModel.goTo(quizState, quizState.index - 1);
+      renderQuiz('quizHeading');
     });
-
-    const prevQ = document.getElementById('prevQ');
-    const nextQ = document.getElementById('nextQ');
-    const resetQ = document.getElementById('resetQuiz');
-    if (prevQ) prevQ.addEventListener('click', () => { if (quizIdx > 0) { quizIdx--; renderQuiz(); }});
-    if (nextQ) nextQ.addEventListener('click', () => { if (quizIdx < quizBank.length - 1) { quizIdx++; renderQuiz(); }});
-    if (resetQ) resetQ.addEventListener('click', () => { quizIdx = 0; quizScore = 0; quizTotal = 0; renderQuiz(); });
+    panel.querySelector('#nextQ').addEventListener('click', () => {
+      if (quizState.index === quizBank.length - 1) return;
+      quizState = quizModel.goTo(quizState, quizState.index + 1);
+      renderQuiz('quizHeading');
+    });
+    panel.querySelector('#resetQuiz').addEventListener('click', () => {
+      quizState = quizModel.clear(quizState);
+      renderQuiz('quizHeading');
+    });
+    panel.querySelector('#quizSave').addEventListener('click', () => {
+      if (!quizModel.summarize(quizState).canRecord || quizSaveState === 'saved') return;
+      quizSaveRequested = true;
+      try {
+        quizSaveState = typeof PageProgress !== 'undefined' && PageProgress.markDone('limit') === true ? 'saved' : 'failed';
+      } catch (_) { quizSaveState = 'failed'; }
+      renderQuiz('quizSaveStatus');
+    });
+    if (focusId) {
+      const target = panel.querySelector('#' + focusId);
+      if (target && !target.disabled) {
+        if (focusId === 'quizHeading') panel.scrollTop = 0;
+        target.focus({preventScroll: focusId.startsWith('quizChoice')});
+      }
+    }
   }
+
+  document.addEventListener('math-progress-saved', () => {
+    if (!quizSaveRequested) return;
+    quizSaveState = 'saved';
+    if (mode === 'quiz') renderQuiz();
+  });
 
   /* ========== 主循环 ========== */
   function switchMode(m) {
@@ -960,29 +948,7 @@
         }
       });
     } else if (mode === 'quiz') {
-      // 重绘测验模式的 canvas 部分
-      viewState.xMin = -3; viewState.xMax = 3;
-      viewState.yMin = -2; viewState.yMax = 4;
-      drawGrid();
-      const t = Date.now() / 2000;
-      ctx.globalAlpha = 0.15;
-      for (let i = 0; i < 5; i++) {
-        const angle = t + i * Math.PI * 2 / 5;
-        const cx = W/2 + Math.cos(angle) * 150;
-        const cy = H/2 + Math.sin(angle) * 120;
-        ctx.beginPath();
-        ctx.arc(cx, cy, 30 + 10 * Math.sin(t * 2 + i), 0, Math.PI * 2);
-        ctx.fillStyle = ['#6366f1', '#3b82f6', '#10b981', '#fbbf24', '#ef4444'][i];
-        ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-      ctx.fillStyle = '#e2e8f0';
-      ctx.font = 'bold 28px "PingFang SC", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(`第 ${quizIdx + 1} / ${quizBank.length} 题`, W/2, H/2 - 20);
-      ctx.font = '18px "PingFang SC", sans-serif';
-      ctx.fillStyle = '#94a3b8';
-      ctx.fillText(`得分：${quizScore} / ${quizTotal}`, W/2, H/2 + 20);
+      drawQuizCanvas();
     }
     requestAnimationFrame(animateCanvas);
   }
