@@ -6,6 +6,7 @@
 <title>极限与连续 · 大学数学互动可视化</title>
 <script src="assets/common.js"></script>
 <script src="assets/limit-quiz-model.js"></script>
+<script src="assets/limit-neighborhood-model.js"></script>
 <style>
   :root {
     --primary: #6366f1;
@@ -97,6 +98,20 @@
   .quiz-score p { margin: 6px 0; }
   #quizSave { width: 100%; min-height: 44px; padding: 10px; border: 1px solid #818cf8; border-radius: 8px; background: #4f46e5; color: #fff; font: inherit; cursor: pointer; }
   #quizSave:disabled { opacity: .6; cursor: default; }
+
+  .epsilon-lab { overflow-wrap: anywhere; }
+  .epsilon-lab button { min-height: 44px; font: inherit; }
+  .epsilon-lab button:focus-visible, .epsilon-lab input:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
+  .epsilon-lab .slider-row { display: grid; grid-template-columns: 2em minmax(0,1fr); gap: 4px 8px; }
+  .epsilon-lab .slider-row label { min-width: 0; }
+  .epsilon-lab .slider-row input { width: 100%; min-width: 0; min-height: 44px; }
+  .epsilon-lab .slider-row .val { grid-column: 2; width: auto; min-width: 0; text-align: left; font-size: 14px; white-space: normal; }
+  .epsilon-lab .mode-switch { display: flex; flex-wrap: wrap; gap: 8px; }
+  .epsilon-lab .mode-btn { flex: 1 1 120px; }
+  .epsilon-lab h4 { font-size: 15px; margin-bottom: 8px; }
+  .epsilon-lab .epsilon-proof, .epsilon-lab .epsilon-observation { margin: 12px 0; padding: 12px; border: 1px solid #475569; border-radius: 8px; font-size: 14px; line-height: 1.65; }
+  .epsilon-lab .epsilon-proof p + p { margin-top: 7px; }
+  #epsilon-result { margin: 12px 0; padding: 12px; border-left: 3px solid #a5b4fc; background: #1e293b; font-size: 15px; }
 </style>
 </head>
 <body>
@@ -257,200 +272,107 @@
   /* ========== 函数库 ========== */
   const funcLib = {
     'sin(x)/x': {
-      f: x => Math.abs(x) < 1e-10 ? 1 : Math.sin(x) / x,
+      f: x => window.KVLimitNeighborhood ? window.KVLimitNeighborhood.value('sin(x)/x', x) : NaN,
       x0: 0, L: 1,
       label: 'f(x) = sin(x)/x, x₀=0, L=1'
     },
     'x²': {
-      f: x => x * x,
+      f: x => window.KVLimitNeighborhood ? window.KVLimitNeighborhood.value('x²', x) : NaN,
       x0: 2, L: 4,
       label: 'f(x) = x², x₀=2, L=4'
     },
     '(x²-1)/(x-1)': {
-      f: x => Math.abs(x - 1) < 1e-10 ? NaN : (x*x - 1) / (x - 1),
+      f: x => window.KVLimitNeighborhood ? window.KVLimitNeighborhood.value('(x²-1)/(x-1)', x) : NaN,
       x0: 1, L: 2,
       label: 'f(x) = (x²-1)/(x-1), x₀=1, L=2'
     },
     '√x': {
-      f: x => x >= 0 ? Math.sqrt(x) : NaN,
+      f: x => window.KVLimitNeighborhood ? window.KVLimitNeighborhood.value('√x', x) : NaN,
       x0: 1, L: 1,
       label: 'f(x) = √x, x₀=1, L=1'
     },
     'x·sin(1/x)': {
-      f: x => Math.abs(x) < 1e-10 ? 0 : x * Math.sin(1/x),
+      f: x => window.KVLimitNeighborhood ? window.KVLimitNeighborhood.value('x·sin(1/x)', x) : NaN,
       x0: 0, L: 0,
       label: 'f(x) = x·sin(1/x), x₀=0, L=0'
     }
   };
 
   /* ========== 模式 1: ε-δ 定义 ========== */
+  const neighborhood = window.KVLimitNeighborhood;
   let epsDelta = { eps: 0.5, delta: 0.5, funcKey: 'sin(x)/x', autoDelta: true };
+  const textHTML = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+
+  function drawLimitTarget(fd) {
+    drawPoint(fd.x0, fd.L, 6, '#ef4444', `目标 L=${fd.L}`, 'top');
+    if (!Number.isFinite(fd.f(fd.x0))) {
+      const [px, py] = toPixel(fd.x0, fd.L);
+      ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2);
+      ctx.fillStyle = '#0f172a'; ctx.fill();
+      ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2; ctx.stroke();
+    }
+  }
 
   function renderEpsilonDelta() {
-    clearCanvas();
-    drawGrid();
-
+    if (!neighborhood) {
+      panel.innerHTML = '<h3>ε–δ 探索</h3><p id="epsilon-unavailable" role="status">解析模型尚未载入，请稍后刷新重试。其他模式可继续使用。</p>';
+      return;
+    }
+    const focused = panel.contains(document.activeElement) ? document.activeElement.id : '';
     const fd = funcLib[epsDelta.funcKey];
-    const { x0, L, f } = fd;
+    const {x0, L, f} = fd;
     const eps = epsDelta.eps;
-
-    /* 自动找合适的 delta */
-    let delta = epsDelta.delta;
-    if (epsDelta.autoDelta) {
-      delta = findDelta(f, x0, L, eps);
-      epsDelta.delta = delta;
-    }
-
-    /* 绘制 ε 带 (水平) */
+    if (epsDelta.autoDelta) epsDelta.delta = neighborhood.automaticDelta(epsDelta.funcKey, eps);
+    const delta = epsDelta.delta;
+    const result = neighborhood.analyze(epsDelta.funcKey, eps, delta);
+    viewState.xMin = x0 - 3; viewState.xMax = x0 + 3;
+    const yRadius = Math.max(2, eps * 1.5);
+    viewState.yMin = L - yRadius; viewState.yMax = L + yRadius;
+    clearCanvas(); drawGrid();
     drawBand(x0, viewState.xMax - x0, L, eps, 'rgba(16,185,129,0.08)');
-    drawHLine(L + eps, 'rgba(16,185,129,0.5)');
-    drawHLine(L - eps, 'rgba(16,185,129,0.5)');
+    drawHLine(L + eps, 'rgba(16,185,129,0.5)'); drawHLine(L - eps, 'rgba(16,185,129,0.5)');
     drawHLine(L, 'rgba(239,68,68,0.4)', [3,3]);
-
-    /* 绘制 δ 带 (垂直) */
     drawBand(x0, delta, L, viewState.yMax - L, 'rgba(251,191,36,0.06)');
-    drawVLine(x0 - delta, 'rgba(251,191,36,0.5)');
-    drawVLine(x0 + delta, 'rgba(251,191,36,0.5)');
+    drawVLine(x0 - delta, 'rgba(251,191,36,0.5)'); drawVLine(x0 + delta, 'rgba(251,191,36,0.5)');
     drawVLine(x0, 'rgba(239,68,68,0.4)', [3,3]);
-
-    /* 绘制函数 */
-    drawFunc(f, '#3b82f6', 2.5);
-
-    /* 标注极限点 */
-    drawPoint(x0, L, 6, '#ef4444', `(${x0}, ${L})`, 'top');
-
-    /* 动画粒子 */
-    const t = Date.now() / 1000;
-    for (let i = 0; i < 8; i++) {
-      const phase = t * 0.8 + i * Math.PI / 4;
-      const px = x0 + delta * Math.cos(phase) * 0.9;
-      const py = f(px);
-      if (isFinite(py) && Math.abs(py - L) < eps) {
-        drawPoint(px, py, 3, 'rgba(99,102,241,0.7)');
-      }
-    }
-
-    /* 标注 */
-    ctx.font = '13px "PingFang SC", sans-serif';
-    ctx.fillStyle = '#10b981';
-    ctx.textAlign = 'left';
-    const [, pyEpsP] = toPixel(0, L + eps);
-    ctx.fillText(`L + ε = ${fmt(L+eps, 3)}`, 10, pyEpsP - 4);
-    const [, pyEpsM] = toPixel(0, L - eps);
-    ctx.fillText(`L − ε = ${fmt(L-eps, 3)}`, 10, pyEpsM + 14);
-    ctx.fillStyle = '#fbbf24';
-    const [pxDp] = toPixel(x0 + delta, 0);
-    ctx.textAlign = 'center';
-    const [, oy] = toPixel(0, 0);
-    ctx.fillText(`x₀+δ = ${fmt(x0+delta, 3)}`, pxDp, oy + 28);
-    const [pxDm] = toPixel(x0 - delta, 0);
-    ctx.fillText(`x₀−δ = ${fmt(x0-delta, 3)}`, pxDm, oy + 28);
-
-    /* 更新图例 */
-    legendEl.innerHTML = '<span class="l-f">f(x)</span><span class="l-eps">ε 邻域 (L±ε)</span><span class="l-delta">δ 邻域 (x₀±δ)</span><span class="l-lim">极限点 L</span>';
-
-    /* 面板 */
+    drawFunc(f, '#3b82f6', 2.5); drawLimitTarget(fd);
+    legendEl.innerHTML = '<span class="l-f">原函数 f(x)</span><span class="l-eps">严格 ε 带</span><span class="l-delta">严格 δ 带；边界不取</span><span class="l-lim">目标 L；x₀不参与条件</span>';
+    const witness = result.observation.witness;
+    const status = result.certified ? '解析界保证成立' : witness ? '找到邻域内反例' : '尚未获得本页解析保证';
+    const sample = witness
+      ? `找到定义域内的点 x≈${witness.x.toPrecision(8)}，距离≈${witness.distance.toPrecision(8)}<δ，误差≈${witness.error.toPrecision(8)}≥ε。数值为近似显示。`
+      : '本次有限取点未找到反例。这不能证明所有邻域点都满足条件。';
     panel.innerHTML = `
-      <h3>🎯 ε-δ 极限定义</h3>
-      <div class="equation">
-        lim<sub>x→x₀</sub> f(x) = L<br/>
-        <span style="font-size:0.9em">∀ <span class="hl">ε</span> > 0, ∃ <span class="hl2">δ</span> > 0,<br/>
-        使得 0 < |x − x₀| < <span class="hl2">δ</span> ⟹ |f(x) − L| < <span class="hl">ε</span></span>
-      </div>
-      <div class="func-select">
-        ${Object.keys(funcLib).map(k => `<div class="func-btn ${epsDelta.funcKey===k?'active':''}" data-fk="${k}">${k}</div>`).join('')}
-      </div>
-      <div class="slider-row">
-        <label>ε =</label>
-        <input type="range" min="0.01" max="2" step="0.01" value="${eps}" id="epsSlider" />
-        <span class="val" id="epsVal" style="color:var(--eps)">${fmt(eps, 2)}</span>
-      </div>
-      <div class="slider-row">
-        <label>δ =</label>
-        <input type="range" min="0.01" max="2" step="0.01" value="${fmt(delta,2)}" id="deltaSlider" />
-        <span class="val" id="deltaVal" style="color:var(--delta)">${fmt(delta, 2)}</span>
-      </div>
-      <div class="mode-switch">
-        <div class="mode-btn ${epsDelta.autoDelta?'active':''}" id="autoBtn">🤖 自动 δ</div>
-        <div class="mode-btn ${!epsDelta.autoDelta?'active':''}" id="manualBtn">✋ 手动 δ</div>
-      </div>
-      <div class="desc">
-        <b>直觉：</b>无论你把 ε 带缩得多窄（绿色），总能找到对应的 δ 带（黄色），使得 x 落入 δ 邻域时，f(x) 一定落在 ε 邻域内。这就是极限的精确定义！
-      </div>
-      <div class="info-grid">
-        <div><b>函数</b><br/>${fd.label}</div>
-        <div><b>x₀</b> = ${x0}, <b>L</b> = ${L}</div>
-        <div><b>ε</b> = <span style="color:#10b981">${fmt(eps, 3)}</span></div>
-        <div><b>δ</b> = <span style="color:#fbbf24">${fmt(delta, 3)}</span></div>
-        <div><b>δ/ε</b> = ${fmt(delta/eps, 3)}<br/><span style="font-size:11px;color:#64748b">反映函数的局部 Lipschitz 常数</span></div>
-        <div><b>验证</b><br/>${verifyDelta(f, x0, L, eps, delta) ? '✅ 满足条件' : '❌ 不满足'}</div>
-      </div>
-    `;
-
+      <section class="epsilon-lab" aria-labelledby="epsilon-title">
+        <h3 id="epsilon-title">ε–δ：开邻域与误差界</h3>
+        <div class="equation">对定义域内的 x：<br/>0 &lt; |x−x₀| &lt; δ ⟹ |f(x)−L| &lt; ε</div>
+        <p class="desc">x₀和x₀±δ均不取。极限目标L与原函数在x₀的值分别看；本页图像为数值示意。</p>
+        <div class="func-select" aria-label="给定函数">${Object.keys(funcLib).map((key,index) => `<button type="button" class="func-btn ${epsDelta.funcKey === key ? 'active' : ''}" id="epsilon-fn-${index}" data-fk="${key}" aria-pressed="${epsDelta.funcKey === key}">${key}</button>`).join('')}</div>
+        <div class="slider-row"><label for="epsSlider">ε</label><input type="range" min="0.01" max="2" step="0.01" value="${eps}" id="epsSlider"/><output class="val" id="epsVal" for="epsSlider">ε = ${eps}</output></div>
+        <div class="slider-row"><label for="deltaSlider">δ</label><input type="range" min="0.001" max="2" step="any" value="${delta}" id="deltaSlider"/><output class="val" id="deltaVal" for="deltaSlider">实际 δ = ${delta}</output></div>
+        <div class="mode-switch"><button type="button" class="mode-btn ${epsDelta.autoDelta ? 'active' : ''}" id="autoBtn" aria-pressed="${epsDelta.autoDelta}">自动充分选择</button><button type="button" class="mode-btn ${!epsDelta.autoDelta ? 'active' : ''}" id="manualBtn" aria-pressed="${!epsDelta.autoDelta}">手动探索</button></div>
+        <p class="desc" id="epsilon-domain"><b>原定义域：</b>${textHTML(result.rule.domain)}。x₀=${x0}，L=${L}。</p>
+        <section class="epsilon-proof" aria-labelledby="epsilon-proof-title"><h4 id="epsilon-proof-title">本页的充分条件：${textHTML(result.rule.condition)}</h4>${result.rule.proof.map(line => `<p>${textHTML(line)}</p>`).join('')}<p>${textHTML(result.rule.automatic)}</p><p>充分条件不要求给出最大的δ；超出此界时，仍需另找理由或反例。</p></section>
+        <p id="epsilon-result" role="status" data-state="${result.status}" data-epsilon="${eps}" data-delta="${delta}"><b>${status}</b></p>
+        <section class="epsilon-observation" aria-labelledby="epsilon-observation-title"><h4 id="epsilon-observation-title">有限数值观察</h4><p>检查了${result.observation.checked}个定义域内的严格邻域点；排除${result.observation.excludedDomain}个非定义域点。${sample}</p></section>
+        <p class="desc" id="epsilon-ratio">本次δ/ε≈${(delta / eps).toPrecision(6)}，是所选输入与输出容差的比。若已知误差≤K|x−x₀|，选δ≤ε/K可给充分保证；本页不据这个比估计一般的Lipschitz常数。</p>
+      </section>`;
     bindEpsilonEvents();
-  }
-
-  function findDelta(f, x0, L, eps) {
-    let d = 1.0;
-    const N = 2000;
-    while (d > 0.001) {
-      let ok = true;
-      for (let i = 1; i <= N; i++) {
-        const x = x0 + d * i / N;
-        const y = f(x);
-        if (isFinite(y) && Math.abs(y - L) >= eps) { ok = false; break; }
-        const x2 = x0 - d * i / N;
-        const y2 = f(x2);
-        if (isFinite(y2) && Math.abs(y2 - L) >= eps) { ok = false; break; }
-      }
-      if (ok) return d;
-      d *= 0.95;
-    }
-    return d;
-  }
-
-  function verifyDelta(f, x0, L, eps, delta) {
-    const N = 1000;
-    for (let i = 1; i <= N; i++) {
-      const x = x0 + delta * i / N;
-      const y = f(x);
-      if (!isFinite(y) || Math.abs(y - L) >= eps) return false;
-      const x2 = x0 - delta * i / N;
-      const y2 = f(x2);
-      if (!isFinite(y2) || Math.abs(y2 - L) >= eps) return false;
-    }
-    return true;
+    if (focused) document.getElementById(focused)?.focus({preventScroll: true});
   }
 
   function bindEpsilonEvents() {
-    const epsSlider = document.getElementById('epsSlider');
-    const deltaSlider = document.getElementById('deltaSlider');
-    if (epsSlider) {
-      epsSlider.addEventListener('input', e => {
-        epsDelta.eps = parseFloat(e.target.value);
-        document.getElementById('epsVal').textContent = fmt(epsDelta.eps, 2);
-        renderEpsilonDelta();
-      });
-    }
-    if (deltaSlider) {
-      deltaSlider.addEventListener('input', e => {
-        epsDelta.delta = parseFloat(e.target.value);
-        epsDelta.autoDelta = false;
-        document.getElementById('deltaVal').textContent = fmt(epsDelta.delta, 2);
-        renderEpsilonDelta();
-      });
-    }
-    panel.querySelectorAll('.func-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        epsDelta.funcKey = btn.dataset.fk;
-        epsDelta.eps = 0.5;
-        renderEpsilonDelta();
-      });
+    document.getElementById('epsSlider').addEventListener('input', event => {
+      epsDelta.eps = Number(event.target.value); renderEpsilonDelta();
     });
-    const autoBtn = document.getElementById('autoBtn');
-    const manualBtn = document.getElementById('manualBtn');
-    if (autoBtn) autoBtn.addEventListener('click', () => { epsDelta.autoDelta = true; renderEpsilonDelta(); });
-    if (manualBtn) manualBtn.addEventListener('click', () => { epsDelta.autoDelta = false; renderEpsilonDelta(); });
+    document.getElementById('deltaSlider').addEventListener('input', event => {
+      epsDelta.delta = Number(event.target.value); epsDelta.autoDelta = false; renderEpsilonDelta();
+    });
+    panel.querySelectorAll('.func-btn').forEach(button => button.addEventListener('click', () => {
+      epsDelta.funcKey = button.dataset.fk; renderEpsilonDelta();
+    }));
+    document.getElementById('autoBtn').addEventListener('click', () => { epsDelta.autoDelta = true; renderEpsilonDelta(); });
+    document.getElementById('manualBtn').addEventListener('click', () => { epsDelta.autoDelta = false; renderEpsilonDelta(); });
   }
 
   /* ========== 模式 2: 极限计算 ========== */
@@ -851,11 +773,8 @@
       const fd = funcLib[epsDelta.funcKey];
       const { x0, L, f } = fd;
       const eps = epsDelta.eps;
-      let delta = epsDelta.delta;
-      if (epsDelta.autoDelta) {
-        delta = findDelta(f, x0, L, eps);
-        epsDelta.delta = delta;
-      }
+      if (!neighborhood) return;
+      const delta = epsDelta.delta;
       drawBand(x0, viewState.xMax - x0, L, eps, 'rgba(16,185,129,0.08)');
       drawHLine(L + eps, 'rgba(16,185,129,0.5)');
       drawHLine(L - eps, 'rgba(16,185,129,0.5)');
@@ -865,7 +784,7 @@
       drawVLine(x0 + delta, 'rgba(251,191,36,0.5)');
       drawVLine(x0, 'rgba(239,68,68,0.4)', [3,3]);
       drawFunc(f, '#3b82f6', 2.5);
-      drawPoint(x0, L, 6, '#ef4444', `(${x0}, ${L})`, 'top');
+      drawLimitTarget(fd);
       // 动画粒子
       const t = Date.now() / 1000;
       for (let i = 0; i < 8; i++) {
