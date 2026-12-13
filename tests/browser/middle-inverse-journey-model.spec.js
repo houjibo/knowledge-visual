@@ -10,7 +10,9 @@ function stageUrl() {
 async function openJourney(page, entry = stageUrl()) {
   await page.goto(entry);
   await page.locator('a[href="inverse-function.html"]').first().press('Enter');
-  await page.getByRole('button', {name: /行程建模/}).press('Enter');
+  const journeyTab = page.getByRole('button', {name: /行程建模/});
+  await expect(journeyTab).toBeEnabled();
+  await journeyTab.press('Enter');
 }
 async function answer(page, expression, domain, hours) {
   await page.getByLabel('时间表达式').fill(expression);
