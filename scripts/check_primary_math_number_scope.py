@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+from check_primary_math_abacus_evidence import check_abacus_evidence
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'docs/assessments/primary-math-numbers-ce25-source-2026-12-12.json'
@@ -40,6 +41,7 @@ def check_number_scope(source, content, academic):
 def check_primary_math_numbers():
     academic = MAP.with_name(MAP.stem + '-academic.json')
     check_number_scope(read(SOURCE), read(MAP), read(academic))
+    check_abacus_evidence()
 
 
 if __name__ == '__main__':
