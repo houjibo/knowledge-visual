@@ -1,6 +1,6 @@
 # 全站课程覆盖差距：首轮基线与任务计划
 
-[高中化学物质的量与溶液浓度](../assessments/high-chemistry-solution-concentration-2026-12-12.md)正在验收：三份给定数据支持自主计算物质的量、最终体积和浓度，并判断公式中体积的含义；真实配液、开放列式、误差与迁移仍待补。
+[高中化学物质的量与溶液浓度](../assessments/high-chemistry-solution-concentration-2026-12-12.md)已完成固定源提交的本地全量、远端七项 CI、公开文件字节与页面交互验收；OpenSpec 归档文档的独立公开核验待完成。真实配液、开放推导、误差与迁移仍待补。
 
 [高中化学计算订正与窄屏操作](../assessments/high-chemistry-quantitative-interaction-2026-12-12.md)已完成公开验收与归档。
 
