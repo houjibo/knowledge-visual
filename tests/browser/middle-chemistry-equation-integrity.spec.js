@@ -41,6 +41,7 @@ test('配平正常操作：八题标签、焦点和不同题计数可用键盘�
   const inputs=page.locator('#coeffInputs input');for(let j=0;j<values.length;j++){await expect(inputs.nth(j)).toHaveAccessibleName(/^(反应物|生成物) .+ 的系数$/);expect(await inputs.nth(j).evaluate(e=>e.labels.length)).toBe(1);}
   await inputs.first().focus();await expect(inputs.first()).toBeFocused();await check(page,values);await expect(page.locator('#balanceScore')).toHaveText((i+1)+'/8');
  }
+ expect(await page.locator('.kv-nav').evaluate(e=>getComputedStyle(e).position)).toBe('static');
  const g=await page.evaluate(()=>({width:innerWidth,root:document.documentElement.scrollWidth,inputs:[...document.querySelectorAll('#coeffInputs input')].map(e=>({width:e.getBoundingClientRect().width,height:e.getBoundingClientRect().height}))}));expect(g.root).toBe(g.width);expect(g.inputs.every(e=>e.width>=44&&e.height>=44)).toBe(true);
 });
 test('配平本地诊断：写入失败保持未保存并可重试',async({page})=>{
