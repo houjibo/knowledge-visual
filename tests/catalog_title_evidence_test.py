@@ -50,6 +50,9 @@ class CatalogTitleEvidenceTest(unittest.TestCase):
     def test_new_catalog_fingerprint_is_required(self):
         self.reject(lambda d: d.__setitem__('current_catalog_sha256', OLD_CATALOG), 'current bytes')
 
+    def test_explicit_search_terms_cannot_disappear_with_title_cleanup(self):
+        self.reject(lambda d: d['explicit_search_keywords']['ai/high/train-test-generalization.html'].remove('训练集'), 'keyword scope')
+
     def test_oracle_and_browser_failures_cannot_be_marked_accepted(self):
         self.reject(lambda d: d['metadata_audit'].__setitem__('after_mismatches', 1), 'oracle scope')
         self.reject(lambda d: d['browser_subset'].__setitem__('skipped', 1), 'browser result')
@@ -60,6 +63,7 @@ class CatalogTitleEvidenceTest(unittest.TestCase):
         self.assertNotEqual(changed, raw.encode())
         data = copy.deepcopy(self.original)
         data['current_catalog_sha256'] = hashlib.sha256(changed).hexdigest()
+        data['shared_resource_changes'][CATALOG]['current_sha256'] = data['current_catalog_sha256']
         read_bytes = Path.read_bytes
         with patch.object(Path, 'read_bytes', lambda path: changed if path == ROOT / CATALOG else read_bytes(path)):
             with self.assertRaisesRegex(AssertionError, 'non-title fields'):

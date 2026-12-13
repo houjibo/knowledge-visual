@@ -5,13 +5,15 @@ const home = base || '/';
 
 test('目录标题正常操作：三个结果与进入页面的文档标题一致', async ({page}) => {
   for (const item of titleCases) {
-    await page.goto(home);
-    await page.getByRole('searchbox', {name: '关键词'}).fill(item.query);
-    const result = page.locator(`#site-results a[href="${item.path}"]`);
-    await expect(result.locator('strong')).toHaveText(item.title);
-    await result.click();
-    await expect(page).toHaveURL(new RegExp(item.path.replaceAll('.', '\\.') + '$'));
-    await expect(page).toHaveTitle(item.title);
+    for (const term of new Set([item.query, ...item.keywords])) {
+      await page.goto(home);
+      await page.getByRole('searchbox', {name: '关键词'}).fill(term);
+      const result = page.locator(`#site-results a[href="${item.path}"]`);
+      await expect(result.locator('strong')).toHaveText(item.title);
+      await result.click();
+      await expect(page).toHaveURL(new RegExp(item.path.replaceAll('.', '\\.') + '$'));
+      await expect(page).toHaveTitle(item.title);
+    }
   }
 });
 

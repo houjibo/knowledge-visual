@@ -42,6 +42,15 @@ def build_catalog(root):
     inventory = build_inventory(root)
     pages = {p['path']: p for p in inventory['pages']
              if p['kind'] == 'topic' and p['subject']}
+    keyword_file = root / 'scripts/topic_search_keywords.json'
+    keywords = json.loads(keyword_file.read_text(encoding='utf-8')) if keyword_file.exists() else {}
+    if not isinstance(keywords, dict) or not set(keywords) <= set(pages):
+        raise ValueError('Search keywords must identify existing topic pages')
+    for words in keywords.values():
+        if (not isinstance(words, list) or not words or
+                not all(isinstance(word, str) and word.strip() == word and word for word in words) or
+                len(words) != len(set(words))):
+            raise ValueError('Search keywords must be unique nonempty strings')
     aliases = {path: set() for path in pages}
     for navigation in (p for p in inventory['pages'] if p['kind'] == 'navigation'):
         source = root / navigation['path']
@@ -62,7 +71,8 @@ def build_catalog(root):
             if relative in aliases and text:
                 aliases[relative].add(text)
     return [{'path': path, 'title': page['title'], 'subject': page['subject'],
-             'stage': page['stage'], 'aliases': sorted(aliases[path])}
+             'stage': page['stage'], 'aliases': sorted(aliases[path]),
+             **({'keywords': keywords[path]} if path in keywords else {})}
             for path, page in pages.items()]
 
 
