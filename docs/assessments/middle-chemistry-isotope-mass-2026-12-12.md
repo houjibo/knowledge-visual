@@ -1,6 +1,6 @@
 # 初中化学原子模型与元素表值
 
-原有碳模型把质量数写成近似关系。周期表的氯详情显示“质量 35.5”和“中子 18”，看不到这个中子数属于哪种氯原子。桌面和 320 像素线上页面均复现了这两处读数。原子模型当时只列前 12 号元素，氯的旧读数来自周期表。[原始观察与科学数据](../../openspec/changes/middle-chemistry-isotope-mass/validation-starting-materials.json)
+原有碳模型把质量数写成近似关系。周期表的氯详情显示“质量 35.5”和“中子 18”，看不到这个中子数属于哪种氯原子。桌面和 320 像素线上页面均复现了这两处读数。原子模型当时只列前 12 号元素，氯的旧读数来自周期表。[原始观察与科学数据](../../openspec/changes/archive/2026-12-12-middle-chemistry-isotope-mass/validation-starting-materials.json)
 
 ## 学习任务
 
@@ -37,3 +37,9 @@
 - **下一处内容错误已复现。** 在化学式构建器中各选两次 Na 和 Cl，画面显示 Na₂Cl₂ 和“平衡”，点击检查又肯定其为有效写法。氯化钠的式子采用钠离子与氯离子的最简比 1∶1。后续应分别检验电荷平衡和对应物质的书写，并保留分子式表达实际原子个数的规则。[观察记录](middle-chemistry-composition-adjacent-2026-12-12.json) · [OpenStax 离子化合物与分子化合物](https://openstax.org/books/chemistry-2e/pages/2-6-ionic-and-molecular-compounds)
 
 相邻的水、化学式、方程式三页已在公开版本 `7cbad11` 的两个视口分别操作，逐页核对直接依赖并查看八张画面。水页面重点字与浅青背景的对比偏低。此处记录已给出的模拟结论与算例，学生自主解释、实物操作和真实学习成效仍待核实。
+
+## 公开验收
+
+固定提交 `0a76e8a` 的功能回归通过 4117 项，另有 15 项按既有配置跳过。开发站和发布包各加载 423 页，发布契约 22 项，发布检查 79 组。主分支七项 CI 成功，44 个关联文件与线上字节逐一吻合。桌面和 320 像素视口共通过 6 个正常操作用例，另走完两条观察流程，实际查看 10 张新画面。[源提交的检查和发布](https://github.com/houjibo/knowledge-visual/actions/runs/48858015994)
+
+归档文档 `bbb0537` 的独立七项 CI 已通过，44 个公开文件与该提交吻合。[归档文档的检查和发布](https://github.com/houjibo/knowledge-visual/actions/runs/48862637622)
