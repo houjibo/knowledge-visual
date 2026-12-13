@@ -54,7 +54,11 @@
     byId('history').replaceChildren();
     for (const [index, h] of state.history.entries()) {
       const d = el('details'); d.append(el('summary', `历史提交 ${index + 1} · 第 ${h.round} 轮`));
-      for (const scenario of model.scenarios) { const e = h.entries[scenario.id]; d.append(el('p', scenario.title + '｜首答' + (e.first.qualified ? '合适' : '需订正') + '；提交时合适。' + describe(e.current))); }
+      for (const scenario of model.scenarios) {
+        const e = h.entries[scenario.id];
+        d.append(el('p', scenario.title + '｜首答' + (e.first.qualified ? '合适。' : '需订正。') + describe(e.first)));
+        d.append(el('p', '提交时的判断：合适。' + describe(e.current)));
+      }
       byId('history').append(d);
     }
   }

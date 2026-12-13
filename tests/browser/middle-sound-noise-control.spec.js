@@ -32,6 +32,12 @@ test.describe('噪声正常操作', () => {
     await expect(page.locator('#noise-current')).toContainText('当前已检查：合适'); await expect(page.locator('#noise-first')).toHaveText(first);
     await page.locator('#noise-check').click(); await expect(page.locator('#noise-first')).toHaveText(first);
     expect(await page.evaluate(k => localStorage.getItem(k), key)).toBeNull();
+    for (const id of ['barrier', 'protection']) { await select(page, id); await page.locator('#noise-check').click(); }
+    await page.locator('#noise-submit').click();
+    await expect(page.locator('#noise-history')).toContainText('作用位置：传播途中');
+    await page.locator('#noise-round').click();
+    await expect(page.locator('#noise-history')).toContainText('作用位置：传播途中');
+    await expect(page.locator('#noise-history')).toContainText('作用位置：声源处');
   });
   test('三项当前合格后显式提交，修改撤销当前，新轮保留历史', async ({page}) => {
     await open(page); await finish(page); await expect(page.locator('#noise-progress')).toContainText('3 / 3');
