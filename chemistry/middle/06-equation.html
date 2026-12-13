@@ -46,8 +46,17 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:radial
 .coeff-inputs{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:12px 0}
 .coeff-inputs .mol-group{display:flex;flex-direction:column;align-items:center;gap:4px}
 .coeff-inputs .mol-group label{font-size:11px;color:var(--mt)}
-.coeff-inputs input{width:50px;text-align:center;padding:8px;border-radius:8px;background:rgba(255,255,255,.08);border:1px solid var(--bd);color:var(--tx);font-size:18px;font-weight:bold;outline:none}
-.coeff-inputs input:focus{border-color:var(--a)}
+.coeff-inputs input{width:70px;min-height:44px;text-align:center;padding:8px;border-radius:8px;background:rgba(255,255,255,.08);border:1px solid var(--bd);color:var(--tx);font-size:18px;font-weight:bold;outline:none}
+.coeff-inputs input:focus{border-color:var(--a);outline:3px solid #fbbf24;outline-offset:2px}
+.coeff-inputs .mol-group{max-width:104px}
+.coeff-inputs .mol-group label{text-align:center;font-size:12px}
+.balance-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.balance-actions .btn{white-space:nowrap;min-height:44px}
+#balanceSave[hidden]{display:none}
+.balance-help{color:var(--tx);font-size:14px;line-height:1.7;margin:10px 0}
+.balance-actions .btn:disabled{opacity:.55;cursor:wait}
+.balance-game .result-msg.wrong{color:#fca5a5}
+.balance-game .result-msg.correct{color:#6ee7b7}
 .coeff-inputs .mol-label{font-size:14px;color:var(--tx);font-family:"Times New Roman",serif}
 .coeff-inputs .plus-sign{font-size:18px;color:var(--a);align-self:center}
 .result-msg{margin-top:10px;padding:10px 14px;border-radius:8px;font-size:13px;display:none}
@@ -114,19 +123,22 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:radial
 <div class="section" id="sec1">
 <div class="balance-game">
 <h4>🎯 配平挑战 — 填入正确的化学计量数</h4>
+<p class="balance-help" id="coefficient-rules">填写1至20的正整数，不写小数、负号或科学计数法；用最简整数比配平。至少通过3道不同题目后，尝试在本机记录本页练习。</p>
 <div id="balanceProblem"></div>
 <div class="coeff-inputs" id="coeffInputs"></div>
-<div style="display:flex;gap:10px;margin-top:12px">
-<button class="btn" onclick="checkBalance()">✓ 检查</button>
-<button class="btn secondary" onclick="showHint()">💡 提示</button>
-<button class="btn accent" onclick="nextBalance()">→ 下一题</button>
+<div class="balance-actions">
+<button class="btn" data-balance-action disabled onclick="checkBalance()">✓ 检查</button>
+<button class="btn secondary" data-balance-action disabled onclick="showHint()">💡 提示</button>
+<button class="btn accent" data-balance-action disabled onclick="nextBalance()">→ 下一题</button>
 </div>
-<div class="result-msg" id="balanceResult"></div>
+<div class="result-msg" id="balanceResult" role="status" aria-live="polite" aria-atomic="true"></div>
 <div class="score-bar">
-<span>进度：</span>
+<span>本次不同题目：</span>
 <div class="bar"><div class="bar-fill" id="balanceBar" style="width:0%"></div></div>
-<span id="balanceScore">0/0</span>
+<span id="balanceScore">0/8</span>
 </div>
+<p class="balance-help" id="balanceCompletion" role="status" aria-live="polite">正在准备配平练习。</p>
+<button class="btn secondary" id="balanceSave" hidden onclick="saveBalanceProgress()">重试保存本次记录</button>
 </div>
 <div class="panel" style="margin-top:16px">
 <h3>📖 配平方法</h3>
@@ -170,20 +182,34 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:radial
 </div>
 
 <script src="assets/common.js"></script>
+<script src="assets/equation-coefficients.js"></script>
 <script>
 /* ===== PageProgress: markDone wiring ===== */
 const DONE_THRESHOLD = 3;
 const quizSolved = new Set();
-let totalCorrect = 0;
+const balanceHistoricalSaved = typeof PageProgress !== 'undefined' && PageProgress.isDone('06-equation');
+let balanceSavedThisSession = false;
+function renderBalanceProgress() {
+  document.getElementById('balanceScore').textContent = `${quizSolved.size}/8`;
+  document.getElementById('balanceBar').style.width = `${quizSolved.size / 8 * 100}%`;
+  const qualified = quizSolved.size >= DONE_THRESHOLD;
+  const status = document.getElementById('balanceCompletion');
+  const current = `本次已通过 ${quizSolved.size} 道不同题目（共8道，至少3道可记录）。`;
+  if (balanceHistoricalSaved) status.textContent = current + '本机已有历史主题记录；它不代表本次作答。';
+  else if (balanceSavedThisSession) status.textContent = current + '本次练习已保存到本机。';
+  else if (qualified) status.textContent = current + '本次练习已完成，但尚未保存到本机；可以重试。';
+  else status.textContent = current + '同一题重复检查不增加计数。';
+  document.getElementById('balanceSave').hidden = !qualified || balanceHistoricalSaved || balanceSavedThisSession;
+}
+function saveBalanceProgress() {
+  if (quizSolved.size < DONE_THRESHOLD || balanceHistoricalSaved || balanceSavedThisSession) return;
+  balanceSavedThisSession = typeof PageProgress !== 'undefined' && PageProgress.markDone('06-equation') === true;
+  renderBalanceProgress();
+}
 function checkDone(box) {
-  if (box === undefined || box === null) return;
-  if (quizSolved.has(box)) return;
   quizSolved.add(box);
-  totalCorrect++;
-  if (totalCorrect >= DONE_THRESHOLD && typeof PageProgress !== 'undefined' && !PageProgress.isDone('06-equation')) {
-    PageProgress.markDone('06-equation');
-    if (typeof showToast === 'function') showToast('🎉 已记录完成「化学方程式」');
-  }
+  saveBalanceProgress();
+  renderBalanceProgress();
 }
 
 /* ===== Tab Switching ===== */
@@ -306,67 +332,55 @@ const balanceProblems=[
   {left:[['NaOH',1],['CuSO₄',1]],right:[['Cu(OH)₂',1],['Na₂SO₄',1]],answer:[2,1,1,1],
    eq:'_NaOH + _CuSO₄ → _Cu(OH)₂↓ + _Na₂SO₄'}
 ];
-let curBal=0,balCorrect=0,balTotal=0;
+let curBal=0;
 
 function renderBalance(){
   const p=balanceProblems[curBal];
   document.getElementById('balanceProblem').innerHTML=
     `<div class="formula-box" style="font-size:20px">${p.eq}</div>`;
   let html='';
-  const allMols=[...p.left,...p.right];
   let idx=0;
   p.left.forEach((m,i)=>{
-    html+=`<div class="mol-group"><label>系数</label><input id="ci${idx}" type="number" min="1" max="20" value=""><div class="mol-label">${m[0]}</div></div>`;
+    html+=`<div class="mol-group"><label for="ci${idx}">${m[0]} 的系数</label><input id="ci${idx}" type="text" inputmode="numeric" pattern="[0-9]+" aria-label="反应物 ${m[0]} 的系数" aria-describedby="coefficient-rules" autocomplete="off" value=""><div class="mol-label">${m[0]}</div></div>`;
     idx++;
     if(i<p.left.length-1)html+='<div class="plus-sign">+</div>';
   });
   html+='<div class="plus-sign" style="font-size:24px;color:#10b981">→</div>';
   p.right.forEach((m,i)=>{
-    html+=`<div class="mol-group"><label>系数</label><input id="ci${idx}" type="number" min="1" max="20" value=""><div class="mol-label">${m[0]}</div></div>`;
+    html+=`<div class="mol-group"><label for="ci${idx}">${m[0]} 的系数</label><input id="ci${idx}" type="text" inputmode="numeric" pattern="[0-9]+" aria-label="生成物 ${m[0]} 的系数" aria-describedby="coefficient-rules" autocomplete="off" value=""><div class="mol-label">${m[0]}</div></div>`;
     idx++;
     if(i<p.right.length-1)html+='<div class="plus-sign">+</div>';
   });
   document.getElementById('coeffInputs').innerHTML=html;
   document.getElementById('balanceResult').className='result-msg';
   document.getElementById('balanceResult').style.display='none';
+  document.getElementById('balanceResult').textContent='';
+  document.querySelectorAll('#coeffInputs input').forEach(input => input.addEventListener('input', () => {
+    document.getElementById('balanceResult').textContent='';
+    document.getElementById('balanceResult').style.display='none';
+  }));
 }
 
 function checkBalance(){
-  const p=balanceProblems[curBal];
-  const inputs=[];
-  for(let i=0;i<p.answer.length;i++){
-    const v=parseInt(document.getElementById('ci'+i).value);
-    if(!v||v<1){inputs.push(null)}else{inputs.push(v)}
-  }
-  const res=document.getElementById('balanceResult');
-  if(inputs.some(v=>v===null)){
-    res.className='result-msg wrong';res.style.display='block';
-    res.textContent='⚠️ 请填写所有系数（正整数）';return;
-  }
-  // Simplify check
-  const g=gcdArr(inputs);
-  const simplified=inputs.map(v=>v/g);
-  const answer=p.answer;
-  const g2=gcdArr(answer);
-  const simpAns=answer.map(v=>v/g2);
-  let correct=true;
-  for(let i=0;i<inputs.length;i++){if(simplified[i]!==simpAns[i])correct=false}
-  balTotal++;
-  if(correct){
-    balCorrect++;
-    checkDone(curBal);
-    res.className='result-msg correct';res.style.display='block';
-    res.textContent='✅ 正确！配平成功！';
-  }else{
-    res.className='result-msg wrong';res.style.display='block';
-    res.textContent='❌ 不正确，再检查一下各元素的原子数是否相等。';
-  }
-  document.getElementById('balanceBar').style.width=(balCorrect/Math.max(balTotal,1)*100)+'%';
-  document.getElementById('balanceScore').textContent=`${balCorrect}/${balTotal}`;
+  const raw = [...document.querySelectorAll('#coeffInputs input')].map(input => input.value);
+  const outcome = EquationCoefficients.evaluate(raw, balanceProblems[curBal].answer);
+  const res = document.getElementById('balanceResult');
+  const messages = {
+    missing: '请填写每种物质的系数（1至20的正整数）。',
+    format: '系数要写1至20的正整数；不写小数、负号或科学计数法。',
+    range: '本组练习的系数范围是1至20。',
+    unbalanced: '两侧各元素的原子数尚不相等，请再检查。',
+    reduce: '两侧已配平，但还不是最简整数比；请把全部系数同时约简。',
+    'invalid-problem': '这道题暂时无法检查，请重新打开页面。'
+  };
+  const correct = outcome.status === 'correct';
+  const repeated = quizSolved.has(curBal);
+  res.removeAttribute('style');
+  res.className = 'result-msg ' + (correct ? 'correct' : 'wrong');
+  res.style.display = 'block';
+  res.textContent = correct ? '配平成功，已是最简整数比。' + (repeated ? '这道题本次已通过，不重复计数。' : '') : messages[outcome.status];
+  if (correct) checkDone(curBal);
 }
-
-function gcdArr(a){return a.reduce((g,v)=>gcd(g,v))}
-function gcd(a,b){return b?gcd(b,a%b):a}
 
 function showHint(){
   const p=balanceProblems[curBal];
@@ -379,6 +393,8 @@ function showHint(){
 
 function nextBalance(){curBal=(curBal+1)%balanceProblems.length;renderBalance()}
 renderBalance();
+renderBalanceProgress();
+document.querySelectorAll('[data-balance-action]').forEach(button => { button.disabled = false; });
 
 /* ===== Tab 2: Calculation ===== */
 const calcProblems=[
