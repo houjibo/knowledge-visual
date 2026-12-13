@@ -21,7 +21,7 @@
       return;
     }
     const matches = catalog.filter(item => {
-      const text = [item.title, ...(item.aliases || []), subjectNames[item.subject], '计算机与人工智能', item.stage ? stageNames[item.stage] : '']
+      const text = [item.title, ...(item.aliases || []), ...(item.keywords || []), subjectNames[item.subject], '计算机与人工智能', item.stage ? stageNames[item.stage] : '']
         .join(' ').toLowerCase();
       return (!subject.value || item.subject === subject.value) &&
         (!stage.value || item.stage === stage.value) && terms.every(term => text.includes(term));

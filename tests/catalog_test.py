@@ -40,6 +40,10 @@ class CatalogTest(unittest.TestCase):
                 file.parent.mkdir(parents=True, exist_ok=True)
                 file.write_text(content, encoding='utf-8')
             output = root / 'catalog.js'
+            (root / 'scripts').mkdir()
+            (root / 'scripts/topic_search_keywords.json').write_text(json.dumps({
+                'ai/high/train-test-generalization.html': ['训练集', '留出测试集'],
+            }, ensure_ascii=False))
             subprocess.run([sys.executable, str(SCRIPT), '--root', str(root), '--output', str(output)], check=True)
             data = output.read_text(encoding='utf-8').split('window.KV_TOPIC_CATALOG = ', 1)[1].rsplit(';', 1)[0]
             entries = json.loads(data)
@@ -59,6 +63,8 @@ class CatalogTest(unittest.TestCase):
             self.assertEqual(train_test['subject'], 'ai')
             self.assertEqual(train_test['stage'], 'high')
             self.assertEqual(train_test['title'], '训练与测试集实验室 · 高中人工智能')
+            self.assertEqual(train_test['keywords'], ['训练集', '留出测试集'])
+            self.assertNotIn('keywords', classifier)
             self.assertIn('训练集与测试集实验室', train_test['aliases'])
             feature_classification = next(x for x in entries if x['path'] == 'ai/primary/feature-classification-lab.html')
             self.assertEqual(feature_classification['subject'], 'ai')
@@ -78,6 +84,22 @@ class CatalogTest(unittest.TestCase):
             stale = subprocess.run([sys.executable, str(SCRIPT), '--root', str(root), '--check', str(output)], capture_output=True)
             self.assertNotEqual(stale.returncode, 0)
             self.assertIn(b'stale', stale.stderr)
+
+    def test_invalid_explicit_keywords_are_rejected(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / 'math').mkdir()
+            (root / 'math/topic.html').write_text('<title>主题</title>')
+            (root / 'scripts').mkdir()
+            file = root / 'scripts/topic_search_keywords.json'
+            for data in ([], {'missing.html': ['线索']}, {'math/topic.html': []},
+                         {'math/topic.html': ['重复', '重复']}, {'math/topic.html': [' ']},
+                         {'math/topic.html': [1]}):
+                with self.subTest(data=data):
+                    file.write_text(json.dumps(data, ensure_ascii=False))
+                    result = subprocess.run([sys.executable, str(SCRIPT), '--root', str(root), '--output', str(root / 'catalog.js')], capture_output=True)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn(b'Search keywords must', result.stderr)
 
 
 if __name__ == '__main__':
