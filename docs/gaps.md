@@ -1,6 +1,6 @@
 # 项目差距与后续方向
 
-[小学数学除法题意与破十提示](assessments/primary-math-division-context-2026-12-12.md)。学生能按每份个数求份数，或按已知份数求每份个数，并核对商的单位和乘法验算。第一学段的六项内容、两段学业仍有部分材料。 下一片转小学计算机，核对现行义务教育信息科技小学各学段来源及首个可操作任务。数学的三位数与口算熟练程度继续保留。
+[小学信息科技范围与五个算法活动](assessments/primary-information-scope-2026-12-12.md)。六三学制小学三个学段在教育部 2022 年历史原件中有 38 项编号内容、6 段模块学业要求。修订本小学原页待取得。五个算法活动均已操作，机器人重置会覆盖学生改好的路线。 下一片先修机器人订正后重跑，再补低年级分享与个人信息判断。
 
 最后局部核查：2026-12-11；[STA-10百分位数估计](assessments/high-statistics-percentile-estimation-2026-12-10.md)、[CS2023首轮有限证据映射](assessments/university-cs2023-al-foundational-evidence-2026-12-10.md)、[生成树准确性](assessments/university-spanning-tree-validity-2026-12-10.md)、[欧拉迹完整性](assessments/university-euler-trail-integrity-2026-12-10.md)及[BFS有效起点与真实队列](assessments/university-bfs-queue-integrity-2026-12-10.md)已分别完成有限范围验收与实际归档；BFS归档提交64a4315的新七项与公网七文件已核；[图与树跨导航复核](assessments/university-cs2023-graph-tree-evidence-2026-12-10.md)已完成固定fb4c12c新七项/公网24文件验收并实际归档，归档后文档新发布另核。本页仍是分批局部审计，未完成19个学科阶段的完整映射或全站体验核验。
 
