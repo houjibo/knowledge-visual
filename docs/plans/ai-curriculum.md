@@ -95,3 +95,5 @@
 - Google 机器学习课程说明样例选择未反映现实分布时会产生选择偏差，并提醒检查训练/评估数据与目标场景的差异。[偏差类型](https://developers.google.com/machine-learning/crash-course/fairness/types-of-bias)、[划分数据集](https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets)
 
 这些框架为课程设计提供方向，不表示本站获得官方认证或完整覆盖相应标准。
+
+2026-12-13的[大学参考审查](../assessments/university-ai-source-scope-2026-12-13.md)据正式CS2023 PDF登记十二AI单元、机器学习35个顶层主题和17个示例结果，完整子项仅限CS Core九主题。神经元页只为基础机制提供有限部分材料；训练、学到的表示、评价与真实数据实践未由该页取得直接证据。来源状态仍为空，后续按[分片计划](university-ai-followup-plan.md)先处理窄屏图的可读性与独立前向预测，再补训练及评价。
