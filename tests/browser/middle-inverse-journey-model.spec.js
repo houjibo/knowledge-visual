@@ -89,5 +89,29 @@ test('行程情境由直接文件和发布子路径进入', async ({page}) => {
       await answer(page, '12×2/v', 'positive', '3');
       await expect(page.locator('#journey-comparison')).toContainText('8 × 3 = 24 千米');
     }
+    const target = new URL('math/middle/inverse-function.html', server.base).href;
+    let release, requested;
+    const held = new Promise(resolve => { release = resolve; });
+    const arrived = new Promise(resolve => { requested = resolve; });
+    const delayed = async route => { requested(); await held; await route.continue(); };
+    await page.route('**/assets/inverse-journey-model.js', delayed);
+    const navigating = page.goto(target, {waitUntil: 'domcontentloaded'});
+    await arrived;
+    try {
+      await expect(page.locator('[data-tab=journey]')).toBeDisabled();
+      await expect(page.locator('#inverse-ready')).toContainText('正在准备');
+    } finally { release(); }
+    await navigating;
+    await expect(page.locator('[data-tab=journey]')).toBeEnabled();
+    await page.locator('[data-tab=journey]').press('Enter');
+    await answer(page, '90/v', 'positive', '2');
+    await expect(page.locator('#journey-comparison')).toContainText('45 × 2 = 90 千米');
+    await page.unroute('**/assets/inverse-journey-model.js', delayed);
+    await page.route('**/assets/inverse-journey-model.js', route => route.abort());
+    await page.goto(target);
+    await expect(page.locator('[data-tab=journey]')).toBeDisabled();
+    await expect(page.locator('#inverse-ready')).toContainText('尚未载入');
+    await page.locator('[data-tab=practice]').press('Enter');
+    await expect(page.locator('#questionLabel')).toContainText('第 1 题');
   } finally { await server.close(); }
 });
