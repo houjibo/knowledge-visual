@@ -96,7 +96,10 @@ test('进度存储被拒绝时大学神经元仍能完成计算', async ({page})
   await page.getByRole('button', {name: '计算神经元输出'}).click();
   await expect(page.locator('#z-output')).toHaveText('0.80');
   await expect(page.locator('#activation-output')).toHaveText('0.6900');
-  await expect(page.locator('#progress-status')).toContainText('未能保存');
+  expect(await page.evaluate(() => localStorage.getItem('kv-ai-uni-progress'))).toBeNull();
+  await require('./helpers/neuron-prediction').completeNeuronPredictions(page);
+  await page.locator('#prediction-finish').click();
+  await expect(page.locator('#progress-status')).toContainText('尚未保存');
   const weight = page.locator('#weight-w1');
   await weight.focus(); await weight.press('ArrowRight');
   await page.getByRole('button', {name: '计算神经元输出'}).click();

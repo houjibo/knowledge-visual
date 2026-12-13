@@ -1,4 +1,5 @@
 const {test,expect}=require('@playwright/test');
+const {completeNeuronPredictions}=require('./helpers/neuron-prediction');
 const base=process.env.KV_PUBLISHED_BASE_URL||'';
 const target=base+'ai/uni/neuron-forward-pass.html';
 const ids=['input-x1','weight-w1','input-x2','weight-w2','bias-b'];
@@ -62,12 +63,12 @@ test('神经元图正常操作：四宽度数字可读且图内不截断',async(
 });
 
 test('神经元图正常操作：重置刷新保留历史并清图值',async({page})=>{
-  await open(page);await calculate(page,'0.80','0.6900');
+  await open(page);await completeNeuronPredictions(page);await page.locator('#prediction-finish').press('Enter');await calculate(page,'0.80','0.6900');
   const stored=await page.evaluate(()=>localStorage.getItem('kv-ai-uni-progress'));
   expect(JSON.parse(stored)).toEqual({'neuron-forward-pass':true});
   await page.locator('#bias-b').press('Home');await clear(page);
   await page.locator('#reset-button').press('Enter');await clear(page);await expect(page.locator('#diagram-b')).toHaveText('b=0.2');
   await page.reload();await clear(page);
   expect(await page.evaluate(()=>localStorage.getItem('kv-ai-uni-progress'))).toBe(stored);
-  await expect(page.locator('#progress-status')).toContainText('已记录');
+  await expect(page.locator('#progress-status')).toContainText('历史主题标记');
 });
