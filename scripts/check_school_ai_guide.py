@@ -2,6 +2,7 @@
 from hashlib import sha256
 import json
 from pathlib import Path
+from check_high_ai_guide_evidence import check_high_ai_guide
 
 ROOT = Path(__file__).resolve().parents[1]
 RECORD = ROOT / 'docs/assessments/school-ai-guide-primary-materials-2026-12-12.json'
@@ -76,4 +77,5 @@ def check(record):
 
 if __name__ == '__main__':
     check(read_record())
+    check_high_ai_guide()
     print('AI25 guide: three stages and four dimensions, with four dated primary/comparison observations.')
