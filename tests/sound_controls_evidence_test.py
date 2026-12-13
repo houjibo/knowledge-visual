@@ -14,14 +14,16 @@ class SoundControlsEvidenceTest(unittest.TestCase):
         data = read(ROOT, UPDATE)
         mutate(data)
         with self.assertRaises(AssertionError):
-            check_sound_controls(ROOT, data)
+            check_sound_controls(ROOT, data, bind_bytes=False)
 
     def test_current_review_and_bounded_routes(self):
-        data = check_sound_controls()
+        data = check_sound_controls(bind_bytes=False)
+        from check_noise_control_evidence import check_noise_control
+        current = check_noise_control()
         parent = read(ROOT, MATERIAL)
-        self.assertEqual(current_static_sound(ROOT, parent['loaded_sha256'][PAGE]), data['loaded_sha256'][PAGE])
+        self.assertEqual(current_static_sound(ROOT, parent['loaded_sha256'][PAGE]), current['loaded_sha256'][PAGE])
         prior = {p: parent['loaded_sha256'][p] for p in [PAGE, 'physics/middle/assets/common.js', 'physics/middle/assets/nav.js']}
-        self.assertEqual(current_echo_resources(ROOT, prior)[PAGE], data['loaded_sha256'][PAGE])
+        self.assertEqual(current_echo_resources(ROOT, prior)[PAGE], current['loaded_sha256'][PAGE])
 
     def test_dated_observation_and_source_pins(self):
         self.reject(lambda d: d['historical_sha256'].update({MATERIAL: '0' * 64}))

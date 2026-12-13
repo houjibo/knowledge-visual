@@ -121,8 +121,8 @@ def check_sound_scope():
     source = read(SOURCE)
     # Keep the dated audit intact; the current operation review binds all four files.
     check_material(read(MATERIAL), source, bind_bytes=False)
-    from check_sound_controls_evidence import check_sound_controls
-    check_sound_controls(ROOT)
+    from check_sound_controls_evidence import check_current_sound_controls
+    check_current_sound_controls(ROOT)
 
 if __name__ == '__main__':
     check_sound_scope()

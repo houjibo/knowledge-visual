@@ -157,14 +157,16 @@ def check_activity(root, key, entry, record):
     expected_images = sorted(i['sha256'] for i in images)
     assert entry['images'] == expected_images and len(set(expected_images)) == len(images), f'{key}: image identity drift'
     paths = lesson_resources(root, page)
-    assert set(entry['resources']) == paths, f'{key}: omitted page or direct dependency'
+    dated_paths = {page, 'physics/middle/assets/common.js', 'physics/middle/assets/nav.js'} if key == 'echo' else paths
+    assert set(entry['resources']) == dated_paths, f'{key}: omitted dated page or direct dependency'
     for flow in flows:
-        observed = {r['path']: r['sha256'] for r in flow['loaded'] if r['path'] in paths}
+        observed = {r['path']: r['sha256'] for r in flow['loaded'] if r['path'] in dated_paths}
         assert observed == entry['resources'], f'{key}: bytes differ from source receipt at {flow["width"]}'
     current_resources = entry['resources']
     if key == 'echo':
         from check_sound_controls_evidence import current_echo_resources
         current_resources = current_echo_resources(root, entry['resources'])
+    assert set(current_resources) == paths, f'{key}: omitted current dependency'
     for path, expected in current_resources.items():
         assert digest(local_file(root, path)) == expected, f'{key}: material changed, re-audit {path}'
 

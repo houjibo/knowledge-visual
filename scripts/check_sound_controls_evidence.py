@@ -90,7 +90,8 @@ def check_sound_controls(root=ROOT, data=None, *, bind_bytes=True):
     parent = read(root, MATERIAL)
     pair = data['updated_topic']
     assert pair['page'] == PAGE and pair['prior_sha256'] == parent['loaded_sha256'][PAGE]
-    assert pair['current_sha256'] == data['loaded_sha256'][PAGE] != pair['prior_sha256']
+    assert pair['current_sha256'] == data['loaded_sha256'][PAGE] == '573795294503b1768dfb1a9e39b70e1bd85d5d14daa15e7915bf835de7c00b71'
+    assert pair['current_sha256'] != pair['prior_sha256']
     assert set(data['loaded_sha256']) == FILES and not data['errors']
     for path in FILES - {PAGE}:
         assert data['loaded_sha256'][path] == parent['loaded_sha256'][path]
@@ -135,19 +136,27 @@ def check_sound_controls(root=ROOT, data=None, *, bind_bytes=True):
     return data
 
 
+def check_current_sound_controls(root=ROOT):
+    check_sound_controls(root, bind_bytes=False)
+    from check_noise_control_evidence import check_noise_control
+    return check_noise_control(root)
+
+
 def current_static_sound(root, prior_sha256):
-    data = check_sound_controls(root)
+    data = check_sound_controls(root, bind_bytes=False)
     assert prior_sha256 == data['updated_topic']['prior_sha256'], 'unexpected static sound predecessor'
-    return data['updated_topic']['current_sha256']
+    from check_noise_control_evidence import current_noise_sha
+    return current_noise_sha(root, data['updated_topic']['current_sha256'])
 
 
 def current_echo_resources(root, prior):
-    data = check_sound_controls(root)
+    data = check_sound_controls(root, bind_bytes=False)
     paths = {PAGE, 'physics/middle/assets/common.js', 'physics/middle/assets/nav.js'}
     assert prior == {p: read(root, MATERIAL)['loaded_sha256'][p] for p in paths}, 'unexpected dated echo resources'
-    return {p: data['loaded_sha256'][p] for p in paths}
+    from check_noise_control_evidence import current_noise_echo_resources
+    return current_noise_echo_resources(root, {p: data['loaded_sha256'][p] for p in paths})
 
 
 if __name__ == '__main__':
-    check_sound_controls()
+    check_current_sound_controls()
     print('Current sound: readable controls, keyboard drum and reviewed echo; dated sources/maps unchanged, noise and attainment remain uncredited.')
