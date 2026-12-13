@@ -124,6 +124,11 @@ def check_composition(data=None, maps=None, adjacent=None, formula=None):
         flows = [flow for flow in record['flows'] if flow['topic'] == topic]
         assert len(flows) == 2 and {f['width'] for f in flows} == {320, 1280}
         expected_files = {p: hashlib.sha256(local_file(ROOT, p).read_bytes()).hexdigest() for p in lesson_resources(ROOT, page)}
+        if topic == 'equation':
+            from check_equation_integrity_evidence import HISTORICAL_EQUATION_RESOURCES, check_current_equation_integrity
+            # Keep the original composition observation intact; the new review binds current resources.
+            expected_files = HISTORICAL_EQUATION_RESOURCES
+            check_current_equation_integrity()
         for flow in flows:
             assert flow['before'] == flow['after'] == record['observed_revision']
             assert flow['normalNative'] is True and flow['faultInjection'] is False

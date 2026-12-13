@@ -168,7 +168,10 @@ def check_material(data, source, bind_bytes=True):
 
 
 def check_current_chemical_change_scope():
-    check_material(read(MATERIAL), read(SOURCE))
+    # Preserve the dated defect observation; bind the explicit current repair separately.
+    check_material(read(MATERIAL), read(SOURCE), bind_bytes=False)
+    from check_equation_integrity_evidence import check_current_equation_integrity
+    check_current_equation_integrity()
 
 
 if __name__ == '__main__':

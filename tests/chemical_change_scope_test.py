@@ -13,7 +13,7 @@ class ChemicalChangeScopeTest(unittest.TestCase):
         data = read(MATERIAL); change(data)
         with self.assertRaises(AssertionError): check_material(data, read(SOURCE), bind_bytes=False)
 
-    def test_reviewed_record(self): check_material(read(MATERIAL), read(SOURCE))
+    def test_reviewed_record(self): check_material(read(MATERIAL), read(SOURCE), bind_bytes=False)
     def test_school_file_not_national_identity(self): self.bad_source(lambda d: d['source'].update(national_same_file_publication_verified=True))
     def test_fresh_success_not_rewrite_old_403(self): self.bad_source(lambda d: d['historical_composition_record'].update(recorded_school_status=200))
     def test_content_diff_not_identical(self): self.bad_source(lambda d: d['historical_comparison'].update(selected_content_identical=True))
