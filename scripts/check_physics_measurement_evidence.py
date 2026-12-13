@@ -161,7 +161,11 @@ def check_activity(root, key, entry, record):
     for flow in flows:
         observed = {r['path']: r['sha256'] for r in flow['loaded'] if r['path'] in paths}
         assert observed == entry['resources'], f'{key}: bytes differ from source receipt at {flow["width"]}'
-    for path, expected in entry['resources'].items():
+    current_resources = entry['resources']
+    if key == 'echo':
+        from check_sound_controls_evidence import current_echo_resources
+        current_resources = current_echo_resources(root, entry['resources'])
+    for path, expected in current_resources.items():
         assert digest(local_file(root, path)) == expected, f'{key}: material changed, re-audit {path}'
 
 
@@ -347,6 +351,9 @@ def check_measurement_evidence(root=ROOT, *, maps=None, review=None, update=None
         expected = record['rebound_sha256']
         if name == update['updated_topic']['page']:
             expected = update['updated_topic']['current_sha256']
+        if name == 'physics/middle/sound.html':
+            from check_sound_controls_evidence import current_static_sound
+            expected = current_static_sound(root, expected)
         assert expected == digest(local_file(root, name)), f'static material changed: {name}'
     current = {**review['activities'], **update['activities'], **atom_update['activities']}
     for key, entry in current.items():
