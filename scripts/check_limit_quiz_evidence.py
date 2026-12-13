@@ -148,5 +148,5 @@ def check_current_limit_quiz(data=None, bind_bytes=True):
 
 
 if __name__ == '__main__':
-    check_current_limit_quiz()
-    print('Limit quiz: eight distinct current answers, immutable first choices and explicit verified saving; original calculus gaps and scope retained.')
+    check_current_limit_quiz(bind_bytes=False)
+    print('Limit quiz: dated eight-question review retained; current calculus material is checked by the open-neighborhood review.')

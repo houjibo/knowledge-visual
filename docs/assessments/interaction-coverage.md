@@ -515,7 +515,7 @@
 - [投影与最小二乘 · 大学数学互动可视化](../../math/uni/least-squares.html)
   - 桌面与移动视口核验预测与揭示完成条件、精确投影和残差、相关列非唯一系数、零矩阵、零残差、零投影、候选误差、无效输入、320px、键盘、文件直开及发布子路径；模型限 3×2 与 −5 到 5 整数，真实学习者及完整屏幕阅读器待核。 [university-least-squares-projection.spec.js](../../tests/browser/university-least-squares-projection.spec.js)
 - [极限与连续 · 大学数学互动可视化](../../math/uni/limit.html)
-  - 八题当前独立计分、首答订正与解释、五题后显式记录、目录徽标和刷新历史分开；键盘与320px练习控件。拒写、损坏记录、旧记录及缺模型仅为本地诊断，其他三个极限模式及全课程准确性不在本组范围。 [university-limit-quiz-integrity.spec.js](../../tests/browser/university-limit-quiz-integrity.spec.js)
+  - 八题当前独立计分、首答订正与解释、五题后显式记录、目录徽标和刷新历史分开；ε–δ模式核五个既有函数的严格邻域、解析界、采样和边界反例，缺模型时练习与演算仍可用；含键盘、320px与本地故障诊断。其他来源材料和全课程准确性不在本组范围。 [university-limit-quiz-integrity.spec.js](../../tests/browser/university-limit-quiz-integrity.spec.js)、[university-limit-open-neighborhood.spec.js](../../tests/browser/university-limit-open-neighborhood.spec.js)
 - [线性方程组 · 大学数学互动可视化](../../math/uni/linear-systems.html)
   - 高斯消元有符号系数预览、增广矩阵、代回、无效输入重置和键盘及发布路径；不覆盖任意矩阵完整参数解或数值稳定性。 [university-linear-system-signed-input.spec.js](../../tests/browser/university-linear-system-signed-input.spec.js)
 - [行列式与矩阵 · 大学数学互动可视化](../../math/uni/matrix.html)

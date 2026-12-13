@@ -18,10 +18,12 @@ class LimitQuizEvidenceTest(unittest.TestCase):
         data = copy.deepcopy(self.data)
         change(data)
         with self.assertRaisesRegex(AssertionError, message):
-            guard.check_current_limit_quiz(data)
+            guard.check_current_limit_quiz(data, bind_bytes=False)
 
     def test_current_material_and_historical_route(self):
-        guard.check_current_limit_quiz()
+        import check_limit_open_neighborhood_evidence as current
+        current.check_current_limit_open_neighborhood()
+        guard.check_current_limit_quiz(bind_bytes=False)
         import check_university_calculus_scope as prior
         prior.check_current_materials()
         prior.check_calculus_material(bind_bytes=False)
@@ -31,18 +33,19 @@ class LimitQuizEvidenceTest(unittest.TestCase):
         target = ROOT / guard.PRIOR
         with patch.object(Path, 'read_bytes', lambda p: b'changed historical body' if p == target else original(p)):
             with self.assertRaisesRegex(AssertionError, 'dated calculus observation body'):
-                guard.check_current_limit_quiz()
+                guard.check_current_limit_quiz(bind_bytes=False)
 
     def test_source_binding_cannot_be_replaced(self):
         self.reject(lambda d: d['source_scope'].__setitem__('sha256', '0'*64), 'original source/review binding')
 
     def test_changed_or_missing_runtime_requires_new_review(self):
+        import check_limit_open_neighborhood_evidence as current
         original = Path.read_bytes
-        for name in (guard.PAGE, guard.MODEL, 'math/uni/assets/common.js'):
+        for name in (current.PAGE, current.MODEL, 'math/uni/assets/common.js'):
             target = ROOT / name
             with patch.object(Path, 'read_bytes', lambda p: b'changed runtime' if p == target else original(p)):
                 with self.assertRaisesRegex(AssertionError, 'new current material review'):
-                    guard.check_current_limit_quiz()
+                    current.check_current_limit_open_neighborhood()
 
     def test_question_answer_and_distinct_threshold_are_fixed(self):
         self.reject(lambda d: d['answer_indices'].__setitem__(0,0), 'finite question contract')
