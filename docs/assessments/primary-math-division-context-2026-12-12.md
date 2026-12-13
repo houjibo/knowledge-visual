@@ -15,3 +15,7 @@
 | 浏览器回归 | 30 项通过，包含原有练习、新的题意与单位、下一题、窄屏及答后动画检查。 |
 
 第一学段“数与运算”六项内容和两段学业要求仍各有部分材料。学生独立写验算、自己编题解释结果、熟练口算和三位数运算需要继续核查。[两段学业要求](../plans/curriculum-crosswalks/primary-math-grade12-number-operations-ce25-academic.json) · [六项内容要求](../plans/curriculum-crosswalks/primary-math-grade12-number-operations-ce25.json) · [回归用例](../../tests/browser/primary-math-division-context.spec.js)
+
+## 公开验收
+
+固定提交 `c053a6e` 的功能回归通过 4181 项，另有 15 项按既有配置跳过。开发站和发布包各加载 423 页，发布契约 22 项，发布检查 86 组。主分支七项 CI 成功，73 个关联文件与线上字节逐一吻合。桌面和 320 像素视口共通过 8 个正常操作用例，另走完 4 条观察流程，实际查看 8 张新画面。[源提交的检查和发布](https://github.com/houjibo/knowledge-visual/actions/runs/48936023998)
