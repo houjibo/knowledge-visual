@@ -1,5 +1,9 @@
 # 计算机课程设计
 
+[小学计算机机器人的路线订正](../assessments/primary-robot-route-retry-2026-12-12.md)已补保留七条指令重试。接下来用虚构场景练习向恰当的受众分享与保护私人信息。
+
+[小学信息科技范围与五个算法活动](../assessments/primary-information-scope-2026-12-12.md)已从小学入口验证五个算法活动。低年级分享与隐私保护仍缺可操作的专门任务。
+
 状态：持续建设。小学顺序、循环、条件分支、顺序查找、相邻交换排序与初中二进制表示、消息传输、数据包路径、网页编辑与模拟发布、资料共享、交流方式选择、传感与控制实验室已公开验收；交流方式选择见[归档 OpenSpec](../../openspec/changes/archive/2026-11-14-middle-online-learning-modes/proposal.md)。高中查找策略对照与大学栈与队列对照已按[归档 OpenSpec](../../openspec/changes/archive/2026-11-12-university-stack-queue-lab/proposal.md)公开验收。各主题实现和验收状态以 [OpenSpec 变更](../../openspec/changes/)及[差距台账](../gaps.md)为准。
 
 ## 目标与边界
