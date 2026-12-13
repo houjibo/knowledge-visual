@@ -136,3 +136,6 @@ def check_ledger(data, root=ROOT):
 if __name__ == '__main__':
     rows, academic, quality = check_ledger(json.loads(LEDGER.read_text()))
     print(f'CE25 physics source: {len(rows)} numbered content, {len(academic)} separate academic paragraphs, {len(quality)} unnumbered quality contexts; materials unknown')
+
+    from check_middle_sound_scope import check_sound_scope
+    check_sound_scope()
