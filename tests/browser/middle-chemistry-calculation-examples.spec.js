@@ -4,7 +4,7 @@ async function open(page){await page.goto(url());await page.waitForLoadState('do
 async function solve(page,value){await page.getByLabel('已知质量（g）',{exact:true}).fill(value);await page.getByRole('button',{name:'计算',exact:true}).press('Enter');}
 const saved=page=>page.evaluate(k=>localStorage.getItem(k),key);
 test('质量示例正常操作：相对质量与权重分开且自动给出18克',async({page})=>{
- await open(page);const rows=page.locator('#calcRatioRows tr');expect(await rows.nth(0).innerText()).toMatch(/H₂\s+2\s+2\s+2×2=4/);expect(await rows.nth(2).innerText()).toMatch(/H₂O\s+2\s+18\s+2×18=36/);
+ await open(page);const rows=page.locator('#calcRatioRows tr');expect(await rows.nth(0).innerText()).toMatch(/H₂\s+2\s+2\s+4/);expect(await rows.nth(2).innerText()).toMatch(/H₂O\s+2\s+18\s+36/);
  await expect(page.locator('#calcCondition')).toContainText('足量氧气');await expect(page.locator('#calcQuestion')).toContainText('H₂O');await solve(page,'2');await expect(page.locator('#calcSteps')).toContainText('18.00 g');await expect(page.locator('#calcScore')).toContainText('已展示1次演算');await expect(page.locator('#sec2')).not.toContainText('正确率');expect(await saved(page)).toBeNull();
 });
 test('质量示例正常操作：五个给定反应默认问题与计算一致',async({page})=>{
@@ -38,6 +38,8 @@ test('质量示例正常操作：配平与历史记录不由演算改变',async(
 test('质量示例正常操作：四宽标签、键盘和完整表格',async({page})=>{
  await open(page);for(const width of[320,375,768,1280]){
   await page.setViewportSize({width,height:800});for(const label of['选择反应示例','已知物质','已知质量（g）','求解物质']){const control=page.getByLabel(label,{exact:true});await control.focus();await expect(control).toBeFocused();expect(await control.evaluate(e=>e.labels.length)).toBe(1);}
+  for(const reaction of['0','1','2','3','4']){await page.getByLabel('选择反应示例',{exact:true}).selectOption(reaction);const lines=await page.locator('#calcRatioRows td').evaluateAll(cells=>cells.map(cell=>{const range=document.createRange();range.selectNodeContents(cell);return range.getClientRects().length;}));expect(lines.every(n=>n===1)).toBe(true);}
+  await page.getByLabel('选择反应示例',{exact:true}).selectOption('0');
   await solve(page,'2');const g=await page.evaluate(()=>({width:innerWidth,root:document.documentElement.scrollWidth,table:{client:document.querySelector('.calc-ratio-table').clientWidth,scroll:document.querySelector('.calc-ratio-table').scrollWidth},controls:[...document.querySelectorAll('#sec2 select,#sec2 input,#sec2 button')].map(e=>{const r=e.getBoundingClientRect();return{height:r.height,left:r.left,right:r.right};})}));expect(g.width).toBe(width);expect(g.root).toBe(width);expect(g.table.scroll).toBeLessThanOrEqual(g.table.client+1);expect(g.controls.every(e=>e.height>=44&&e.left>=0&&e.right<=width)).toBe(true);
  }
 });
