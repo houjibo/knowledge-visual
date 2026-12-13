@@ -1,6 +1,7 @@
 (() => {
   'use strict';
 
+  if (!window.KVInverseJourney) return;
   const {routes, checkExpression, checkTime} = window.KVInverseJourney;
   const byId = id => document.getElementById('journey-' + id);
   const routeSelect = byId('route');
@@ -101,4 +102,5 @@
     comparison.hidden = false;
   });
   showRoute(currentRoute);
+  form.dataset.ready = 'true';
 })();
