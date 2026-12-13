@@ -12,7 +12,7 @@ function url(path) {
 }
 
 async function validClassCard(page) {
-  await page.getByRole('checkbox', {name: /^我的记录/}).check();
+  await waitForSharingReady(page); await page.getByRole('checkbox', {name: /^我的记录/}).check();
   await page.getByRole('checkbox', {name: /^小禾的记录/}).check();
   await page.getByRole('button', {name: '问问小禾'}).click();
   await page.getByRole('checkbox', {name: /写上“小禾记录”/}).check();
@@ -165,3 +165,8 @@ test('本地文件和发布子路径都能进入活动并完成两张卡', async
     await server.close();
   }
 });
+
+async function waitForSharingReady(page) {
+  await page.waitForLoadState('domcontentloaded');
+  await expect(page.locator('#task-prompt')).not.toBeEmpty();
+}
