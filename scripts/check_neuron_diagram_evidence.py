@@ -52,7 +52,7 @@ def flows(items,revision):
             assert all(b['height']>=44 for b in g['buttons'])
         assert f['directory']['stored']==saved and '1/1' in f['directory']['summary'] and '已完成' in f['directory']['card']
 
-def check_current_neuron_diagram(data=None,bind_bytes=True):
+def check_neuron_diagram_material(data=None,bind_bytes=True):
     d=read(MATERIAL)if data is None else data
     assert sha256((ROOT/PRIOR).read_bytes()).hexdigest()==PRIOR_SHA
     check_material(bind_bytes=False)
@@ -78,6 +78,11 @@ def check_current_neuron_diagram(data=None,bind_bytes=True):
     flows(n['flows'],d['candidate_revision']);assert {(f['width'],f['entry'])for f in n['flows']}=={(1280,'file'),(320,'HTTP subpath')}
     assert v['site_files']==743 and v['default_full_executed_this_slice'] is False and v['four_widths_across_two_projects']==8
     assert d['boundaries']==dict(national_curriculum_denominator=None,coverage_percentage=None,learner_attainment=False,whole_ai_area_mapped=False,all_site_text_readability_proven=False)
+
+def check_current_neuron_diagram():
+    check_neuron_diagram_material(bind_bytes=False)
+    from check_neuron_prediction_evidence import check_current_neuron_prediction
+    check_current_neuron_prediction()
 
 if __name__=='__main__':
     check_current_neuron_diagram()

@@ -1,13 +1,13 @@
 from pathlib import Path
 import sys,unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from check_neuron_diagram_evidence import MATERIAL,read,check_current_neuron_diagram
+from check_neuron_diagram_evidence import MATERIAL,read,check_neuron_diagram_material
 
 class NeuronDiagramEvidenceTest(unittest.TestCase):
     def bad(self,change):
         d=read(MATERIAL);change(d)
-        with self.assertRaises(AssertionError):check_current_neuron_diagram(d,bind_bytes=False)
-    def test_current_material(self):check_current_neuron_diagram()
+        with self.assertRaises(AssertionError):check_neuron_diagram_material(d,bind_bytes=False)
+    def test_dated_material(self):check_neuron_diagram_material(bind_bytes=False)
     def test_old_small_text_evidence_retained(self):self.bad(lambda d:d['prior_review'].update(sha256='0'*64))
     def test_page_change_is_explicit(self):self.bad(lambda d:d['changed_prior_materials'].clear())
     def test_shared_style_not_changed(self):self.bad(lambda d:d['loaded_sha256'].update({'assets/css/subject-learning.css':'0'*64}))
