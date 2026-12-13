@@ -12,9 +12,10 @@ test('桌面题目、五档图形、数字控件和检查入口同时可见',asy
 });
 test('四宽五档标签离开边框，键盘拨602和10000的反馈与题目分开',async({page,isMobile})=>{
  for(const width of [320,390,768,1280]){
-  await page.setViewportSize({width,height:900});await represent(page);const target=Number(await page.locator('#repTarget').innerText());
+  await page.setViewportSize({width,height:width<=390?760:900});await represent(page);const target=Number(await page.locator('#repTarget').innerText());
   const s=await shape(page,'#repSvg');expect(s.scroll).toBe(s.viewport);expect(s.labels.map(x=>x.text)).toEqual(['万','千','百','十','个']);expect(s.labels.every(x=>x.clearOfFrame)).toBe(true);
   expect(s.svg.height).toBeGreaterThan(250);expect(s.svg.height).toBeLessThanOrEqual(440);
+  await page.locator('#repSvg').evaluate(e=>e.scrollIntoView({block:'start'}));expect(await page.locator('#repSvg').evaluate(e=>{const b=e.getBoundingClientRect();return document.elementsFromPoint(b.left+b.width/2,b.top+20).some(x=>x.closest('.nav-bar'));})).toBe(false);
   await setDigit(page,'百位数字',6,isMobile);await setDigit(page,'个位数字',2,isMobile);
   await page.locator('#repCheck').click();await expect(page.locator('#repFeedback')).toContainText('602');await expect(page.locator('#repTarget')).toHaveText(String(target));await expect(page.locator('#repScoreVal')).toHaveText('0');
   await page.locator('#repReset').click();await setDigit(page,'万位数字',1,isMobile);await page.locator('#repCheck').click();await expect(page.locator('#repFeedback')).toContainText('10000');await expect(page.locator('#repTarget')).toHaveText(String(target));

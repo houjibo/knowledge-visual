@@ -7,6 +7,10 @@ The page SHALL bound the displayed size of each practice abacus and separate all
 - **WHEN** a learner opens representation, reading or challenge practice
 - **THEN** the whole diagram and its 万、千、百、十、个 labels fit the content width with space below the frame
 
+#### Scenario: Scroll to inspect the diagram
+- **WHEN** a learner scrolls a narrow page to the diagram or completion status
+- **THEN** the local navigation does not cover the inspected content
+
 ### Requirement: Keep the representation task and native controls available
 The page SHALL show the target, full five-rod diagram, digit controls and check entry together at a 1280 by 900 desktop viewport, and preserve usable sequential scrolling on narrow screens.
 
