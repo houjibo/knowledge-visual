@@ -94,6 +94,6 @@
 - [math/uni/stochastic-process.html](../../math/uni/stochastic-process.html)：543 行
 - [physics/high/constant-current.html](../../physics/high/constant-current.html)：553 行
 - [physics/high/gravitation.html](../../physics/high/gravitation.html)：758 行
-- [physics/middle/sound.html](../../physics/middle/sound.html)：377 行
+- [physics/middle/sound.html](../../physics/middle/sound.html)：441 行
 - [physics/uni/phase-transitions.html](../../physics/uni/phase-transitions.html)：295 行、302 行
 - [physics/uni/thermodynamics.html](../../physics/uni/thermodynamics.html)：323 行
