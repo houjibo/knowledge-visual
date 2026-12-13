@@ -92,6 +92,23 @@ test('320px 窄屏四个模式页签均可见且无横向溢出', async ({page})
     const canvas = await page.locator('#mainCanvas').boundingBox();
     expect(panel.x + panel.width).toBeLessThanOrEqual(320);
     expect(canvas.x + canvas.width).toBeLessThanOrEqual(320);
+    await page.locator('#panel').evaluate(el => el.scrollIntoView({block: 'center', behavior: 'instant'}));
+    const covered = await page.evaluate(() => {
+      const nav = document.querySelector('.kv-nav').getBoundingClientRect();
+      return [...document.querySelectorAll('body *')]
+        .filter(el => !el.closest('.kv-nav') && el.childElementCount === 0 && el.textContent.trim())
+        .filter(el => {
+          const rect = el.getBoundingClientRect();
+          return rect.width > 0 && rect.height > 0 &&
+            Math.max(nav.left, rect.left) < Math.min(nav.right, rect.right) &&
+            Math.max(nav.top, rect.top) < Math.min(nav.bottom, rect.bottom);
+        })
+        .map(el => el.textContent.trim().slice(0, 40));
+    });
+    expect(covered).toEqual([]);
+    const next = tabs.nth((i + 1) % 4);
+    await next.click();
+    await expect(next).toHaveAttribute('aria-selected', 'true');
   }
 });
 
