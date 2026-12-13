@@ -5,8 +5,8 @@ from check_high_ai_guide_evidence import read,SOURCE,CURRENT_REVIEW,check_materi
 class HighGuideTest(unittest.TestCase):
     def bad(self,change):
         d=read(CURRENT_REVIEW);change(d)
-        with self.assertRaises(AssertionError):check_material(d,read(SOURCE))
-    def test_current_finite_material(self):check_material(read(CURRENT_REVIEW),read(SOURCE))
+        with self.assertRaises(AssertionError):check_material(d,read(SOURCE),bind_bytes=False)
+    def test_dated_finite_material(self):check_material(read(CURRENT_REVIEW),read(SOURCE),bind_bytes=False)
     def test_source_index_does_not_assign_material_credit(self):
         d=read(SOURCE);d['goals'][0]['material_status']='verified'
         with self.assertRaises(AssertionError):check_source(d)

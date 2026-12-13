@@ -33,12 +33,13 @@ def check_source(data):
     assert data['boundaries']==dict(national_curriculum_denominator=None,attainment_percentage=None,source_index_assigns_material_credit=False,real_training_inferred_from_manual_threshold=False,fixed_script_equals_real_generation=False,real_learner_attainment=False)
 
 
-def check_material(data,source):
+def check_material(data,source,bind_bytes=True):
     check_source(source)
     assert data['scope']=='AI25-four-high-stage-goals-finite-materials' and data['errors']==[]
     assert data['source']==dict(path=Path(SOURCE).name,sha256=sha256((ROOT/SOURCE).read_bytes()).hexdigest())
     assert data['runtime_changed_by_this_slice']==[] and set(data['loaded_sha256'])==FILES
-    for name,digest in data['loaded_sha256'].items(): assert sha256((ROOT/name).read_bytes()).hexdigest()==digest,name
+    if bind_bytes:
+        for name,digest in data['loaded_sha256'].items(): assert sha256((ROOT/name).read_bytes()).hexdigest()==digest,name
     rows=data['goals']; assert len(rows)==4
     assert [r['status'] for r in rows]==['partial','partial','partial','unmapped']
     for row,goal in zip(rows,source['goals']):
@@ -85,7 +86,12 @@ def check_material(data,source):
         assert all(data['loaded_sha256'][i['path']]==i['sha256'] for i in f['loaded'])
 
 
-def check_high_ai_guide(): check_material(read(CURRENT_REVIEW),read(SOURCE))
+def check_high_ai_guide():
+    # Keep the dated M35 actions intact; M36 explicitly binds all current teaching bytes.
+    base=read(CURRENT_REVIEW)
+    check_material(base,read(SOURCE),bind_bytes=False)
+    from check_classifier_prediction_evidence import check_prediction_update
+    check_prediction_update(base)
 
 if __name__=='__main__':
     check_high_ai_guide()

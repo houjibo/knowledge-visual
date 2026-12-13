@@ -8,7 +8,7 @@
 
 ## 已登记部分交互证据
 
-- [分类边界实验室 · 高中人工智能合成二维样本分类图给定练习点与本题分类边界](../../ai/high/classifier-lab.html)
+- [分类边界实验室 · 高中人工智能合成二维样本分类图](../../ai/high/classifier-lab.html)
   - 桌面与移动浏览器验证两个独立学科入口、旧主题地址跳转、四个首批主题的核心计算、正确/错误反馈、完成记录或存储失败、重置、键盘操作、旧进度迁移及 320px 窄屏；标准课程覆盖、真实设备和整页屏幕阅读器仍未验收。 [split-subjects-learning.spec.js](../../tests/browser/split-subjects-learning.spec.js)
 - [分类阈值与误报漏报实验室 · 高中人工智能](../../ai/high/threshold-errors.html)
   - 桌面与移动视口核对虚构工件分值、阈值4/9/13、四格结果、精确率和召回率、先预测后揭晓、两种目标判断、保存失败与损坏、首页搜索、320px键盘、file直开及发布子路径；真实模型、设备、完整屏幕阅读器和学习效果未验收。 [high-ai-threshold-errors.spec.js](../../tests/browser/high-ai-threshold-errors.spec.js)
