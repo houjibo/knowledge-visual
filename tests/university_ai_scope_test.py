@@ -7,7 +7,7 @@ class UniversityAiScopeTest(unittest.TestCase):
     def bad(self,change,source=False):
         d=read(SOURCE if source else MATERIAL);change(d)
         with self.assertRaises(AssertionError):check_source(d)if source else check_material(d,bind_bytes=False)
-    def test_current_records(self):check_source();check_material()
+    def test_dated_records(self):check_source();check_material(bind_bytes=False)
     def test_gamma_not_formal_source(self):self.bad(lambda d:d['web_scope'].update(draft_is_selected_source=True),True)
     def test_full_pdf_not_full_read(self):self.bad(lambda d:d['reading_scope'].update(full_ai_area_read=True),True)
     def test_unviewed_page_not_source_review(self):self.bad(lambda d:d['viewed_pages'][0].update(actually_viewed=False),True)

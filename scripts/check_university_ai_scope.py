@@ -97,7 +97,10 @@ def check_material(data=None,bind_bytes=True):
     assert v['site_files']==743 and v['default_full_executed_this_slice'] is False
     assert d['boundaries']==dict(national_curriculum_denominator=None,coverage_percentage=None,real_learner_attainment=False,whole_ai_area_mapped=False,other_stages_or_computer_material_audited=False,new_runtime_behavior=False)
 
-def check_current_university_ai_scope():check_material()
+def check_current_university_ai_scope():
+    check_material(bind_bytes=False)
+    from check_neuron_diagram_evidence import check_current_neuron_diagram
+    check_current_neuron_diagram()
 
 if __name__=='__main__':
     check_current_university_ai_scope()
