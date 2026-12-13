@@ -71,6 +71,27 @@
   .quiz-nav button { padding: 6px 16px; border-radius: 8px; border: none; cursor: pointer; font-size: 13px; background: var(--primary); color: white; }
   .quiz-nav button:disabled { opacity: 0.4; cursor: default; }
   footer { text-align: center; color: #64748b; font-size: 12px; margin-top: 24px; padding-bottom: 10px; }
+
+  button.tab { color: var(--light); font-family: inherit; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
+  .stage { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+  .canvas-wrap, .panel { min-width: 0; }
+  .slider-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 76px; }
+  .slider-row input { min-width: 0; width: 100%; }
+  .slider-row .val { min-width: 0; }
+  .slider-row[hidden], .info-grid div[hidden] { display: none; }
+  .kin-note { color: #cbd5e1; font-size: 14px; line-height: 1.7; }
+  #kinEq { white-space: pre-line; overflow-wrap: anywhere; font-size: 17px; }
+  #kinInfo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  #kinInfo b { display: block; overflow-wrap: anywhere; }
+  @media (max-width: 900px) { .stage { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 440px) {
+    .container { padding: 14px; }
+    .panel { padding: 14px; }
+    .slider-row { grid-template-columns: minmax(0, 1fr) 86px; }
+    .slider-row input { grid-column: 1 / -1; grid-row: 2; }
+    .slider-row .val { text-align: right; }
+  }
 </style>
 </head>
 <body>
@@ -81,11 +102,11 @@
   </header>
 
   <div class="tabs">
-    <div class="tab active" data-mode="kinematics">📐 运动学</div>
-    <div class="tab" data-mode="newton">🍎 牛顿定律</div>
-    <div class="tab" data-mode="momentum">💥 动量守恒</div>
-    <div class="tab" data-mode="energy">⚡ 能量守恒</div>
-    <div class="tab" data-mode="quiz">🎯 互动练习</div>
+    <button type="button" class="tab active" data-mode="kinematics" aria-pressed="true">📐 运动学</button>
+    <button type="button" class="tab" data-mode="newton" aria-pressed="false">🍎 牛顿定律</button>
+    <button type="button" class="tab" data-mode="momentum" aria-pressed="false">💥 动量守恒</button>
+    <button type="button" class="tab" data-mode="energy" aria-pressed="false">⚡ 能量守恒</button>
+    <button type="button" class="tab" data-mode="quiz" aria-pressed="false">🎯 互动练习</button>
   </div>
 
   <div class="stage">
@@ -100,6 +121,8 @@
 </div>
 
 <script src="assets/common.js"></script>
+<script src="assets/kinematics-model.js"></script>
+<script src="assets/mechanics-kinematics.js"></script>
 <script>
 const canvas = document.getElementById('mainCanvas');
 const ctx = canvas.getContext('2d');
@@ -136,6 +159,8 @@ document.querySelectorAll('.tab').forEach(tab => {
   tab.addEventListener('click', () => {
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
     tab.classList.add('active');
+    document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-pressed', String(t === tab)));
+    MechanicsKinematics.stop();
     currentMode = tab.dataset.mode;
     cancelAnimationFrame(animId);
     animFrame = 0;
@@ -180,241 +205,7 @@ function easeInOut(t) { return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t; }
 
 // ===== MODE 1: Kinematics =====
 function renderKinematics() {
-  legendEl.innerHTML = '<span class="l-motion">轨迹</span><span class="l-force">速度</span><span class="l-energy">加速度</span>';
-  panel.innerHTML = `
-    <h3>📐 质点运动学</h3>
-    <div class="mode-switch" id="kinSwitch">
-      <div class="mode-btn active" data-type="uniform">匀速运动</div>
-      <div class="mode-btn" data-type="accel">匀加速</div>
-      <div class="mode-btn" data-type="projectile">抛体运动</div>
-    </div>
-    <div class="equation" id="kinEq"></div>
-    <div class="slider-row">
-      <label>初速度 v₀</label>
-      <input type="range" id="v0Slider" min="1" max="10" step="0.5" value="3">
-      <span class="val" id="v0Val">3.0</span>
-    </div>
-    <div class="slider-row">
-      <label>加速度 a</label>
-      <input type="range" id="aSlider" min="-2" max="2" step="0.1" value="0.5">
-      <span class="val" id="aVal">0.5</span>
-    </div>
-    <div class="info-grid" id="kinInfo"></div>
-    <div class="concept-card motion">
-      <div class="title">📝 运动学基本公式</div>
-      v = v₀ + at<br>
-      s = v₀t + ½at²<br>
-      v² = v₀² + 2as
-    </div>
-  `;
-  document.querySelectorAll('#kinSwitch .mode-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('#kinSwitch .mode-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      kinType = btn.dataset.type;
-      animFrame = 0;
-      updateKinEq();
-    });
-  });
-  document.getElementById('v0Slider').addEventListener('input', e => {
-    v0 = parseFloat(e.target.value);
-    document.getElementById('v0Val').textContent = v0.toFixed(1);
-  });
-  document.getElementById('aSlider').addEventListener('input', e => {
-    a = parseFloat(e.target.value);
-    document.getElementById('aVal').textContent = a.toFixed(1);
-  });
-  let kinType = 'uniform';
-  let v0 = 3, a = 0.5;
-  window._kin = { get type() { return kinType; }, get v0() { return v0; }, get a() { return a; } };
-  updateKinEq();
-  animateKinematics();
-}
-
-function updateKinEq() {
-  const k = window._kin;
-  const eqs = {
-    uniform: 'x = v₀t = ' + k.v0.toFixed(1) + 't',
-    accel: 'x = v₀t + ½at² = ' + k.v0.toFixed(1) + 't + ' + (0.5 * k.a).toFixed(2) + 't²',
-    projectile: 'x = v₀t,  y = ½gt²'
-  };
-  document.getElementById('kinEq').textContent = eqs[k.type];
-}
-
-function animateKinematics() {
-  clearCanvas();
-  const k = window._kin;
-  const t = (animFrame * 0.02) % 5;
-  const cx = 300;
-
-  drawText('质点运动学演示', cx, 25, { size: 16, bold: true });
-
-  if (k.type === 'uniform' || k.type === 'accel') {
-    // Ground
-    ctx.strokeStyle = C.gray;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(50, 280);
-    ctx.lineTo(550, 280);
-    ctx.stroke();
-
-    // Grid
-    ctx.strokeStyle = 'rgba(255,255,255,0.05)';
-    ctx.lineWidth = 1;
-    for (let i = 0; i <= 10; i++) {
-      const x = 50 + i * 50;
-      ctx.beginPath();
-      ctx.moveTo(x, 280);
-      ctx.lineTo(x, 100);
-      ctx.stroke();
-    }
-
-    // Position calculation
-    let x, v;
-    if (k.type === 'uniform') {
-      x = k.v0 * t;
-      v = k.v0;
-    } else {
-      x = k.v0 * t + 0.5 * k.a * t * t;
-      v = k.v0 + k.a * t;
-    }
-
-    const px = 50 + (x % 10) * 50;
-    const py = 260;
-
-    // Trail
-    for (let i = 0; i < 20; i++) {
-      const tt = t - i * 0.05;
-      if (tt < 0) break;
-      let tx;
-      if (k.type === 'uniform') {
-        tx = k.v0 * tt;
-      } else {
-        tx = k.v0 * tt + 0.5 * k.a * tt * tt;
-      }
-      const tpx = 50 + (tx % 10) * 50;
-      drawCircle(tpx, py, 3, C.motion, 0.3 - i * 0.015);
-    }
-
-    // Particle
-    drawCircle(px, py, 12, C.motion, 0.8);
-    drawText('●', px, py, { size: 10, color: C.white });
-
-    // Velocity arrow
-    const vScale = 15;
-    drawArrow(px, py, px + v * vScale, py, C.force, 2.5);
-    drawText('v', px + v * vScale + 10, py, { size: 12, color: C.force });
-
-    // Acceleration arrow (if accel mode)
-    if (k.type === 'accel') {
-      const aScale = 20;
-      drawArrow(px, py + 20, px + k.a * aScale, py + 20, C.energy, 2);
-      drawText('a', px + k.a * aScale + 10, py + 20, { size: 12, color: C.energy });
-    }
-
-    // Info update
-    document.getElementById('kinInfo').innerHTML = `
-      <div><b>时间</b>：${t.toFixed(2)} s</div>
-      <div><b>位移</b>：${x.toFixed(2)} m</div>
-      <div><b>速度</b>：${v.toFixed(2)} m/s</div>
-      <div><b>加速度</b>：${k.type === 'uniform' ? '0' : k.a.toFixed(1)} m/s²</div>
-    `;
-
-    // Graph
-    const graphY = 350;
-    ctx.strokeStyle = C.gray;
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(50, graphY);
-    ctx.lineTo(550, graphY);
-    ctx.stroke();
-
-    // v-t graph
-    drawText('v-t 图', 100, graphY - 40, { size: 11, color: C.gray });
-    ctx.strokeStyle = C.force;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    for (let i = 0; i <= 500; i++) {
-      const gt = i / 100;
-      let gv;
-      if (k.type === 'uniform') {
-        gv = k.v0;
-      } else {
-        gv = k.v0 + k.a * gt;
-      }
-      const gx = 50 + i;
-      const gy = graphY - 10 - gv * 5;
-      if (i === 0) ctx.moveTo(gx, gy);
-      else ctx.lineTo(gx, gy);
-    }
-    ctx.stroke();
-
-    // Current point on graph
-    const curGx = 50 + t * 100;
-    const curGv = k.type === 'uniform' ? k.v0 : k.v0 + k.a * t;
-    const curGy = graphY - 10 - curGv * 5;
-    drawCircle(curGx, curGy, 5, C.force);
-
-  } else if (k.type === 'projectile') {
-    // Projectile motion
-    const g = 9.8;
-    const angle = Math.PI / 4;
-    const v0 = k.v0 * 2;
-
-    // Ground
-    ctx.strokeStyle = C.gray;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(50, 350);
-    ctx.lineTo(550, 350);
-    ctx.stroke();
-
-    // Trajectory
-    ctx.strokeStyle = C.motion;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    let maxX = 0;
-    for (let i = 0; i <= 100; i++) {
-      const tt = i * 0.05;
-      const px = 50 + v0 * Math.cos(angle) * tt * 10;
-      const py = 350 - (v0 * Math.sin(angle) * tt - 0.5 * g * tt * tt) * 5;
-      if (py > 350) break;
-      if (i === 0) ctx.moveTo(px, py);
-      else ctx.lineTo(px, py);
-      maxX = Math.max(maxX, px);
-    }
-    ctx.stroke();
-
-    // Current position
-    const curX = 50 + v0 * Math.cos(angle) * t * 10;
-    const curY = 350 - (v0 * Math.sin(angle) * t - 0.5 * g * t * t) * 5;
-
-    if (curY <= 350) {
-      drawCircle(curX, curY, 10, C.motion, 0.8);
-
-      // Velocity components
-      const vx = v0 * Math.cos(angle);
-      const vy = v0 * Math.sin(angle) - g * t;
-
-      drawArrow(curX, curY, curX + vx * 8, curY, C.force, 2);
-      drawArrow(curX, curY, curX, curY - vy * 8, C.energy, 2);
-
-      drawText('vx', curX + vx * 8 + 10, curY, { size: 11, color: C.force });
-      drawText('vy', curX, curY - vy * 8 - 10, { size: 11, color: C.energy });
-
-      document.getElementById('kinInfo').innerHTML = `
-        <div><b>时间</b>：${t.toFixed(2)} s</div>
-        <div><b>水平位移</b>：${(vx * t).toFixed(2)} m</div>
-        <div><b>竖直位移</b>：${(v0 * Math.sin(angle) * t - 0.5 * g * t * t).toFixed(2)} m</div>
-        <div><b>速度</b>：(${vx.toFixed(1)}, ${vy.toFixed(1)}) m/s</div>
-      `;
-    } else {
-      animFrame = 0;
-    }
-  }
-
-  animFrame++;
-  animId = requestAnimationFrame(animateKinematics);
+  MechanicsKinematics.mount({canvas, panel, legend: legendEl});
 }
 
 // ===== MODE 2: Newton's Laws =====
