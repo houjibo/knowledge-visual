@@ -144,3 +144,11 @@ test('离开运动学取消播放并在返回后保留参数与所选时刻', as
   const stopped=await page.locator('#mainCanvas').evaluate(c=>c.toDataURL());
   await page.waitForTimeout(150); expect(await page.locator('#mainCanvas').evaluate(c=>c.toDataURL())).toBe(stopped);
 });
+
+test('320px 固定站点导航不遮挡页面标题', async ({page}) => {
+  await page.setViewportSize({width:320,height:760});
+  const navigation=page.locator('.kv-nav'),heading=page.locator('header h1');
+  await expect(navigation).toBeVisible();
+  const [navBox,headingBox]=await Promise.all([navigation.boundingBox(),heading.boundingBox()]);
+  expect(navBox.y+navBox.height).toBeLessThanOrEqual(headingBox.y);
+});

@@ -29,3 +29,4 @@ The activity SHALL start paused, support native keyboard playback, pause, restar
 - **WHEN** the learner pauses, locates a time, resizes the view and visits another theme before returning
 - **THEN** the selected trial remains paused with the same parameters and observation time
 - **AND** no superseded motion loop continues to repaint the view
+- **AND** the fixed back/home navigation stays clear of the heading at 320 pixels
