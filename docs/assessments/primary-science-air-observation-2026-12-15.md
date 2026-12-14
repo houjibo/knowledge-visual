@@ -19,3 +19,9 @@
 ![320 像素窄屏空气观察订正记录](evidence/primary-science-air-observation-320.png)
 
 浏览器测试结果、图片与页面资源指纹见 [结构化验收记录](primary-science-air-observation-2026-12-15.json)。本轮不宣称实物观察或学习者达成。
+
+## 主线与公开验收
+
+实现提交 [`a26a0eac`](https://github.com/houjibo/knowledge-visual/commit/a26a0eacd44cbe18686c3b4e66f48ffa13e86f5a) 已推送至 `main`。[Project checks 运行](https://github.com/houjibo/knowledge-visual/actions/runs/49407579966) 的核心检查、桌面与移动浏览器矩阵、构建、部署及部署后验收全部通过。公开 `release-version.json` revision 与实现提交一致，`site_files_modified` 为 `false`。
+
+在[公开材料页](https://houjibo.github.io/knowledge-visual/science/materials.html)运行同一专项，桌面和 320px 项目共 4 项通过。`science/materials.html`、`science/assets/common.js` 和 `science/assets/paper-box-design.js` 的公开字节 SHA-256 均与本地版本一致。课程来源与真实课堂观察的限制不因技术发布而改变。

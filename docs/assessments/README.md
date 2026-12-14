@@ -46,7 +46,7 @@
 
 [小学科学学段与物体分类](primary-science-materials-ce25-2026-12-12.md)。三个小学学段有 32、71、58 条编号内容要求。第一概念一至二年级五项内容中三项有部分材料，四段学业要求中两段有部分材料。学生能按两种外部特征逐件分类并比较记录。
 
-[小学科学普通空气的观察与描述](primary-science-air-observation-2026-12-15.md)。新增三项先记录、教师卡核对与订正；来源和课堂实物观察边界已保留。内容映射仍为 partial。
+[小学科学普通空气的观察与描述](primary-science-air-observation-2026-12-15.md)。三项先记录、教师卡核对与订正已发布并通过桌面/窄屏线上回归；[OpenSpec 已归档](../../openspec/changes/archive/2026-12-15-primary-science-air-observation/proposal.md)。来源身份与真实课堂观察仍待核，内容映射保持 partial。
 
 [氯化钠与过氧化氢的化学式](middle-chemistry-formula-notation-2026-12-12.md)。学生可纠正氯化钠的二比二写法，区分过氧化氢的真实原子数，并读出相对式量。主题三组成与结构仍有四项内容、两段学业要求仅具部分材料。
 
