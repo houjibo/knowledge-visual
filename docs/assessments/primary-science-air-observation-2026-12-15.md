@@ -25,3 +25,5 @@
 实现提交 [`a26a0eac`](https://github.com/houjibo/knowledge-visual/commit/a26a0eacd44cbe18686c3b4e66f48ffa13e86f5a) 已推送至 `main`。[Project checks 运行](https://github.com/houjibo/knowledge-visual/actions/runs/49407579966) 的核心检查、桌面与移动浏览器矩阵、构建、部署及部署后验收全部通过。公开 `release-version.json` revision 与实现提交一致，`site_files_modified` 为 `false`。
 
 在[公开材料页](https://houjibo.github.io/knowledge-visual/science/materials.html)运行同一专项，桌面和 320px 项目共 4 项通过。`science/materials.html`、`science/assets/common.js` 和 `science/assets/paper-box-design.js` 的公开字节 SHA-256 均与本地版本一致。课程来源与真实课堂观察的限制不因技术发布而改变。
+
+归档文档提交 [`65b1f135`](https://github.com/houjibo/knowledge-visual/commit/65b1f13590bf5ad7098edbd4ee5a7531ff9160c2) 的[主线 Actions](https://github.com/houjibo/knowledge-visual/actions/runs/49412909110) 和部署后验收全部成功。公开 release revision 匹配该文档提交，`site_files_modified` 为 `false`；评估记录、OpenSpec 提案/设计/任务/规格及索引等 9 份文档均与该提交的 GitHub 原始文件逐字节一致。
