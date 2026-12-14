@@ -1,6 +1,6 @@
 # 全站差距交付队列与跨学科轮换
 
-[大学物理参考来源与首个力学缺口](../assessments/university-physics-source-scope-2026-12-12.md)已完成来源边界、固定集成、全量本地检查、主线CI、公开验收与归档。[力学参数与带符号运动图](../assessments/university-mechanics-motion-display-2026-12-12.md)已完成窄屏滚动修正、公开14/14回归、资源字节核对与截图复核。[力学练习首次计分与题设条件](../assessments/university-mechanics-quiz-reliability-2026-12-12.md)已完成全量本地检查、主线CI、公开桌面/手机16/16回归和六资源字节核对；归档版文档发布另行核验。下一步建立大学物理有限材料映射，再核电磁、热学、近代物理及国内培养方案。其他力学模式和开放任务继续待审。
+[大学物理参考来源与首个力学缺口](../assessments/university-physics-source-scope-2026-12-12.md)已完成来源边界、固定集成、全量本地检查、主线CI、公开验收与归档。[力学参数与带符号运动图](../assessments/university-mechanics-motion-display-2026-12-12.md)已完成窄屏滚动修正、公开14/14回归、资源字节核对与截图复核。[力学练习首次计分与题设条件](../assessments/university-mechanics-quiz-reliability-2026-12-12.md)已完成全量本地检查、主线CI、公开桌面/手机16/16回归、六资源字节核对、OpenSpec归档和11份归档/关联文档原始字节核对。下一步建立大学物理有限材料映射，再核电磁、热学、近代物理及国内培养方案。其他力学模式和开放任务继续待审。
 
 [高中化学必修范围与定量材料](../assessments/high-chemistry-required-scope-2026-12-12.md)。五主题26组编号内容、29条现行学业要求已定位，历史学业为28条。首主题五组内容和五条学业各有一项部分材料，其余材料待补证据。 该片已完成公开验收与归档。
 
