@@ -49,3 +49,4 @@
 [大学力学参数与带符号运动图](changes/archive/2026-12-14-university-mechanics-motion-display/proposal.md)固定d13b4c0完整检查、主线七项、公网14/14、五资源逐字节和12张截图复核通过，随后已真实归档；归档版提交d50cfe2的七项CI成功，公开revision匹配且`site_files_modified:false`，归档提案、任务、两份规格与验收计划共8份原始字节均已核对。窄屏导航在滚动时离开图表并保留标题间距，课程映射和其他力学/开放任务仍待审。
 
 [大学力学练习首次计分与条件说明](changes/archive/2026-12-14-university-mechanics-quiz-reliability/proposal.md)固定集成`bfbcd01`完整检查退出0，主线`f6cce5c6`全部CI及部署验收成功，公开revision匹配且`site_files_modified:false`；公开桌面/手机16项与六资源字节核对通过。归档`17bcfb57`的Actions与部署全部成功，公开revision匹配且`site_files_modified:false`；归档链接、424项严格规格及11份归档/关联文档逐字节核对均通过，2.3已完成。其他开放力学任务和课程映射继续待审。
+[初中反比例函数自主描点与分支趋势](changes/archive/2026-12-14-middle-inverse-function-self-plotting/proposal.md)已补充有限自主选点、函数值计算、描点和逐支趋势核对，课程状态维持 `partial`。实现提交 `97e05122`，主线发布提交 `26c1ad73` 的全部 Actions、141 项公网资源和桌面/手机 14/14 专项均通过；归档提交 `102426a8` 的 Actions 与部署验收再次通过，页面和模型公网字节匹配。归档后严格规格 427 项、Markdown 2620 个文件和 3414 个本地链接通过。一般非零系数证明、实际学习者达成与其余第四学段函数差距仍待核。
