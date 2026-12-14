@@ -10,6 +10,7 @@ from check_primary_science_evidence import check_primary_science
 from check_high_math_required_scope import check_required_scope
 from check_high_physics_required_scope import check_required_physics
 from check_high_chemistry_required_scope import check_required_chemistry
+from check_university_physics_course_evidence import check_university_physics_course_map
 from check_university_physics_source import check_university_physics
 from check_primary_math_number_scope import check_primary_math_numbers
 from check_primary_information_scope import check_primary_information
@@ -46,6 +47,10 @@ def check_crosswalk(path: Path) -> None:
     assert data.get("review_date") and data.get("review_level"), path
     assert data.get("baseline_status") in {"current", "historical"}, f"{path}: invalid baseline_status"
     dimension = data.get("dimension", "content-requirement")
+    if dimension == "reference-course-evidence":
+        check_university_physics_course_map(path, data, ROOT)
+        print(f"{path.relative_to(ROOT)}: 37 MIT 8.01SC lessons, 25 partial, 12 unmapped; no coverage claim")
+        return
     if dimension == "reference-topic-evidence":
         check_reference_topic_map(path, data, ROOT)
         return

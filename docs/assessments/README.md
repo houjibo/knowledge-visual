@@ -268,6 +268,8 @@
 
 [大学物理参考来源与首个力学缺口](university-physics-source-scope-2026-12-12.md)分别登记参考课程、教材、已读页与国内出版线索，记录运动学同步、负方向图形、窄屏和重复答题问题。
 
+[大学物理经典力学有限材料映射](university-physics-mechanics-course-mapping-2026-12-14.md)逐项索引 MIT 8.01SC 37 个课程单元标题与本站力学/刚体两页；25项partial、12项unmapped，未审全课视频或教材，也不计算课程覆盖率。
+
 [大学力学参数与带符号运动图](university-mechanics-motion-display-2026-12-12.md)记录三种运动的同步方程、真实像素、带符号位置、等比例抛体图、可控时刻和文件及子路径验证。
 
 [大学力学练习首次计分与条件说明](university-mechanics-quiz-reliability-2026-12-12.md)记录五题首次与订正状态、三题边界、物理条件、键盘、保存重试和实际原生画面。
