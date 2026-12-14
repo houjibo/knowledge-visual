@@ -41,20 +41,24 @@ class PagesPublisherTests(unittest.TestCase):
 
     def test_requires_both_heavy_jobs_and_sufficient_time(self):
         for name in ('core-checks', 'browser-interactions'):
+            timeout_line = next(line for line in workflow_jobs(PUBLISHER)[name].splitlines()
+                                if line.startswith('    timeout-minutes: '))
             with self.subTest(job=name, case='minimum'):
-                self.assertEqual(self.check(mutate_job(PUBLISHER, name, 'timeout-minutes: 30', 'timeout-minutes: 25')), self.publisher)
+                self.assertEqual(self.check(mutate_job(PUBLISHER, name, timeout_line, '    timeout-minutes: 25')), self.publisher)
             for replacement in ('timeout-minutes: 24', 'timeout-minutes: nope', '# timeout missing'):
                 with self.subTest(job=name, value=replacement):
-                    self.reject(mutate_job(PUBLISHER, name, 'timeout-minutes: 30', replacement), f'{name} must set timeout-minutes')
+                    self.reject(mutate_job(PUBLISHER, name, timeout_line, '    ' + replacement), f'{name} must set timeout-minutes')
             with self.subTest(job=name, case='missing'):
                 self.reject(PUBLISHER.replace(f'  {name}:', f'  omitted-{name}:', 1), 'missing required release safeguards/jobs')
 
     def test_heavy_jobs_cannot_be_conditional_or_tolerate_failure(self):
         for name in ('core-checks', 'browser-interactions'):
+            timeout_line = next(line for line in workflow_jobs(PUBLISHER)[name].splitlines()
+                                if line.startswith('    timeout-minutes: '))
             for key in ('if: true', 'if: false', 'continue-on-error: true', 'continue-on-error: ${{ true }}'):
                 with self.subTest(job=name, setting=key):
-                    self.reject(mutate_job(PUBLISHER, name, '    timeout-minutes: 30', f'    {key}\n    timeout-minutes: 30'), 'without an if condition|must not tolerate failure')
-            self.reject(mutate_job(PUBLISHER, name, '    timeout-minutes: 30', '    needs: other-job\n    timeout-minutes: 30'), 'must start independently')
+                    self.reject(mutate_job(PUBLISHER, name, timeout_line, f'    {key}\n{timeout_line}'), 'without an if condition|must not tolerate failure')
+            self.reject(mutate_job(PUBLISHER, name, timeout_line, f'    needs: other-job\n{timeout_line}'), 'must start independently')
 
     def test_core_retains_every_command_in_order(self):
         for command in CORE_COMMANDS:
