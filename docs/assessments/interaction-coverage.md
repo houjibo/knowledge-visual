@@ -247,7 +247,7 @@
 - [相交线与平行线 · 初中数学互动可视化](../../math/middle/intersecting-parallel-lines.html)
   - 八页测验模式键盘操作、回看计分、重测、错误反馈及学段进度刷新；初高中各一页文件协议和存储失败。未全面验证探索操作、题目知识和无障碍。 [math-shared-quiz.spec.js](../../tests/browser/math-shared-quiz.spec.js)
 - [反比例函数 - 初中数学九年级](../../math/middle/inverse-function.html)
-  - 桌面与窄屏检查系数符号、开点和两支曲线，逐一核对 21 个系数与五个横坐标的读数。键盘、按显示位置取点、旧练习、文件直开与项目子路径均有回归。学生独立描点、实际建模与实机读屏待核。 [middle-inverse-function-boundary.spec.js](../../tests/browser/middle-inverse-function-boundary.spec.js)
+  - 桌面与窄屏检查系数符号、开点和两支曲线，逐一核对 21 个系数与五个横坐标的读数；新增两系数各三点的自主列表、函数值订正、逐支趋势判断、键盘、重置和 320px 无溢出回归，文件直开与项目子路径通过。一般系数、真实学习者达成与实机读屏待核。 [middle-inverse-function-boundary.spec.js](../../tests/browser/middle-inverse-function-boundary.spec.js)
 - [无理数夹逼实验室 · 初中数学](../../math/middle/irrational-root-bounds.html)
   - 桌面与移动视口验证自选非完全平方数、正方形与数轴同步、整数/十分位夹逼、错误修正、平方比较理由、手动计算器输入、三组独立进度、目录搜索、320px 键盘、文件直开、存储失败重试及发布子路径；其他无理数、真实学习者、实体计算器、实机及整页屏幕阅读器仍待核。 [middle-irrational-root-bounds.spec.js](../../tests/browser/middle-irrational-root-bounds.spec.js)
 - [一元一次方程 - 初中数学七年级](../../math/middle/linear-equation.html)

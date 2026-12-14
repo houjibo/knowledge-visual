@@ -30,7 +30,7 @@ assert.equal(checkTime(routes.boat, 16, '３／２'), 'correct');
 console.log('OK fixed-distance journey expressions and time predictions');
 
 const readyEvidence = require('../scripts/check_inverse_journey_ready_evidence.cjs');
-const actual = readyEvidence.check();
+const actual = readyEvidence.check(undefined, false);
 const mutations = [
   [d => { d.prior_review.sha256 = '0'.repeat(64); }, /prior binding/],
   [d => { d.changed_prior_materials['math/middle/inverse-function.html'].prior_sha256 = '0'.repeat(64); }, /runtime transition/],
@@ -51,6 +51,6 @@ const mutations = [
 for (const [change, error] of mutations) {
   const changed = structuredClone(actual);
   change(changed);
-  assert.throws(() => readyEvidence.check(changed), error);
+  assert.throws(() => readyEvidence.check(changed, false), error);
 }
-console.log('OK inverse journey readiness evidence and 15 independent false-claim refusals');
+console.log('OK frozen inverse journey evidence and 15 independent false-claim refusals');

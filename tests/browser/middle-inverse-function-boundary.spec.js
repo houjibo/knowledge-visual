@@ -152,3 +152,126 @@ test('反比例函数从直接文件和发布子路径均可选择零分母再�
     await server.close();
   }
 });
+
+async function fillSelfPlotPoints(page, coefficient) {
+  for (const [branch, values] of [['left', [-6, -3, -1]], ['right', [1, 3, 6]]]) {
+    for (const [index, x] of values.entries()) {
+      await page.locator('#plot-' + branch + '-x-' + (index + 1)).fill(String(x));
+      await page.locator('#plot-' + branch + '-y-' + (index + 1)).fill((coefficient / x).toFixed(2));
+    }
+  }
+}
+
+async function enterSelfPlotPointsByKeyboard(page, coefficient) {
+  await page.keyboard.press('Tab');
+  for (const [branch, values] of [['left', [-6, -3, -1]], ['right', [1, 3, 6]]]) {
+    for (const [index, x] of values.entries()) {
+      const xField = page.locator('#plot-' + branch + '-x-' + (index + 1));
+      const yField = page.locator('#plot-' + branch + '-y-' + (index + 1));
+      await expect(xField).toBeFocused();
+      await page.keyboard.type(String(x));
+      await page.keyboard.press('Tab');
+      await expect(yField).toBeFocused();
+      await page.keyboard.type((coefficient / x).toFixed(2));
+      await page.keyboard.press('Tab');
+    }
+  }
+  const submit = page.locator('#plot-point-form button[type=submit]');
+  await expect(submit).toBeFocused();
+  await page.keyboard.press('Enter');
+}
+
+test('自主描点要求先核对六个点，再分别解释两支趋势', async ({page}) => {
+  await openLesson(page);
+  await page.locator('[data-tab=plot]').press('Enter');
+  const canvas = page.locator('#selfPlotCanvas');
+  const summary = page.locator('#plot-summary');
+  const trendForm = page.locator('#plot-trend-form');
+
+  for (const coefficient of [6, -6]) {
+    await page.locator('#plot-coefficient').selectOption(String(coefficient));
+    await fillSelfPlotPoints(page, coefficient);
+    await page.locator('#plot-point-form button[type=submit]').press('Enter');
+    await expect(summary).toBeVisible();
+    await expect(page.locator('#plot-point-list li')).toHaveCount(6);
+    await expect(canvas).toHaveAttribute('aria-label', new RegExp('完整曲线尚未显示'));
+    await expect(trendForm).toBeVisible();
+
+    const answer = coefficient > 0 ? 'decreasing' : 'increasing';
+    await page.locator('#plot-left-trend').selectOption(answer);
+    await page.locator('#plot-right-trend').selectOption(answer);
+    await trendForm.locator('button[type=submit]').press('Enter');
+    await expect(page.locator('#plot-trend-feedback')).toHaveText('判断正确。');
+    await expect(page.locator('#plot-trend-explanation')).toContainText(coefficient > 0 ? 'y 减小' : 'y 增大');
+    await expect(canvas).toHaveAttribute('aria-label', new RegExp('已显示完整曲线'));
+  }
+});
+
+test('自主描点的零横坐标、错函数值和重复点聚焦首个错误且不显示曲线', async ({page}) => {
+  await openLesson(page);
+  await page.locator('[data-tab=plot]').press('Enter');
+  await fillSelfPlotPoints(page, 6);
+  await page.locator('#plot-left-x-1').fill('0');
+  await page.locator('#plot-point-form button[type=submit]').press('Enter');
+  await expect(page.locator('#plot-left-x-1')).toBeFocused();
+  await expect(page.locator('#plot-left-x-1')).toHaveAttribute('aria-invalid', 'true');
+  await expect(page.locator('#plot-feedback')).toContainText('不能为 0');
+  await expect(page.locator('#plot-summary')).toBeHidden();
+  await expect(page.locator('#selfPlotCanvas')).toHaveAttribute('aria-label', new RegExp('完整曲线尚未显示'));
+
+  await page.locator('#plot-left-x-1').fill('-6');
+  await page.locator('#plot-left-y-1').fill('1');
+  await page.locator('#plot-point-form button[type=submit]').press('Enter');
+  await expect(page.locator('#plot-left-y-1')).toBeFocused();
+  await expect(page.locator('#plot-feedback')).toContainText('函数值不对');
+
+  await page.locator('#plot-left-y-1').fill('-1');
+  await page.locator('#plot-left-x-2').fill('-6');
+  await page.locator('#plot-left-y-2').fill('-1');
+  await page.locator('#plot-point-form button[type=submit]').press('Enter');
+  await expect(page.locator('#plot-left-x-2')).toBeFocused();
+  await expect(page.locator('#plot-feedback')).toContainText('互不相同');
+  await expect(page.locator('#plot-summary')).toBeHidden();
+});
+
+test('自主描点切换系数和重置会清除旧结果，320px 键盘操作不横向溢出', async ({page}) => {
+  await page.setViewportSize({width: 320, height: 820});
+  await openLesson(page);
+  await page.locator('[data-tab=plot]').press('Enter');
+  await fillSelfPlotPoints(page, 6);
+  await page.locator('#plot-point-form button[type=submit]').press('Enter');
+  await expect(page.locator('#plot-summary')).toBeVisible();
+
+  await page.locator('#plot-coefficient').selectOption('-6');
+  await expect(page.locator('#plot-coefficient')).toHaveValue('-6');
+  await expect(page.locator('#plot-left-x-1')).toHaveValue('-6');
+  await expect(page.locator('#plot-left-y-1')).toHaveValue('');
+  await expect(page.locator('#plot-summary')).toBeHidden();
+  await expect(page.locator('#plot-trend-form')).toBeHidden();
+  await page.locator('#plot-coefficient').focus();
+  await enterSelfPlotPointsByKeyboard(page, -6);
+  await page.keyboard.press('Tab');
+  await expect(page.locator('#plot-point-form button[type=reset]')).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.locator('#plot-left-trend')).toBeFocused();
+  await page.locator('#plot-left-trend').selectOption('increasing');
+  await page.keyboard.press('Tab');
+  await expect(page.locator('#plot-right-trend')).toBeFocused();
+  await page.locator('#plot-right-trend').selectOption('increasing');
+  await page.keyboard.press('Tab');
+  await expect(page.locator('#plot-trend-form button[type=submit]')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#plot-trend-explanation')).toBeVisible();
+
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  for (const selector of ['#plot-coefficient', '#plot-left-x-1', '#plot-right-y-3', '#plot-summary', '#plot-trend-form']) {
+    const box = await page.locator(selector).boundingBox();
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(320);
+  }
+  await page.locator('#plot-point-form button[type=reset]').press('Enter');
+  await expect(page.locator('#plot-left-x-1')).toHaveValue('');
+  await expect(page.locator('#plot-right-y-3')).toHaveValue('');
+  await expect(page.locator('#plot-coefficient')).toHaveValue('6');
+  await expect(page.locator('#plot-summary')).toBeHidden();
+});
