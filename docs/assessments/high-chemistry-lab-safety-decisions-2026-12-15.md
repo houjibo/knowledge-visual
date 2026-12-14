@@ -35,6 +35,9 @@
 - `npm run test:browser:smoke`：424 个静态 HTML 页面全部通过桌面加载检查。
 - 归档前后 `openspec validate --all --strict`：各 428 项通过；归档后 `python3 scripts/check_markdown_links.py` 检查 2,638 个 Markdown 文件和 3,451 个本地链接通过。
 - 归档后 `npm run check:static`：通过（含模型、构建、交叉表、规格用途、覆盖清单及全站静态校验）；`git diff --check`：通过。
+- [GitHub Actions #49385699765](https://github.com/houjibo/knowledge-visual/actions/runs/49385699765)：core、桌面/移动浏览器、checks、build-release、deploy 和 verify-deployment 均成功。
+- 公开 `release-version.json` revision 为 `6164a1e20e9cbd7ffd5433d9cb2da88c199fcef3`，`site_files_modified: false`；实验页与模型文件 SHA-256 分别为 `cef2b95e0e02d4476b1c9e6f1933b9718d29734bfaac065efe88c94599c5f634` 和 `10a5e75e0f5525868be79008b3599e772d8031b36a7dcec324830e0dfa21464f`，均与提交内容相同。
+- 使用公开站点运行同一桌面/移动 Playwright 专项：10 项通过，桌面 5 项、移动 5 项。
 
 ## 接续差距
 
