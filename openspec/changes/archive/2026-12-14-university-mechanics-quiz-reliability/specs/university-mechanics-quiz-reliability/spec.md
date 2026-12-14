@@ -1,3 +1,7 @@
+## Purpose
+
+为大学力学五题练习提供逐题首次计分、明确物理适用条件和可恢复的完成保存行为，并保留当前选择与反馈，避免重复作答虚增完成记录。
+
 ## ADDED Requirements
 
 ### Requirement: Count different first answers in a complete round
