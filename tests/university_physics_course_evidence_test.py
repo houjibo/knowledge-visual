@@ -75,9 +75,18 @@ class UniversityPhysicsCourseEvidenceTest(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, "unsupported status"):
             self.check()
         self.setUp()
-        self.data["lesson_audit_counts"]["unmapped"] = 11
+        self.data["lesson_audit_counts"]["unmapped"] = 10
         with self.assertRaisesRegex(AssertionError, "status totals drifted"):
             self.check()
+
+    def test_point_particle_angular_momentum_is_a_bounded_partial_slice(self):
+        row = next(item for item in self.data["lesson_audits"] if item["lesson"] == 32)
+        self.assertEqual(row["status"], "partial")
+        self.assertFalse(row["attainment_claim"])
+        self.assertIn("physics/uni/assets/point-particle-angular-momentum-model.js", row["evidence"])
+        self.assertIn("tests/browser/university-point-particle-angular-momentum.spec.js", row["evidence"])
+        self.assertIn("三维", row["gap"])
+        self.check()
 
     def test_changed_material_hash_requires_reaudit(self):
         name = next(iter(self.data["evidence_snapshot"]["path_sha256"]))

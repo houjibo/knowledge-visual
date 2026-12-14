@@ -1,6 +1,6 @@
 # 全站差距交付队列与跨学科轮换
 
-[大学物理参考来源与首个力学缺口](../assessments/university-physics-source-scope-2026-12-12.md)已完成来源边界、固定集成、全量本地检查、主线CI、公开验收与归档。[力学参数与带符号运动图](../assessments/university-mechanics-motion-display-2026-12-12.md)已完成窄屏滚动修正、公开14/14回归、资源字节核对与截图复核。[力学练习首次计分与题设条件](../assessments/university-mechanics-quiz-reliability-2026-12-12.md)已完成全量本地检查、主线CI、公开桌面/手机16/16回归、六资源字节核对、OpenSpec归档和11份归档/关联文档原始字节核对。归档收据 `0fe4deea` 的 Actions 有一项无关桌面浏览器超时，细节见[差距记录](../gaps.md)。[MIT 8.01SC 第一轮有限材料映射](../assessments/university-physics-mechanics-course-mapping-2026-12-14.md)完成37课次对力学/刚体两页的静态对照（25 partial、12 unmapped、无覆盖率）。下一步复核未映射条目的原始课程材料和其他候选页，再择一知识缺口；电磁、热学、近代物理及国内培养方案另取来源。其他力学模式和开放解释继续待审。
+[大学物理参考来源与首个力学缺口](../assessments/university-physics-source-scope-2026-12-12.md)已完成来源边界、固定集成、全量本地检查、主线CI、公开验收与归档。[力学参数与带符号运动图](../assessments/university-mechanics-motion-display-2026-12-12.md)已完成窄屏滚动修正、公开14/14回归、资源字节核对与截图复核。[力学练习首次计分与题设条件](../assessments/university-mechanics-quiz-reliability-2026-12-12.md)已完成全量本地检查、主线CI、公开桌面/手机16/16回归、六资源字节核对、OpenSpec归档和11份归档/关联文档原始字节核对。归档收据 `0fe4deea` 的 Actions 有一项无关桌面浏览器超时，细节见[差距记录](../gaps.md)。[MIT 8.01SC 第一轮有限材料映射](../assessments/university-physics-mechanics-course-mapping-2026-12-14.md)保留37课次的首轮历史快照；[12项来源复核与 M28](../assessments/university-physics-unmapped-source-review-2026-12-14.md)核对教材节段和候选页，新增质点角动量二维任务，当前为26 partial、11 unmapped、无覆盖率。接续逐片评估其余11项、滚动运动及开放解释；电磁、热学、近代物理和国内培养方案另取代表来源。
 
 [高中化学必修范围与定量材料](../assessments/high-chemistry-required-scope-2026-12-12.md)。五主题26组编号内容、29条现行学业要求已定位，历史学业为28条。首主题五组内容和五条学业各有一项部分材料，其余材料待补证据。 该片已完成公开验收与归档。
 
@@ -75,7 +75,7 @@
 | 大学数学 | 微积分与线性代数基础轨，补拓展课程年份和来源 | 独立表达、一般维度和应用；不把MIT单课作全国分母 |
 | 初中物理 | CE25原文优先，CE22只作历史逐条比较 | 测量、实物/模拟实验、记录和结论，地方考查范围分开 |
 | 高中物理 | 必修范围已定位 42 项和 12 个学业段，第一主题中的方向与面积读数已修正 | [高中物理反向运动图与有向面积](../assessments/high-motion-signed-graphs-2026-12-12.md)。接续真实数据作图、受力分析和学生器材实验，再审其他主题 |
-| 大学物理 | MIT 8.01SC 的12周37课与31章教材分别登记，国内2023年要求仅取得书目线索 | [第一轮有限映射](../plans/curriculum-crosswalks/university-physics-mit-801sc-lessons.json)对照力学、刚体两页，25项partial、12项unmapped；课程视频/教材正文及其他页面尚未全审。先复核未映射课程材料，再接电磁、热学、近代物理和国内培养方案；不推算课程覆盖率 |
+| 大学物理 | MIT 8.01SC 的12周37课与教材章节分别登记，国内2023年要求仅取得书目线索 | [当前有限映射](../plans/curriculum-crosswalks/university-physics-mit-801sc-lessons.json)对照力学、刚体两页，26项partial、11项unmapped；12项的教材节段及候选页已作有限复核，但视频正文、全站和培养方案未全审。按价值逐项补齐，不推算课程覆盖率 |
 | 初中化学 | CE25物质、变化、实验、安全和应用来源 | 现象与解释、守恒、操作条件和安全判断 |
 | 高中化学 | 五主题26组内容和29条现行学业要求已定位，首主题各一项部分材料 | 计算订正与窄屏片、[物质的量与溶液浓度](../assessments/high-chemistry-solution-concentration-2026-12-12.md)均已完成有限材料、页面、公开验收与归档。真实配液、误差及迁移仍待补。 |
 | 大学化学 | 基础与拓展课程来源及年份 | 原子/键、热力学、动力学、分析与材料的独立边界 |

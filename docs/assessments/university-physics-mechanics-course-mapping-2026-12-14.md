@@ -2,6 +2,8 @@
 
 本轮将 MIT OpenCourseWare [8.01SC Classical Mechanics（Fall 2016）课程大纲](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/syllabus/)中的 12 周、37 个课程单元标题，与本站两个已选页面——[力学基础](../../physics/uni/mechanics.html)和[刚体力学](../../physics/uni/02-rigid-body.html)——逐项建立有限材料索引。MIT 大纲列出课程 1–37；[来源登记](university-physics-source-scope-2026-12-12.md)保留了课程、教材目录、阅读表和国内书目线索。
 
+本文件保留 M27 首轮快照（当时为 25 partial、12 unmapped）。后续 12 项教材节段与候选页复核及第 32 课的 M28 小步见[增量记录](university-physics-unmapped-source-review-2026-12-14.md)；当前 JSON 已更新为 26 partial、11 unmapped。
+
 本表只比较课程单元标题与两页可见材料，不代表已读完 37 个视频、31 章教材或全部习题。向量预习、3 个深入专题、12 份习题、教材附录、其余大学物理页面，以及中国高校培养方案均不在本轮审阅范围。MIT 单课是代表性基础力学来源，不是全国大学共同课程分母。
 
 ## 范围和状态

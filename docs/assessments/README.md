@@ -270,6 +270,8 @@
 
 [大学物理经典力学有限材料映射](university-physics-mechanics-course-mapping-2026-12-14.md)逐项索引 MIT 8.01SC 37 个课程单元标题与本站力学/刚体两页；25项partial、12项unmapped，未审全课视频或教材，也不计算课程覆盖率。
 
+[MIT 8.01SC 未映射课次来源复核与 M28 增量](university-physics-unmapped-source-review-2026-12-14.md)记录 12 个课次对应教材节段、候选页面边界及跨学段相邻材料，并为质点角动量新增有限二维任务；当前映射为 26 partial、11 unmapped，不代表课程覆盖或学习者达成。
+
 [大学力学参数与带符号运动图](university-mechanics-motion-display-2026-12-12.md)记录三种运动的同步方程、真实像素、带符号位置、等比例抛体图、可控时刻和文件及子路径验证。
 
 [大学力学练习首次计分与条件说明](university-mechanics-quiz-reliability-2026-12-12.md)记录五题首次与订正状态、三题边界、物理条件、键盘、保存重试和实际原生画面。
