@@ -1,6 +1,6 @@
 # 高中化学目标浓度反求溶质用量
 
-本轮在高中化学“物质的量”页新增目标浓度计算：学习者先把给定的最终溶液体积换算为升，再自填物质的量和所需溶质质量。模型使用 `n = c × V`、`m = n × M`，在答案正确后显示步骤；不同案例保留各自草稿。[材料、来源定位和输入结果](high-chemistry-target-solution-mass-materials-2026-12-14.json) · [学习页面](../../chemistry/high/mole-concept.html)
+本轮在高中化学“物质的量”页新增目标浓度计算：学习者先把给定的最终溶液体积换算为升，再自填物质的量和所需溶质质量。模型使用 `n = c × V`、`m = n × M`，在答案正确后显示步骤；不同案例保留各自草稿。[材料、来源定位和输入结果](high-chemistry-target-solution-mass-materials-2026-12-14.json) · [学习页面](../../chemistry/high/mole-concept.html) · [已归档 OpenSpec 变更](../../openspec/changes/archive/2026-12-14-high-chemistry-target-solution-mass/proposal.md)
 
 ## 课标与教材范围
 
@@ -31,6 +31,13 @@
 - 移动 Chromium：同一专项 7/7 通过，含 320 像素键盘提交、字段边界和横向溢出检查。
 - `openspec validate high-chemistry-target-solution-mass --strict`：通过。
 - `npm run check`：退出码 0；含静态与严格 OpenSpec 校验、桌面/移动完整浏览器回归、开发站全页和发布包全页加载，以及 98 组顺序执行的发布 Playwright 检查。当前清单 424 页；开发站和发布包页面加载均成功，Playwright 最近运行状态为 `passed` 且无失败项。
-- 截图在 1280 与 320 像素下实际查看。集成门禁和公开验收结果将在后续固定提交后补记。
+- 截图在 1280 与 320 像素下实际查看。
+
+## 线上验收
+
+- GitHub Actions [run #49261537396](https://github.com/houjibo/knowledge-visual/actions/runs/49261537396) 的 core checks、桌面/移动交互、构建、部署与部署后校验均成功。
+- `scripts/verify_published_site.py` 确认公网 `release-version.json` revision 为 `320d53805795a08d60991da24d2df249cda0d975`，`site_files_modified` 为 `false`；141 项公开资源检查通过。
+- 将 `tests/browser/high-chemistry-solution-concentration.spec.js` 的 base URL 指向线上站点，桌面和移动各 7/7 通过，包含 320 像素键盘操作、答案反馈和横向溢出检查。
+- 公网页面 `chemistry/high/mole-concept.html` 与 `solution-concentration-model.js`、`solution-concentration.js` 均与该提交本地字节完全一致，SHA-256 分别为 `a70cf72930c9847e0478312da8fc83a357aff83c23d94b44a7a374b211b01569`、`951a818ca930aa5e3e57e7875b41776511ac13a5d705e567b631a70b99f5c4f2`、`0aff2a1b472bafd01759c19cd77788f891e17799b0e6658a78900aa15cea5220`。
 
 下一步补真实配液操作与原始记录，明确使用器材、试剂、条件和误差来源；另继续核对不同地区的实际采用教材与高中化学其余主题，不能从单册目录推断整科覆盖。
