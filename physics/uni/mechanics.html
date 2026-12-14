@@ -84,6 +84,16 @@
   #kinEq { white-space: pre-line; overflow-wrap: anywhere; font-size: 17px; }
   #kinInfo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   #kinInfo b { display: block; overflow-wrap: anywhere; }
+  #cmEq { white-space: pre-line; overflow-wrap: anywhere; font-size: 16px; }
+  #cmInfo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #cmInfo div { min-width: 0; overflow-wrap: anywhere; }
+  .cm-assumptions { color: #cbd5e1; font-size: 13px; line-height: 1.7; margin: 8px 0; }
+  .cm-prediction { border: 1px solid var(--border); border-radius: 10px; margin: 12px 0 8px; padding: 12px; min-width: 0; }
+  .cm-prediction legend { color: #e2e8f0; padding: 0 5px; line-height: 1.5; }
+  .cm-choice { display: flex; align-items: flex-start; gap: 8px; padding: 7px 2px; font-size: 13px; line-height: 1.5; }
+  .cm-choice input { flex: 0 0 auto; margin-top: 3px; accent-color: var(--primary); }
+  #cmPredictionFeedback { min-height: 42px; }
+  .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
   @media (max-width: 900px) { .stage { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 440px) {
     .container { padding: 14px; }
@@ -104,7 +114,7 @@
 <div class="container">
   <header>
     <h1>⚛️ 力学基础 Interactive</h1>
-    <p>质点运动学 · 牛顿定律 · 动量守恒 · 能量守恒</p>
+    <p>质点运动学 · 牛顿定律 · 动量与质心 · 能量守恒</p>
     <p id="done-mark" class="kin-note" aria-live="polite"></p>
   </header>
 
@@ -112,6 +122,7 @@
     <button type="button" class="tab active" data-mode="kinematics" aria-pressed="true">📐 运动学</button>
     <button type="button" class="tab" data-mode="newton" aria-pressed="false">🍎 牛顿定律</button>
     <button type="button" class="tab" data-mode="momentum" aria-pressed="false">💥 动量守恒</button>
+    <button type="button" class="tab" data-mode="center-of-mass" aria-pressed="false">⚖️ 质心运动</button>
     <button type="button" class="tab" data-mode="energy" aria-pressed="false">⚡ 能量守恒</button>
     <button type="button" class="tab" data-mode="quiz" aria-pressed="false">🎯 互动练习</button>
   </div>
@@ -131,6 +142,7 @@
 <script src="assets/kinematics-model.js"></script>
 <script src="assets/mechanics-kinematics.js"></script>
 <script src="assets/mechanics-quiz-model.js"></script>
+<script src="assets/center-of-mass-model.js"></script>
 <script>
 const canvas = document.getElementById('mainCanvas');
 const ctx = canvas.getContext('2d');
@@ -577,7 +589,133 @@ function animateMomentum() {
   animId = requestAnimationFrame(animateMomentum);
 }
 
-// ===== MODE 4: Energy =====
+// ===== MODE 4: Center of mass =====
+function renderCenterOfMass() {
+  legendEl.innerHTML = '<span class="l-motion">质点位置与速度</span><span class="l-momentum">质量加权质心</span><span class="l-force">力的方向</span>';
+  panel.innerHTML = `
+    <h3>⚖️ 质心运动 · 一维双质点</h3>
+    <p class="cm-assumptions">固定初态：x₁(0)=−2 m、x₂(0)=+2 m，v₁(0)=+1 m/s、v₂(0)=−1 m/s。系统恒质量，外力与内力在所选 0–1 s 内保持恒定；F外只作用于质点 1，F内作用于质点 1，质点 2 受到 −F内。</p>
+    <div class="equation" id="cmEq">x_cm = (m₁x₁+m₂x₂)/(m₁+m₂)\nv_cm = P/(m₁+m₂)，a_cm = F外/(m₁+m₂)</div>
+    <div class="slider-row"><label for="cmMass1">质点 1 质量 m₁</label><input id="cmMass1" type="range" min="1" max="4" step="0.5" value="1"><span class="val" id="cmMass1Value">1.0 kg</span></div>
+    <div class="slider-row"><label for="cmMass2">质点 2 质量 m₂</label><input id="cmMass2" type="range" min="1" max="4" step="0.5" value="3"><span class="val" id="cmMass2Value">3.0 kg</span></div>
+    <div class="slider-row"><label for="cmExternalForce">外力 F外（作用于 1）</label><input id="cmExternalForce" type="range" min="-1" max="1" step="0.5" value="0"><span class="val" id="cmExternalForceValue">0.0 N</span></div>
+    <div class="slider-row"><label for="cmInternalForce">内力 F内（作用于 1）</label><input id="cmInternalForce" type="range" min="-1" max="1" step="0.5" value="0.5"><span class="val" id="cmInternalForceValue">+0.5 N</span></div>
+    <div class="slider-row"><label for="cmTime">经过时间 t</label><input id="cmTime" type="range" min="0" max="1" step="0.1" value="0"><span class="val" id="cmTimeValue">0.0 s</span></div>
+    <div class="info-grid" id="cmInfo" aria-live="polite"></div>
+    <p id="cmDiagramDescription" class="sr-only"></p>
+    <div class="concept-card momentum"><div class="title">📝 内外力与质心</div>系统内力成对出现，在总力方程中相消；质心加速度由合外力除以总质量决定。这里的模型只展示一维双质点，不表示连续物体、转动或三维运动。</div>
+    <fieldset class="cm-prediction">
+      <legend>另设系统合外力为零（与上方滑块当前值无关）：改变大小相等、方向相反的内力，质心加速度会怎样？</legend>
+      <label class="cm-choice"><input type="radio" name="cmPrediction" value="unchanged">保持为零</label>
+      <label class="cm-choice"><input type="radio" name="cmPrediction" value="increases">随内力增大而增大</label>
+      <label class="cm-choice"><input type="radio" name="cmPrediction" value="decreases">方向相反且大小随内力增大</label>
+    </fieldset>
+    <div class="quiz-nav"><button type="button" id="checkCmPrediction">检查预测</button></div>
+    <p id="cmPredictionFeedback" class="quiz-feedback" role="status" aria-live="polite"></p>
+  `;
+
+  const inputs = {
+    mass1: document.getElementById('cmMass1'),
+    mass2: document.getElementById('cmMass2'),
+    externalForce: document.getElementById('cmExternalForce'),
+    internalForce: document.getElementById('cmInternalForce'),
+    time: document.getElementById('cmTime')
+  };
+  Object.values(inputs).forEach(input => input.addEventListener('input', updateCenterOfMass));
+  document.getElementById('checkCmPrediction').addEventListener('click', () => {
+    const selected = panel.querySelector('input[name="cmPrediction"]:checked');
+    const feedback = document.getElementById('cmPredictionFeedback');
+    if (!selected) {
+      feedback.textContent = '请先选择一个预测。';
+      return;
+    }
+    const predictionFeedback = selected.value === 'unchanged'
+      ? '正确：F外=0，因此 a_cm=0。两质点受到的内力大小相等、方向相反，在系统总力中相消。'
+      : '再试一次：把两个质点作为一个系统，比较作用在系统上的外力合力；系统内的力成对相消。';
+    feedback.textContent = predictionFeedback;
+  });
+  canvas.setAttribute('role', 'img');
+  updateCenterOfMass();
+}
+
+function formatCenterValue(value, unit, digits = 2) {
+  const stable = Math.abs(value) < 0.005 ? 0 : value;
+  return `${stable > 0 ? '+' : ''}${stable.toFixed(digits)} ${unit}`;
+}
+
+function updateCenterOfMass() {
+  const state = TwoParticleCenterOfMass.compute({
+    mass1: Number(document.getElementById('cmMass1').value),
+    mass2: Number(document.getElementById('cmMass2').value),
+    externalForce: Number(document.getElementById('cmExternalForce').value),
+    internalForce: Number(document.getElementById('cmInternalForce').value),
+    time: Number(document.getElementById('cmTime').value)
+  });
+  document.getElementById('cmMass1Value').textContent = `${stateMass('cmMass1').toFixed(1)} kg`;
+  document.getElementById('cmMass2Value').textContent = `${stateMass('cmMass2').toFixed(1)} kg`;
+  document.getElementById('cmExternalForceValue').textContent = `${formatCenterValue(state.externalForce, 'N', 1)}`;
+  document.getElementById('cmInternalForceValue').textContent = `${formatCenterValue(state.internalForceOn1, 'N', 1)}`;
+  document.getElementById('cmTimeValue').textContent = `${state.time.toFixed(1)} s`;
+  const mass1 = stateMass('cmMass1'), mass2 = stateMass('cmMass2');
+  const values = [
+    ['cmPosition1', '质点 1 位置 x₁', state.position1, 'm'], ['cmVelocity1', '质点 1 速度 v₁', state.velocity1, 'm/s'],
+    ['cmPosition2', '质点 2 位置 x₂', state.position2, 'm'], ['cmVelocity2', '质点 2 速度 v₂', state.velocity2, 'm/s'],
+    ['cmPosition', '质心位置 x_cm', state.centerPosition, 'm'], ['cmMomentum', '总动量 P', state.totalMomentum, 'kg·m/s'],
+    ['cmVelocity', '质心速度 v_cm=P/M', state.centerVelocity, 'm/s'], ['cmAcceleration', '质心加速度 a_cm', state.centerAcceleration, 'm/s²'],
+    ['cmAcceleration1', '质点加速度 a₁', state.acceleration1, 'm/s²'], ['cmAcceleration2', '质点加速度 a₂', state.acceleration2, 'm/s²']
+  ];
+  document.getElementById('cmInfo').innerHTML = values.map(([id, label, value, unit]) =>
+    `<div><b>${label}</b>：<span id="${id}">${formatCenterValue(value, unit)}</span></div>`).join('');
+  const description = `一维位置图。质点 1 在 ${state.position1.toFixed(2)} 米，速度 ${state.velocity1.toFixed(2)} 米每秒；质点 2 在 ${state.position2.toFixed(2)} 米，速度 ${state.velocity2.toFixed(2)} 米每秒。质量加权质心在 ${state.centerPosition.toFixed(2)} 米。外力 ${state.externalForce.toFixed(1)} 牛顿作用于质点 1；内力对为 ${state.internalForceOn1.toFixed(1)} 牛顿作用于质点 1、${state.internalForceOn2.toFixed(1)} 牛顿作用于质点 2。`;
+  document.getElementById('cmDiagramDescription').textContent = description;
+  canvas.setAttribute('aria-label', description);
+  drawCenterOfMass(state, mass1, mass2);
+}
+
+function stateMass(id) { return Number(document.getElementById(id).value); }
+
+function drawCenterOfMass(state, mass1, mass2) {
+  clearCanvas();
+  const px = position => 300 + position * 78;
+  const axisY = 250;
+  drawText('一维质点位置与质量加权质心', 300, 26, {size: 16, bold: true});
+  ctx.strokeStyle = C.gray;
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(55, axisY); ctx.lineTo(545, axisY); ctx.stroke();
+  drawArrow(530, axisY, 550, axisY, C.gray, 1.5);
+  for (let mark = -3; mark <= 3; mark++) {
+    const x = px(mark);
+    ctx.strokeStyle = C.gray; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(x, axisY - 6); ctx.lineTo(x, axisY + 6); ctx.stroke();
+    drawText(`${mark}`, x, axisY + 20, {size: 10, color: C.gray});
+  }
+  drawText('位置 x (m)', 300, 292, {size: 11, color: C.gray});
+
+  const particle1X = px(state.position1), particle2X = px(state.position2), centerX = px(state.centerPosition);
+  for (const x of [particle1X, particle2X]) {
+    ctx.strokeStyle = 'rgba(148,163,184,0.28)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(x, 145); ctx.lineTo(x, 350); ctx.stroke();
+  }
+  ctx.strokeStyle = C.momentum; ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
+  ctx.beginPath(); ctx.moveTo(centerX, 137); ctx.lineTo(centerX, 350); ctx.stroke(); ctx.setLineDash([]);
+
+  if (Math.abs(state.velocity1) > 0.02) drawArrow(particle1X, 160, particle1X + state.velocity1 * 23, 160, C.motion, 2.5);
+  if (Math.abs(state.velocity2) > 0.02) drawArrow(particle2X, 332, particle2X + state.velocity2 * 23, 332, C.motion, 2.5);
+  drawCircle(particle1X, 195, 18 + mass1 * 2, C.motion, 0.86);
+  drawText('1', particle1X, 195, {size: 14, bold: true});
+  drawCircle(particle2X, 306, 18 + mass2 * 2, C.force, 0.86);
+  drawText('2', particle2X, 306, {size: 14, bold: true});
+  ctx.fillStyle = C.momentum;
+  ctx.beginPath(); ctx.moveTo(centerX, axisY - 12); ctx.lineTo(centerX + 11, axisY); ctx.lineTo(centerX, axisY + 12); ctx.lineTo(centerX - 11, axisY); ctx.closePath(); ctx.fill();
+  drawText('质心', centerX, axisY - 24, {size: 11, color: C.momentum, bold: true});
+  drawText(`v₁=${state.velocity1.toFixed(2)} m/s`, 300, 111, {size: 11, color: C.motion});
+  drawText(`v₂=${state.velocity2.toFixed(2)} m/s`, 300, 356, {size: 11, color: C.motion});
+  drawText(`F外→1 ${state.externalForce.toFixed(1)} N`, 175, 400, {size: 11, color: C.force});
+  drawText(`F内→1 ${state.internalForceOn1.toFixed(1)} N；F内→2 ${state.internalForceOn2.toFixed(1)} N`, 390, 400, {size: 11, color: C.force});
+  drawText(`x_cm=${state.centerPosition.toFixed(2)} m   a_cm=${state.centerAcceleration.toFixed(2)} m/s²`, 300, 427, {size: 12, color: C.momentum});
+}
+
+// ===== MODE 5: Energy =====
 function renderEnergy() {
   legendEl.innerHTML = '<span class="l-energy">势能</span><span class="l-momentum">动能</span><span class="l-force">重力</span>';
   panel.innerHTML = `
@@ -976,10 +1114,13 @@ function drawQuizCanvas() {
 function render() {
   cancelAnimationFrame(animId);
   animFrame = 0;
+  canvas.removeAttribute('role');
+  canvas.removeAttribute('aria-label');
   switch (currentMode) {
     case 'kinematics': renderKinematics(); break;
     case 'newton': renderNewton(); break;
     case 'momentum': renderMomentum(); break;
+    case 'center-of-mass': renderCenterOfMass(); break;
     case 'energy': renderEnergy(); break;
     case 'quiz': renderQuiz(); break;
   }
