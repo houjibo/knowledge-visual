@@ -35,4 +35,6 @@
 - 浏览器回归覆盖数值和 SVG 同步、偏移反号、零值、键盘预测与重试、旧标签返回，以及 320、390、768、1280 像素布局。
 - 实现来源版本 `5397c8b8dccdabf08379247946bb651dd05e54da`；`npm run check` 完成，包含静态门禁、浏览器项目覆盖、桌面/移动全量浏览器回归、全站冒烟和发布专项；退出状态通过。
 - 专项复核：模型 Node 测试通过，新增浏览器用例桌面/移动 6/6 通过；来源守卫 8 项通过，`openspec validate --all --strict` 为 425 项通过。页面库存和发布资源构建检查通过。
-- 推送后的主线 CI、公开页面、资源字节及 OpenSpec 归档状态将在外部验收完成后补记。
+- 主线提交 `b4e4bc4ac0740c0b165ab0b155316f03876db8aa` 的 [Actions run #773](https://github.com/houjibo/knowledge-visual/actions/runs/49229777683) 中 core checks、桌面/移动浏览器、checks、发布构建、Pages 部署和部署后验证全部成功；全量浏览器结果为桌面 2146 通过/2 跳过、移动 2135 通过/13 跳过。
+- 公网发布清单返回 revision `b4e4bc4ac0740c0b165ab0b155316f03876db8aa`、`site_files_modified:false`。新[活动页](https://houjibo.github.io/knowledge-visual/physics/uni/02-rigid-body.html)与[模型脚本](https://houjibo.github.io/knowledge-visual/physics/uni/assets/point-particle-angular-momentum-model.js)均返回 HTTP 200，字节与本地相同；页面 SHA-256 为 `0960ff7647bbd5830e77069d886f19517b81cb4c15c2ba3329864ce166fdae53`，模型 SHA-256 为 `a242d5d748f59bcac48266bf61818f7aa706ebf280745f640f0f332ea780e22a`。
+- 使用同一浏览器规格直接访问公网，桌面和移动各 3 项、共 6/6 通过。OpenSpec 变更在这些交付证据确认后归档；来源映射仍为 26 partial、11 unmapped，不提升课程覆盖或达成状态。

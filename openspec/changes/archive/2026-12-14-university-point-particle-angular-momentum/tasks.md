@@ -12,4 +12,4 @@
 
 - [x] 3.1 Run model and focused desktop/mobile browser checks; inspect the page at 320, 390, 768, and 1280 pixels.
 - [x] 3.2 Update the MIT course crosswalk, gap plan, and delivery assessment; run the default static checks and full requested project checks.
-- [ ] 3.3 Commit and push the source, then verify required CI and the deployed page/resources before recording delivery evidence.
+- [x] 3.3 Commit and push the source; verify Actions run #773, published page/resource byte equality, and desktop/mobile public browser checks before recording delivery evidence.
