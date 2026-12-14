@@ -14,6 +14,7 @@
 - 桌面和移动项目各 7 项浏览器检查通过，包含正负系数流程、零横坐标、错误函数值、重复点、系数切换、重置、键盘和 320 像素无横向溢出；文件直开与发布子路径回归也通过。[浏览器回归](../../tests/browser/middle-inverse-function-boundary.spec.js) · [纯模型回归](../../tests/inverse-plot-model.test.js)
 - 在 1280 与 320 CSS 像素视口完成正系数描点、趋势核对并人工检查整页截图：[1280 像素](evidence/middle-inverse-function-self-plotting-1280.png) · [320 像素](evidence/middle-inverse-function-self-plotting-320.png)。
 - `npm run check:static` 与完整 `npm run check` 均通过；可复核源码、模型和截图摘要见[材料记录](middle-inverse-function-self-plotting-materials-2026-12-14.json)。
+- 主分支提交 `26c1ad73` 的 GitHub Actions 全部成功，部署 revision 匹配，141 个公开资源核验通过；页面与描点模型的公网字节分别与本地 SHA-256 一致。公网桌面/手机专项均 7/7 通过。首轮桌面矩阵超过旧 30 分钟时限后被取消，时限延长至 45 分钟后全量流水线成功；公网回归也修正了导航 DOM 就绪等待后重跑通过。详见[材料记录](middle-inverse-function-self-plotting-materials-2026-12-14.json)。
 
 ## 仍待核查
 

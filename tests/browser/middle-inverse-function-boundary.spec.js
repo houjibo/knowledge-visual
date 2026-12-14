@@ -12,6 +12,7 @@ async function openLesson(page) {
   await page.goto(url(stage));
   await page.locator('a[href="inverse-function.html"]').first().press('Enter');
   await expect(page).toHaveURL(new RegExp(topic + '$'));
+  await page.waitForLoadState('domcontentloaded');
 }
 
 async function setCoefficient(slider, k) {

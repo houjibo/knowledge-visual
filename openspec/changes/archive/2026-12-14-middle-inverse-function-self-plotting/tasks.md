@@ -13,4 +13,4 @@
 
 - [x] 3.1 更新反比例函数②材料、范围差距和交付队列；运行 `npm run check:static` 验证 Markdown 链接及 `partial` 状态未升级。
 - [x] 3.2 运行 `npm run check` 验证完整静态、OpenSpec、桌面/移动浏览器及发布包检查。
-- [ ] 3.3 审阅差异并固定提交、推送；验证主分支 Actions、部署 revision、公网页面及相关脚本字节，公网桌面/移动专项通过后归档 OpenSpec，再运行 `npm run check:static` 和链接检查。
+- [x] 3.3 固定功能提交 `97e05122` 并推送；首轮桌面矩阵因 30 分钟时限被取消后，将矩阵时限提升为 45 分钟。提交 `26c1ad73` 的七项 Actions 全部成功，公开 revision 匹配，141 个资源通过发布核验，页面与模型字节哈希一致；修正公网测试等待 DOM 就绪后，桌面/移动专项 14/14 通过。用 OpenSpec CLI 归档本变更；归档后 `npm run check:static`、严格规格与 3414 个 Markdown 本地链接检查均通过。
