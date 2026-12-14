@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const {records, targetRecords, readNumber, checkAnswers, checkTargetAnswers} = require('../chemistry/high/assets/solution-concentration-model');
+const {records, targetRecords, volumeDeviationCases, readNumber, checkAnswers, checkTargetAnswers, checkVolumeDeviation} = require('../chemistry/high/assets/solution-concentration-model');
 
 const expected = [
   {id: 'salt-250', amount: ['0.1', '1/10'], volume: ['0.25', '1/4'], concentration: ['0.4', '2/5']},
@@ -69,5 +69,26 @@ assert.equal(checkTargetAnswers('target-sugar-400', {volume: '2/5', amount: '1/5
 assert.deepEqual(checkTargetAnswers('absent', {}), {ok: false, field: 'record', error: 'unknown'});
 assert.deepEqual(checkTargetAnswers('target-salt-500', {volume: '500', amount: '0.1', mass: '5.85'}), {ok: false, field: 'volume', error: 'incorrect'});
 assert.deepEqual(checkTargetAnswers('target-salt-500', {volume: '1/0', amount: '0.1', mass: '5.85'}), {ok: false, field: 'volume', error: 'format'});
+assert.equal(volumeDeviationCases.length, 3);
+assert.ok(Object.isFrozen(volumeDeviationCases) && volumeDeviationCases.every(Object.isFrozen));
+for (const row of [
+  {id: 'endpoint-under', relation: 'higher', concentration: '0.25', fraction: '1/4', result: 0.25},
+  {id: 'endpoint-target', relation: 'equal', concentration: '0.2', fraction: '1/5', result: 0.2},
+  {id: 'endpoint-over', relation: 'lower', concentration: '0.16', fraction: '4/25', result: 0.16},
+]) {
+  const answer = checkVolumeDeviation(row.id, {relation: row.relation, concentration: row.concentration});
+  assert.equal(answer.ok, true, row.id);
+  assert.ok(Math.abs(answer.concentration - row.result) < 1e-12);
+  assert.equal(answer.amount, 0.1);
+  assert.equal(answer.targetConcentration, 0.2);
+  assert.ok(checkVolumeDeviation(row.id, {relation: row.relation, concentration: row.fraction}).ok, row.id + ' fraction');
+  assert.deepEqual(checkVolumeDeviation(row.id, {relation: '', concentration: row.concentration}), {ok: false, field: 'relation', error: 'empty'});
+  assert.deepEqual(checkVolumeDeviation(row.id, {relation: 'unknown', concentration: row.concentration}), {ok: false, field: 'relation', error: 'format'});
+  assert.deepEqual(checkVolumeDeviation(row.id, {relation: row.relation === 'higher' ? 'lower' : 'higher', concentration: row.concentration}), {ok: false, field: 'relation', error: 'incorrect'});
+  assert.deepEqual(checkVolumeDeviation(row.id, {relation: row.relation, concentration: ''}), {ok: false, field: 'concentration', error: 'empty'});
+  assert.deepEqual(checkVolumeDeviation(row.id, {relation: row.relation, concentration: '1/0'}), {ok: false, field: 'concentration', error: 'format'});
+  assert.deepEqual(checkVolumeDeviation(row.id, {relation: row.relation, concentration: String(row.result + 0.01)}), {ok: false, field: 'concentration', error: 'incorrect'});
+}
+assert.deepEqual(checkVolumeDeviation('absent', {}), {ok: false, field: 'record', error: 'unknown'});
 assert.equal(JSON.stringify(records), before);
-console.log(checked, 'independent forward answer combinations and 36 target-calculation boundary checks passed.');
+console.log(checked, 'independent forward answer combinations, 36 target-calculation boundary checks and three volume-deviation cases passed.');

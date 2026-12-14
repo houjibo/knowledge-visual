@@ -150,4 +150,75 @@
     showTargetResult(answer);
   });
   showTargetRecord();
+
+  const volumeDeviationCases = SolutionConcentration.volumeDeviationCases;
+  const checkVolumeDeviation = SolutionConcentration.checkVolumeDeviation;
+  const endpointById = id => document.getElementById('endpoint-' + id);
+  const endpointChooser = endpointById('record');
+  const endpointForm = endpointById('form');
+  const endpointFeedback = endpointById('feedback');
+  const endpointResult = endpointById('result');
+  const endpointFields = Object.fromEntries(['relation', 'concentration'].map(key => [key, endpointById(key)]));
+  const endpointDrafts = Object.fromEntries(volumeDeviationCases.map(record => [record.id, {relation: '', concentration: '', checked: false}]));
+  let currentEndpoint = volumeDeviationCases[0].id;
+
+  function clearEndpointFeedback() {
+    endpointFeedback.textContent = '';
+    for (const field of Object.values(endpointFields)) field.removeAttribute('aria-invalid');
+  }
+
+  function showEndpointResult(answer) {
+    const record = volumeDeviationCases.find(item => item.id === currentEndpoint);
+    const relationLabels = {higher: '高于', equal: '等于', lower: '低于'};
+    endpointById('calculation').textContent = 'n = ' + number(answer.amount) + ' mol；V = ' + record.actualMillilitres + ' mL ÷ 1000 = ' + number(answer.actualVolume) + ' L；c = n / V = ' + number(answer.amount) + ' ÷ ' + number(answer.actualVolume) + ' = ' + number(answer.concentration) + ' mol/L';
+    endpointById('comparison').textContent = number(answer.concentration) + ' mol/L ' + relationLabels[record.relation] + '目标浓度 ' + number(answer.targetConcentration) + ' mol/L。';
+    endpointResult.hidden = false;
+  }
+
+  function showEndpointRecord() {
+    currentEndpoint = endpointChooser.value;
+    const record = volumeDeviationCases.find(item => item.id === currentEndpoint);
+    const draft = endpointDrafts[currentEndpoint];
+    endpointById('observation').textContent = '实际最终总体积 ' + record.actualMillilitres + ' mL；目标总体积 ' + record.targetMillilitres + ' mL；溶质物质的量保持 ' + number(record.amount) + ' mol。请判断实际浓度相对目标值的关系，并求实际浓度。';
+    for (const [key, field] of Object.entries(endpointFields)) field.value = draft[key];
+    clearEndpointFeedback();
+    endpointResult.hidden = true;
+    if (draft.checked) showEndpointResult(checkVolumeDeviation(currentEndpoint, draft));
+  }
+
+  for (const record of volumeDeviationCases) endpointChooser.add(new Option(record.title, record.id));
+  endpointChooser.addEventListener('change', showEndpointRecord);
+  for (const [key, field] of Object.entries(endpointFields)) {
+    field.addEventListener('input', () => {
+      endpointDrafts[currentEndpoint][key] = field.value;
+      endpointDrafts[currentEndpoint].checked = false;
+      endpointResult.hidden = true;
+      clearEndpointFeedback();
+    });
+  }
+  endpointForm.addEventListener('submit', event => {
+    event.preventDefault();
+    clearEndpointFeedback();
+    const draft = endpointDrafts[currentEndpoint];
+    const answer = checkVolumeDeviation(currentEndpoint, draft);
+    endpointResult.hidden = true;
+    if (!answer.ok) {
+      const field = endpointFields[answer.field];
+      const labels = {relation: '浓度与目标的关系', concentration: '实际物质的量浓度'};
+      const hints = {
+        relation: '溶质物质的量不变时，用较小、相同或较大的溶液总体积比较 c = n / V。',
+        concentration: '先将实际毫升数换算为升，再用固定的物质的量除以实际总体积。',
+      };
+      endpointFeedback.textContent = answer.error === 'format'
+        ? labels[answer.field] + '请选择有效选项或填写正数，可用小数或分数。'
+        : answer.error === 'empty' ? '请先填写' + labels[answer.field] + '。' : hints[answer.field];
+      field.setAttribute('aria-invalid', 'true');
+      field.focus();
+      return;
+    }
+    draft.checked = true;
+    endpointFeedback.textContent = '浓度关系和实际浓度相符。';
+    showEndpointResult(answer);
+  });
+  showEndpointRecord();
 })();

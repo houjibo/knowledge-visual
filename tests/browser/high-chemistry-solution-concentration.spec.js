@@ -179,3 +179,76 @@ test('320像素下可用键盘完成目标浓度计算', async ({page}) => {
   }
   if (process.env.KV_CAPTURE_TARGET) await page.screenshot({path: process.env.KV_CAPTURE_TARGET, fullPage: true});
 });
+
+test('固定物质的量时独立判断三种终体积并订正答案', async ({page}) => {
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await openActivity(page);
+  await expect(page.locator('#endpoint-observation')).toContainText('实际最终总体积 400 mL');
+  await expect(page.locator('#endpoint-result')).toBeHidden();
+
+  await page.locator('#endpoint-relation').selectOption('lower');
+  await page.locator('#endpoint-concentration').fill('0.25');
+  await page.getByRole('button', {name: '核对体积偏差'}).press('Enter');
+  await expect(page.locator('#endpoint-relation')).toBeFocused();
+  await expect(page.locator('#endpoint-result')).toBeHidden();
+
+  await page.locator('#endpoint-relation').selectOption('higher');
+  await page.locator('#endpoint-concentration').fill('0.24');
+  await page.getByRole('button', {name: '核对体积偏差'}).press('Enter');
+  await expect(page.locator('#endpoint-concentration')).toBeFocused();
+  await expect(page.locator('#endpoint-result')).toBeHidden();
+
+  await page.locator('#endpoint-concentration').fill('1/4');
+  await page.locator('#endpoint-concentration').press('Enter');
+  await expect(page.locator('#endpoint-calculation')).toContainText('0.1 ÷ 0.4 = 0.25 mol/L');
+  await expect(page.locator('#endpoint-comparison')).toContainText('高于目标浓度 0.2 mol/L');
+  if (process.env.KV_CAPTURE_ENDPOINT_DESKTOP) await page.screenshot({path: process.env.KV_CAPTURE_ENDPOINT_DESKTOP, fullPage: true});
+
+  for (const [id, relation, concentration, result, comparison] of [
+    ['endpoint-target', 'equal', '1/5', '0.5 = 0.2 mol/L', '等于目标浓度'],
+    ['endpoint-over', 'lower', '4/25', '0.625 = 0.16 mol/L', '低于目标浓度'],
+  ]) {
+    await page.locator('#endpoint-record').selectOption(id);
+    await page.locator('#endpoint-relation').selectOption(relation);
+    await page.locator('#endpoint-concentration').fill(concentration);
+    await page.getByRole('button', {name: '核对体积偏差'}).press('Enter');
+    await expect(page.locator('#endpoint-result')).toBeVisible();
+    await expect(page.locator('#endpoint-calculation')).toContainText(result);
+    await expect(page.locator('#endpoint-comparison')).toContainText(comparison);
+  }
+
+  await page.locator('#endpoint-record').selectOption('endpoint-under');
+  await expect(page.locator('#endpoint-concentration')).toHaveValue('1/4');
+  await expect(page.locator('#endpoint-result')).toBeVisible();
+  await page.locator('#endpoint-concentration').fill('0.2');
+  await expect(page.locator('#endpoint-result')).toBeHidden();
+  await page.locator('#endpoint-record').selectOption('endpoint-over');
+  await page.locator('#endpoint-record').selectOption('endpoint-under');
+  await expect(page.locator('#endpoint-concentration')).toHaveValue('0.2');
+  await expect(page.locator('#endpoint-result')).toBeHidden();
+  expect(errors).toEqual([]);
+});
+
+test('320像素下键盘完成终体积偏差练习且无横向溢出', async ({page}) => {
+  await page.setViewportSize({width: 320, height: 800});
+  await openActivity(page);
+  for (const [id, relation, concentration] of [
+    ['endpoint-under', 'higher', '0.25'],
+    ['endpoint-target', 'equal', '0.2'],
+    ['endpoint-over', 'lower', '0.16'],
+  ]) {
+    await page.locator('#endpoint-record').selectOption(id);
+    await page.locator('#endpoint-relation').selectOption(relation);
+    await page.locator('#endpoint-concentration').fill(concentration);
+    await page.locator('#endpoint-concentration').press('Enter');
+    await expect(page.locator('#endpoint-result')).toBeVisible();
+    for (const field of ['record', 'relation', 'concentration']) {
+      const box = await page.locator('#endpoint-' + field).boundingBox();
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(320);
+    }
+  }
+  expect(await page.evaluate(() => ({viewport: innerWidth, content: document.documentElement.scrollWidth}))).toEqual({viewport: 320, content: 320});
+  if (process.env.KV_CAPTURE_ENDPOINT) await page.screenshot({path: process.env.KV_CAPTURE_ENDPOINT, fullPage: true});
+});

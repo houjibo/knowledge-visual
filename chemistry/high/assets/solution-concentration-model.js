@@ -17,6 +17,12 @@
     Object.freeze({id: 'target-sugar-400', title: '蔗糖目标液', solute: 'C₁₂H₂₂O₁₁', molarMass: 342, concentration: 0.05, millilitres: 400}),
   ]);
 
+  const volumeDeviationCases = Object.freeze([
+    Object.freeze({id: 'endpoint-under', title: '实际总体积 400 mL', amount: 0.1, targetMillilitres: 500, targetConcentration: 0.2, actualMillilitres: 400, relation: 'higher'}),
+    Object.freeze({id: 'endpoint-target', title: '实际总体积 500 mL', amount: 0.1, targetMillilitres: 500, targetConcentration: 0.2, actualMillilitres: 500, relation: 'equal'}),
+    Object.freeze({id: 'endpoint-over', title: '实际总体积 625 mL', amount: 0.1, targetMillilitres: 500, targetConcentration: 0.2, actualMillilitres: 625, relation: 'lower'}),
+  ]);
+
   function readNumber(input) {
     const text = String(input ?? '').normalize('NFKC').trim();
     const part = '(?:\\d+(?:\\.\\d*)?|\\.\\d+)';
@@ -59,5 +65,22 @@
     return {ok: true, volume, amount, mass};
   }
 
-  return Object.freeze({records, targetRecords, readNumber, checkAnswers, checkTargetAnswers});
+  function checkVolumeDeviation(id, answers) {
+    const record = volumeDeviationCases.find(item => item.id === id);
+    if (!record) return {ok: false, field: 'record', error: 'unknown'};
+    if (!answers.relation) return {ok: false, field: 'relation', error: 'empty'};
+    if (!['higher', 'equal', 'lower'].includes(answers.relation)) return {ok: false, field: 'relation', error: 'format'};
+    if (answers.relation !== record.relation) return {ok: false, field: 'relation', error: 'incorrect'};
+    const text = String(answers.concentration ?? '').trim();
+    if (!text) return {ok: false, field: 'concentration', error: 'empty'};
+    const value = readNumber(text);
+    if (value === null) return {ok: false, field: 'concentration', error: 'format'};
+    const targetVolume = record.targetMillilitres / 1000;
+    const actualVolume = record.actualMillilitres / 1000;
+    const concentration = record.amount / actualVolume;
+    if (Math.abs(value - concentration) > 1e-10) return {ok: false, field: 'concentration', error: 'incorrect'};
+    return {ok: true, amount: record.amount, targetVolume, actualVolume, targetConcentration: record.targetConcentration, concentration};
+  }
+
+  return Object.freeze({records, targetRecords, volumeDeviationCases, readNumber, checkAnswers, checkTargetAnswers, checkVolumeDeviation});
 });
