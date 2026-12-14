@@ -30,3 +30,8 @@ The activity SHALL start paused, support native keyboard playback, pause, restar
 - **THEN** the selected trial remains paused with the same parameters and observation time
 - **AND** no superseded motion loop continues to repaint the view
 - **AND** the fixed back/home navigation stays clear of the heading at 320 pixels
+
+#### Scenario: Keep navigation clear while scrolling a narrow viewport
+
+- **WHEN** the learner scrolls a 320-pixel viewport from the heading to the motion plot
+- **THEN** the back/home navigation scrolls out with the document instead of covering the plot
