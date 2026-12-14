@@ -1,4 +1,7 @@
 const {test, expect} = require('@playwright/test');
+const {resolve} = require('node:path');
+const {pathToFileURL} = require('node:url');
+const PreparationModel = require('../../chemistry/high/assets/solution-preparation-model.js');
 const url = process.env.KV_PUBLISHED_BASE_URL
   ? new URL('chemistry/high/mole-concept.html', process.env.KV_PUBLISHED_BASE_URL).href
   : '/chemistry/high/mole-concept.html';
@@ -13,6 +16,30 @@ async function fillAnswers(page, amount, volume, concentration) {
   await page.locator('#concentration-amount').fill(amount);
   await page.locator('#concentration-volume').fill(volume);
   await page.locator('#concentration-concentration').fill(concentration);
+}
+
+async function openPreparation(page) {
+  await openActivity(page);
+  await page.locator('#preparation-section').scrollIntoViewIfNeeded();
+}
+
+async function fillPreparation(page, routeId) {
+  const route = PreparationModel.getRoute(routeId);
+  await page.locator('#preparation-route').selectOption(routeId);
+  await page.locator('#preparation-flask').selectOption('volumetric-100ml');
+  await page.locator('#preparation-quantity').fill(String(route.quantity));
+  await page.locator('#preparation-volume-meaning').selectOption('final-solution-volume');
+  for (let position = 0; position < route.steps.length; position++) {
+    await page.locator('#preparation-order-' + (position + 1)).selectOption(route.steps[position].id);
+  }
+  for (const operation of route.operations) {
+    await page.locator('#preparation-operation-' + operation.id).selectOption(operation.expected);
+  }
+  for (const deviation of route.deviations) {
+    await page.locator('#preparation-deviation-' + deviation.id).selectOption(deviation.expected);
+  }
+  await page.locator('#preparation-amount').fill(String(route.amount));
+  await page.locator('#preparation-concentration').fill(String(route.targetConcentration));
 }
 
 test('从原始记录独立换算且先判断总体积含义', async ({page}) => {
@@ -251,4 +278,104 @@ test('320像素下键盘完成终体积偏差练习且无横向溢出', async ({
   }
   expect(await page.evaluate(() => ({viewport: innerWidth, content: document.documentElement.scrollWidth}))).toEqual({viewport: 320, content: 320});
   if (process.env.KV_CAPTURE_ENDPOINT) await page.screenshot({path: process.env.KV_CAPTURE_ENDPOINT, fullPage: true});
+});
+
+test('固体与储备液两条配液路线均可完成并生成分开的模拟记录', async ({page}) => {
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await openPreparation(page);
+  await expect(page.locator('#preparation-boundary')).toContainText('不能代替教师指导下的必做实验');
+
+  for (const routeId of ['solid', 'stock']) {
+    const route = PreparationModel.getRoute(routeId);
+    await fillPreparation(page, routeId);
+    await page.getByRole('button', {name: '核对配液记录'}).click();
+    await expect(page.locator('#preparation-result')).toBeVisible();
+    await expect(page.locator('#preparation-result')).toContainText(route.title);
+    await expect(page.locator('#preparation-result')).toContainText(route.targetConcentration.toFixed(2) + ' mol/L');
+    await expect(page.locator('#preparation-result')).toContainText(route.id === 'solid' ? '5.85 g ÷ 58.5 g/mol = 0.100 mol' : '1.00 mol/L × 0.0500 L = 0.0500 mol');
+    await expect(page.locator('#preparation-result')).toContainText('不是实际实验测量');
+    expect(await page.evaluate(() => PageProgress.isDone('mole-concept'))).toBe(false);
+  }
+  expect(errors).toEqual([]);
+});
+
+test('按序修订首个错误字段，操作、偏差与记录不完整时不显示结果', async ({page}) => {
+  await openPreparation(page);
+  const route = PreparationModel.getRoute('solid');
+  await fillPreparation(page, 'solid');
+
+  await page.locator('#preparation-flask').selectOption('cylinder-100ml');
+  await page.getByRole('button', {name: '核对配液记录'}).press('Enter');
+  await expect(page.locator('#preparation-flask')).toBeFocused();
+  await expect(page.locator('#preparation-feedback')).toContainText('100 mL 容量瓶');
+  await expect(page.locator('#preparation-result')).toBeHidden();
+
+  await page.locator('#preparation-flask').selectOption('volumetric-100ml');
+  await page.locator('#preparation-order-1').selectOption(route.steps[1].id);
+  await page.locator('#preparation-order-2').selectOption(route.steps[0].id);
+  await page.getByRole('button', {name: '核对配液记录'}).press('Enter');
+  await expect(page.locator('#preparation-order-1')).toBeFocused();
+  await expect(page.locator('#preparation-feedback')).toContainText('应为“计算所需 NaCl 质量”');
+  await expect(page.locator('#preparation-result')).toBeHidden();
+
+  await page.locator('#preparation-order-1').selectOption(route.steps[0].id);
+  await page.locator('#preparation-order-2').selectOption(route.steps[1].id);
+  await page.locator('#preparation-operation-rinse').selectOption('discard-rinse');
+  await page.getByRole('button', {name: '核对配液记录'}).press('Enter');
+  await expect(page.locator('#preparation-operation-rinse')).toBeFocused();
+  await expect(page.locator('#preparation-feedback')).toContainText('定量转移');
+  await expect(page.locator('#preparation-result')).toBeHidden();
+
+  await page.locator('#preparation-operation-rinse').selectOption('rinse-combine');
+  await page.locator('#preparation-deviation-miss-rinse').selectOption('higher');
+  await page.getByRole('button', {name: '核对配液记录'}).press('Enter');
+  await expect(page.locator('#preparation-deviation-miss-rinse')).toBeFocused();
+  await expect(page.locator('#preparation-feedback')).toContainText('浓度偏低');
+
+  await page.locator('#preparation-deviation-miss-rinse').selectOption('lower');
+  await page.locator('#preparation-amount').fill('0.2');
+  await page.getByRole('button', {name: '核对配液记录'}).press('Enter');
+  await expect(page.locator('#preparation-amount')).toBeFocused();
+  await expect(page.locator('#preparation-feedback')).toContainText('5.85 g ÷ 58.5 g/mol = 0.100 mol');
+  await expect(page.locator('#preparation-result')).toBeHidden();
+});
+
+test('320像素下配液表单支持键盘顺序填写与提交且无横向溢出', async ({page}) => {
+  await page.setViewportSize({width: 320, height: 820});
+  await openPreparation(page);
+  await page.locator('#preparation-route').focus();
+  await expect(page.locator('#preparation-route')).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.locator('#preparation-flask')).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.locator('#preparation-quantity')).toBeFocused();
+  await fillPreparation(page, 'stock');
+  await page.locator('#preparation-concentration').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#preparation-result')).toBeVisible();
+  expect(await page.evaluate(() => ({viewport: innerWidth, content: document.documentElement.scrollWidth}))).toEqual({viewport: 320, content: 320});
+
+  const controls = page.locator('#preparation-form select, #preparation-form input, #preparation-form button');
+  for (let index = 0; index < await controls.count(); index++) {
+    const control = controls.nth(index);
+    await control.scrollIntoViewIfNeeded();
+    const bounds = await control.boundingBox();
+    expect(bounds.x).toBeGreaterThanOrEqual(0);
+    expect(bounds.x + bounds.width).toBeLessThanOrEqual(320);
+  }
+  if (process.env.KV_CAPTURE_PREPARATION) await page.screenshot({path: process.env.KV_CAPTURE_PREPARATION, fullPage: true});
+});
+
+test('直接打开本地文件仍可使用配液练习且不发起外网请求', async ({page}) => {
+  const errors = [];
+  const requests = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('request', request => requests.push(request.url()));
+  const fileUrl = pathToFileURL(resolve(__dirname, '../../chemistry/high/mole-concept.html')).href;
+  await page.goto(fileUrl);
+  await page.getByRole('button', {name: '溶液浓度', exact: true}).press('Enter');
+  await expect(page.locator('#preparation-route-prompt')).toContainText('用固体 NaCl 配制');
+  expect(requests.filter(url => /^https?:/i.test(url))).toEqual([]);
+  expect(errors).toEqual([]);
 });
