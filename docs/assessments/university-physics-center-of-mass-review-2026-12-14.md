@@ -16,8 +16,11 @@
 
 这只是固定初态、恒质量、恒力的一维双质点例子。没有覆盖连续质量积分、一般扩展物体、三维系统、转动、变质量或整课要求；映射状态仅为 `partial`，不构成课程覆盖率或学习者达成结论。
 
-## 本地验证与后续
+## 验证与交付
 
 - 纯模型 Node 回归覆盖质量加权位置、总动量/质心速度、内力相消、外力决定质心加速度、参数矩阵、范围与无效输入。
 - 桌面和移动 Playwright 专项各 4 项，共 8/8 通过；覆盖数值、内外力、键盘订正、模式切换和 320、390、768、1280 像素宽度下无横向溢出。
-- 最终完整本地门禁、主线 CI、部署资源字节和公网交互复验在差距映射更新后补记；在这些验收完成前不归档 OpenSpec 变更。
+- `npm run check` 全量通过，包含静态/课程映射守卫、严格 OpenSpec、桌面和移动浏览器回归、首页冒烟及发布页面专项。
+- 功能提交 `f908314e` 的 Actions run [#775](https://github.com/houjibo/knowledge-visual/actions/runs/49241484168) 中桌面/移动浏览器 job 通过；core 静态检查因该实现提交当时尚未更新课程页指纹而失败。随后的课程映射提交 `97113754` 的 Actions run [#776](https://github.com/houjibo/knowledge-visual/actions/runs/49242841594) 中 core、桌面/移动浏览器、checks、发布构建、部署和部署后验证全部成功。
+- 公开版本清单返回 revision `97113754339a680f7f29131ac68afbf3136cb07c`、`site_files_modified:false`。公开[力学页](https://houjibo.github.io/knowledge-visual/physics/uni/mechanics.html)与[模型脚本](https://houjibo.github.io/knowledge-visual/physics/uni/assets/center-of-mass-model.js)均为 HTTP 200，字节与本地一致；两者 SHA-256 分别为 `bc5c3a70786ba74db36a9cd932d8c2f3160fa71cf5b96031f038998741609e68` 和 `c38338ff5fc6ae1989e748ef40510e1cc66f3594384c4372ad4c55da90314781`。
+- 专项浏览器规格直接访问公网后桌面/移动共 8/8 通过。课程清单为 27 partial、10 unmapped、0 verified；不声明课程覆盖率或学习者达成。
