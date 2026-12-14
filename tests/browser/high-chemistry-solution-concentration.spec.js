@@ -100,3 +100,82 @@ test('320像素键盘完成浓度记录并用同一刻度表示体积', async ({
   await page.getByRole('button', {name: '溶液浓度', exact: true}).press('Enter');
   await expect(page.locator('#concentration-result')).toBeVisible();
 });
+
+test('按目标浓度反求最终体积和溶质用量，错误字段可订正', async ({page}) => {
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await openActivity(page);
+  await expect(page.locator('#target-observation')).toContainText('0.2 mol/L');
+  await expect(page.locator('#target-observation')).toContainText('500 mL');
+  await expect(page.locator('#target-result')).toBeHidden();
+
+  await page.locator('#target-volume').fill('500');
+  await page.locator('#target-amount').fill('0.1');
+  await page.locator('#target-mass').fill('5.85');
+  await page.getByRole('button', {name: '核对用量'}).press('Enter');
+  await expect(page.locator('#target-volume')).toBeFocused();
+  await expect(page.locator('#target-feedback')).toContainText('毫升换算为升');
+  await expect(page.locator('#target-result')).toBeHidden();
+
+  await page.locator('#target-volume').fill('1/2');
+  await page.locator('#target-mass').fill('58.5');
+  await page.getByRole('button', {name: '核对用量'}).click();
+  await expect(page.locator('#target-mass')).toBeFocused();
+  await expect(page.locator('#target-feedback')).toContainText('m = n × M');
+  await expect(page.locator('#target-result')).toBeHidden();
+
+  await page.locator('#target-mass').fill('117/20');
+  await page.locator('#target-mass').press('Enter');
+  await expect(page.locator('#target-result')).toBeVisible();
+  await expect(page.locator('#target-volume-calculation')).toContainText('500 mL ÷ 1000 = 0.5 L');
+  await expect(page.locator('#target-amount-calculation')).toContainText('0.2 × 0.5 = 0.1 mol');
+  await expect(page.locator('#target-mass-calculation')).toContainText('0.1 × 58.5 = 5.85 g NaCl');
+  await expect(page.locator('#target-section')).toContainText('不是加入水的体积');
+  await expect(page.locator('#target-section')).toContainText('不包含真实称量');
+  if (process.env.KV_CAPTURE_TARGET) await page.screenshot({path: process.env.KV_CAPTURE_TARGET, fullPage: true});
+  expect(errors).toEqual([]);
+});
+
+test('目标练习按记录独立保存且计算不同摩尔质量', async ({page}) => {
+  await openActivity(page);
+  for (const [id, volume, amount, mass] of [
+    ['target-glucose-250', '0.25', '0.025', '9/2'],
+    ['target-sugar-400', '0.4', '1/50', '171/25'],
+  ]) {
+    await page.locator('#target-record').selectOption(id);
+    for (const field of ['volume', 'amount', 'mass']) await expect(page.locator('#target-' + field)).toHaveValue('');
+    await page.locator('#target-volume').fill(volume);
+    await page.locator('#target-amount').fill(amount);
+    await page.locator('#target-mass').fill(mass);
+    await page.getByRole('button', {name: '核对用量'}).press('Enter');
+    await expect(page.locator('#target-result')).toBeVisible();
+  }
+  await page.locator('#target-record').selectOption('target-glucose-250');
+  await expect(page.locator('#target-mass')).toHaveValue('9/2');
+  await expect(page.locator('#target-mass-calculation')).toContainText('0.025 × 180 = 4.5 g');
+  await page.locator('#target-mass').fill('4.4');
+  await expect(page.locator('#target-result')).toBeHidden();
+  await page.locator('#target-record').selectOption('target-sugar-400');
+  await expect(page.locator('#target-mass')).toHaveValue('171/25');
+  await expect(page.locator('#target-mass-calculation')).toContainText('0.02 × 342 = 6.84 g');
+  await page.locator('#target-record').selectOption('target-glucose-250');
+  await expect(page.locator('#target-mass')).toHaveValue('4.4');
+  await expect(page.locator('#target-result')).toBeHidden();
+});
+
+test('320像素下可用键盘完成目标浓度计算', async ({page}) => {
+  await page.setViewportSize({width: 320, height: 800});
+  await openActivity(page);
+  await page.locator('#target-volume').fill('0.5');
+  await page.locator('#target-amount').fill('1/10');
+  await page.locator('#target-mass').fill('5.85');
+  await page.locator('#target-mass').press('Enter');
+  await expect(page.locator('#target-result')).toBeVisible();
+  expect(await page.evaluate(() => ({viewport: innerWidth, content: document.documentElement.scrollWidth}))).toEqual({viewport: 320, content: 320});
+  for (const field of ['volume', 'amount', 'mass']) {
+    const box = await page.locator('#target-' + field).boundingBox();
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(320);
+  }
+  if (process.env.KV_CAPTURE_TARGET) await page.screenshot({path: process.env.KV_CAPTURE_TARGET, fullPage: true});
+});

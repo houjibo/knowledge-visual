@@ -76,4 +76,78 @@
     showResult(answer);
   });
   showRecord();
+
+  const targetRecords = SolutionConcentration.targetRecords;
+  const checkTargetAnswers = SolutionConcentration.checkTargetAnswers;
+  const targetById = id => document.getElementById('target-' + id);
+  const targetChooser = targetById('record');
+  const targetForm = targetById('form');
+  const targetFeedback = targetById('feedback');
+  const targetResult = targetById('result');
+  const targetFields = Object.fromEntries(['volume', 'amount', 'mass'].map(key => [key, targetById(key)]));
+  const targetDrafts = Object.fromEntries(targetRecords.map(record => [record.id, {volume: '', amount: '', mass: '', checked: false}]));
+  let currentTarget = targetRecords[0].id;
+
+  function clearTargetFeedback() {
+    targetFeedback.textContent = '';
+    for (const field of Object.values(targetFields)) field.removeAttribute('aria-invalid');
+  }
+
+  function showTargetResult(answer) {
+    const record = targetRecords.find(item => item.id === currentTarget);
+    const volume = number(answer.volume);
+    const amount = number(answer.amount);
+    targetById('volume-calculation').textContent = 'V = ' + record.millilitres + ' mL ÷ 1000 = ' + volume + ' L（最终溶液总体积）';
+    targetById('amount-calculation').textContent = 'n = c × V = ' + number(record.concentration) + ' × ' + volume + ' = ' + amount + ' mol';
+    targetById('mass-calculation').textContent = 'm = n × M = ' + amount + ' × ' + record.molarMass + ' = ' + number(answer.mass) + ' g ' + record.solute;
+    targetResult.hidden = false;
+  }
+
+  function showTargetRecord() {
+    currentTarget = targetChooser.value;
+    const record = targetRecords.find(item => item.id === currentTarget);
+    const draft = targetDrafts[currentTarget];
+    targetById('observation').textContent = '目标：' + number(record.concentration) + ' mol/L；最终溶液总体积：' + record.millilitres + ' mL；给定 M(' + record.solute + ') = ' + record.molarMass + ' g/mol。请填写换算后的体积、物质的量和质量。';
+    for (const [key, field] of Object.entries(targetFields)) field.value = draft[key];
+    clearTargetFeedback();
+    targetResult.hidden = true;
+    if (draft.checked) showTargetResult(checkTargetAnswers(currentTarget, draft));
+  }
+
+  for (const record of targetRecords) targetChooser.add(new Option(record.title, record.id));
+  targetChooser.addEventListener('change', showTargetRecord);
+  for (const [key, field] of Object.entries(targetFields)) {
+    field.addEventListener('input', () => {
+      targetDrafts[currentTarget][key] = field.value;
+      targetDrafts[currentTarget].checked = false;
+      targetResult.hidden = true;
+      clearTargetFeedback();
+    });
+  }
+  targetForm.addEventListener('submit', event => {
+    event.preventDefault();
+    clearTargetFeedback();
+    const draft = targetDrafts[currentTarget];
+    const answer = checkTargetAnswers(currentTarget, draft);
+    targetResult.hidden = true;
+    if (!answer.ok) {
+      const field = targetFields[answer.field];
+      const labels = {volume: '换算后的最终溶液体积 V', amount: '物质的量 n', mass: '溶质质量 m'};
+      const hints = {
+        volume: '将题目给出的毫升换算为升，1 L = 1000 mL；使用最终溶液总体积。',
+        amount: '用目标浓度乘以升为单位的最终溶液总体积，核对 n = c × V。',
+        mass: '用物质的量乘以题目给出的摩尔质量，核对 m = n × M。',
+      };
+      targetFeedback.textContent = answer.error === 'format'
+        ? labels[answer.field] + '请填写正数，可用小数或分数，分母须非零。'
+        : answer.error === 'empty' ? '请先填写' + labels[answer.field] + '。' : hints[answer.field];
+      field.setAttribute('aria-invalid', 'true');
+      field.focus();
+      return;
+    }
+    draft.checked = true;
+    targetFeedback.textContent = '体积换算、物质的量与溶质质量相符。';
+    showTargetResult(answer);
+  });
+  showTargetRecord();
 })();
