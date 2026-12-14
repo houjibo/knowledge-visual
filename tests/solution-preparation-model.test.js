@@ -22,7 +22,7 @@ function validAnswers(route) {
 }
 
 for (const route of routes) {
-  assert.equal(route.steps.length, 8, route.id + ' has eight ordered operations');
+  assert.equal(route.steps.length, route.id === 'solid' ? 8 : 10, route.id + ' has the expected ordered operations');
   const original = validAnswers(route);
   const before = JSON.stringify(original);
   const result = Model.checkPreparation(route.id, original);
@@ -83,6 +83,12 @@ for (const route of routes) {
   assert.equal(Model.checkPreparation(route.id, partial).field, 'deviation-' + route.deviations[0].id);
 }
 
+const stockRoute = Model.getRoute('stock');
+assert.deepEqual(stockRoute.steps.map(step => step.id), ['calculate', 'aliquot-stock', 'rinse-pipette', 'measure-first', 'transfer-first', 'measure-second', 'transfer-second', 'near-mark', 'to-mark', 'mix']);
+assert.equal(stockRoute.operations.find(operation => operation.id === 'condition-pipette').expected, 'rinse-with-stock');
+assert.equal(Model.checkOperations('stock', {...validAnswers(stockRoute).operations, 'condition-pipette': 'water-only'}).reason, stockRoute.operations.find(operation => operation.id === 'condition-pipette').reason);
+assert.equal(Model.checkDeviations('stock', {...validAnswers(stockRoute).deviations, 'pipette-not-conditioned': 'higher'}).reason, stockRoute.deviations.find(deviation => deviation.id === 'pipette-not-conditioned').reason);
+
 assert.deepEqual(Model.checkPreparation('unknown', {}), {ok: false, field: 'route', error: 'unknown'});
 for (const invalid of ['', '0', '-1', '1/0', '0/0', 'Infinity', 'NaN', '0x10', '1e-1', '1/2/3', '1+2', '1 mol', '1,5']) {
   assert.equal(Model.readNumber(invalid), null, invalid);
@@ -91,4 +97,4 @@ assert.equal(Model.readNumber(' １ ／ １０ '), 0.1);
 assert.equal(Model.readNumber('.25'), 0.25);
 assert.equal(Model.checkPreparation('solid', {}).ok, false);
 
-console.log('High chemistry solution preparation model: solid and stock routes, eight-step procedure order, critical operations, deviation direction, independent record calculations and invalid-input boundaries passed.');
+console.log('High chemistry solution preparation model: solid eight-step and stock ten-step order (including a separate rinse aliquot and pipette conditioning), critical operations, deviation direction, independent record calculations and invalid-input boundaries passed.');

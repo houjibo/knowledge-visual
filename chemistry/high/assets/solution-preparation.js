@@ -53,7 +53,7 @@
 
     byId('preparation-route-prompt').textContent = routeId === 'solid'
       ? '目标：用固体 NaCl 配制 100 mL、1.00 mol/L 溶液。NaCl 的摩尔质量按 58.5 g/mol 计算；请先求目标质量。'
-      : '目标：用 1.00 mol/L NaCl 储备液配制 100 mL、0.50 mol/L 溶液；请先求储备液总体积，再考虑可用器材。';
+      : '目标：用 1.00 mol/L NaCl 储备液配制 100 mL、0.50 mol/L 溶液；先求转入容量瓶的总体积，另取少量储备液供吸量管润洗并弃去。';
     byId('preparation-quantity-label').firstChild.textContent = route.quantityLabel + ' ';
     byId('preparation-quantity').value = draft.quantity;
     byId('preparation-quantity').setAttribute('aria-label', route.quantityLabel);
@@ -82,7 +82,14 @@
       prompt.textContent = operation.label;
       const selected = draft.operations[operation.id] || '';
       const select = makeSelect('preparation-operation-' + operation.id, operation.label, operation.options, selected);
-      label.append(prompt, select);
+      label.appendChild(prompt);
+      if (operation.hint) {
+        const hint = document.createElement('span');
+        hint.className = 'prep-question-hint';
+        hint.textContent = operation.hint;
+        label.appendChild(hint);
+      }
+      label.appendChild(select);
       operationsList.appendChild(label);
     }
 
@@ -201,7 +208,7 @@
     appendSummaryLine('目标', answer.targetConcentration.toFixed(2) + ' mol/L，最终总体积 ' + answer.targetMillilitres + ' mL');
     appendSummaryLine('器材', answer.apparatus);
     appendSummaryLine(route.recordLabel, record.quantity.toFixed(route.id === 'solid' ? 2 : 1) + ' ' + record.quantityUnit);
-    appendSummaryLine('模拟观察', route.id === 'solid' ? 'NaCl 已溶解，洗液已合并，液面在刻度线' : '两份储备液均已转入，液面在刻度线');
+    appendSummaryLine('模拟观察', route.id === 'solid' ? 'NaCl 已溶解，洗液已合并，液面在刻度线' : '另取润洗液已弃去，两份量取液均已转入，液面在刻度线');
     appendSummaryLine('物质的量计算', answer.quantityCalculation);
     appendSummaryLine('名义浓度计算', answer.concentrationCalculation);
     appendSummaryLine('边界', answer.boundary);

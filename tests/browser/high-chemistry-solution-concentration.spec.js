@@ -298,6 +298,34 @@ test('固体与储备液两条配液路线均可完成并生成分开的模拟�
     expect(await page.evaluate(() => PageProgress.isDone('mole-concept'))).toBe(false);
   }
   expect(errors).toEqual([]);
+  if (process.env.KV_CAPTURE_PREPARATION_DESKTOP) await page.screenshot({path: process.env.KV_CAPTURE_PREPARATION_DESKTOP, fullPage: true});
+});
+
+test('储备液路线要求先用储备液润洗吸量管并能判断浓度偏差', async ({page}) => {
+  await openPreparation(page);
+  const route = PreparationModel.getRoute('stock');
+  await fillPreparation(page, 'stock');
+  await expect(page.locator('#preparation-order-list label')).toHaveCount(10);
+  await expect(page.locator('#preparation-order-2')).toContainText('另取储备液至烧杯');
+  await expect(page.locator('#preparation-order-3')).toContainText('润洗吸量管并弃液');
+  await expect(page.locator('#preparation-operations-list .prep-question-hint').first()).toContainText('水洗后先从原液瓶另取少量');
+
+  await page.locator('#preparation-operation-condition-pipette').selectOption('water-only');
+  await page.getByRole('button', {name: '核对配液记录'}).click();
+  await expect(page.locator('#preparation-operation-condition-pipette')).toBeFocused();
+  await expect(page.locator('#preparation-feedback')).toContainText('管内残水会稀释吸入的储备液');
+  await expect(page.locator('#preparation-result')).toBeHidden();
+
+  await page.locator('#preparation-operation-condition-pipette').selectOption('rinse-with-stock');
+  await page.locator('#preparation-deviation-pipette-not-conditioned').selectOption('higher');
+  await page.getByRole('button', {name: '核对配液记录'}).press('Enter');
+  await expect(page.locator('#preparation-deviation-pipette-not-conditioned')).toBeFocused();
+  await expect(page.locator('#preparation-feedback')).toContainText('浓度偏低');
+  await expect(page.locator('#preparation-result')).toBeHidden();
+
+  await page.locator('#preparation-deviation-pipette-not-conditioned').selectOption(route.deviations.find(item => item.id === 'pipette-not-conditioned').expected);
+  await page.getByRole('button', {name: '核对配液记录'}).click();
+  await expect(page.locator('#preparation-result')).toBeVisible();
 });
 
 test('按序修订首个错误字段，操作、偏差与记录不完整时不显示结果', async ({page}) => {
