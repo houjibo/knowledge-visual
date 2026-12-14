@@ -1,5 +1,7 @@
 # 全站差距交付队列与跨学科轮换
 
+本轮小学科学增量见[普通空气观察](../assessments/primary-science-air-observation-2026-12-15.md)：第一学段物质五项内容现为五项 partial，空气仅有屏幕模拟与教师观察卡，实物观察未完成；小学科学 161 项编号要求已有 11 项局部审计记录，不代表覆盖率。接续优先回到初中化学核验 CE25 来源身份及来源范围，再根据可核原页选择一项材料审计；学校附件无法取得时保留失败证据，不从转载推定整本来源。
+
 [大学物理参考来源与首个力学缺口](../assessments/university-physics-source-scope-2026-12-12.md)已完成来源边界、固定集成、全量本地检查、主线CI、公开验收与归档。[力学参数与带符号运动图](../assessments/university-mechanics-motion-display-2026-12-12.md)已完成窄屏滚动修正、公开14/14回归、资源字节核对与截图复核。[力学练习首次计分与题设条件](../assessments/university-mechanics-quiz-reliability-2026-12-12.md)已完成全量本地检查、主线CI、公开桌面/手机16/16回归、六资源字节核对、OpenSpec归档和11份归档/关联文档原始字节核对。归档收据 `0fe4deea` 的 Actions 有一项无关桌面浏览器超时，细节见[差距记录](../gaps.md)。[MIT 8.01SC 第一轮有限材料映射](../assessments/university-physics-mechanics-course-mapping-2026-12-14.md)保留37课次的首轮历史快照；[12项来源复核与 M28](../assessments/university-physics-unmapped-source-review-2026-12-14.md)核对教材节段和候选页，新增质点角动量二维任务；[M29 质心运动](../assessments/university-physics-center-of-mass-review-2026-12-14.md)新增一维双质点任务，有限映射为27 partial、10 unmapped、0 verified，当前不发布覆盖率。已由本地全量检查、Actions run [#776](https://github.com/houjibo/knowledge-visual/actions/runs/49242841594)和公网桌面/移动 8/8 验收；接续评估其余10项、滚动运动及开放解释；电磁、热学、近代物理和国内培养方案另取代表来源。
 
 [高中化学必修范围与定量材料](../assessments/high-chemistry-required-scope-2026-12-12.md)。五主题26组编号内容、29条现行学业要求已定位，历史学业为28条。首主题五组内容和五条学业各有一项部分材料，其余材料待补证据。必修第一册配液实验见[教材范围定位](pep-high-chemistry-books.md)，但地方选用、印次和 2025 标准逐项对照仍待核。此前已在物质的量页补目标浓度反求质量和[终体积偏差判断](../assessments/high-chemistry-volume-endpoint-error-2026-12-14.md)。本轮新增[配液操作先修练习](../assessments/high-chemistry-solution-preparation-practice-2026-12-15.md)：固体称量与储备液稀释两条路线，分别排序八步和含吸量管润洗的十步，并依据模拟读数计算 n、c；真实操作、原始记录、安全和实验误差不据此升级映射。后续优先核安全环保要求，再寻教师指导的实际器材操作和记录。
@@ -81,7 +83,7 @@
 | 初中化学 | CE25物质、变化、实验、安全和应用来源 | 现象与解释、守恒、操作条件和安全判断 |
 | 高中化学 | 五主题26组内容和29条现行学业要求已定位，首主题各一项部分材料 | [目标浓度反求质量](../assessments/high-chemistry-target-solution-mass-2026-12-14.md)和[终体积偏差增量](../assessments/high-chemistry-volume-endpoint-error-2026-12-14.md)补有限算量；[配液操作先修练习](../assessments/high-chemistry-solution-preparation-practice-2026-12-15.md)新增固体与储备液两路线、步骤排序、偏差方向和模拟记录计算。桌面/移动专项各14项通过；未将模拟活动计为实际实验，内容1.3、必做实验1.5、学业要求第3条仍未映射。下一步核安全环保要求，并寻教师指导的真实器材操作与原始记录；其他地区教材和实验误差仍待审。 |
 | 大学化学 | 基础与拓展课程来源及年份 | 原子/键、热力学、动力学、分析与材料的独立边界 |
-| 小学科学 | 三个学段 161 项编号内容已核 10 项，继续其余目标、学业与阶段质量 | [小学科学纸盒方案设计](../assessments/primary-science-paper-box-design-2026-12-12.md)已补尺寸设计比较，保留自主提出问题、实物制作、试装和据实物改进 |
+| 小学科学 | 三个学段 161 项编号内容已有 11 项局部审计，继续其余目标、学业与阶段质量 | [小学科学纸盒方案设计](../assessments/primary-science-paper-box-design-2026-12-12.md)已补尺寸设计比较；[普通空气观察](../assessments/primary-science-air-observation-2026-12-15.md)把第一学段物质的五项内容补为五项 partial，11/161 项仅是局部审计数量，不是覆盖率；实物试装、独立空气观察、学业与阶段质量仍待审 |
 | 小学计算机 | 已操作五个算法活动与两张低年级分享任务，修订本小学原页仍待核 | [小学计算机的两张观察卡](../assessments/primary-safe-sharing-2026-12-12.md)。接续三至四年级编码、唯一标识，再做五至六年级同题多种算法比较  数学目录已有商品标签可供对照，学生自定标识与处理重号仍待补。 |
 | 初中计算机 | 已有三模块内容/学业之外的阶段质量与跨学科实施 | 真实协作/搭建、网页发布与安全实践，脚本模拟不冒认真活动 |
 | 高中计算机 | 已有必修15条之外的学业、质量与拓展模块范围 | 开放算法、程序核验、真实系统和真实数据 |

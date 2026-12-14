@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from check_primary_science_evidence import ENGINEERING, ENGINEERING_REVIEW, PREFIX, SOURCE, check_design_review, check_mapping, check_material, check_primary_science, check_source, read
+from check_primary_science_evidence import AIR_REVIEW, ENGINEERING, ENGINEERING_REVIEW, PREFIX, SOURCE, check_air_review, check_design_review, check_mapping, check_material, check_primary_science, check_source, read
 
 
 class PrimaryScienceEvidenceTest(unittest.TestCase):
@@ -25,9 +25,15 @@ class PrimaryScienceEvidenceTest(unittest.TestCase):
 
     def test_air_cannot_be_credited_from_a_density_calculation(self):
         content = read(PREFIX + '.json')
-        content['requirements'][2].update(status='partial', evidence=['science/materials.html'])
+        content['requirements'][2].update(status='partial', evidence=['science/sink-float.html'])
         with self.assertRaises(AssertionError):
             check_mapping(read(SOURCE), content, read(PREFIX + '-academic.json'))
+
+    def test_air_mapping_keeps_simulation_and_physical_observation_separate(self):
+        review = read(AIR_REVIEW)
+        review['physical_observation_completed'] = True
+        with self.assertRaises(AssertionError):
+            check_air_review(review)
 
     def test_records_belong_to_actual_student_choices(self):
         review = read(ENGINEERING_REVIEW)['classification_recheck']

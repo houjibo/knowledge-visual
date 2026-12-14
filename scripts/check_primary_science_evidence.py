@@ -14,6 +14,7 @@ PAGE = 'science/materials.html'
 WATER = 'science/matter-changes.html'
 ENGINEERING_REVIEW = 'docs/assessments/primary-science-paper-box-materials-2026-12-12.json'
 ENGINEERING = 'docs/plans/curriculum-crosswalks/primary-science-grade34-engineering-ce25'
+AIR_REVIEW = 'docs/assessments/primary-science-air-observation-2026-12-15.json'
 
 
 def read(name):
@@ -53,6 +54,7 @@ def check_mapping(source, content, academic):
     for walk in (content, academic):
         assert walk['source_review'] == SOURCE and walk['material_review'] == MATERIAL
         assert walk['additional_material_review'] == ENGINEERING_REVIEW
+        assert walk['air_observation_review'] == AIR_REVIEW
         assert walk['source_url'] == source['reviewed_reproduction'] and walk['source_version'] == source['source_version']
         assert walk['global_stage_mapping_complete'] is False and walk['attainment_claim'] is False
         assert walk['coverage_percentage'] is None
@@ -61,16 +63,48 @@ def check_mapping(source, content, academic):
                 for g in groups for n in range(g['first'], g['last'] + 1)]
     assert [(row['source_locator'], row['printed_pages']) for row in content['requirements']] == locators
     assert [r['printed_pages'] for r in academic['requirements']] == [[23]] * 4
-    # Water-state teaching comes from the adjacent matter lesson, not the density calculation.
-    for walk, judgments in ((content, ('partial', 'partial', 'unmapped', 'partial', 'partial')),
+    # Air requires its dedicated observation record; a density calculation is not evidence.
+    for walk, judgments in ((content, ('partial', 'partial', 'partial', 'partial', 'partial')),
                             (academic, ('partial', 'partial', 'unmapped', 'unmapped'))):
         assert [r['status'] for r in walk['requirements']] == list(judgments)
         for row in walk['requirements']:
             if row['status'] == 'partial':
-                page = WATER if row['id'] == 'CE25-SCIENCE-G12-MATTER-4' else PAGE
-                assert page in row['evidence']
+                if row['id'] == 'CE25-SCIENCE-G12-MATTER-3':
+                    assert PAGE in row['evidence'] and AIR_REVIEW in row['evidence']
+                    assert '真实课堂观察仍待核' in row['gap']
+                else:
+                    page = WATER if row['id'] == 'CE25-SCIENCE-G12-MATTER-4' else PAGE
+                    assert page in row['evidence']
             else:
                 assert row['evidence'] == []
+    air_water = academic['requirements'][0]['diagnostic_checks'][1]
+    assert air_water['status'] == 'partial' and AIR_REVIEW in air_water['evidence']
+    assert '真实课堂观察' in air_water['gap']
+
+
+def check_air_review(review):
+    assert review['source']['printed_page'] == 19
+    assert review['source']['locator'] == '1.2／一至二年级／3'
+    assert review['source']['full_current_pdf_obtained'] is False
+    assert review['source']['scanned_reproduction'] == read(SOURCE)['reviewed_reproduction']
+    assert review['physical_observation_completed'] is False
+    assert review['learning_attainment_claim'] is False
+    resources = {name: sha256((ROOT / name).read_bytes()).hexdigest() for name in lesson_resources(ROOT, PAGE)}
+    assert review['loaded_resources'] == resources
+    assert {flow['width'] for flow in review['browser_flows']} == {320, 1280}
+    assert len(review['browser_flows']) == 2
+    for flow in review['browser_flows']:
+        assert flow['page'] == PAGE and flow['initial_record_gates_card']
+        assert flow['teacher_card_identifies_simulation'] and flow['unknown_sample_smell_prohibited']
+        assert flow['wrong_record_feedback'] and flow['corrected_record']
+        assert flow['activity_marks_materials_progress'] is False
+        assert flow['document_width'] == flow['viewport_width'] == flow['width']
+    assert {(image['width'], image['state']) for image in review['images']} == {
+        (320, 'corrected-record'), (1280, 'corrected-record')}
+    for image in review['images']:
+        path = ROOT / image['path']
+        assert path.is_file() and sha256(path.read_bytes()).hexdigest() == image['sha256']
+        assert image['actually_viewed'] and image['review'].strip()
 
 
 def current_lesson_files():
@@ -131,7 +165,7 @@ def check_design_review(review, content, academic):
     assert design['environment'] == 'clean-local-checkout' and not design['errors']
     assert design['observed_revision'] == review['classification_recheck']['observed_revision']
     assert {f['entry'] for f in design['packaged_flows']} == {'file:', 'http:'}
-    files = current_lesson_files()
+    files = {item['path']: item['sha256'] for item in design['flows'][0]['loaded']}
     for flows in (design['flows'], design['packaged_flows']):
         assert len(flows) == 2 and {f['width'] for f in flows} == {320, 1280}
         for f in flows:
@@ -153,10 +187,12 @@ def check_primary_science():
     source = read(SOURCE)
     check_source(source)
     check_mapping(source, read(PREFIX + '.json'), read(PREFIX + '-academic.json'))
+    check_air_review(read(AIR_REVIEW))
     update = read(ENGINEERING_REVIEW)
     previous = read(MATERIAL)
     assert update['previous_classification_record'] == MATERIAL and previous['observed_revision'] == update['preceding_classification_revision']
     historical_files = {f['path']: f['sha256'] for f in previous['flows'][0]['loaded']}
     check_material(previous, historical_files)
-    check_material(update['classification_recheck'])
+    classification_files = {f['path']: f['sha256'] for f in update['classification_recheck']['flows'][0]['loaded']}
+    check_material(update['classification_recheck'], classification_files)
     check_design_review(update, read(ENGINEERING + '.json'), read(ENGINEERING + '-academic.json'))
