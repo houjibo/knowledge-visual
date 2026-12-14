@@ -2,7 +2,7 @@
 
 [大学物理参考来源与首个力学缺口](../assessments/university-physics-source-scope-2026-12-12.md)。MIT 8.01SC 课程、教材目录、已读页和高教社书目线索分列登记；运动学与练习有实际复现的问题，所有材料覆盖状态仍为空。
 
-[高中化学物质的量与溶液浓度](../assessments/high-chemistry-solution-concentration-2026-12-12.md)已完成本地、远端 CI、公开操作、实际归档及归档文档公开核验。真实配液、开放推导、误差与迁移仍待补。
+[高中化学物质的量与溶液浓度](../assessments/high-chemistry-solution-concentration-2026-12-12.md)已完成本地、远端 CI、公开操作、实际归档及归档文档公开核验。[目标浓度反求质量](../assessments/high-chemistry-target-solution-mass-2026-12-14.md)与[终体积偏差增量](../assessments/high-chemistry-volume-endpoint-error-2026-12-14.md)分别增加用量反求和固定溶质量的浓度误差推理；真实配液、开放推导、原始记录、误差分析与迁移仍待补。
 
 [高中化学计算订正与窄屏操作](../assessments/high-chemistry-quantitative-interaction-2026-12-12.md)已完成公开验收与归档。
 
@@ -89,7 +89,7 @@
 | 高中物理 | HS25、HS20 对照、BOOK-HS | 人教版第十一套 | 16 | [高中物理反向运动图与有向面积](../assessments/high-motion-signed-graphs-2026-12-12.md)。普通位移图和速度图能画出负值，深入图同步参数旁注，三段运动单独读出 9 s、0 m/s 与 27 m。必修 1.1.3 和学业第一段仍有部分材料，学生实验与独立解题待补。 [高中物理必修范围与机械运动](../assessments/high-physics-motion-hs25-2026-12-12.md)。三个必修模块有 42 项编号内容、12 段学业要求和 12 项必做实验。已审第一主题 4 项，各有部分材料。必修 1 的四个学业段中三段有部分材料，兴趣与安全意识段待取证。 剩余 38 项内容、8 段学业要求和 12 个器材实验的直接证据待审。选择性必修另有 9 个必做实验，阶段质量单列。 |
 | 大学物理 | UNI-P | MIT OCW 经典力学 | 19 | [来源范围与力学缺口](../assessments/university-physics-source-scope-2026-12-12.md)已分列课程、教材及国内书目线索；[当前有限映射](curriculum-crosswalks/university-physics-mit-801sc-lessons.json)对 37 个课程单元与力学/刚体两页做逐项对照，27 partial、10 unmapped、0 verified。[M28 质点角动量](../assessments/university-physics-unmapped-source-review-2026-12-14.md)与 [M29 质心运动](../assessments/university-physics-center-of-mass-review-2026-12-14.md)增加有限局部证据。全课视频、完整教材、电磁、热学、近代物理和国内培养方案仍待核，不计算课程覆盖率。
 | 初中化学 | CE25、CE22 对照、BOOK-CE | 人教版第十二套（逐册待核） | 13 | [氯化钠与过氧化氢的化学式](../assessments/middle-chemistry-formula-notation-2026-12-12.md)。学生可纠正氯化钠的二比二写法，区分过氧化氢的真实原子数，并读出相对式量。主题三组成与结构仍有四项内容、两段学业要求仅具部分材料。 |
-| 高中化学 | HS25、HS20 对照、BOOK-HS | 人教版第十一套；山西2024目录提供当地选用证据 | 16 | [高中化学计算订正与窄屏操作](../assessments/high-chemistry-quantitative-interaction-2026-12-12.md)。三道计算可用鼠标、触屏与键盘反复订正。实验页四模式在320像素内完整排列，定量参数可见。主题1仍为各一项部分材料。 [高中化学必修范围与定量材料](../assessments/high-chemistry-required-scope-2026-12-12.md)。五主题26组编号内容、29条现行学业要求已定位，历史学业为28条。首主题五组内容和五条学业各有一项部分材料，其余材料待补证据。余21组内容、24条学业的材料待审；必修和选择性必修各9个实验、四级质量及完整教材逐册映射仍待核。[人教版必修第一册配液实验定位](pep-high-chemistry-books.md)仅支持相关算量目标，真实实验与其他地区教材须另核。 |
+| 高中化学 | HS25、HS20 对照、BOOK-HS | 人教版第十一套；山西2024目录提供当地选用证据 | 16 | [高中化学计算订正与窄屏操作](../assessments/high-chemistry-quantitative-interaction-2026-12-12.md)。三道计算可用鼠标、触屏与键盘反复订正。实验页四模式在320像素内完整排列，定量参数可见。主题1仍为各一项部分材料。 [高中化学必修范围与定量材料](../assessments/high-chemistry-required-scope-2026-12-12.md)。五主题26组编号内容、29条现行学业要求已定位，历史学业为28条。首主题五组内容和五条学业各有一项部分材料，其余材料待补证据。余21组内容、24条学业的材料待审；必修和选择性必修各9个实验、四级质量及完整教材逐册映射仍待核。[人教版必修第一册配液实验定位](pep-high-chemistry-books.md)仅支持相关算量目标。终体积增量固定 0.100 mol NaCl，要求判断 400/500/625 mL 下浓度关系并自行计算，仍为有限模型材料；内容 1.3 与必做实验 1.5 未映射，真实器材、操作和记录仍待补；其他地区教材须另核。 |
 | 大学化学 | UNI-C | MIT OCW 化学科学原理 | 17 | 先映射原子/键、热力学/平衡、氧化还原、动力学，再补结构、分析、有机与材料课程来源。 |
 | 小学科学 | CE25、CE22 对照、BOOK-CE | 人教/鄂教版第十二套 | 17 | [小学科学纸盒方案设计](../assessments/primary-science-paper-box-design-2026-12-12.md)。学生能从两种纸和三种裁角中画出并修改两个纸盒方案，按给定积木的尺寸和最小壁高检验选择。三至四年级工程五项内容中两项有部分材料，四段学业要求中两段有部分材料。 加上第一学段物质已核 10 项编号内容，余 151 项待审。液态水有状态模型，空气感官特征与实物试装还需取证。 |
 | 小学计算机 | CE25、CE22 对照 | 信息科技标准；教科书待选 | 6 | [小学计算机的两张观察卡](../assessments/primary-safe-sharing-2026-12-12.md)。学生为班级和家人选择不同的观察记录，问清同伴许可并留下署名。小学计算机现有 6 个主题，计算机共 33 个。 [学段定位](../assessments/primary-information-scope-2026-12-12.md)与[算法订正](../assessments/primary-robot-route-retry-2026-12-12.md)另有可复核记录。修订本小学原页和课堂表现待核，接续三至四年级编码。 |
