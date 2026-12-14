@@ -87,6 +87,7 @@
 - [x] 2.8a 以 MIT 8.01SC Fall 2016 大纲的 37 个力学课次作为代表课程单元，与本站力学/刚体两页做有限映射：[清单](../../../docs/plans/curriculum-crosswalks/university-physics-mit-801sc-lessons.json)为 25 partial、12 unmapped；未读完整视频/教材，不推算全国要求或课程覆盖率。指纹与范围由 `check_university_physics_course_evidence.py` 校验。
 - [x] 2.8b 有界复核 12 个 unmapped 单元的 MIT 课程入口及对应教师教材节段，并检索候选大学物理页面；未取得视频逐字稿或完成全站审计，范围和跨学段材料边界记录于[来源复核](../../../docs/assessments/university-physics-unmapped-source-review-2026-12-14.md)。选定质点角动量作为 M28 独立小步。
 - [x] 2.8c 完成 M28 质点角动量独立变更的全量本地/CI/部署验收并归档：[变更记录](../archive/2026-12-14-university-point-particle-angular-momentum/proposal.md)。Actions run #773 通过，公网页面和模型字节一致；最新有限映射为26 partial、11 unmapped，不提升课程达成或覆盖状态。
+- [ ] 2.8c.1 完成 M29 质心运动小步：[来源核查](../../../docs/assessments/university-physics-center-of-mass-review-2026-12-14.md)对应第17课与第10章 §10.5–10.6；实现提交 `f908314e` 已推送，映射更新为27 partial、10 unmapped、0 verified。待全量本地、主线 CI、公网资源和桌面/移动交互验收后归档。
 - [ ] 2.8d 为电磁、热学、近代物理和国内高校培养方案补取代表来源并独立建映射，避免将 8.01SC 外推为全国大学物理要求。
 - [ ] 2.9 大学计算机、人工智能：按 CS2023 的知识领域和基础/拓展层次映射，同一来源要求在两个导航类目共享时避免重复计数。
 - [x] 2.9a 取得CS2023官网正式知识模型/知识体系PDF并核指纹，目视导言1—4、知识体系1/算法25—36及核心表257—259；[来源准备](../../../docs/assessments/university-computer-source-preparation-2026-12-10.md)区分层级/课时和六件栈队列边界。仅完成来源准备，逐项/跨导航映射及其他领域仍待2.9，不提升覆盖。

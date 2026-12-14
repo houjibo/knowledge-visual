@@ -75,9 +75,23 @@ class UniversityPhysicsCourseEvidenceTest(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, "unsupported status"):
             self.check()
         self.setUp()
-        self.data["lesson_audit_counts"]["unmapped"] = 10
+        self.data["lesson_audit_counts"]["unmapped"] = 9
         with self.assertRaisesRegex(AssertionError, "status totals drifted"):
             self.check()
+
+    def test_center_of_mass_is_a_bounded_partial_slice(self):
+        row = next(item for item in self.data["lesson_audits"] if item["lesson"] == 17)
+        self.assertEqual(row["status"], "partial")
+        self.assertFalse(row["attainment_claim"])
+        self.assertIn("physics/uni/assets/center-of-mass-model.js", row["evidence"])
+        self.assertIn("tests/center-of-mass-model.test.js", row["evidence"])
+        self.assertIn("tests/browser/university-center-of-mass-motion.spec.js", row["evidence"])
+        self.assertIn("docs/assessments/university-physics-center-of-mass-review-2026-12-14.md", row["evidence"])
+        self.assertIn("连续质量", row["gap"])
+        self.assertIn("三维", row["gap"])
+        self.assertEqual(self.data["lesson_audit_counts"]["partial"], 27)
+        self.assertEqual(self.data["lesson_audit_counts"]["unmapped"], 10)
+        self.check()
 
     def test_point_particle_angular_momentum_is_a_bounded_partial_slice(self):
         row = next(item for item in self.data["lesson_audits"] if item["lesson"] == 32)

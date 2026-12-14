@@ -49,7 +49,8 @@ def check_crosswalk(path: Path) -> None:
     dimension = data.get("dimension", "content-requirement")
     if dimension == "reference-course-evidence":
         check_university_physics_course_map(path, data, ROOT)
-        print(f"{path.relative_to(ROOT)}: 37 MIT 8.01SC lessons, 25 partial, 12 unmapped; no coverage claim")
+        counts = data["lesson_audit_counts"]
+        print(f"{path.relative_to(ROOT)}: 37 MIT 8.01SC lessons, {counts['partial']} partial, {counts['unmapped']} unmapped; no coverage claim")
         return
     if dimension == "reference-topic-evidence":
         check_reference_topic_map(path, data, ROOT)
