@@ -1,6 +1,6 @@
 const {test,expect}=require('@playwright/test');
 const base=process.env.KV_PUBLISHED_BASE_URL;
-const lesson=base?new URL('physics/uni/mechanics.html',base).href:'/physics/uni/mechanics.html';
+const lesson=base?new URL('physics/uni/mechanics.html',base.replace(/\/?$/,'/')).href:'/physics/uni/mechanics.html';
 const answers=[2,2,2,1,1], key='kv-physics-uni-progress';
 async function open(page) {await page.goto(lesson);await page.locator('[data-mode=quiz]').press('Enter');}
 async function choose(page,index,keyboard=false) {
