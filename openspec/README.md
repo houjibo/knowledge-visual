@@ -53,3 +53,5 @@
 [高中化学终体积偏差与浓度关系](changes/archive/2026-12-14-high-chemistry-volume-endpoint-error/proposal.md)在固定0.100 mol NaCl下补入三种实际终体积的浓度判断和独立计算；实现提交 `86ee1f9` 的主线Actions、公网141项资源校验与桌面/移动18/18通过，必做实验1.5仍未映射，真实配液操作和原始记录继续待补。
 
 [高中化学配液操作先修练习](changes/archive/2026-12-15-high-chemistry-solution-preparation-practice/proposal.md)在固体八步与储备液十步路线中补充吸量管预润洗、关键偏差判断和模拟记录计算。提交 `725e2aa` 的 Actions、部署验收、线上资源字节及桌面/移动各14项通过；必做实验1.5、主题1.3和学业要求第3条仍未映射，安全环保和教师指导下的真实操作、原始记录继续待补，详见[课程材料报告](../docs/assessments/high-chemistry-solution-preparation-practice-2026-12-15.md)。
+
+[高中化学安全环保情境判断](changes/archive/2026-12-15-high-chemistry-lab-safety-decisions/proposal.md)以 2025 课标主题 1.4 和教育部实验室安全要求为依据，增加固定屏幕情境，1.4 仅记有限 `partial`；学业要求第 2 条、真实实验表现和学校具体规程仍待证据。变更已实现并通过本地完整浏览器回归，公开发布验收待本轮推送后核实；来源与课程边界见[评估记录](../docs/assessments/high-chemistry-lab-safety-decisions-2026-12-15.md)。

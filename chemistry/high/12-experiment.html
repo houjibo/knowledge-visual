@@ -42,6 +42,8 @@
   .tab:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
   .stage { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 20px; }
   .stage > * { min-width: 0; }
+  .stage.safety-mode { grid-template-columns: minmax(0, 1fr); }
+  .stage.safety-mode .canvas-wrap { display: none; }
   @media (max-width: 900px) { .stage { grid-template-columns: minmax(0, 1fr); } }
   .canvas-wrap {
     background: rgba(15,23,42,0.7); border: 1px solid var(--border);
@@ -100,10 +102,12 @@
     padding: 8px 12px; background: rgba(255,255,255,0.05);
     border-radius: 8px; cursor: pointer; font-size: 13px;
     transition: all .2s; border: 1px solid transparent;
+    color: inherit; font-family: inherit; text-align: left; width: 100%;
   }
   .quiz-opt:hover { background: rgba(255,255,255,0.1); }
   .quiz-opt.correct { background: rgba(16,185,129,0.25); border-color: #10b981; }
   .quiz-opt.wrong { background: rgba(239,68,68,0.25); border-color: #ef4444; }
+  .quiz-opt:focus-visible { outline: 3px solid #fbbf24; outline-offset: 2px; }
   .quiz-feedback { margin-top: 8px; font-size: 13px; color: #fbbf24; min-height: 18px; }
   .quiz-nav { display: flex; gap: 8px; margin-top: 10px; }
   .quiz-nav button { padding: 6px 16px; border-radius: 8px; border: none; cursor: pointer; font-size: 13px; background: var(--accent); color: white; }
@@ -126,7 +130,8 @@
 <div class="container">
   <header>
     <h1>🧪 化学实验 Interactive</h1>
-    <p>物质制备 · 性质验证 · 定量实验 · 实验设计</p>
+    <p>物质制备 · 性质验证 · 定量实验 · 实验设计 · 安全环保</p>
+    <p class="info-box warn" role="note">本页展示的是屏幕模型，不是现场操作指导。真实实验须在教师指导下遵守本校实验室规程；个人防护、废液和突发事件按学校规定处理。</p>
   </header>
 
   <div class="tabs" role="tablist" aria-label="化学实验模式">
@@ -134,6 +139,7 @@
     <button type="button" class="tab" id="tab-property" role="tab" aria-controls="panel" aria-selected="false" tabindex="-1" data-mode="property">🔍 性质验证</button>
     <button type="button" class="tab" id="tab-quant" role="tab" aria-controls="panel" aria-selected="false" tabindex="-1" data-mode="quant">📏 定量实验</button>
     <button type="button" class="tab" id="tab-design" role="tab" aria-controls="panel" aria-selected="false" tabindex="-1" data-mode="design">🎨 实验设计</button>
+    <button type="button" class="tab" id="tab-safety" role="tab" aria-controls="panel" aria-selected="false" tabindex="-1" data-mode="safety">🛡️ 安全环保</button>
   </div>
 
   <div class="stage">
@@ -144,10 +150,11 @@
     <div class="panel" id="panel" role="tabpanel" aria-labelledby="tab-prep" tabindex="0"></div>
   </div>
 
-  <footer>知识可视化 · 高中化学 · 化学实验</footer>
+  <footer>知识可视化 · 高中化学 · 化学实验屏幕模拟与安全判断</footer>
 </div>
 
 <script src="assets/common.js"></script>
+<script src="assets/lab-safety-model.js"></script>
 <script>
 const canvas = document.getElementById('mainCanvas');
 const ctx = canvas.getContext('2d');
@@ -159,15 +166,15 @@ let animFrame = null;
 let time = 0;
 
 // ============ 进度追踪（r100 接入） ============
-// 4 个里程碑：走完制备 5 步、看完性质 5 个实验、跑完 1 次滴定、看 1 个实验设计方案
-const progressFlags = { prep: false, property: false, quant: false, design: false };
+// 5 个交互模块：四种实验模拟，以及三项安全环保情境判断
+const progressFlags = { prep: false, property: false, quant: false, design: false, safety: false };
 function bumpProgress(key) {
   if (progressFlags[key]) return;
   progressFlags[key] = true;
   const done = Object.values(progressFlags).filter(Boolean).length;
-  if (done >= 4 && typeof PageProgress !== 'undefined' && !PageProgress.isDone('12-experiment')) {
+  if (done >= Object.keys(progressFlags).length && typeof PageProgress !== 'undefined' && !PageProgress.isDone('12-experiment')) {
     PageProgress.markDone('12-experiment');
-    console.log('[progress] 化学实验 4/4 全达成，知识地图已点亮');
+    console.log('[progress] 化学实验 5/5 全达成，知识地图已点亮');
   }
 }
 
@@ -237,6 +244,7 @@ function setupPrep() {
   prepStep = 0;
   panel.innerHTML = `
     <h3>🔥 氯气制备实验</h3>
+    <div class="info-box danger"><div class="title">屏幕模拟边界</div>以下步骤只用于屏幕模型，不是现场操作指导。氯气实验存在毒性风险，禁止自行尝试；真实实验仅可在教师指导且符合学校安全规程时开展。</div>
     <div class="info-box">
       <div class="title">📋 实验原理</div>
       MnO₂ + 4HCl(浓) <span style="color:#fbbf24">→<sup>△</sup></span> MnCl₂ + Cl₂↑ + 2H₂O
@@ -830,6 +838,59 @@ function setupDesign() {
   updateDesignLegend();
 }
 
+// ============ 安全与环保情境判断 ============
+let safetyScenarioIndex = 0;
+
+function setupSafety(focusQuestion = false) {
+  clearCanvas();
+  legend.innerHTML = '<span>安全判断只用于屏幕情境练习</span>';
+  const scenarios = HighChemistryLabSafety.scenarios;
+  if (safetyScenarioIndex >= scenarios.length) {
+    panel.innerHTML = `
+      <h3 tabindex="-1">✅ 安全环保情境练习完成</h3>
+      <div class="info-box">你已完成三项屏幕判断。此提示只记录本页情境练习，不代表真实实验行为或课程学业要求达成。</div>
+      <div class="info-box warn">真实操作、个人防护、废液分类和突发事件处置仍须由教师依照本校实验室规程安排。</div>
+    `;
+    panel.querySelector('h3').focus();
+    return;
+  }
+
+  const scenario = scenarios[safetyScenarioIndex];
+  panel.innerHTML = `
+    <h3>🛡️ 实验安全与环保判断</h3>
+    <p class="quiz-q">屏幕情境练习 · ${safetyScenarioIndex + 1}/${scenarios.length}</p>
+    <section class="quiz" aria-labelledby="safetyScenarioTitle">
+      <h4 class="quiz-q" id="safetyScenarioTitle" tabindex="-1">${scenario.title}</h4>
+      <p class="quiz-q">${scenario.prompt}</p>
+      <div class="quiz-opts">${scenario.choices.map(choice => `<button type="button" class="quiz-opt" data-choice="${choice.id}">${choice.label}</button>`).join('')}</div>
+      <div class="quiz-feedback" id="safetyFeedback" aria-live="polite"></div>
+      <div class="quiz-nav"><button type="button" id="safetyContinue" hidden>${safetyScenarioIndex + 1 === scenarios.length ? '完成练习' : '继续判断'}</button></div>
+    </section>
+    <div class="info-box warn">此练习不提供现场处置步骤。标签、个人防护、废液和突发事件安排以教师说明及本校规程为准。</div>
+  `;
+
+  const buttons = [...panel.querySelectorAll('[data-choice]')];
+  const feedback = panel.querySelector('#safetyFeedback');
+  const continueButton = panel.querySelector('#safetyContinue');
+  if (focusQuestion) panel.querySelector('#safetyScenarioTitle').focus();
+  buttons.forEach(button => button.addEventListener('click', () => {
+    const result = HighChemistryLabSafety.check(scenario.id, button.dataset.choice);
+    button.classList.toggle('correct', result.correct);
+    button.classList.toggle('wrong', !result.correct);
+    feedback.textContent = `${result.correct ? '判断正确。' : '这项选择不安全，请重试。'}${result.feedback}`;
+    if (result.correct) {
+      buttons.forEach(option => { option.disabled = true; });
+      continueButton.hidden = false;
+      continueButton.focus();
+    }
+  }));
+  continueButton.addEventListener('click', () => {
+    safetyScenarioIndex++;
+    if (safetyScenarioIndex === scenarios.length) bumpProgress('safety');
+    setupSafety(true);
+  });
+}
+
 function selectDesign(idx) {
   designExp = designTemplates[idx];
   bumpProgress('design');
@@ -944,10 +1005,13 @@ function drawDesign() {
 // ============ 主循环 ============
 function setupMode() {
   if (animFrame) cancelAnimationFrame(animFrame);
+  animFrame = null;
+  document.querySelector('.stage').classList.toggle('safety-mode', currentMode === 'safety');
   if (currentMode === 'prep') setupPrep();
   else if (currentMode === 'property') setupProperty();
   else if (currentMode === 'quant') setupQuant();
   else if (currentMode === 'design') setupDesign();
+  else if (currentMode === 'safety') { setupSafety(); return; }
   animate();
 }
 
