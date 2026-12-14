@@ -1,5 +1,25 @@
 # 课程标准与教材来源登记
 
+[高中化学必修范围与定量材料](../assessments/high-chemistry-required-scope-2026-12-12.md)核学校108页现行附件与人教社113页历史原件。学校与两份公开副本的字节一致，原编号、跨页、两组实验和四级质量均单列。地方教材目录仅作两必修、三选择性必修的示例范围。
+
+[初中数学函数范围与反比例图像](../assessments/middle-inverse-function-boundary-2026-12-12.md)核对修订版印刷页 56–57、59–61 和教育部 2022 年原件印刷页 57–58、60–61，函数的 16 项编号内容与四组学业要求分别登记。
+
+[中小学人工智能通识指南与小学分类活动](../assessments/school-ai-guide-primary-scope-2026-12-12.md)对照中国教育学会和平凉市教育局刊载全文，三个学段各四段培养目标逐段一致。
+
+[小学信息科技范围与五个算法活动](../assessments/primary-information-scope-2026-12-12.md)已核 74 页教育部旧版中的 30 页。学校修订本本次返回 HTTP 403，第三方要点只用于寻找原页。
+
+[小学数学万以内数的认识](../assessments/primary-math-place-value-2026-12-12.md)对照独立公开的 186 页修订版与教育部 189 页勘误后原件。印刷页 18–19 的数与运算、数量关系和表 3 的阶段质量分别定位。
+
+[高中物理必修范围与机械运动](../assessments/high-physics-motion-hs25-2026-12-12.md)已核 74 页现行公开副本与人教社 98 页历史原件，区分机构版次说明与副本来源。必修 1 学业栏和阶段质量分级在两版间有实质变化。
+
+[小学科学纸盒方案设计](../assessments/primary-science-paper-box-design-2026-12-12.md)复核修订版印刷页 102–105 及教育部 2022 年原件相应学段。三至四年级工程的五项内容和四段学业要求各有独立位置。
+
+[高中数学必修范围与复数学业要求](../assessments/high-math-required-scope-hs25-2026-12-12.md)按学校公开目录取得并核对 171 页现行原书。范围索引定位表 1、五个主题、四项选学及学业栏，复数段与 2020 年原书另作对读。
+
+[小学科学学段与物体分类](../assessments/primary-science-materials-ce25-2026-12-12.md)登记 13 个核心概念的三个小学学段。来源记录给出 43 张实读原页的地址和指纹、2022 年官方原件及附录 4 学段末项差异。学校修订版整本文件仍待核验。
+
+[初中化学原子与元素复核](../assessments/middle-chemistry-isotope-mass-2026-12-12.md)记录 CE25 化学公开转载的封面、目录和主题三原页与教育部 CE22 印刷页的实际比较；学校整本附件的字节仍待核验。
+
 首轮核查日期：2026-11-13；分册来源追查更新于 2026-11-14；高中信息科技来源更新于 2026-11-15；高中数学“相等关系与不等关系”单元来源更新于 2026-11-23。用于[全站课程差距矩阵](curriculum-gap-map.md)和[OpenSpec 提案](../../openspec/changes/curriculum-source-gap-baseline/proposal.md)。只索引公开的课程标准原文、官方版本线索、经批准的教材目录和课程提供方页面，并明确镜像的托管边界；不保存或转载教科书正文。站点不是教育部或出版社认证课程。
 
 ## 来源层级与版本
@@ -14,7 +34,7 @@
 | BOOK-CE | 小学、初中教材版本 | [教育部 2024 年义务教育国家课程教学用书目录（按 2022 标准修订）](https://www.moe.gov.cn/srcsite/A26/s8001/202408/W020240805496325238752.pdf)；[人教社第十二套教材入口](https://www.pep.com.cn/xw/zt/hd/12/)；[教材选用管理办法](https://www.moe.gov.cn/srcsite/A26/moe_714/202303/t20230320_1437577.html) | 先以六三学制的人教版现行审定教材作数学、物理、化学章次示例；小学科学用获准的人教/鄂教版。国家标准仍决定学习目标，示例教材不代表任何地区实际选用。正式逐章比对须记录具体册次、版本和目录出处。 |
 | BOOK-HS | 高中教材版本 | [教育部 2023 年中小学教学用书目录通知](https://www.moe.gov.cn/srcsite/A26/s8001/202305/t20230506_1058493.html)说明依 2017 标准修订的高中教材目录及并行过渡；[人教社第十一套介绍](https://www.pep.com.cn/xw/zt/rjwy/rjsd11tgzjksjs/)；[中图人教版高中信息技术两册出版方目录](pep-high-information-technology-books.md) | 数学 A 版、物理、化学用人教版示例；高中信息技术用人教社与中图社合编必修两册作示例。必修与选择性必修分列。2025 课标发布不自动等于教材重编；两册的版月、修订印次和地方选用仍待核。 |
 | UNI-M | 大学数学参考 | MIT OpenCourseWare [单变量微积分大纲](https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/syllabus/)、[线性代数大纲](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/pages/syllabus/) | 代表课程，不是全国统一大学数学大纲；需再界定本站大学数学的基础/拓展轨。 |
-| UNI-P | 大学物理参考 | MIT OpenCourseWare [经典力学大纲](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/syllabus/)及其[开放教材目录](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/online-textbook/) | 仅作为大学物理基础课程的一条参考，电磁、热学和近代物理须另补课程来源。 |
+| UNI-P | 大学物理参考 | MIT OpenCourseWare [经典力学大纲](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/syllabus/)及其[开放教材目录](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/online-textbook/) | [来源审计](../assessments/university-physics-source-scope-2026-12-12.md)分别登记课程与教材编号、已读页和高教社2023年书目边界；仅作一条基础力学参考，国内要求正文和培养方案、电磁、热学、近代物理课程来源待补。 |
 | UNI-C | 大学化学参考 | MIT OpenCourseWare [化学科学原理大纲](https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/pages/syllabus/) | 含原子、键、热力学、平衡、氧化还原与动力学的基础课程参考；本站大学化学还有拓展主题，须补对应来源。 |
 | UNI-CS | 大学计算机与 AI 参考 | [ACM／IEEE-CS／AAAI CS2023](https://csed.acm.org/)及[知识领域列表](https://csed.acm.org/knowledge-areas/) | 专业课程建议而非某校必修清单；计算机按软件、系统、数据、网络、安全等领域盘点；AI 同时参考其人工智能知识领域，并与计算机重叠单元建立一次映射、多入口说明。 |
 

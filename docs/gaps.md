@@ -1,11 +1,12 @@
 # 项目差距与后续方向
 
-[初中物理测量审计](assessments/middle-physics-measurement-material-audit-2026-12-12.md)识别出一个可直接补课的断点。学生能用天平读出 25.4 g，现有密度计算器另外给定质量和体积。下一片将同一固体的两次液面读数接到这次称量。液体密度、测时和测未知速度另列。
+[大学物理参考来源与首个力学缺口](assessments/university-physics-source-scope-2026-12-12.md)已完成来源边界与归档，MIT、教材和国内要求范围分开登记，本站材料状态仍为空。[参数与带符号运动图](assessments/university-mechanics-motion-display-2026-12-12.md)的首版已发布并通过12项公开运动回归；截图复核发现320px返回栏覆盖标题。窄屏留白修正已通过全量本地检查，等待再次主线发布和公网验收。练习重复同题计分仍是下一片独立任务，之后再轮换到其他课程来源格。
 
-最后局部核查：2026-12-11；[STA-10百分位数估计](assessments/high-statistics-percentile-estimation-2026-12-10.md)、[CS2023首轮有限证据映射](assessments/university-cs2023-al-foundational-evidence-2026-12-10.md)、[生成树准确性](assessments/university-spanning-tree-validity-2026-12-10.md)、[欧拉迹完整性](assessments/university-euler-trail-integrity-2026-12-10.md)及[BFS有效起点与真实队列](assessments/university-bfs-queue-integrity-2026-12-10.md)已分别完成有限范围验收与实际归档；BFS归档提交64a4315的新七项与公网七文件已核；[图与树跨导航复核](assessments/university-cs2023-graph-tree-evidence-2026-12-10.md)已完成固定fb4c12c新七项/公网24文件验收并实际归档，归档后文档新发布另核。本页仍是分批局部审计，未完成19个学科阶段的完整映射或全站体验核验。
+最后局部核查：2026-12-14；[STA-10百分位数估计](assessments/high-statistics-percentile-estimation-2026-12-10.md)、[CS2023首轮有限证据映射](assessments/university-cs2023-al-foundational-evidence-2026-12-10.md)、[生成树准确性](assessments/university-spanning-tree-validity-2026-12-10.md)、[欧拉迹完整性](assessments/university-euler-trail-integrity-2026-12-10.md)及[BFS有效起点与真实队列](assessments/university-bfs-queue-integrity-2026-12-10.md)已分别完成有限范围验收与实际归档；BFS归档提交64a4315的新七项与公网七文件已核；[图与树跨导航复核](assessments/university-cs2023-graph-tree-evidence-2026-12-10.md)已完成固定fb4c12c新七项/公网24文件验收并实际归档，归档后文档新发布另核。本页仍是分批局部审计，未完成19个学科阶段的完整映射或全站体验核验。
 
 | 优先级 | 事实或差距 | 下一步及验收方向 |
 | --- | --- | --- |
+| 高 | [大学力学参数与带符号运动图](assessments/university-mechanics-motion-display-2026-12-12.md)首版及两次导航修正均按截图核查；最终主线七项成功、公开14/14通过、12张最终截图已复核。 | 滚动导航已随页面离开图表，320px无溢出；完整`npm run check`退出0（4,259浏览器通过、15跳过，423项严格规格，4,274收集覆盖）。OpenSpec变更已实际归档；归档版七项CI成功，8份发布文档逐字节核验一致。下一项接续力学习题可靠性，不把交互修复等同课程覆盖。 |
 | 高 | [平均查找成本在途任务](assessments/university-search-average-cost-2026-12-11.md)已补完整权重、精确总/条件均值与贡献、支持集/完整域和原生进度发现。 | 当前38文件719通过/13配置跳过、22发布契约及17实际新图已核；52材料重审仅补原partial11/11.a/11.b，不晋级主题/示例/技能。整合来源/材料验收父头、默认完整与独立公开交付仍待；一般分布推导、开放实现及19阶段完整映射保留。 |
 | 高 | [大学查找成本有限任务](assessments/university-search-cost-analysis-2026-12-11.md)已补0—256规模、数据项检查、成功/缺失的最好最坏及指定二分整数界；66049独立模型代表、最终11组309通过/9配置跳过和17实际审图已核。 | 固定de0c8f1完整4002通过/14配置跳过、73发布组、新七项/公网36文件、164真实操作/58本地情境、2条空白记录发现路径和21新图已核并实际归档；归档后静态和5fb7b6f独立七项/公网36已核，完成记录05c0a16独立七项/公网36也已验收。 明示分布的有限平均交互见本页在途片；一般分布推导、开放实现/自主一般论证仍待。仅改善既有partial11/11.a/11.b证据，其他AL及19阶段整体不升级。 |
 | 高 | [哈密顿路线一致性](assessments/university-hamilton-route-integrity-2026-12-11.md)已复现完成K₅后删点再返回读取不存在顶点；现已补给定顺序模型、真实闭合边和原生操作，本地十组276通过/8配置跳过及16张实际审图已核。 | 固定aceaf6a完整3969通过/13配置跳过、72发布组、新七项CI、公网27文件/146操作/42本地情境及16新图已核并实际归档，归档后静态和050f930独立七项/公网27已核，完成记录be0c56d独立七项/公网27精确字节也已验收；再接有限查找成本任务。42材料指纹重审，主题/示例/技能状态不升级，19阶段完整映射继续待核。 |
