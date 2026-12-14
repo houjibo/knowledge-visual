@@ -32,6 +32,8 @@
 - `node tests/solution-preparation-model.test.js`：固体八步、储备液十步（含另取润洗用液和吸量管润洗）、器材、关键操作、偏差方向、记录计算、非法输入与输入不变性通过。
 - `npx playwright test tests/browser/high-chemistry-solution-concentration.spec.js --project=desktop --project=mobile`：桌面和移动各 14 项，共 28 项通过、0 失败；覆盖两条路线、吸量管润洗与漏润洗偏差、错项定位与修订、模拟记录、键盘、320 px 无横向溢出和 `file://` 打开无外网请求。
 - `npm run check`：退出码 0；严格 OpenSpec 427 项通过；全站桌面/移动浏览器收集 4,330 项，其中 4,315 通过、15 项按项目既有配置跳过、0 失败；开发站和发布包各 424 页加载通过，22 项发布交互契约和所有配置的发布功能回归通过。
+- 主线提交 `725e2aaad2e849de77dfbba829b3e70001787f91` 的 [GitHub Actions](https://github.com/houjibo/knowledge-visual/actions/runs/49357757141) 所有检查与部署验收任务成功；公网 `release-version.json` revision 匹配。配液页面及两个配液脚本的线上 SHA-256 与提交字节一致；公网桌面和移动专项再次各 14 项通过、0 失败。详细 revision、资源哈希和作业结果记录在[材料收据](high-chemistry-solution-preparation-practice-materials-2026-12-15.json)。
+- OpenSpec 已归档到 `2026-12-15-high-chemistry-solution-preparation-practice`，并创建当前能力规格。归档后 `npm run check:static` 和 `openspec validate --all --strict` 均通过；427 项规格通过，Markdown 检查覆盖 2,631 个文件和 3,443 个本地链接。
 - 1280 px 与 320 px 的整段练习截图已实际查看。短步骤选项在 320 px 原生下拉控件内可辨认，边界说明、模拟记录和结果摘要可读。
 
 ![1280 像素下的配液先修练习](evidence/high-chemistry-solution-preparation-1280.png)
