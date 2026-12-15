@@ -13,3 +13,5 @@
 模型检查 48 组答案组合；桌面与 320px 窄屏的 8 项专项检查包含错误反馈、重置、保存失败重试、直接打开文件、发布子路径和脚本故障。已实际查看[桌面](evidence/agent-environments-1280.png)与[窄屏](evidence/agent-environments-320.png)画面。学习者表现仍需真实使用验证。
 
 全量 `npm run check` 通过，浏览器 4463 项通过、15 项按配置跳过，开发站和发布包各加载 427 页。旧 AI 总数断言同步更新，148 项相关回归通过。
+
+实现提交 `d491f942` 的 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/49644730658)全部成功。公网 143 项资源检查、6 份运行文件指纹及桌面和移动 4 项浏览器操作通过。

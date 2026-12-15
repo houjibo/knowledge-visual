@@ -51,6 +51,12 @@ def check(review=None):
         data = local_file(ROOT, path).read_bytes()
         assert image['path'] == path and image['sha256'] == digest(path) and image['actually_viewed'] is True
         assert data[:8] == b'\x89PNG\r\n\x1a\n' and struct.unpack('>I', data[16:20])[0] == image['pixel_width']
+    if 'publication' in r:
+        pub = r['publication']
+        assert len(pub['revision']) == 40 and pub['actions_run'] == 49644730658
+        assert pub['successful_jobs'] == 7 and pub['site_files_modified'] is False
+        assert pub['verified_public_resources'] == 143 and pub['matching_public_resources'] == len(r['resources'])
+        assert pub['normal_public_browser_passed'] == 4
     return True
 
 

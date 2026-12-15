@@ -14,7 +14,8 @@
 10. [高中化学实验设计](../assessments/high-chemistry-inquiry-design-2026-12-15.md)已增加变量控制与分离任务，全量检查和公开验收已完成。
 11. [大学物理滚动动力学](../assessments/university-rolling-dynamics-2026-12-16.md)已补斜面受力和无滑动条件，全量检查和公开验收已完成。
 12. [大学物理滚动动能与角动量](../assessments/university-rolling-energy-2026-12-16.md)已补动能分解、两个参考点与滑动方向，全量检查和公开验收已完成。
-13. 接续大学人工智能 CS2023 的 AI-Introduction，先核正式报告第 5–6 页与跨导航材料，再为可观测性、确定性和智能体类型设计有限场景判断。保留其他主题与学习结果的待审状态。
+13. [大学人工智能智能体与环境判断](../assessments/university-ai-agent-environments-2026-12-16.md)已补四场景的可观测性、转移和策略判断，全量与公开验收通过。其他主题和示例结果仍待核。
+14. 轮换至小学数学，核对第一学段数与运算内容第 3 项与学业第 2 段，优先补学生自主选择运算并用逆运算检验的任务。先核现有乘除情境与题意计分。
 
 每片依次核对来源、复现差距、建立可操作任务、运行全量检查、推送并核对公开版本与资源，随后归档。学业要求和内容要求分别记录，未取得完整分母时不发布覆盖率。
 
@@ -188,3 +189,5 @@
 [同一未知固体密度实验](../assessments/middle-solid-density-measurement-2026-12-12.md)已实现称量、两次液面、密度和气泡误差解释。 已完成独立公开验收和归档。
 
 大学滚动动能与角动量 `4b3b7a17` 已通过 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/49613146219)，公网十五份运行文件匹配，桌面与移动正常操作通过。
+
+大学人工智能智能体与环境判断 `d491f942` 已通过 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/49644730658)，公网六份运行文件匹配，桌面与移动正常操作通过。
