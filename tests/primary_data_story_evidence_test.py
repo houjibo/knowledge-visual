@@ -21,6 +21,7 @@ class PrimaryDataStoryEvidenceTest(unittest.TestCase):
             lambda r: r['resources'].update({next(iter(r['resources'])): '0' * 64}),
             lambda r: r['images'][0].update(actually_viewed=False),
             lambda r: r['full_check'].update(exit=1),
+            lambda r: r['publication'].update(successful_jobs=6),
             lambda r: r.update(student_attainment=True),
         ):
             with self.subTest(change=change), self.assertRaises(AssertionError):

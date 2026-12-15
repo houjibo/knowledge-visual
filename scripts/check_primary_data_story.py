@@ -55,6 +55,11 @@ def check_story(review=None):
     assert r['national_denominator'] is None and r['coverage_percentage'] is None and r['student_attainment'] is None
     assert r['full_check'] == {'command': 'npm run check', 'exit': 0, 'browser_passed': 4357,
         'configuration_skipped': 15, 'development_pages_loaded': 425, 'release_pages_loaded': 425}
+    assert r['publication'] == {
+        'revision': '386cf5175b46b2840d9a3222e74bc7e9547bbb52', 'actions_run': '49470627860',
+        'successful_jobs': 7, 'site_files_modified': False,
+        'matching_public_resources': 9, 'normal_public_browser_passed': 2,
+    }
     return True
 
 

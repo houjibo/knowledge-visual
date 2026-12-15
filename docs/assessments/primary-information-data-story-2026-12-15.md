@@ -11,3 +11,5 @@
 模型核对 7776 组计数和 194400 次比较。桌面与窄屏四项通过，覆盖订正、键盘、重编辑和模型加载失败。已查看[桌面](evidence/data-story-1280.png)与[窄屏](evidence/data-story-320.png)画面。
 
 完整 `npm run check` 通过，浏览器 4357 项通过、15 项按配置跳过，开发站和发布包各加载 425 页。
+
+提交 `386cf517` 的 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/49470627860)全部成功。公网版本一致，九份活动资源字节匹配，桌面与移动正常路径两项通过。
