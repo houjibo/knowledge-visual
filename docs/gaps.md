@@ -1,5 +1,7 @@
 # 项目差距与后续方向
 
+2026-12-16 [大学人工智能智能体与环境判断](assessments/university-ai-agent-environments-2026-12-16.md)补充四场景局部材料。其余 CS2023 单元和学习者达成仍待核。
+
 2026-12-16 [大学滚动动能与角动量](assessments/university-rolling-energy-2026-12-16.md)补充参考点和动能分解。完整课程及学习者达成仍待核。
 
 2026-12-16 [大学滚动动力学](assessments/university-rolling-dynamics-2026-12-16.md)补充斜面静摩擦与加速度。滑动过程和完整课程仍待核。

@@ -86,3 +86,5 @@
 2026-12-15 [小学用数据讲故事](../assessments/primary-information-data-story-2026-12-15.md)定位学校修订版第二学段第 6 项、学业要求与跨学科第 3 场景。
 
 2026-12-15 [小学保护学校观察数据](../assessments/primary-information-data-safety-2026-12-15.md)沿用学校修订版第二学段第 5 项，另核个人信息保护法、数据安全法与自主可控解释来源。
+
+2026-12-16 [大学人工智能基础问题](../assessments/university-ai-agent-environments-2026-12-16.md)核对 CS2023 知识体系第 5–6 页，保留共享来源和局部材料状态。其余知识单元仍待审。

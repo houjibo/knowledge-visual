@@ -35,6 +35,9 @@ def check_rebound_material(root, name, previous_hash):
     assert entry and name.startswith('tests/browser/') and name.endswith('.spec.js'), 'learning evidence changed; re-audit ' + name
     assert entry['previous_sha256'] == previous_hash, 'prior evidence hash changed'
     raw = local_file(root, name).read_bytes()
+    if name in AI_COUNT_TESTS:
+        from check_agent_catalog_history import previous_count
+        raw = previous_count(name, raw)
     assert hashlib.sha256(raw).hexdigest() == entry['current_sha256'], 'current test hash changed'
     assert hashlib.sha256(previous_bytes(name, raw)).hexdigest() == previous_hash, 'test changed beyond count assertions'
 

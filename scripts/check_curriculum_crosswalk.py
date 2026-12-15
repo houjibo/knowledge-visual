@@ -53,6 +53,11 @@ def check_crosswalk(path: Path) -> None:
         print(f"{path.relative_to(ROOT)}: 37 MIT 8.01SC lessons, {counts['partial']} partial, {counts['unmapped']} unmapped; no coverage claim")
         return
     if dimension == "reference-topic-evidence":
+        if data["id"] == "CS2023-AI-INTRODUCTION":
+            from check_university_ai_agents import check
+            check(data)
+            print(f"{path.relative_to(ROOT)}: bounded AI-Introduction source audit checked")
+            return
         check_reference_topic_map(path, data, ROOT)
         return
     assert dimension in {"content-requirement", "academic-requirement"}, f"{path}: invalid dimension"

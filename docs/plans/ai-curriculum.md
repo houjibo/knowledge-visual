@@ -101,3 +101,7 @@
 - Google 机器学习课程说明样例选择未反映现实分布时会产生选择偏差，并提醒检查训练/评估数据与目标场景的差异。[偏差类型](https://developers.google.com/machine-learning/crash-course/fairness/types-of-bias)、[划分数据集](https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets)
 
 这些框架为课程设计提供方向，不表示本站获得官方认证或完整覆盖相应标准。
+
+## 大学智能体与环境判断
+
+[四场景练习](../assessments/university-ai-agent-environments-2026-12-16.md)补充可观测性、状态转移与主要策略判断。CS2023 其余主题和学习结果继续按来源逐项核查。

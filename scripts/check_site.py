@@ -127,7 +127,7 @@ def main():
         'ai/primary/index.html': ['feature-classification-lab.html'],
         'ai/middle/index.html': ['data-label-quality.html', 'data-source-coverage.html', 'rule-learned-comparison.html', 'output-verification.html', 'data-minimization.html', 'smart-society-system.html', 'ai-application-recognition.html'],
         'ai/high/index.html': ['classifier-lab.html', 'train-test-generalization.html', 'threshold-errors.html', 'generative-public-notices.html'],
-        'ai/uni/index.html': ['neuron-forward-pass.html'],
+        'ai/uni/index.html': ['neuron-forward-pass.html', 'agent-environments.html'],
         'simulation-world/index.html': ['solar-system.html', 'gear-transmission.html', 'belt-pulley.html', 'slider-crank.html', 'robot-arm.html', 'assembly-line.html', 'warehouse-sort.html', 'cam-factory.html', 'line-shaft-workshop.html', 'steam-engine.html'],
     }
     for name, expected_hrefs in subject_topics.items():
