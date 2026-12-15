@@ -32,7 +32,7 @@ test('发布包子路径的首页搜索和六学科学习交互', async ({page})
   page.on('pageerror', e => errors.push(e.message));
   page.on('response', response => { if (response.url().startsWith(base) && response.status() >= 400) errors.push(`${response.status()} ${response.url()}`); });
   await gotoPublished(page, base);
-  const versionResponse = await page.request.get(base + 'release-version.json');
+  const versionResponse = await page.request.get(base + 'release-version.json', {maxRetries: 2});
   expect(versionResponse.status()).toBe(200);
   const version = await versionResponse.json();
   expect(version).toEqual({
@@ -182,7 +182,7 @@ test('发布包子路径的首页搜索和六学科学习交互', async ({page})
     .toBe(true);
   await page.goto(new URL('computer-ai/primary/robot-algorithms.html', base).href);
   await expect(page).toHaveURL(new URL('computer/primary/robot-algorithms.html', base).href);
-  expect((await page.request.get(base + 'README.md')).status()).toBe(404);
+  expect((await page.request.get(base + 'README.md', {maxRetries: 2})).status()).toBe(404);
   expect(errors).toEqual([]);
 });
 
