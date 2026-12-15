@@ -6,6 +6,7 @@ from pathlib import Path
 from check_physics_measurement_evidence import lesson_resources
 from check_reference_topic_evidence import local_file
 from check_rolling_dynamics_history import previous_dynamics_page,PREVIOUS
+from check_rolling_energy_history import previous_energy_page,ASSETS as ENERGY_ASSETS
 
 ROOT=Path(__file__).resolve().parents[1]
 PAGE='physics/uni/02-rigid-body.html'
@@ -42,7 +43,10 @@ def check_dynamics(review=None):
     assert r['activity']=={'shapes':['cylinder','hoop'],'angles_degrees':[15,30,45],
       'static_friction_coefficients':[.1,.25,.5],'mass_kg':3,'radius_m':.2,'gravity_m_s2':9.8,
       'initial_state':'rest','sliding_dynamics_claim':False}
-    assert r['resources']=={p:digest(p) for p in sorted(lesson_resources(ROOT,PAGE))}
+    prior_page=previous_energy_page(local_file(ROOT,PAGE).read_bytes())
+    prior_resources={p:digest(p) for p in lesson_resources(ROOT,PAGE)-ENERGY_ASSETS}
+    prior_resources[PAGE]=hashlib.sha256(prior_page).hexdigest()
+    assert r['resources']==prior_resources
     assert (r['model_cases'],r['local_browser_passed'],r['browser_test'])==(18,6,'tests/browser/university-rolling-dynamics.spec.js')
     assert [i['width'] for i in r['images']]==[1280,320]
     for image in r['images']:

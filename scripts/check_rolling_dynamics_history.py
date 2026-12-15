@@ -7,6 +7,9 @@ ASSETS={'physics/uni/assets/rolling-dynamics.css','physics/uni/assets/rolling-dy
 
 
 def previous_dynamics_page(raw):
+    if b'<!-- rolling-energy:panel:start -->' in raw:
+        from check_rolling_energy_history import previous_energy_page
+        raw=previous_energy_page(raw)
     text=raw.decode('utf-8')
     for name in ('panel','assets'):
         indent='          ' if name=='panel' else '    '
