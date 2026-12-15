@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+from check_university_rate_history import previous_collision_page, RATE_SCRIPTS
 
 SNAPSHOT = 'docs/assessments/evidence/kinetics-collision-before.json'
 COLLISION_SCRIPTS = {
@@ -11,7 +12,7 @@ COLLISION_SCRIPTS = {
 
 
 def previous_catalysis_page(root, raw):
-    text = raw.decode('utf-8')
+    text = previous_collision_page(root, raw).decode('utf-8')
     for kind in ['scripts', 'display', 'display-reset', 'nav']:
         prefix = '<!-- collision-' + kind + ':start -->' if kind not in {'display-reset', 'nav'} else '/* collision-' + kind + ':start */'
         suffix = '<!-- collision-' + kind + ':end -->\n' if kind not in {'display-reset', 'nav'} else '/* collision-' + kind + ':end */\n'
@@ -28,9 +29,9 @@ def previous_catalysis_page(root, raw):
 
 
 def catalysis_resources(root, page, resources):
-    assert COLLISION_SCRIPTS <= resources, 'collision scripts missing'
+    assert COLLISION_SCRIPTS | RATE_SCRIPTS <= resources, 'collision scripts missing'
     result = {}
-    for name in resources - COLLISION_SCRIPTS:
+    for name in resources - COLLISION_SCRIPTS - RATE_SCRIPTS:
         raw = (Path(root) / name).read_bytes()
         if name == page:
             raw = previous_catalysis_page(root, raw)

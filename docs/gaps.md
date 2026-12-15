@@ -1,6 +1,8 @@
 # 项目差距与后续方向
 
-2026-12-15 [大学化学碰撞理论](assessments/university-chemistry-collision-2026-12-15.md)补充能量与取向判断。速率方程页签仍待单独核查。
+2026-12-15 [大学化学初始速率](assessments/university-chemistry-rate-law-2026-12-15.md)补充有限整数级数推断、单位与预测。真实测量和机理推断仍待补。
+
+2026-12-15 [大学化学碰撞理论](assessments/university-chemistry-collision-2026-12-15.md)已补充能量与取向判断。
 
 2026-12-15 [小学保护学校观察数据](assessments/primary-information-data-safety-2026-12-15.md)补充数据安全与平台证据判断。真实平台评估和学校规程仍待核。
 

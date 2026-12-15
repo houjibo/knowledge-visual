@@ -1,8 +1,12 @@
 # 全站差距交付队列与跨学科轮换
 
+本轮[大学化学初始速率](../assessments/university-chemistry-rate-law-2026-12-15.md)补充级数推断与预测。下一轮继续轮换核查其他学科。
+
+大学化学碰撞 `6bba1e6d` 已通过 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/49481546512)，公网七份资源匹配，桌面与移动正常操作通过。
+
 小学数据保护 `c00db949` 已通过 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/49476723452)，公网七份活动资源匹配，桌面与移动正常路径通过。
 
-本轮[大学化学碰撞理论](../assessments/university-chemistry-collision-2026-12-15.md)补充能量与取向判断。速率方程页签及其他学科缺口继续轮换审查。
+[大学化学碰撞理论](../assessments/university-chemistry-collision-2026-12-15.md)已补充能量与取向判断。
 
 小学数据故事 `386cf517` 已通过 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/49470627860)，公网九份活动资源匹配，桌面与移动正常路径通过。
 

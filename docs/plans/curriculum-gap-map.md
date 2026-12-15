@@ -1,5 +1,7 @@
 # 全站课程覆盖差距：首轮基线与任务计划
 
+[大学化学初始速率](../assessments/university-chemistry-rate-law-2026-12-15.md)补充四组数据的级数、单位和预测练习。
+
 [大学物理参考来源与首个力学缺口](../assessments/university-physics-source-scope-2026-12-12.md)。MIT 8.01SC 课程、教材目录、已读页和高教社书目线索分列登记；运动学与练习有实际复现的问题，所有材料覆盖状态仍为空。
 
 [高中化学物质的量与溶液浓度](../assessments/high-chemistry-solution-concentration-2026-12-12.md)已完成本地、远端 CI、公开操作、实际归档及归档文档公开核验。[目标浓度反求质量](../assessments/high-chemistry-target-solution-mass-2026-12-14.md)与[终体积偏差增量](../assessments/high-chemistry-volume-endpoint-error-2026-12-14.md)分别增加用量反求和固定溶质量的浓度误差推理；真实配液、开放推导、原始记录、误差分析与迁移仍待补。

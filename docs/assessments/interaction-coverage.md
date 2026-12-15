@@ -73,6 +73,7 @@
 - [化学动力学 · 互动可视化](../../chemistry/uni/kinetics.html)
   - 核对同一反应有无催化路径的端点与正逆势垒，调整合法参数，判断平衡常数和平均平动动能，验证键盘、窄屏和模型故障。 [university-chemistry-catalysis.spec.js](../../tests/browser/university-chemistry-catalysis.spec.js)
   - 固定碰撞记录同时核对能量与取向，调整阈值清除旧答案，验证反例、窄屏和模型故障。 [university-chemistry-collision.spec.js](../../tests/browser/university-chemistry-collision.spec.js)
+  - 从四组初始速率比较推断级数、常数单位和预测，核对积分规律图、订正、页签切换、窄屏和模型故障。 [university-chemistry-rate-law.spec.js](../../tests/browser/university-chemistry-rate-law.spec.js)
 - [信息系统对话交互实验室 · 高中计算机](../../computer/high/ai-system-dialogue.html)
   - 桌面与移动验证同一虚构记录下的表单/对话路径、预测门槛、预约冲突和人工核验、未执行续借、损坏/拒写进度恢复、首页搜索与主题计数、320px键盘、文件直开和发布子路径；回复为脚本而非真实生成式 AI，真实系统、学习者迁移和整页屏幕阅读器未验收。 [high-ai-system-dialogue.spec.js](../../tests/browser/high-ai-system-dialogue.spec.js)
 - [算法描述与流程图实验室 · 高中计算机](../../computer/high/algorithm-flowchart.html)

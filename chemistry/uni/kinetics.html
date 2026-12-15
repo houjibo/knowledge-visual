@@ -98,6 +98,9 @@
 <!-- collision-display:start -->
       <div id="collision-chart" hidden></div>
 <!-- collision-display:end -->
+<!-- rate-display:start -->
+      <div id="rate-law-chart" hidden></div>
+<!-- rate-display:end -->
       <div class="legend" id="legendArea">
         <span class="l-a">反应物分子</span>
         <span class="l-b">产物分子</span>
@@ -116,6 +119,10 @@
 <script src="assets/collision-model.js"></script>
 <script src="assets/collision-lesson.js"></script>
 <!-- collision-scripts:end -->
+<!-- rate-scripts:start -->
+<script src="assets/rate-law-model.js"></script>
+<script src="assets/rate-law-lesson.js"></script>
+<!-- rate-scripts:end -->
 <script>
 const canvas = document.getElementById('mainCanvas');
 const ctx = canvas.getContext('2d');
@@ -158,169 +165,13 @@ function initCollision() {
 }
 /* collision-replacement:end */
 
-// ===== RATE EQUATION TAB =====
-let rateOrder = 1;
-let rateConst = 0.5;
-let initConc = 1.0;
-
+/* rate-replacement:start */
 function initRate() {
-  panel.innerHTML = `
-    <h3>📊 速率方程可视化</h3>
-    <div class="mode-switch">
-      <div class="mode-btn ${rateOrder === 0 ? 'active' : ''}" data-order="0">零级</div>
-      <div class="mode-btn ${rateOrder === 1 ? 'active' : ''}" data-order="1">一级</div>
-      <div class="mode-btn ${rateOrder === 2 ? 'active' : ''}" data-order="2">二级</div>
-    </div>
-    <div class="slider-row">
-      <label>速率常数 k</label>
-      <input type="range" id="kSlider" min="0.1" max="2.0" step="0.1" value="${rateConst}" />
-      <span class="val" id="kVal">${rateConst.toFixed(1)}</span>
-    </div>
-    <div class="slider-row">
-      <label>初始浓度 [A]₀</label>
-      <input type="range" id="cSlider" min="0.2" max="2.0" step="0.1" value="${initConc}" />
-      <span class="val" id="cVal">${initConc.toFixed(1)} mol/L</span>
-    </div>
-    <div class="formula-display" id="rateFormula"></div>
-    <canvas id="rateGraph" class="graph-canvas" width="560" height="200"></canvas>
-    <div class="concept-card" id="rateConcept"></div>
-  `;
-  panel.querySelectorAll('.mode-btn').forEach(b => {
-    b.addEventListener('click', () => {
-      panel.querySelectorAll('.mode-btn').forEach(x => x.classList.remove('active'));
-      b.classList.add('active');
-      rateOrder = parseInt(b.dataset.order);
-      updateRate();
-    });
-  });
-  document.getElementById('kSlider').addEventListener('input', e => {
-    rateConst = parseFloat(e.target.value);
-    document.getElementById('kVal').textContent = rateConst.toFixed(1);
-    updateRate();
-  });
-  document.getElementById('cSlider').addEventListener('input', e => {
-    initConc = parseFloat(e.target.value);
-    document.getElementById('cVal').textContent = initConc.toFixed(1) + ' mol/L';
-    updateRate();
-  });
-  updateRate();
-  drawRateGraph();
+  document.getElementById('legendArea').hidden = true;
+  if (window.RateLawLesson) window.RateLawLesson.mount(panel, canvas);
+  else { canvas.hidden = true; panel.textContent = '速率方程练习未加载，请刷新页面后重试。'; }
 }
-
-function updateRate() {
-  const formulas = [
-    `<i>v</i> = <span class="r">k</span> = ${rateConst.toFixed(1)} mol/(L·s)<br>[A] = [A]₀ - kt`,
-    `<i>v</i> = <span class="r">k</span>[A] = ${rateConst.toFixed(1)} × [A]<br>ln[A] = ln[A]₀ - kt<br>t<sub>½</sub> = ln2/k = ${(Math.LN2 / rateConst).toFixed(1)}s`,
-    `<i>v</i> = <span class="r">k</span>[A]² = ${rateConst.toFixed(1)} × [A]²<br>1/[A] = 1/[A]₀ + kt<br>t<sub>½</sub> = 1/(k[A]₀) = ${(1 / (rateConst * initConc)).toFixed(1)}s`
-  ];
-  document.getElementById('rateFormula').innerHTML = formulas[rateOrder];
-  const concepts = [
-    `<div class="title">零级反应</div>速率与浓度无关，常见于催化反应（催化剂饱和时）。浓度随时间线性下降。`,
-    `<div class="title">一级反应</div>速率与浓度一次方成正比。放射性衰变、药物代谢等属此类。半衰期与初始浓度无关。`,
-    `<div class="title">二级反应</div>速率与浓度平方成正比。半衰期与初始浓度成反比——浓度越高，消耗越快。`
-  ];
-  document.getElementById('rateConcept').innerHTML = concepts[rateOrder];
-}
-
-function drawRateGraph() {
-  const gCanvas = document.getElementById('rateGraph');
-  if (!gCanvas) return;
-  const g = gCanvas.getContext('2d');
-  const w = 560, h = 200;
-  g.clearRect(0, 0, w, h);
-
-  // Axes
-  g.strokeStyle = '#4b5563';
-  g.lineWidth = 1;
-  g.beginPath();
-  g.moveTo(40, 10);
-  g.lineTo(40, h - 30);
-  g.lineTo(w - 10, h - 30);
-  g.stroke();
-
-  g.fillStyle = '#94a3b8';
-  g.font = '11px sans-serif';
-  g.textAlign = 'center';
-  g.fillText('时间 t / s', w / 2, h - 8);
-  g.save();
-  g.translate(12, h / 2);
-  g.rotate(-Math.PI / 2);
-  g.fillText('[A] / mol·L⁻¹', 0, 0);
-  g.restore();
-
-  // Plot curve
-  const maxT = 10;
-  const maxC = Math.max(initConc * 1.1, 1.5);
-  g.strokeStyle = '#f59e0b';
-  g.lineWidth = 2.5;
-  g.beginPath();
-  let started = false;
-  for (let px = 0; px < w - 50; px++) {
-    const t = (px / (w - 50)) * maxT;
-    let c;
-    if (rateOrder === 0) {
-      c = initConc - rateConst * t;
-      if (c < 0) c = 0;
-    } else if (rateOrder === 1) {
-      c = initConc * Math.exp(-rateConst * t);
-    } else {
-      c = 1 / (1 / initConc + rateConst * t);
-    }
-    const x = 40 + px;
-    const y = (h - 30) - (c / maxC) * (h - 40);
-    if (!started) { g.moveTo(x, y); started = true; }
-    else g.lineTo(x, y);
-  }
-  g.stroke();
-
-  // Half-life marker for 1st and 2nd order
-  if (rateOrder > 0) {
-    const halfC = initConc / 2;
-    let halfT;
-    if (rateOrder === 1) halfT = Math.LN2 / rateConst;
-    else halfT = 1 / (rateConst * initConc);
-    if (halfT < maxT) {
-      const hx = 40 + (halfT / maxT) * (w - 50);
-      const hy = (h - 30) - (halfC / maxC) * (h - 40);
-      g.setLineDash([4, 4]);
-      g.strokeStyle = '#ef4444';
-      g.lineWidth = 1;
-      g.beginPath(); g.moveTo(hx, h - 30); g.lineTo(hx, hy); g.lineTo(40, hy); g.stroke();
-      g.setLineDash([]);
-      g.fillStyle = '#ef4444';
-      g.font = '10px sans-serif';
-      g.textAlign = 'center';
-      g.fillText(`t½=${halfT.toFixed(1)}s`, hx, h - 18);
-    }
-  }
-
-  // Multiple k comparison
-  g.strokeStyle = 'rgba(59,130,246,0.4)';
-  g.lineWidth = 1.5;
-  g.beginPath();
-  started = false;
-  const k2 = rateConst * 2;
-  for (let px = 0; px < w - 50; px++) {
-    const t = (px / (w - 50)) * maxT;
-    let c;
-    if (rateOrder === 0) { c = initConc - k2 * t; if (c < 0) c = 0; }
-    else if (rateOrder === 1) { c = initConc * Math.exp(-k2 * t); }
-    else { c = 1 / (1 / initConc + k2 * t); }
-    const x = 40 + px;
-    const y = (h - 30) - (c / maxC) * (h - 40);
-    if (!started) { g.moveTo(x, y); started = true; }
-    else g.lineTo(x, y);
-  }
-  g.stroke();
-  g.fillStyle = '#3b82f6';
-  g.font = '10px sans-serif';
-  g.textAlign = 'left';
-  g.fillText(`k=${k2.toFixed(1)} (快)`, w - 80, 30);
-  g.fillStyle = '#f59e0b';
-  g.fillText(`k=${rateConst.toFixed(1)}`, w - 80, 50);
-
-  animFrame = requestAnimationFrame(drawRateGraph);
-}
+/* rate-replacement:end */
 
 // ===== CATALYSIS AND ENERGY PATHS =====
 function initCatalyst() {
@@ -334,6 +185,9 @@ function initEnergy() {
 
 // ===== INIT =====
 function initTab() {
+/* rate-display-reset:start */
+  document.getElementById('rate-law-chart').hidden = true;
+/* rate-display-reset:end */
 /* collision-display-reset:start */
   document.getElementById('collision-chart').hidden = true;
 /* collision-display-reset:end */

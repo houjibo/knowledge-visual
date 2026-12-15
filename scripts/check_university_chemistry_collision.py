@@ -7,6 +7,7 @@ import struct
 from check_physics_measurement_evidence import lesson_resources
 from check_reference_topic_evidence import local_file
 from check_university_collision_history import previous_catalysis_page, SNAPSHOT
+from check_university_rate_history import collision_resources
 
 ROOT = Path(__file__).resolve().parents[1]
 REVIEW = 'docs/assessments/university-chemistry-collision-2026-12-15.json'
@@ -41,7 +42,7 @@ def check_collision(review=None):
         'real_rate_inferred': False, 'progress_changed': False}
     a = r['activity']
     assert [chr(65+i) for i,(energy,aligned) in enumerate(zip(a['energies'],a['aligned'])) if energy >= 60 and aligned] == a['threshold_60_effective']
-    assert r['resources'] == {p: digest(p) for p in lesson_resources(ROOT, PAGE)}
+    assert r['resources'] == collision_resources(ROOT, PAGE, lesson_resources(ROOT, PAGE))
     assert r['browser_test'] == 'tests/browser/university-chemistry-collision.spec.js'
     assert (r['local_browser_passed'], r['related_browser_passed'], r['model_selections']) == (6,6,1152)
     assert [i['viewport_width'] for i in r['images']] == [1280,320]
@@ -54,6 +55,11 @@ def check_collision(review=None):
     assert r['national_denominator'] is None and r['course_coverage_percentage'] is None and r['student_attainment'] is None
     assert r['full_check'] == {'command': 'npm run check', 'exit': 0, 'browser_passed': 4369,
         'configuration_skipped': 15, 'development_pages_loaded': 425, 'release_pages_loaded': 425}
+    assert r['publication'] == {
+        'revision': '6bba1e6dfc47ddbaf511d91a806844c8f563da4d', 'actions_run': '49481546512',
+        'successful_jobs': 7, 'site_files_modified': False, 'matching_public_resources': 7,
+        'normal_public_browser_passed': 4, 'verified_public_resources': 143,
+    }
     return True
 
 

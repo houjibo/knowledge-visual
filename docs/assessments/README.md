@@ -1,5 +1,7 @@
 # 站点评估基线
 
+[大学化学初始速率与速率方程](university-chemistry-rate-law-2026-12-15.md)。四组数据支持级数推断、单位与预测练习。
+
 [大学化学碰撞理论与条件判断](university-chemistry-collision-2026-12-15.md)。固定记录展示能量阈值和取向。
 
 [小学信息科技保护学校观察数据](primary-information-data-safety-2026-12-15.md)。进阶练习核对必要字段、受众和平台可控证据。
