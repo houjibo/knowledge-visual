@@ -1,5 +1,9 @@
 # 全站差距交付队列与跨学科轮换
 
+小学传输校验归档 `a8e0a4b1` 已通过 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/49463883727)，公网版本一致，10 个远端 Git 文件指纹匹配。
+
+本轮[大学化学催化路径](../assessments/university-chemistry-catalysis-2026-12-15.md)修正同温度下催化作用的展示，并增加正逆势垒判断。后续核查动力学其他页签，继续轮换数据安全与可视化任务。
+
 小学编码练习的归档提交 `c66032d3` 已通过 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/49456550733)，公网版本一致。10 个归档文件已与 Git 原始字节核对。
 
 本轮[小学传输记录校验](../assessments/primary-information-check-digits-2026-12-15.md)补充单数字替换与交换漏检。接续核查数据安全、可视化任务，并按学科轮换推进其他来源缺口。

@@ -80,3 +80,5 @@
 2026-12-15 [小学信息科技数据与编码](../assessments/primary-information-encoding-2026-12-15.md)已恢复学校修订版附件，核第二学段七项内容、一段学业、四个跨学科场景和表 5 质量描述。学校文件与出版方字节一致性及其余小学范围仍待核。
 
 2026-12-15 [传输记录校验](../assessments/primary-information-check-digits-2026-12-15.md)沿用学校修订版第二学段第 4 项，保留此前编码活动发布资源指纹。
+
+2026-12-15 [大学化学催化路径](../assessments/university-chemistry-catalysis-2026-12-15.md)补核 MIT 5.60 第 34 讲及 OpenStax 12.7、13.3。来源与有限材料分别记录。

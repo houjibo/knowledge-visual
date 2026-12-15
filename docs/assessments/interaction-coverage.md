@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：391；已登记部分交互证据：265；尚未登记：126。
+主题总数：391；已登记部分交互证据：266；尚未登记：125。
 
 ## 已登记部分交互证据
 
@@ -70,6 +70,8 @@
   - 测验重复计分、四题通关、刷新与写入失败；不代表整页模拟或内容已验收。 [physics-chemistry-quizzes.spec.js](../../tests/browser/physics-chemistry-quizzes.spec.js)
 - [化学平衡 · 大学化学互动可视化](../../chemistry/uni/equilibrium.html)
   - 综合练习逐题得分、重试及完成；未覆盖平衡和相图模拟。 [equilibrium-quiz.spec.js](../../tests/browser/equilibrium-quiz.spec.js)
+- [化学动力学 · 互动可视化](../../chemistry/uni/kinetics.html)
+  - 核对同一反应有无催化路径的端点与正逆势垒，调整合法参数，判断平衡常数和平均平动动能，验证键盘、窄屏和模型故障。 [university-chemistry-catalysis.spec.js](../../tests/browser/university-chemistry-catalysis.spec.js)
 - [信息系统对话交互实验室 · 高中计算机](../../computer/high/ai-system-dialogue.html)
   - 桌面与移动验证同一虚构记录下的表单/对话路径、预测门槛、预约冲突和人工核验、未执行续借、损坏/拒写进度恢复、首页搜索与主题计数、320px键盘、文件直开和发布子路径；回复为脚本而非真实生成式 AI，真实系统、学习者迁移和整页屏幕阅读器未验收。 [high-ai-system-dialogue.spec.js](../../tests/browser/high-ai-system-dialogue.spec.js)
 - [算法描述与流程图实验室 · 高中计算机](../../computer/high/algorithm-flowchart.html)
@@ -726,7 +728,6 @@
 - [应用电化学 · 互动可视化](../../chemistry/uni/applied-electrochem.html)
 - [胶体与界面化学 · 丁达尔效应 · 大学化学互动可视化](../../chemistry/uni/colloid.html)
 - [电化学 · 能斯特方程 · 互动可视化](../../chemistry/uni/electrochem.html)
-- [化学动力学 · 互动可视化](../../chemistry/uni/kinetics.html)
 - [相平衡与相图 · 水的三相图 · 大学化学互动可视化](../../chemistry/uni/phase-equilibrium.html)
 - [高分子化学 · 互动可视化](../../chemistry/uni/polymer.html)
 - [量子化学基础 · 大学化学互动可视化](../../chemistry/uni/quantum-chemistry.html)
