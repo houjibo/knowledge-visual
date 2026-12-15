@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：392；已登记部分交互证据：268；尚未登记：124。
+主题总数：392；已登记部分交互证据：269；尚未登记：123。
 
 ## 已登记部分交互证据
 
@@ -617,6 +617,8 @@
   - 电压主题测验中触电危险的正确和错误反馈、欧姆导体条件及正文一致性；其他安全主题未全面审核。 [electrical-safety-quiz.spec.js](../../tests/browser/electrical-safety-quiz.spec.js)
 - [功和机械能 · 初中物理互动可视化](../../physics/middle/work-energy.html)
   - 桌面及移动视口逐个验证三个主题模式入口的键盘切换、状态和面板变化，并验证移动触摸返回；真实设备及模式内控件未全面验收。 [middle-physics-mode-keyboard-access.spec.js](../../tests/browser/middle-physics-mode-keyboard-access.spec.js)
+- [刚体力学 - 大学物理互动可视化](../../physics/uni/02-rigid-body.html)
+  - 比较无滑动和独立平动的轮心位移、轮缘弧长与接触速度，核对方向、时间控制、窄屏与脚本故障。 [university-rolling-kinematics.spec.js](../../tests/browser/university-rolling-kinematics.spec.js)
 - [多普勒效应 · 大学物理互动可视化](../../physics/uni/doppler.html)
   - 五个大学物理主题的顶层模式键盘切换、可见面板与焦点；未核验主题内容或内部交互。 [university-physics-mode-accessibility.spec.js](../../tests/browser/university-physics-mode-accessibility.spec.js)
   - 五个大学物理同构测验键盘答题、修改答案、计分及保存异常重试；不代表教学内容或其他交互已全面核验。 [university-physics-quiz-accessibility.spec.js](../../tests/browser/university-physics-quiz-accessibility.spec.js)
@@ -823,7 +825,6 @@
 - [透镜及其应用 · 初中物理互动可视化](../../physics/middle/lens.html)
 - [光现象 - 初中物理互动可视化](../../physics/middle/light.html)
 - [运动和力 · 初中物理互动可视化](../../physics/middle/motion-force.html)
-- [刚体力学 - 大学物理互动可视化](../../physics/uni/02-rigid-body.html)
 - [波动光学 · 互动可视化](../../physics/uni/08-wave-optics.html)
 - [玻尔原子模型 - 大学物理互动可视化](../../physics/uni/atom-physics.html)
 - [静电场 · 互动可视化](../../physics/uni/electrostatic-field.html)

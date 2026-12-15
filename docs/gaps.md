@@ -1,5 +1,7 @@
 # 项目差距与后续方向
 
+2026-12-15 [大学物理滚动运动学](assessments/university-rolling-kinematics-2026-12-15.md)补充第 35 课局部材料。受力、动能与角动量仍待核。
+
 2026-12-15 [初中一次函数待定系数](assessments/middle-linear-coefficients-2026-12-15.md)补充两点求系数和情境预测。一般条件与真实学习者表现仍待核。
 
 2026-12-15 [小学科学水样观察](assessments/primary-science-water-observation-2026-12-15.md)补充图示与教师记录的比较。真实水样观察仍待核。

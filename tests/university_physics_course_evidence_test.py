@@ -75,7 +75,7 @@ class UniversityPhysicsCourseEvidenceTest(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, "unsupported status"):
             self.check()
         self.setUp()
-        self.data["lesson_audit_counts"]["unmapped"] = 9
+        self.data["lesson_audit_counts"]["unmapped"] = 8
         with self.assertRaisesRegex(AssertionError, "status totals drifted"):
             self.check()
 
@@ -89,8 +89,8 @@ class UniversityPhysicsCourseEvidenceTest(unittest.TestCase):
         self.assertIn("docs/assessments/university-physics-center-of-mass-review-2026-12-14.md", row["evidence"])
         self.assertIn("连续质量", row["gap"])
         self.assertIn("三维", row["gap"])
-        self.assertEqual(self.data["lesson_audit_counts"]["partial"], 27)
-        self.assertEqual(self.data["lesson_audit_counts"]["unmapped"], 10)
+        self.assertEqual(self.data["lesson_audit_counts"]["partial"], 28)
+        self.assertEqual(self.data["lesson_audit_counts"]["unmapped"], 9)
         self.check()
 
     def test_point_particle_angular_momentum_is_a_bounded_partial_slice(self):
@@ -100,6 +100,14 @@ class UniversityPhysicsCourseEvidenceTest(unittest.TestCase):
         self.assertIn("physics/uni/assets/point-particle-angular-momentum-model.js", row["evidence"])
         self.assertIn("tests/browser/university-point-particle-angular-momentum.spec.js", row["evidence"])
         self.assertIn("三维", row["gap"])
+        self.check()
+
+    def test_rolling_is_bounded_to_kinematics(self):
+        row = next(item for item in self.data["lesson_audits"] if item["lesson"] == 35)
+        self.assertEqual(row["status"], "partial")
+        self.assertIn("physics/uni/assets/rolling-kinematics-model.js", row["evidence"])
+        for lesson in (36, 37):
+            self.assertEqual(next(item for item in self.data["lesson_audits"] if item["lesson"] == lesson)["status"], "unmapped")
         self.check()
 
     def test_changed_material_hash_requires_reaudit(self):

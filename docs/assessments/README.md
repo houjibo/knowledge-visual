@@ -1,5 +1,7 @@
 # 站点评估基线
 
+[大学物理滚动运动学](university-rolling-kinematics-2026-12-15.md)比较平动、转动与接触速度。
+
 [初中一次函数待定系数](middle-linear-coefficients-2026-12-15.md)补充两种情境的系数、预测和范围。
 
 [小学科学水样观察](primary-science-water-observation-2026-12-15.md)。根据图示和教师记录练习描述与比较。
