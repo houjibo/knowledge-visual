@@ -20,7 +20,9 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #1e1b4b 100%); color: var(--light); font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; min-height: 100vh; }
-  .container { max-width: 1300px; margin: 0 auto; padding: 20px; }
+  .container { max-width: 1300px; margin: 0 auto; padding: 48px 20px 20px; }
+  .kv-nav { position: absolute !important; opacity: 1 !important; }
+  @media (max-width: 600px) { .container { padding: 48px 12px 12px; } }
   header { text-align: center; margin-bottom: 20px; }
   header h1 { font-size: 2.3rem; background: linear-gradient(90deg, var(--fwd), var(--primary), var(--eq)); -webkit-background-clip: text; color: transparent; margin-bottom: 6px; }
   header p { color: #94a3b8; font-size: 0.95rem; }
@@ -33,7 +35,7 @@
   .tab:hover:not(.active) { background: rgba(255,255,255,0.15); }
 
   .stage { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; }
-  @media (max-width: 960px) { .stage { grid-template-columns: 1fr; } }
+  @media (max-width: 960px) { .stage { grid-template-columns: minmax(0, 1fr); } .panel { max-height: none; overflow: visible; } }
 
   .canvas-wrap { background: var(--panel); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 14px; backdrop-filter: blur(12px); }
   canvas { width: 100%; height: auto; display: block; border-radius: 10px; background: radial-gradient(ellipse at center, #1e293b 0%, #0f172a 100%); }
@@ -43,7 +45,7 @@
   .legend .l-rev::before { background: var(--rev); }
   .legend .l-eq::before { background: var(--eq); }
 
-  .panel { background: var(--panel); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 18px; backdrop-filter: blur(12px); overflow-y: auto; max-height: 660px; }
+  .panel { min-width: 0; background: var(--panel); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 18px; backdrop-filter: blur(12px); }
   .panel h3 { font-size: 1.1rem; margin-bottom: 10px; color: #e2e8f0; }
 
   .concept-box { font-size: 0.98rem; text-align: left; padding: 14px; background: rgba(255,255,255,0.05); border-radius: 12px; margin: 10px 0; line-height: 1.85; border-left: 4px solid var(--primary); }
@@ -56,6 +58,11 @@
   .slider-row input[type=range] { flex: 1; accent-color: var(--primary); }
   .slider-row .val { flex: 0 0 80px; text-align: right; font-family: monospace; color: var(--accent); font-weight: 600; font-size: 12px; }
 
+  #direction-form { margin-top: 12px; line-height: 1.6; }
+  #direction-form label { display: inline-block; margin: 4px 8px 4px 0; }
+  #direction-form fieldset { border: 1px solid #475569; border-radius: 8px; padding: 8px; min-width: 0; }
+  #direction-form button { margin: 6px 0; padding: 6px 12px; cursor: pointer; }
+  #direction-feedback { min-height: 1.6em; color: #a5b4fc; }
   .mode-switch { display: flex; gap: 8px; margin: 12px 0; flex-wrap: wrap; }
   .mode-btn { padding: 7px 14px; border-radius: 10px; background: rgba(99,102,241,0.1); border: 2px solid rgba(99,102,241,0.3); cursor: pointer; font-size: 13px; color: #a5b4fc; transition: all .2s; user-select: none; font-weight: 500; }
   .mode-btn.active { background: var(--primary); border-color: var(--primary); color: white; }
@@ -101,11 +108,12 @@
     <div class="canvas-wrap">
       <!-- Section 0: Equilibrium Constant -->
       <div class="section active" id="sec0">
-        <canvas id="cv0" width="640" height="480"></canvas>
+        <canvas id="cv0" width="640" height="480" role="img" aria-label="理想可逆反应的速率、浓度或焓变示意图，数值见旁边读数"></canvas>
+        <p id="curve-description">速率和浓度图的横轴为 0–5 s，纵轴分别为速率或浓度。</p>
         <div class="legend">
-          <span class="l-fwd">正反应速率</span>
-          <span class="l-rev">逆反应速率</span>
-          <span class="l-eq">平衡浓度</span>
+          <span class="l-fwd" id="curve-legend-a">正反应速率</span>
+          <span class="l-rev" id="curve-legend-c">逆反应速率</span>
+          <span class="l-eq" id="curve-legend-eq">平衡速率</span>
         </div>
       </div>
       <!-- Section 1: Phase Diagram -->
@@ -138,34 +146,51 @@
       <div class="section active" id="pnl0">
         <h3>🧪 化学平衡常数</h3>
         <div class="concept-box">
-          对于可逆反应 <span class="hl">aA + bB ⇌ cC + dD</span>，<br>
-          平衡常数：<span class="hl3">K = [C]ᶜ[D]ᵈ / [A]ᵃ[B]ᵇ</span><br>
-          • K > 1 → 正反应有利（产物为主）<br>
-          • K < 1 → 逆反应有利（反应物为主）<br>
-          • 温度改变，K 值改变
+          本图采用恒容理想体系 <span class="hl">A ⇌ C</span>，正逆反应均为一级。初始总浓度为 1 mol/L。<br>
+          <span class="hl3">Q = ([C]/c°) / ([A]/c°)，c° = 1 mol/L</span><br>
+          平衡时 Q = K。Q &lt; K 时净反应向正方向进行，Q &gt; K 时向逆方向进行。<br>
+          本模型设 ΔS° = 50 J/(mol·K)，且 k正 + k逆 = 1 s⁻¹。平衡时正逆速率相等。读数经舍入，判断使用未舍入值。
         </div>
-        <div class="formula-box">K<sub>c</sub> = Π[C<sub>i</sub>]^ν<sub>i</sub> &nbsp;&nbsp; ΔG° = −RT ln K</div>
+        <div class="formula-box">K = exp(−ΔG°/RT) &nbsp; ΔG° = ΔH° − TΔS°</div>
         <div class="slider-row">
-          <label>温度 T (K)</label>
+          <label for="s0t">温度 T (K)</label>
           <input type="range" id="s0t" min="200" max="1000" value="500" step="10">
           <span class="val" id="v0t">500 K</span>
         </div>
         <div class="slider-row">
-          <label>ΔH° (kJ/mol)</label>
+          <label for="s0h">ΔH° (kJ/mol)</label>
           <input type="range" id="s0h" min="-100" max="100" value="-40" step="5">
           <span class="val" id="v0h">-40</span>
         </div>
-        <div class="mode-switch">
-          <div class="mode-btn active" data-mode="kinetic">速率-时间</div>
-          <div class="mode-btn" data-mode="concen">浓度-时间</div>
-          <div class="mode-btn" data-mode="energy">能量曲线</div>
+        <div class="slider-row">
+          <label for="s0c">初始 C 比例</label>
+          <input type="range" id="s0c" min="0" max="100" value="0" step="5">
+          <span class="val" id="v0c">0%</span>
+        </div>
+        <div class="mode-switch" aria-label="图线类型">
+          <button type="button" class="mode-btn active" data-mode="kinetic" aria-pressed="true">速率-时间</button>
+          <button type="button" class="mode-btn" data-mode="concen" aria-pressed="false">浓度-时间</button>
+          <button type="button" class="mode-btn" data-mode="energy" aria-pressed="false">焓变示意</button>
         </div>
         <div class="info-grid">
           <div><b>K 值</b><br><span id="info0k">—</span></div>
           <div><b>ΔG°</b><br><span id="info0g">—</span></div>
-          <div><b>正反应速率</b><br><span id="info0f">—</span></div>
-          <div><b>逆反应速率</b><br><span id="info0r">—</span></div>
+          <div><b>5 s 正反应速率（mol/L/s）</b><br><span id="info0f">—</span></div>
+          <div><b>5 s 逆反应速率（mol/L/s）</b><br><span id="info0r">—</span></div>
+          <div><b>初始 Q</b><br><span id="info0q">—</span></div>
+
         </div>
+        <p id="model-load-status" role="status">理想平衡模型加载后可操作图线与方向判断。</p>
+        <form id="direction-form">
+          <fieldset>
+          <legend>根据初始组成判断净反应方向</legend>
+          <label><input type="radio" name="direction" value="forward"> 正向</label>
+          <label><input type="radio" name="direction" value="reverse"> 逆向</label>
+          <label><input type="radio" name="direction" value="equilibrium"> 已平衡</label>
+          </fieldset>
+          <button type="submit" disabled>核对方向</button>
+          <p id="direction-feedback" role="status" aria-live="polite"></p>
+        </form>
       </div>
 
       <!-- Panel 1 -->
@@ -253,6 +278,7 @@
 </div>
 
 <script src="assets/common.js"></script>
+<script src="assets/ideal-equilibrium-model.js"></script>
 <script>
 /* ===== Tab switching ===== */
 const tabs = document.querySelectorAll('.tab');
@@ -274,112 +300,65 @@ let mode0 = 'kinetic', animT0 = 0;
 const s0t = document.getElementById('s0t'), s0h = document.getElementById('s0h');
 const v0t = document.getElementById('v0t'), v0h = document.getElementById('v0h');
 
-function calcK(T, dH) {
-  const R = 8.314;
-  const dG = dH * 1000 - T * 50; // simplified: dS° ~ 50 J/mol·K
-  const K = Math.exp(-dG / (R * T));
-  return { K, dG };
+const s0c = document.getElementById('s0c');
+const directionForm = document.getElementById('direction-form');
+function currentModel() {
+  return IdealEquilibriumModel.create(+s0t.value, +s0h.value, +s0c.value / 100);
 }
+function formatValue(value) {
+  if (value === Infinity) return '∞';
+  if (value !== 0 && (Math.abs(value) < 0.001 || Math.abs(value) >= 10000)) return value.toExponential(3);
+  return value.toFixed(3);
+}
+function clearDirection() {
+  document.getElementById('direction-feedback').textContent = '';
+  directionForm.reset();
+}
+function updateReadings() {
+  const model = currentModel(), end = model.at(5);
+  document.getElementById('info0k').textContent = formatValue(model.K);
+  document.getElementById('info0g').textContent = (model.deltaG / 1000).toFixed(1) + ' kJ/mol';
+  document.getElementById('info0f').textContent = formatValue(end.forward);
+  document.getElementById('info0r').textContent = formatValue(end.reverse);
+  document.getElementById('info0q').textContent = formatValue(model.Q);
 
-function drawKinetic(t) {
-  const W = cv0.width, H = cv0.height;
-  ctx0.clearRect(0,0,W,H);
-  const T = +s0t.value, dH = +s0h.value;
-  const { K } = calcK(T, dH);
-  const kf = K > 1 ? Math.min(K * 0.5, 5) : 0.5;
-  const kr = K > 1 ? 0.5 : Math.min(0.5 / K, 5);
-
-  // axes
-  ctx0.strokeStyle = '#475569'; ctx0.lineWidth = 1;
-  ctx0.beginPath(); ctx0.moveTo(60,30); ctx0.lineTo(60,H-40); ctx0.lineTo(W-20,H-40); ctx0.stroke();
+}
+function drawTimePlot(concentrations) {
+  const W = cv0.width, H = cv0.height, model = currentModel();
+  ctx0.clearRect(0, 0, W, H);
+  const xAt = t => 60 + t / 5 * (W - 80);
+  const yAt = value => H - 40 - value * (H - 80);
+  ctx0.strokeStyle = '#64748b'; ctx0.lineWidth = 1;
+  ctx0.beginPath(); ctx0.moveTo(60, 30); ctx0.lineTo(60, H - 40); ctx0.lineTo(W - 20, H - 40); ctx0.stroke();
   ctx0.fillStyle = '#94a3b8'; ctx0.font = '12px sans-serif';
-  ctx0.fillText('速率 v', 10, 25); ctx0.fillText('时间 t', W-50, H-20);
-
-  // forward rate decays, reverse rate increases, meet at equilibrium
-  const eqLevel = kf * kr / (kf + kr);
-  for (let x = 0; x < W - 80; x++) {
-    const tt = x / (W - 80) * 5;
-    const fwd = kf * Math.exp(-kr * tt) + eqLevel * (1 - Math.exp(-kr * tt));
-    const rev = kr * (1 - Math.exp(-kf * tt)) + eqLevel * Math.exp(-kf * tt);
-    const yf = H - 40 - (fwd / (kf + 0.1)) * (H - 80);
-    const yr = H - 40 - (rev / (kf + 0.1)) * (H - 80);
-    if (x === 0) {
-      ctx0.strokeStyle = '#ef4444'; ctx0.beginPath(); ctx0.moveTo(60 + x, yf);
-    } else {
-      ctx0.lineTo(60 + x, yf);
+  ctx0.fillText(concentrations ? 'c (mol/L)' : 'v (mol/L/s)', 8, 24);
+  ctx0.fillText('t (s)', W - 48, H - 15);
+  for (let t = 0; t <= 5; t++) ctx0.fillText(String(t), xAt(t) - 3, H - 25);
+  for (const [key, color] of (concentrations ? [['a', '#ef4444'], ['c', '#3b82f6']] :
+      [['forward', '#ef4444'], ['reverse', '#3b82f6']])) {
+    ctx0.strokeStyle = color; ctx0.lineWidth = 3; ctx0.beginPath();
+    for (let i = 0; i <= 200; i++) {
+      const t = i / 40, value = model.at(t)[key];
+      if (i === 0) ctx0.moveTo(xAt(t), yAt(value)); else ctx0.lineTo(xAt(t), yAt(value));
     }
+    ctx0.stroke();
   }
-  ctx0.stroke();
-  ctx0.strokeStyle = '#3b82f6'; ctx0.beginPath();
-  for (let x = 0; x < W - 80; x++) {
-    const tt = x / (W - 80) * 5;
-    const rev = kr * (1 - Math.exp(-kf * tt)) + eqLevel * Math.exp(-kf * tt);
-    const yr = H - 40 - (rev / (kf + 0.1)) * (H - 80);
-    if (x === 0) ctx0.moveTo(60 + x, yr); else ctx0.lineTo(60 + x, yr);
+  const equilibrium = concentrations ? [model.equilibriumA, model.equilibriumC] :
+    [model.forwardConstant * model.equilibriumA];
+  ctx0.strokeStyle = '#10b981'; ctx0.lineWidth = 1; ctx0.setLineDash([5, 4]);
+  for (const value of equilibrium) {
+    ctx0.beginPath(); ctx0.moveTo(60, yAt(value)); ctx0.lineTo(W - 20, yAt(value)); ctx0.stroke();
   }
-  ctx0.stroke();
-
-  // equilibrium line
-  const yeq = H - 40 - (eqLevel / (kf + 0.1)) * (H - 80);
-  ctx0.setLineDash([6,4]); ctx0.strokeStyle = '#10b981';
-  ctx0.beginPath(); ctx0.moveTo(60, yeq); ctx0.lineTo(W-20, yeq); ctx0.stroke();
-  ctx0.setLineDash([]);
-  ctx0.fillStyle = '#10b981'; ctx0.font = '13px sans-serif';
-  ctx0.fillText('平衡 v_eq', W - 90, yeq - 6);
-
-  document.getElementById('info0k').textContent = K.toFixed(3);
-  document.getElementById('info0g').textContent = (calcK(T,dH).dG/1000).toFixed(1) + ' kJ/mol';
-  document.getElementById('info0f').textContent = kf.toFixed(3);
-  document.getElementById('info0r').textContent = kr.toFixed(3);
+  ctx0.setLineDash([]); ctx0.lineWidth = 1;
+  document.getElementById('curve-description').textContent = concentrations
+    ? '横轴为 0–5 s，纵轴为浓度（mol/L）。'
+    : '横轴为 0–5 s，纵轴为速率（mol/L/s）。';
+  document.getElementById('curve-legend-a').textContent = concentrations ? 'A 浓度' : '正反应速率';
+  document.getElementById('curve-legend-c').textContent = concentrations ? 'C 浓度' : '逆反应速率';
+  document.getElementById('curve-legend-eq').textContent = concentrations ? '平衡浓度' : '平衡速率';
 }
-
-function drawConcen() {
-  const W = cv0.width, H = cv0.height;
-  ctx0.clearRect(0,0,W,H);
-  const T = +s0t.value, dH = +s0h.value;
-  const { K } = calcK(T, dH);
-
-  ctx0.strokeStyle = '#475569'; ctx0.lineWidth = 1;
-  ctx0.beginPath(); ctx0.moveTo(60,30); ctx0.lineTo(60,H-40); ctx0.lineTo(W-20,H-40); ctx0.stroke();
-  ctx0.fillStyle = '#94a3b8'; ctx0.font = '12px sans-serif';
-  ctx0.fillText('浓度 c', 10, 25); ctx0.fillText('时间 t', W-50, H-20);
-
-  const cA0 = 1.0, cC0 = 0;
-  const cAeq = cA0 / (1 + K), cCeq = cC0 + K * cA0 / (1 + K);
-
-  // Reactant A decays
-  ctx0.strokeStyle = '#ef4444'; ctx0.beginPath();
-  for (let x = 0; x < W - 80; x++) {
-    const tt = x / (W - 80) * 5;
-    const c = cAeq + (cA0 - cAeq) * Math.exp(-2 * tt);
-    const y = H - 40 - c * (H - 80);
-    if (x === 0) ctx0.moveTo(60 + x, y); else ctx0.lineTo(60 + x, y);
-  }
-  ctx0.stroke();
-  ctx0.fillStyle = '#ef4444'; ctx0.fillText('[A]', W - 60, H - 40 - cAeq * (H - 80) + 4);
-
-  // Product C increases
-  ctx0.strokeStyle = '#3b82f6'; ctx0.beginPath();
-  for (let x = 0; x < W - 80; x++) {
-    const tt = x / (W - 80) * 5;
-    const c = cCeq - (cCeq - cC0) * Math.exp(-2 * tt);
-    const y = H - 40 - c * (H - 80);
-    if (x === 0) ctx0.moveTo(60 + x, y); else ctx0.lineTo(60 + x, y);
-  }
-  ctx0.stroke();
-  ctx0.fillStyle = '#3b82f6'; ctx0.fillText('[C]', W - 60, H - 40 - cCeq * (H - 80) - 6);
-
-  // equilibrium dashed lines
-  ctx0.setLineDash([4,3]); ctx0.strokeStyle = '#10b981';
-  [cAeq, cCeq].forEach(c => {
-    const y = H - 40 - c * (H - 80);
-    ctx0.beginPath(); ctx0.moveTo(60,y); ctx0.lineTo(W-20,y); ctx0.stroke();
-  });
-  ctx0.setLineDash([]);
-
-  document.getElementById('info0k').textContent = K.toFixed(3);
-  document.getElementById('info0g').textContent = (calcK(T,dH).dG/1000).toFixed(1) + ' kJ/mol';
-}
+function drawKinetic() { drawTimePlot(false); }
+function drawConcen() { drawTimePlot(true); }
 
 function drawEnergy() {
   const W = cv0.width, H = cv0.height;
@@ -389,11 +368,11 @@ function drawEnergy() {
   ctx0.strokeStyle = '#475569'; ctx0.lineWidth = 1;
   ctx0.beginPath(); ctx0.moveTo(60,30); ctx0.lineTo(60,H-40); ctx0.lineTo(W-20,H-40); ctx0.stroke();
   ctx0.fillStyle = '#94a3b8'; ctx0.font = '12px sans-serif';
-  ctx0.fillText('能量 E', 10, 25); ctx0.fillText('反应进程', W-70, H-20);
+  ctx0.fillText('相对焓 H', 10, 25); ctx0.fillText('反应进程', W-70, H-20);
 
   const reactantY = H * 0.5;
-  const productY = reactantY - dH * 2;
-  const peakY = Math.min(reactantY, productY) - 80;
+  const productY = reactantY - dH * 1.2;
+  const peakY = Math.min(reactantY, productY) - 50;
 
   // energy curve
   ctx0.strokeStyle = '#f59e0b'; ctx0.lineWidth = 3; ctx0.beginPath();
@@ -418,7 +397,7 @@ function drawEnergy() {
   ctx0.fillStyle = '#3b82f6';
   ctx0.fillText('产物', W - 80, productY - 10);
   ctx0.fillStyle = '#f59e0b';
-  ctx0.fillText('Ea (活化能)', W/2 - 30, peakY - 10);
+  ctx0.fillText('过渡态示意', W/2 - 30, peakY - 10);
 
   // ΔH arrow
   ctx0.strokeStyle = '#10b981'; ctx0.setLineDash([4,3]);
@@ -427,22 +406,36 @@ function drawEnergy() {
   ctx0.fillStyle = '#10b981';
   ctx0.fillText('ΔH = ' + dH + ' kJ/mol', 90, (reactantY + productY)/2);
 
-  const T = +s0t.value;
-  document.getElementById('info0k').textContent = calcK(T,dH).K.toFixed(3);
-  document.getElementById('info0g').textContent = (calcK(T,dH).dG/1000).toFixed(1) + ' kJ/mol';
+  document.getElementById('curve-description').textContent = '横轴为反应进程，纵轴为相对焓。峰高仅作示意。';
+  document.getElementById('curve-legend-a').textContent = '焓变示意';
+  document.getElementById('curve-legend-c').textContent = '峰值为任意示意';
+  document.getElementById('curve-legend-eq').textContent = '反应焓差';
 }
 
 function draw0() {
+  if (!window.IdealEquilibriumModel) return;
+  updateReadings();
   if (mode0 === 'kinetic') drawKinetic();
   else if (mode0 === 'concen') drawConcen();
   else drawEnergy();
 }
 
-s0t.addEventListener('input', () => { v0t.textContent = s0t.value + ' K'; draw0(); });
-s0h.addEventListener('input', () => { v0h.textContent = s0h.value; draw0(); });
+s0t.addEventListener('input', () => { v0t.textContent = s0t.value + ' K'; clearDirection(); draw0(); });
+s0h.addEventListener('input', () => { v0h.textContent = s0h.value; clearDirection(); draw0(); });
+s0c.addEventListener('input', () => { document.getElementById('v0c').textContent = s0c.value + '%'; clearDirection(); draw0(); });
+directionForm.addEventListener('change', () => { document.getElementById('direction-feedback').textContent = ''; });
+directionForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const selected = new FormData(directionForm).get('direction');
+  const model = currentModel();
+  const comparison = {forward: 'Q < K，净反应向正方向进行。', reverse: 'Q > K，净反应向逆方向进行。', equilibrium: 'Q = K，正逆速率相等。'}[model.direction];
+  document.getElementById('direction-feedback').textContent = selected
+    ? (selected === model.direction ? '判断正确。' : '请再比较 Q 与 K。') + comparison
+    : '请先选择方向。';
+});
 document.querySelectorAll('#pnl0 .mode-btn').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('#pnl0 .mode-btn').forEach(x => x.classList.remove('active'));
-  b.classList.add('active');
+  document.querySelectorAll('#pnl0 .mode-btn').forEach(x => { x.classList.remove('active'); x.setAttribute('aria-pressed', 'false'); });
+  b.classList.add('active'); b.setAttribute('aria-pressed', 'true');
   mode0 = b.dataset.mode;
   draw0();
 }));
@@ -768,6 +761,13 @@ document.getElementById('q3prev').addEventListener('click', () => { if (qIdx > 0
 document.getElementById('q3next').addEventListener('click', () => { if (qIdx < quizData.length - 1) { qIdx++; renderQuiz(); } });
 
 /* ===== Init ===== */
+if (window.IdealEquilibriumModel) {
+  document.getElementById('model-load-status').hidden = true;
+  directionForm.querySelector('button').disabled = false;
+} else {
+  document.getElementById('model-load-status').textContent = '理想平衡模型未加载。请刷新页面重试，其他主题仍可使用。';
+  document.querySelectorAll('#pnl0 input[type="range"], #pnl0 .mode-btn').forEach(control => { control.disabled = true; });
+}
 draw0();
 drawPhaseDiagram();
 drawLever();

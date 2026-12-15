@@ -21,7 +21,7 @@
 - [chemistry/uni/applied-electrochem.html](../../chemistry/uni/applied-electrochem.html)：94 行（tab）、95 行（tab）、96 行（tab）、97 行（tab）、98 行（tab）
 - [chemistry/uni/colloid.html](../../chemistry/uni/colloid.html)：105 行（tab）、106 行（tab）、107 行（tab）
 - [chemistry/uni/electrochem.html](../../chemistry/uni/electrochem.html)：106 行（tab）、107 行（tab）、108 行（tab）
-- [chemistry/uni/equilibrium.html](../../chemistry/uni/equilibrium.html)：159 行（mode-btn）、160 行（mode-btn）、161 行（mode-btn）、192 行（mode-btn）、193 行（mode-btn）、225 行（mode-btn）、226 行（mode-btn）
+- [chemistry/uni/equilibrium.html](../../chemistry/uni/equilibrium.html)：217 行（mode-btn）、218 行（mode-btn）、250 行（mode-btn）、251 行（mode-btn）
 - [chemistry/uni/kinetics.html](../../chemistry/uni/kinetics.html)：68 行（tab）、69 行（tab）、70 行（tab）、71 行（tab）
 - [chemistry/uni/phase-equilibrium.html](../../chemistry/uni/phase-equilibrium.html)：104 行（tab）、105 行（tab）、106 行（tab）
 - [chemistry/uni/polymer.html](../../chemistry/uni/polymer.html)：90 行（tab）、91 行（tab）、92 行（tab）、93 行（tab）、94 行（tab）

@@ -37,7 +37,7 @@
 | BOOK-HS | 高中教材版本 | [教育部 2023 年中小学教学用书目录通知](https://www.moe.gov.cn/srcsite/A26/s8001/202305/t20230506_1058493.html)说明高中教材依据 2017 标准修订；[人教社第十一套介绍](https://www.pep.com.cn/xw/zt/rjwy/rjsd11tgzjksjs/)；[中图人教版高中信息技术两册出版方目录](pep-high-information-technology-books.md)；[高中化学人教版目录与配液实验定位](pep-high-chemistry-books.md) | 数学 A 版、物理、化学用人教版作为地区/出版社示例；高中信息技术用人教社与中图社合编必修两册作示例。2025 课标发布不自动等于教材重编；化学已定位山西 2024 学年所选五册和平台公开第一册目录，但具体印次及其他地区所选版本仍待核。 |
 | UNI-M | 大学数学参考 | MIT OpenCourseWare [单变量微积分大纲](https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/syllabus/)、[线性代数大纲](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/pages/syllabus/) | 代表课程，不是全国统一大学数学大纲；需再界定本站大学数学的基础/拓展轨。 |
 | UNI-P | 大学物理参考 | MIT OpenCourseWare [经典力学大纲](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/syllabus/)及其[开放教材目录](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/online-textbook/) | [来源审计](../assessments/university-physics-source-scope-2026-12-12.md)分别登记课程与教材编号、已读页和高教社2023年书目边界；[37课次有限映射](curriculum-crosswalks/university-physics-mit-801sc-lessons.json)只把两页中的25项记partial、12项记unmapped，不作课程覆盖率。仅作一条基础力学参考，国内要求正文和培养方案、电磁、热学、近代物理课程来源待补。 |
-| UNI-C | 大学化学参考 | MIT OpenCourseWare [化学科学原理大纲](https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/pages/syllabus/) | 含原子、键、热力学、平衡、氧化还原与动力学的基础课程参考；本站大学化学还有拓展主题，须补对应来源。 |
+| UNI-C | 大学化学参考 | MIT OpenCourseWare 5.111、5.60、5.12、5.35、3.091 | [课程年份与主题候选](../assessments/university-chemistry-mit-scope-2026-12-15.md)分列基础和拓展范围。电化学与胶体专门来源待核，各课程不构成统一国家标准。 |
 | UNI-CS | 大学计算机与 AI 参考 | [ACM／IEEE-CS／AAAI CS2023](https://csed.acm.org/)及[知识领域列表](https://csed.acm.org/knowledge-areas/) | 专业课程建议而非某校必修清单；计算机按软件、系统、数据、网络、安全等领域盘点；AI 同时参考其人工智能知识领域，并与计算机重叠单元建立一次映射、多入口说明。 |
 
 教育部[本科专业类教学质量国家标准的官方答复](https://www.moe.gov.cn/jyb_xxgk/xxgk_jyta/jyta_gaojiaosi/202201/t20220106_592704.html)说明该标准给出各专业类核心课程体系建议。大学各类课程在未取得具体版本、专业培养方案或公开课程大纲前只能用代表课程做范围定义；不把 MIT 或 CS2023 当作中国所有高校的共同必修要求。
@@ -74,3 +74,5 @@
 2026-12-11 [初中物理CE25获取恢复](../assessments/middle-physics-ce25-source-recovery-2026-12-11.md)已正常取得学校镜像67页PDF，核封面/目录与印刷28—32；21条实验编号及另列四段学业与CE22同印刷页实际比较，所核身份/含义保留，不外推其他条款或整版不变。12月7日504保留为历史失败，现不再把选定原文获取记为尚未完成；政府同文件发布对应、完整课程差异及页面映射仍待核。
 
 随后[初中物理编号来源账本](../assessments/middle-physics-ce25-source-ledger-2026-12-11.md)将实读范围扩至封面/目录及印刷1—40，组织89编号内容、20独立学业段和4未编号质量段，来源材料状态均为空；其余新旧差异、课程实施/附录与实际材料审计尚待。本片守卫9回归相关通过，完整和独立公开交付另核。
+
+2026-12-15 [大学化学参考范围](../assessments/university-chemistry-mit-scope-2026-12-15.md)补核 MIT 5.60、5.12、5.35、3.091 大纲及 5.111 第 18 讲。课程年份和来源指纹分别记录，其余主题材料仍待逐项核查。
