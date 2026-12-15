@@ -61,6 +61,11 @@ def check_coefficients(review=None):
     assert r['student_attainment'] is None and r['course_coverage_percentage'] is None
     assert r['full_check'] == {'command':'npm run check','exit':0,'browser_passed':4399,
         'configuration_skipped':15,'development_pages_loaded':426,'release_pages_loaded':426}
+    assert r['publication']=={
+        'revision':'d4a68e8f64c9c19ee547e6eae3a0d8e5fc827680','actions_run':'49510516650',
+        'successful_jobs':7,'site_files_modified':False,'matching_public_resources':5,
+        'normal_public_browser_passed':4,'verified_public_resources':143,
+    }
     return True
 
 

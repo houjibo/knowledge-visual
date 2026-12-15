@@ -15,3 +15,7 @@
 两种情境的模型、边界和数值格式检查通过。桌面与 320 像素窄屏八项专项测试通过，覆盖订正、草稿、重做、脚本故障、文件直开及发布子路径。已查看[桌面](evidence/linear-coefficients-1280.png)和[窄屏](evidence/linear-coefficients-320.png)画面。来源、历史页面与资源指纹见[结构化记录](middle-linear-coefficients-2026-12-15.json)。
 
 完整 `npm run check` 通过，浏览器 4399 项通过、15 项按配置跳过，开发站与发布包各加载 426 页。
+
+## 发布核验
+
+实现提交 [d4a68e8f](https://github.com/houjibo/knowledge-visual/commit/d4a68e8f64c9c19ee547e6eae3a0d8e5fc827680) 的 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/49510516650)全部成功。公开版本与提交一致，站点文件无未提交修改，143 个发布资源通过核验。活动五份资源的 SHA-256 与记录一致，桌面和移动端四项正常操作通过。公开资源检查在 TLS 握手失败后逐项重试成功。
