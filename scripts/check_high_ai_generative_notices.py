@@ -74,6 +74,11 @@ def check_notices(review=None):
     assert r['national_denominator'] is None and r['student_attainment'] is None and r['real_deployment_verified'] is False
     assert r['full_check'] == {'command':'npm run check','exit':0,'browser_passed':4385,
         'configuration_skipped':15,'development_pages_loaded':426,'release_pages_loaded':426}
+    assert r['publication'] == {
+        'revision':'e3dc55fde518477df6a0814d2003db4774db4400','actions_run':'49491031252',
+        'successful_jobs':7,'site_files_modified':False,'matching_public_resources':5,
+        'normal_public_browser_passed':4,'verified_public_resources':143,
+    }
     return True
 
 

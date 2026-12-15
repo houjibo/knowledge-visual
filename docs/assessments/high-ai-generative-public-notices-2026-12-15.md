@@ -17,3 +17,7 @@
 模型检查 16 组答案组合。桌面与 320 像素窄屏共八项浏览器测试通过，覆盖订正、重做、目录进度、写入失败重试、脚本故障及文件直开。已查看[桌面](evidence/generative-notices-1280.png)与[窄屏](evidence/generative-notices-320.png)画面。来源和资源指纹见[结构化记录](high-ai-generative-public-notices-2026-12-15.json)。
 
 完整 `npm run check` 通过，浏览器 4385 项通过、15 项按配置跳过，开发站与发布包各加载 426 页。目录、首页及相关计数断言的历史字节还原检查通过。
+
+## 发布核验
+
+实现提交 [e3dc55fd](https://github.com/houjibo/knowledge-visual/commit/e3dc55fde518477df6a0814d2003db4774db4400) 的 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/49491031252)全部成功。公开版本与提交一致，站点文件无未提交修改，143 个发布资源通过核验。活动五份资源的 SHA-256 与记录一致，桌面和移动端四项正常操作通过。公开资源检查在连接失败后重试成功。
