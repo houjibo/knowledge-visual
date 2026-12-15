@@ -1,8 +1,12 @@
 # 全站差距交付队列与跨学科轮换
 
+小学编码练习的归档提交 `c66032d3` 已通过 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/49456550733)，公网版本一致。10 个归档文件已与 Git 原始字节核对。
+
+本轮[小学传输记录校验](../assessments/primary-information-check-digits-2026-12-15.md)补充单数字替换与交换漏检。接续核查数据安全、可视化任务，并按学科轮换推进其他来源缺口。
+
 高中 AI 与大学化学的归档提交 `e2b7f5c9` 已通过 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/49449075385)，公网版本一致。归档及关联的 20 个文件已与 Git 原始字节核对。
 
-本轮[小学图书编码与解码](../assessments/primary-information-encoding-2026-12-15.md)核对学校修订版第二学段，新增组内唯一编码与解码任务。下一片优先补数据校验的错误识别，再审数据安全和可视化；其他学段仍需逐条映射。
+本轮[小学图书编码与解码](../assessments/primary-information-encoding-2026-12-15.md)核对学校修订版第二学段，新增组内唯一编码与解码任务。后续已补数据校验的错误识别，再审数据安全和可视化；其他学段仍需逐条映射。
 
 本轮小学科学增量见[普通空气观察](../assessments/primary-science-air-observation-2026-12-15.md)：第一学段物质五项内容现为五项 partial，空气仅有屏幕模拟与教师观察卡，实物观察未完成；小学科学 161 项编号要求已有 11 项局部审计记录，不代表覆盖率。初中化学接续核验结果见下方学校附件与模拟标签记录。
 

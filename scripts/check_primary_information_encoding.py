@@ -6,6 +6,7 @@ import struct
 
 from check_physics_measurement_evidence import lesson_resources
 from check_reference_topic_evidence import local_file
+from check_primary_encoding_history import historical_resources
 
 ROOT = Path(__file__).resolve().parents[1]
 REVIEW = 'docs/assessments/primary-information-encoding-2026-12-15.json'
@@ -52,7 +53,7 @@ def check_encoding(review=None):
     assert r['quality'] == {'stage_entries': 1, 'activity_status': 'partial'}
     assert r['activity'] == {'page': PAGE, 'groups': 2, 'books_per_group': 3, 'code_length': 2,
         'possible_codes': 6, 'schemes': ['letters', 'numbers'], 'completion': 'valid-encoding-and-decoding'}
-    assert r['resources'] == {p: digest(p) for p in lesson_resources(ROOT, PAGE)}
+    assert r['resources'] == historical_resources(ROOT, PAGE, lesson_resources(ROOT, PAGE)), 'published encoding resources changed beyond the additive exercise'
     assert r['browser_test'] == 'tests/browser/primary-encoding-rules.spec.js' and r['local_browser_passed'] == 6
     assert [i['viewport_width'] for i in r['images']] == [1280, 320]
     for image in r['images']:

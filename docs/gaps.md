@@ -1,5 +1,7 @@
 # 项目差距与后续方向
 
+2026-12-15 [小学传输记录校验](assessments/primary-information-check-digits-2026-12-15.md)补充校验的作用与交换漏检。真实传输、数据保护和可视化仍待核。
+
 2026-12-15 [小学信息科技图书编码与解码](assessments/primary-information-encoding-2026-12-15.md)补充唯一标识与解码。校验、数据安全、可视化和其他学段的逐条材料审查仍待完成。
 
 2026-12-15 [大学化学理想平衡模型](assessments/university-chemistry-mit-scope-2026-12-15.md)统一速率、浓度与 K 的关系。其余化学主题的材料核查及电化学、胶体专门来源仍待完成。
