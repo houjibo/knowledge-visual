@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：392；已登记部分交互证据：269；尚未登记：123。
+主题总数：392；已登记部分交互证据：270；尚未登记：122。
 
 ## 已登记部分交互证据
 
@@ -272,6 +272,8 @@
 - [概率初步 · 初中数学互动可视化](../../math/middle/probability-intro.html)
   - 八页测验模式键盘操作、回看计分、重测、错误反馈及学段进度刷新；初高中各一页文件协议和存储失败。未全面验证探索操作、题目知识和无障碍。 [math-shared-quiz.spec.js](../../tests/browser/math-shared-quiz.spec.js)
   - 固定随机数验证球数组成变更清空、单次及多次抽样、频率点、刻度、键盘滑块和移动视口滚动；题目内容及完整无障碍未全面核验。 [probability-experiment.spec.js](../../tests/browser/probability-experiment.spec.js)
+- [二次函数 - 初中数学九年级](../../math/middle/quadratic-function.html)
+  - 比较花坛面积与模拟成本在闭区间内的顶点和端点，核对最值、全部对应自变量及顶点位置，验证订正与窄屏。 [middle-quadratic-range-extrema.spec.js](../../tests/browser/middle-quadratic-range-extrema.spec.js)
 - [二次根式 - 初中数学八年级](../../math/middle/quadratic-radicals.html)
   - 桌面与移动视口验证 √4、4/2、√1.44、√1.3、π/2、e-1 的数轴分类与位置、非法和超界输入、面积滑块特例及约等号、二次根式面积和零的说明、320px 键盘与文件直开；立方根、完整根式题库、真实学习者及整页屏幕阅读器仍待核。 [middle-real-number-accuracy.spec.js](../../tests/browser/middle-real-number-accuracy.spec.js)
 - [有理数情境列式 · 初中数学](../../math/middle/rational-context-problems.html)
@@ -763,7 +765,6 @@
 - [投影与视图 - 初中数学九年级](../../math/middle/projection.html)
 - [勾股定理 - 互动可视化](../../math/middle/pythagorean-theorem.html)
 - [一元二次方程 - 初中数学九年级](../../math/middle/quadratic-equation.html)
-- [二次函数 - 初中数学九年级](../../math/middle/quadratic-function.html)
 - [旋转 - 初中数学九年级](../../math/middle/rotation.html)
 - [相似 - 初中数学九年级](../../math/middle/similarity.html)
 - [三角形与全等 - 初中数学八年级](../../math/middle/triangle-congruence.html)

@@ -1,5 +1,7 @@
 # 项目差距与后续方向
 
+2026-12-15 [初中二次函数范围内最值](assessments/middle-quadratic-range-extrema-2026-12-15.md)补充闭区间最值与对应自变量。独立建模和离散约束仍待核。
+
 2026-12-15 [大学查找的一般平均界](assessments/university-search-general-average-2026-12-15.md)补充指定算法的均匀分布分析。真实工作负载、其他分布与空间成本仍待审。
 
 2026-12-15 [小学科学设计问题记录](assessments/primary-science-design-brief-2026-12-15.md)补充收纳需要、尺寸与限制。文字质量、实物制作和兴趣仍需教师观察。

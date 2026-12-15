@@ -1,5 +1,7 @@
 # 全站课程覆盖差距：首轮基线与任务计划
 
+[初中二次函数范围内最值](../assessments/middle-quadratic-range-extrema-2026-12-15.md)为 QUA-03 增加实际范围的局部材料。
+
 [大学查找的一般平均界](../assessments/university-search-general-average-2026-12-15.md)补充 CS2023 AL-Complexity:2 的局部材料。
 
 [小学科学设计问题记录](../assessments/primary-science-design-brief-2026-12-15.md)为三至四年级工程内容 13.1① 和学业第 1 段的问题诊断增加局部材料。
