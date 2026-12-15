@@ -18,11 +18,11 @@ PAGES = {'water': '03-water-hydrogen', 'atom': '04-atom-element', 'formula': '05
 CONTENT = {
     '3.1': ([23], ['water', 'formula']), '3.2.1': ([23], ['atom', 'water', 'equation']),
     '3.2.2': ([23], ['atom', 'formula']), '3.2.3': ([24], ['atom', 'formula']),
-    '3.3': ([24], []), '3.4': ([24], []), '3.5/(1)': ([24], []), '3.5/(2)': ([24], []),
+    '3.3': ([24], ['equation']), '3.4': ([24], []), '3.5/(1)': ([24], []), '3.5/(2)': ([24], []),
 }
 ACADEMIC = {
     '3/academic/1': ([24], ['atom']), '3/academic/2': ([24, 25], ['formula']),
-    '3/academic/3': ([25], []), '3/academic/4': ([25], []),
+    '3/academic/3': ([25], ['equation']), '3/academic/4': ([25], []),
 }
 ACADEMIC_PARTS = {
     '3/academic/1': {
@@ -33,7 +33,7 @@ ACADEMIC_PARTS = {
         'formulas': ['formula'], 'valence': ['formula'], 'formula-meaning': ['formula'],
         'composition-calculation': ['formula'], 'label-comparison': ['formula'],
     },
-    '3/academic/3': {'particle-relations': [], 'everyday-explanation': [], 'infer-composition': []},
+    '3/academic/3': {'particle-relations': [], 'everyday-explanation': [], 'infer-composition': ['equation']},
     '3/academic/4': {'situated-analysis': [], 'reasoned-judgment': []},
 }
 SCAN_DIGESTS = {
@@ -128,6 +128,13 @@ def check_composition(data=None, maps=None, adjacent=None, formula=None):
             # The dated observation belongs to the page before the label activity was added.
             expected_files.pop('chemistry/middle/assets/label-comparison-model.js')
             expected_files[page] = '801c1d9ae979177bf10588c101348661e0bf18cf585832f012e64be6159c46a5'
+        if topic == 'equation':
+            from check_reaction_composition_history import previous_equation_page
+            expected_files.pop('chemistry/middle/assets/reaction-composition-model.js')
+            expected_files.pop('chemistry/middle/assets/reaction-composition.js')
+            old = previous_equation_page(local_file(ROOT, page).read_bytes())
+            expected_files[page] = hashlib.sha256(old).hexdigest()
+            assert expected_files[page] == '1cfa79a371e0c0155dbfd991ec773e9f7def123f67b5fbed367f2c06571345d6'
         for flow in flows:
             assert flow['before'] == flow['after'] == record['observed_revision']
             assert flow['normalNative'] is True and flow['faultInjection'] is False

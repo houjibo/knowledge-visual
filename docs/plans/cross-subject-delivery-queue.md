@@ -6,9 +6,12 @@
 2. [小学科学水样观察](../assessments/primary-science-water-observation-2026-12-15.md)已补图示与教师记录比较，已完成全量检查和公开验收，实物观察需教师指导与真实记录。
 3. [初中一次函数待定系数](../assessments/middle-linear-coefficients-2026-12-15.md)已增加两点求系数、预测与范围任务，全量检查通过，待公开验收。
 4. [大学物理滚动运动学](../assessments/university-rolling-kinematics-2026-12-15.md)已补第 35 课局部任务，全量检查通过，待公开验收。第 36、37 课仍待审。
-5. 继续轮换其他学科和学段，优先核查尚未映射的来源。对需要真实实验、学习者表现或地区教材版本的事项保留待核状态。
+5. [初中化学元素守恒推断组成](../assessments/middle-reaction-composition-2026-12-15.md)已补两种反应的组成推断，全量检查通过，待公开验收。
+6. 接续核查高中物理运动学业要求第 4 段的安全选择。学习兴趣与真实表现需要持续观察，另行取证。
 
 每片依次核对来源、复现差距、建立可操作任务、运行全量检查、推送并核对公开版本与资源，随后归档。学业要求和内容要求分别记录，未取得完整分母时不发布覆盖率。
+
+大学物理滚动运动学 `b1bf19d5` 已通过 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/49516494164)，公网九份资源匹配，桌面与移动正常操作通过。
 
 初中一次函数 `d4a68e8f` 已通过 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/49510516650)，公网五份资源匹配，桌面与移动正常操作通过。
 

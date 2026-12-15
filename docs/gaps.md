@@ -1,5 +1,7 @@
 # 项目差距与后续方向
 
+2026-12-15 [初中化学元素守恒推断组成](assessments/middle-reaction-composition-2026-12-15.md)补充给定系数和单一产物的局部任务。结构研究史与生活现象解释仍待核。
+
 2026-12-15 [大学物理滚动运动学](assessments/university-rolling-kinematics-2026-12-15.md)补充第 35 课局部材料。受力、动能与角动量仍待核。
 
 2026-12-15 [初中一次函数待定系数](assessments/middle-linear-coefficients-2026-12-15.md)补充两点求系数和情境预测。一般条件与真实学习者表现仍待核。

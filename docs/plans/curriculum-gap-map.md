@@ -1,5 +1,7 @@
 # 全站课程覆盖差距：首轮基线与任务计划
 
+[初中化学元素守恒推断组成](../assessments/middle-reaction-composition-2026-12-15.md)使主题三内容五项、学业三段具有局部材料。第 3 段只增加组成推断诊断。
+
 [大学物理滚动运动学](../assessments/university-rolling-kinematics-2026-12-15.md)补充第 35 课的无滑动条件和接触速度判断。MIT 37 课次有限映射为 28 partial、9 unmapped、0 verified。
 
 [初中一次函数待定系数](../assessments/middle-linear-coefficients-2026-12-15.md)补充水箱与模拟车费的两点求系数任务。第四学段函数 16 项编号内容现有 5 项部分材料、11 项待审。
