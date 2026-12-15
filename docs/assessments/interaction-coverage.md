@@ -674,6 +674,7 @@
   - 两种原纸、三种裁角的比例图，两个学生方案，提交决定前只给尺寸，判定底面与壁高、用纸与更换积木后的修订，以及纸盒与原有测验进度。实物加工与试装另核。 [primary-science-paper-box-design.spec.js](../../tests/browser/primary-science-paper-box-design.spec.js)
 - [物质的变化 · 小学科学互动可视化](../../science/matter-changes.html)
   - 标准大气压下纯水相变边界、两段加热平台、暂停重置、测验回看及保存失败重试；时间、粒子与膨胀比例为示意。 [science-water-phase-learning.spec.js](../../tests/browser/science-water-phase-learning.spec.js)
+  - 根据水样图示和教师气味记录填写颜色、状态与气味，保留初次记录并比较未记录信息，验证窄屏和模型故障。 [primary-science-water-observation.spec.js](../../tests/browser/primary-science-water-observation.spec.js)
 - [简单机械 · 小学科学互动可视化](../../science/simple-machines.html)
   - 测验重复计分、四题通关、刷新目录与写入失败；未覆盖整页探究和计算。 [science-quiz-topics.spec.js](../../tests/browser/science-quiz-topics.spec.js)
   - 杠杆力矩状态、实际杆方向和竖直吊线；理想动滑轮绕绳及条件；计算与完整物理模型未验收。 [simple-machines.spec.js](../../tests/browser/simple-machines.spec.js)

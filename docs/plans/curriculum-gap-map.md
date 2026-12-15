@@ -1,5 +1,7 @@
 # 全站课程覆盖差距：首轮基线与任务计划
 
+[小学科学水样观察](../assessments/primary-science-water-observation-2026-12-15.md)补充第一学段水样记录与比较，内容和学业要求仍为局部材料。
+
 [高中生成式 AI 与公共通知](../assessments/high-ai-generative-public-notices-2026-12-15.md)为指南认知段增加公共服务的局部直接材料。
 
 [大学化学初始速率](../assessments/university-chemistry-rate-law-2026-12-15.md)补充四组数据的级数、单位和预测练习。

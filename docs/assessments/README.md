@@ -1,5 +1,7 @@
 # 站点评估基线
 
+[小学科学水样观察](primary-science-water-observation-2026-12-15.md)。根据图示和教师记录练习描述与比较。
+
 [高中生成式 AI 与公共通知](high-ai-generative-public-notices-2026-12-15.md)。比较虚构生成样例、来源与社会影响。
 
 [大学化学初始速率与速率方程](university-chemistry-rate-law-2026-12-15.md)。四组数据支持级数推断、单位与预测练习。

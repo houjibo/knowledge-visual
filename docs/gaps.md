@@ -1,5 +1,7 @@
 # 项目差距与后续方向
 
+2026-12-15 [小学科学水样观察](assessments/primary-science-water-observation-2026-12-15.md)补充图示与教师记录的比较。真实水样观察仍待核。
+
 2026-12-15 [高中生成式 AI 与公共通知](assessments/high-ai-generative-public-notices-2026-12-15.md)补充指南认知段的公共服务局部材料。真实系统与其他战略场景仍待审。
 
 2026-12-15 [大学化学初始速率](assessments/university-chemistry-rate-law-2026-12-15.md)补充有限整数级数推断、单位与预测。真实测量和机理推断仍待补。
