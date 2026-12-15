@@ -61,6 +61,9 @@ def check_brief(review=None):
     assert r['student_attainment'] is None and r['course_coverage_percentage'] is None
     assert r['full_check']=={'command':'npm run check','exit':0,'browser_passed':4425,
         'configuration_skipped':15,'development_pages_loaded':426,'release_pages_loaded':426}
+    assert r['publication']=={'revision':'a40e5926cb80eb4353d3bbc739200df95ec85ff4',
+        'actions_run':'49534342361','successful_jobs':7,'site_files_modified':False,
+        'matching_public_resources':5,'normal_public_browser_passed':4,'verified_public_resources':143}
     return True
 
 

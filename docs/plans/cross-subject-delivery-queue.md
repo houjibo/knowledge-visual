@@ -8,10 +8,12 @@
 4. [大学物理滚动运动学](../assessments/university-rolling-kinematics-2026-12-15.md)已补第 35 课局部任务，全量检查和公开验收已完成。第 36、37 课仍待审。
 5. [初中化学元素守恒推断组成](../assessments/middle-reaction-composition-2026-12-15.md)已补两种反应的组成推断，全量检查和公开验收已完成。
 6. [高中物理运动安全计划](../assessments/high-motion-safety-2026-12-15.md)已增加距离比较与安全选择，全量检查和公开验收已完成。学习兴趣与真实表现需要持续观察。
-7. [小学科学设计问题记录](../assessments/primary-science-design-brief-2026-12-15.md)已增加自主记录需要与材料限制，全量检查通过，待公开验收。
-8. 接续轮换学科，按现有来源定位下一个尚缺直接材料的知识点。
+7. [小学科学设计问题记录](../assessments/primary-science-design-brief-2026-12-15.md)已增加自主记录需要与材料限制，全量检查和公开验收已完成。
+8. 大学计算机查找成本接续核查一般规模下的平均分析。先核对来源对平均界的要求，围绕明确分布推导并验证；真实工作负载和机器耗时另行取证。
 
 每片依次核对来源、复现差距、建立可操作任务、运行全量检查、推送并核对公开版本与资源，随后归档。学业要求和内容要求分别记录，未取得完整分母时不发布覆盖率。
+
+小学科学设计问题 `a40e5926` 已通过 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/49534342361)，公网五份资源匹配，桌面与移动正常操作通过。
 
 高中物理 `79f02b47` 已通过 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/49528243697)，公网七份资源匹配，桌面与移动正常操作通过。
 

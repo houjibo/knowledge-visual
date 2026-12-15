@@ -15,3 +15,7 @@
 模型通过 420 组尺寸与限制组合及无效输入检查。桌面和 320 像素窄屏六项专项通过，覆盖修改、无可行组合、方向、键盘、脚本故障、文件和发布路径。已查看[桌面](evidence/design-brief-1280.png)和[窄屏](evidence/design-brief-320.png)画面。来源、历史页面和资源指纹见[结构化记录](primary-science-design-brief-2026-12-15.json)。
 
 完整 `npm run check` 通过，浏览器 4425 项通过、15 项按配置跳过，开发站与发布包各加载 426 页。
+
+## 发布核验
+
+实现提交 [a40e5926](https://github.com/houjibo/knowledge-visual/commit/a40e5926cb80eb4353d3bbc739200df95ec85ff4) 的 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/49534342361)全部成功。公开版本与提交一致，143 个发布资源通过核验。活动五份资源的 SHA-256 与记录一致，桌面和移动端四项正常操作通过。公开资源检查在 TLS 握手失败后逐项重试成功。
