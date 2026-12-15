@@ -15,3 +15,7 @@
 模型核对 64 组记录组合和缺项。桌面与 320 像素专项六项通过，空气观察、纸盒设计和水的物态相关回归 18 项通过。已查看[桌面](evidence/water-observation-1280.png)与[窄屏](evidence/water-observation-320.png)画面。
 
 完整 `npm run check` 通过，浏览器 4391 项通过、15 项按配置跳过，开发站与发布包各加载 426 页。
+
+## 发布核验
+
+实现提交 [14e9075d](https://github.com/houjibo/knowledge-visual/commit/14e9075d254dfe0785f94ba29997ec88dcdc24aa) 的 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/49495746708)全部成功。公开版本与提交一致，站点文件无未提交修改，143 个发布资源通过核验。活动五份资源的 SHA-256 与记录一致，桌面和移动端四项正常操作通过。公开资源检查在连接失败后逐项重试成功。
