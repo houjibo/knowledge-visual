@@ -1,6 +1,7 @@
 """Check the bounded CE25 chemistry label exercise and its evidence."""
 import hashlib
 import json
+import re
 import struct
 from fractions import Fraction
 from pathlib import Path
@@ -79,6 +80,17 @@ def check_labels(source=None, review=None, maps=None):
         header = local_file(ROOT, path).read_bytes()[:24]
         assert header[:8] == b'\x89PNG\r\n\x1a\n' and struct.unpack('>I', header[16:20])[0] == image['width']
         assert image['actually_viewed'] is True and image['review'].strip()
+
+    publication = review['publication']
+    assert re.fullmatch(r'[0-9a-f]{40}', publication['revision'])
+    assert publication['workflow_run'] == 'https://github.com/houjibo/knowledge-visual/actions/runs/49433817147'
+    assert set(publication['jobs']) == {'browser-interactions (desktop)', 'browser-interactions (mobile)', 'core-checks',
+                                       'checks', 'build-release', 'deploy', 'verify-deployment'}
+    assert all(result == 'success' for result in publication['jobs'].values())
+    assert publication['public_base'] == 'https://houjibo.github.io/knowledge-visual/'
+    assert publication['site_files_modified'] is False
+    assert publication['matching_resources'] == sorted(review['resources'])
+    assert (publication['browser_passed'], publication['browser_skipped']) == (4, 0)
 
     for walk, locators, partial in zip(maps, (CONTENT, ACADEMIC), (4, 2)):
         assert walk['current_source_review'] == SOURCE and walk['current_material_review'] == REVIEW

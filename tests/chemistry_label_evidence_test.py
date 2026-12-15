@@ -34,6 +34,9 @@ class ChemistryLabelEvidenceTest(unittest.TestCase):
             lambda d: d['resources'].update({next(iter(d['resources'])): '0' * 64}),
             lambda d: d['images'][0].update(sha256='0' * 64),
             lambda d: d['images'][1].update(actually_viewed=False),
+            lambda d: d['publication'].update(site_files_modified=True),
+            lambda d: d['publication']['jobs'].update(deploy='failure'),
+            lambda d: d['publication']['matching_resources'].pop(),
         ):
             with self.subTest(change=change), self.assertRaises(AssertionError):
                 review = load(REVIEW)

@@ -21,4 +21,6 @@
 
 [内容映射](../plans/curriculum-crosswalks/middle-chemistry-composition-ce25.json)与[学业映射](../plans/curriculum-crosswalks/middle-chemistry-composition-ce25-academic.json)仍分别为八项中四项部分、四段中两段部分。标签诊断点增加了模拟活动证据。真实标签辨认、实际学习者表现及其余主题仍待核查，不计算课程覆盖率。
 
-完整本地 `npm run check` 已通过。交互回归 4,325 项通过、15 项配置跳过，开发站与发布包页面加载各 424 项通过。公开验收待主线部署后记录。
+完整本地 `npm run check` 已通过。交互回归 4,325 项通过、15 项配置跳过，开发站与发布包页面加载各 424 项通过。主线提交 `acbf1a342314c4de4b0ab3f9dbd30b2ffb4612b5` 的 [Actions 七项检查](https://github.com/houjibo/knowledge-visual/actions/runs/49433817147)均成功。公网 revision 一致且 `site_files_modified:false`，四个相关资源的 SHA-256 与本地一致。桌面和移动公网回归 4 项通过，0 项跳过。
+
+本轮变更已归档至[OpenSpec](../../openspec/changes/archive/2026-12-15-middle-chemistry-label-comparison/proposal.md)。归档文档发布另行核验。
