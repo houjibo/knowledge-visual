@@ -1,5 +1,7 @@
 # 项目差距与后续方向
 
+2026-12-15 [小学科学设计问题记录](assessments/primary-science-design-brief-2026-12-15.md)补充收纳需要、尺寸与限制。文字质量、实物制作和兴趣仍需教师观察。
+
 2026-12-15 [高中物理运动安全计划](assessments/high-motion-safety-2026-12-15.md)补充安全选择的局部材料。真实安全行为、独立解释和持续兴趣仍待观察。
 
 2026-12-15 [初中化学元素守恒推断组成](assessments/middle-reaction-composition-2026-12-15.md)补充给定系数和单一产物的局部任务。结构研究史与生活现象解释仍待核。

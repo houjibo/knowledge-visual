@@ -1,5 +1,7 @@
 # 站点评估基线
 
+[小学科学设计问题记录](primary-science-design-brief-2026-12-15.md)补充自主描述收纳需要和材料限制。
+
 [高中物理运动安全计划](high-motion-safety-2026-12-15.md)补充虚构小车的距离比较与安全选择。
 
 [初中化学元素守恒推断组成](middle-reaction-composition-2026-12-15.md)补充两种反应的原子计数与化学式推断。

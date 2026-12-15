@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from check_physics_measurement_evidence import lesson_resources
+from check_design_brief_history import previous_page
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = 'docs/assessments/primary-science-ce25-source-2026-12-12.json'
@@ -89,7 +90,7 @@ def check_air_review(review):
     assert review['source']['scanned_reproduction'] == read(SOURCE)['reviewed_reproduction']
     assert review['physical_observation_completed'] is False
     assert review['learning_attainment_claim'] is False
-    resources = {name: sha256((ROOT / name).read_bytes()).hexdigest() for name in lesson_resources(ROOT, PAGE)}
+    resources = current_lesson_files()
     assert review['loaded_resources'] == resources
     assert {flow['width'] for flow in review['browser_flows']} == {320, 1280}
     assert len(review['browser_flows']) == 2
@@ -108,7 +109,10 @@ def check_air_review(review):
 
 
 def current_lesson_files():
-    return {name: sha256((ROOT / name).read_bytes()).hexdigest() for name in lesson_resources(ROOT, PAGE)}
+    names = lesson_resources(ROOT, PAGE) - {'science/assets/design-brief-model.js', 'science/assets/design-brief.js'}
+    resources = {name: sha256((ROOT / name).read_bytes()).hexdigest() for name in names}
+    resources[PAGE] = sha256(previous_page((ROOT / PAGE).read_bytes())).hexdigest()
+    return resources
 
 
 def check_material(review, historical_files=None):
@@ -141,7 +145,7 @@ def check_design_review(review, content, academic):
     groups = source['reference_structure']['concepts'][12]['primary_bands']['3–4']['source_groups']
     expected = [(f"{g['learning_content']}／三至四年级／{n}", [g['printed_page']]) for g in groups for n in range(g['first'], g['last'] + 1)]
     assert [(r['source_locator'], r['printed_pages']) for r in content['requirements']] == expected
-    assert [r['status'] for r in content['requirements']] == ['unmapped', 'partial', 'partial', 'unmapped', 'unmapped']
+    assert [r['status'] for r in content['requirements']] == ['partial', 'partial', 'partial', 'unmapped', 'unmapped']
     assert [r['printed_pages'] for r in academic['requirements']] == [[104]] * 4
     assert [r['status'] for r in academic['requirements']] == ['partial', 'partial', 'unmapped', 'unmapped']
     for walk in (content, academic):

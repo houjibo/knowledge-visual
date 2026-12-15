@@ -1,5 +1,7 @@
 # 全站课程覆盖差距：首轮基线与任务计划
 
+[小学科学设计问题记录](../assessments/primary-science-design-brief-2026-12-15.md)为三至四年级工程内容 13.1① 和学业第 1 段的问题诊断增加局部材料。
+
 [高中物理运动安全计划](../assessments/high-motion-safety-2026-12-15.md)为必修 1 学业要求第 4 段增加安全诊断的局部材料。
 
 [初中化学元素守恒推断组成](../assessments/middle-reaction-composition-2026-12-15.md)使主题三内容五项、学业三段具有局部材料。第 3 段只增加组成推断诊断。
