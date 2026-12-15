@@ -72,6 +72,7 @@ def check_equilibrium(review=None):
         header = local_file(ROOT, path).read_bytes()[:24]
         assert header[:8] == b'\x89PNG\r\n\x1a\n'
         assert struct.unpack('>I', header[16:20])[0] == image['pixel_width'] == {1280: 1240, 320: 296}[image['viewport_width']]
+    assert review['publication'] == {'revision': '2f75edc06bae5a4732a7d25a8120abe9ecf35095', 'actions_run': '49445777062', 'successful_jobs': 7, 'site_files_modified': False, 'matching_public_resources': 4, 'normal_public_browser_passed': 4}
     return True
 
 

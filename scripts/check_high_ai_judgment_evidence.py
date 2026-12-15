@@ -72,6 +72,7 @@ def check_judgment(review=None, source=None):
         assert header[:8] == b'\x89PNG\r\n\x1a\n' and struct.unpack('>I', header[16:20])[0] == image['pixel_width'] == {1280: 960, 320: 296}[image['width']]
     assert review['national_curriculum_denominator'] is None and review['student_attainment'] is None
     assert review['real_deployment_verified'] is False
+    assert review['publication'] == {'revision': '81817439d6e52c80d6740ec3a3cf3a47e79e574e', 'actions_run': '49441605595', 'successful_jobs': 7, 'site_files_modified': False, 'matching_public_resources': 15, 'normal_public_browser_passed': 4}
     return True
 
 

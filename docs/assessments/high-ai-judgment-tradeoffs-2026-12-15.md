@@ -21,4 +21,8 @@
 
 ## 验证
 
-独立模型测试复算工件计数。桌面与移动新增专项 6 项通过，相关阈值、训练测试、生成结果核验和对话专项合计 48 项通过。已查看[桌面](evidence/high-ai-judgment-1280.png)与[窄屏](evidence/high-ai-judgment-320.png)的练习画面。测试覆盖错误订正、重置、脚本未加载、键盘和 320 像素布局。完整 `npm run check` 已通过。公开验收待主线部署后记录。
+独立模型测试复算工件计数。桌面与移动新增专项 6 项通过，相关阈值、训练测试、生成结果核验和对话专项合计 48 项通过。已查看[桌面](evidence/high-ai-judgment-1280.png)与[窄屏](evidence/high-ai-judgment-320.png)的练习画面。测试覆盖错误订正、重置、脚本未加载、键盘和 320 像素布局。完整 `npm run check` 已通过。
+
+## 发布核验
+
+[主线流水线](https://github.com/houjibo/knowledge-visual/actions/runs/49441605595) 七项作业成功。公网版本为 `81817439d6e52c80d6740ec3a3cf3a47e79e574e`，站点文件无未提交修改。15 个公开资源的 SHA-256 与记录一致，桌面及移动正常操作共 4 项通过。

@@ -13,6 +13,7 @@ class HighAiJudgmentEvidenceTest(unittest.TestCase):
 
     def test_scope_and_calculations(self):
         for change in (
+            lambda d: d['publication'].update(successful_jobs=0),
             lambda d: d['dimensions'][0].update(direct=['genai'], status='partial'),
             lambda d: d['dimensions'][2].update(status='verified'),
             lambda d: d['activity']['threshold_4'].update(review=6),

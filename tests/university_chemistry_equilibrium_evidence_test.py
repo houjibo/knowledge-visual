@@ -13,6 +13,7 @@ class UniversityChemistryEquilibriumEvidenceTest(unittest.TestCase):
 
     def test_provenance_and_scope(self):
         for change in (
+            lambda d: d['publication'].update(successful_jobs=0),
             lambda d: d['sources']['5.60'].update(sha256='0' * 64),
             lambda d: d['sources']['5.60'].update(url='https://ocw.mit.edu/'),
             lambda d: d['candidates'][0].update(review_status='verified'),

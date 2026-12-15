@@ -24,4 +24,8 @@ MIT OpenCourseWare 的课程各有年份和用途。以下大纲用于选择可�
 
 模型测试独立核对自由能、K、速率比、浓度守恒、时间演化和方向。桌面与移动专项 6 项通过，原存储回归 26 项通过。已查看[桌面](evidence/ideal-equilibrium-1280.png)和[窄屏](evidence/ideal-equilibrium-320.png)画面。真实反应的热力学参数、复杂动力学、相图和杠杆规则仍需独立核验。
 
-完整 `npm run check` 已通过。主线部署与公网操作待核验。
+完整 `npm run check` 已通过。
+
+## 发布核验
+
+[主线流水线](https://github.com/houjibo/knowledge-visual/actions/runs/49445777062) 七项作业成功。公网版本为 `2f75edc06bae5a4732a7d25a8120abe9ecf35095`，站点文件无未提交修改。4 个公开资源的 SHA-256 与记录一致，桌面及移动正常操作共 4 项通过。
