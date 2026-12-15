@@ -19,6 +19,7 @@ class PrimaryInformationEncodingEvidenceTest(unittest.TestCase):
             lambda r: r['interdisciplinary'][0].update(activity_status='partial'),
             lambda r: r['scope'].update(whole_primary_curriculum_reviewed=True),
             lambda r: r['full_check'].update(exit=1),
+            lambda r: r['publication'].update(successful_jobs=0),
             lambda r: r.update(coverage_percentage=100),
             lambda r: r.update(student_attainment=True),
             lambda r: r['images'][0].update(sha256='0' * 64),

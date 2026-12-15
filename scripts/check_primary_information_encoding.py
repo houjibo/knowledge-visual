@@ -63,6 +63,9 @@ def check_encoding(review=None):
         assert struct.unpack('>I', header[16:20])[0] == image['pixel_width'] == {1280: 960, 320: 296}[image['viewport_width']]
     assert r['full_check'] == {'command': 'npm run check', 'exit': 0, 'browser_passed': 4343,
         'configuration_skipped': 15, 'development_pages_loaded': 425, 'release_pages_loaded': 425}
+    assert r['publication'] == {'revision': '7a040402e7ddd12d882d24675d0f353aaf43f795',
+        'actions_run': '49453036941', 'successful_jobs': 7, 'site_files_modified': False,
+        'matching_public_resources': 7, 'normal_public_browser_passed': 4}
     assert r['national_denominator'] is None and r['coverage_percentage'] is None and r['student_attainment'] is None
     return True
 
