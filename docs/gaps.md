@@ -1,10 +1,12 @@
 # 项目差距与后续方向
 
+2026-12-15 [小学保护学校观察数据](assessments/primary-information-data-safety-2026-12-15.md)补充数据安全与平台证据判断。真实平台评估和学校规程仍待核。
+
 2026-12-15 [小学用数据讲故事](assessments/primary-information-data-story-2026-12-15.md)补充给定数据整理与图表观点练习。真实采集、数据安全和开放表达仍待核。
 
 2026-12-15 [大学化学催化路径](assessments/university-chemistry-catalysis-2026-12-15.md)修正催化与平衡演示。碰撞理论、速率方程和真实体系参数仍待单独核查。
 
-2026-12-15 [小学传输记录校验](assessments/primary-information-check-digits-2026-12-15.md)补充校验的作用与交换漏检。真实传输与数据保护仍待核，可视化已有后续局部材料。
+2026-12-15 [小学传输记录校验](assessments/primary-information-check-digits-2026-12-15.md)补充校验的作用与交换漏检。真实传输仍待核，数据保护与可视化已有后续局部材料。
 
 2026-12-15 [小学信息科技图书编码与解码](assessments/primary-information-encoding-2026-12-15.md)补充唯一标识与解码。校验、数据安全、可视化和其他学段的逐条材料审查仍待完成。
 

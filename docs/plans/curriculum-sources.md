@@ -84,3 +84,5 @@
 2026-12-15 [大学化学催化路径](../assessments/university-chemistry-catalysis-2026-12-15.md)补核 MIT 5.60 第 34 讲及 OpenStax 12.7、13.3。来源与有限材料分别记录。
 
 2026-12-15 [小学用数据讲故事](../assessments/primary-information-data-story-2026-12-15.md)定位学校修订版第二学段第 6 项、学业要求与跨学科第 3 场景。
+
+2026-12-15 [小学保护学校观察数据](../assessments/primary-information-data-safety-2026-12-15.md)沿用学校修订版第二学段第 5 项，另核个人信息保护法、数据安全法与自主可控解释来源。

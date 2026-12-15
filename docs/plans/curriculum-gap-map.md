@@ -28,11 +28,13 @@
 
 [小学计算机机器人的路线订正](../assessments/primary-robot-route-retry-2026-12-12.md)。学生现在能保留四右三上的自编程序回到起点，再逐步检验。七步用尽立即反馈，修改指令时停止旧路线。
 
+[小学保护学校观察数据](../assessments/primary-information-data-safety-2026-12-15.md)补充第二学段第 5 项的局部材料。
+
 [小学用数据讲故事](../assessments/primary-information-data-story-2026-12-15.md)补充第二学段第 6 项和跨学科第 3 场景的局部材料。
 
 [小学传输记录校验](../assessments/primary-information-check-digits-2026-12-15.md)补充第二学段第 4 项的有限材料。单数字替换可发现，交换两位可能漏检。
 
-[小学信息科技图书编码与解码](../assessments/primary-information-encoding-2026-12-15.md)。学校修订版第二学段数据与编码七项中四项有局部材料，校验和数据可视化已有后续局部材料，数据安全仍待核。小学计算机现有 7 个主题，计算机共 34 个。
+[小学信息科技图书编码与解码](../assessments/primary-information-encoding-2026-12-15.md)。学校修订版第二学段数据与编码七项中，前六项已有局部材料，第七项规律与预测待核。小学计算机现有 7 个主题，计算机共 34 个。
 
 [小学信息科技范围与五个算法活动](../assessments/primary-information-scope-2026-12-12.md)。六三学制小学三个学段在教育部 2022 年历史原件中有 38 项编号内容、6 段模块学业要求。该历史记录当时尚未取得修订本小学原页。五个算法活动均已操作，机器人重置会覆盖学生改好的路线。
 

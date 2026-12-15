@@ -1,5 +1,11 @@
 # 全站差距交付队列与跨学科轮换
 
+小学数据故事 `386cf517` 已通过 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/49470627860)，公网九份活动资源匹配，桌面与移动正常路径通过。
+
+大学化学归档 `8ac5388e` 的 [Actions](https://github.com/houjibo/knowledge-visual/actions/runs/49470582925)完成检查和构建。部署因后续主线提交已出现而跳过，10 个归档 Git 文件指纹匹配。催化活动已在 `904f9618` 完成公网验收。
+
+本轮[小学保护学校观察数据](../assessments/primary-information-data-safety-2026-12-15.md)补充数据安全和平台证据判断。下一步轮换核查其他学科与学段。
+
 本轮[小学用数据讲故事](../assessments/primary-information-data-story-2026-12-15.md)补充数据整理、图表与观点判断。后续核查数据安全并继续轮换其他学科。
 
 小学传输校验归档 `a8e0a4b1` 已通过 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/49463883727)，公网版本一致，10 个远端 Git 文件指纹匹配。

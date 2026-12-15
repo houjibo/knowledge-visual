@@ -1,5 +1,7 @@
 # 站点评估基线
 
+[小学信息科技保护学校观察数据](primary-information-data-safety-2026-12-15.md)。进阶练习核对必要字段、受众和平台可控证据。
+
 [小学信息科技用借阅数据讲故事](primary-information-data-story-2026-12-15.md)。学生整理虚构记录、阅读图表并判断观点范围。
 
 [大学化学催化路径与平衡](university-chemistry-catalysis-2026-12-15.md)以同一反应端点和正逆势垒替换分子运动加速的演示。

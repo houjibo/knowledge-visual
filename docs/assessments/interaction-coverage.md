@@ -134,6 +134,7 @@
   - 桌面与移动浏览器验证两个独立学科入口、旧主题地址跳转、四个首批主题的核心计算、正确/错误反馈、完成记录或存储失败、重置、键盘操作、旧进度迁移及 320px 窄屏；标准课程覆盖、真实设备和整页屏幕阅读器仍未验收。 [split-subjects-learning.spec.js](../../tests/browser/split-subjects-learning.spec.js)
 - [分享一张观察卡 · 小学计算机](../../computer/primary/safe-sharing.html)
   - 通过两张虚构观察卡检验受众、同伴许可、署名、私人信息与订正，检查本机两题完成、键盘、窄屏及离线访问。 [primary-safe-sharing.spec.js](../../tests/browser/primary-safe-sharing.spec.js)
+  - 三至四年级进阶练习核对必要字段、受众、误公开处理与平台可控证据；验证键盘、窄屏、订正和模型故障。 [primary-data-safety.spec.js](../../tests/browser/primary-data-safety.spec.js)
 - [顺序查找实验室 · 小学计算机](../../computer/primary/sequential-search.html)
   - 桌面与移动模拟视口验证逐张比较、命中早停和未找到完整扫描、预测与两类完成、连续/暂停、参数重置、异常存储、键盘320px、减少动态、file及发布子路径；真实设备与真实学习者效果仍需后续核验。 [primary-computer-sequential-search.spec.js](../../tests/browser/primary-computer-sequential-search.spec.js)
 - [平均查找成本实验室 · 大学计算机](../../computer/uni/search-average.html)
