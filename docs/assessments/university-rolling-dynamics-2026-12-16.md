@@ -13,3 +13,7 @@
 18 组力与力矩边界检查及六项桌面、窄屏专项通过。已查看[桌面](evidence/rolling-dynamics-1280.png)与[窄屏](evidence/rolling-dynamics-320.png)画面。指纹见[结构化记录](university-rolling-dynamics-2026-12-16.json)。
 
 完整 `npm run check` 通过，4449 项浏览器测试通过、15 项按配置跳过，开发站与发布包各加载 426 页。
+
+## 发布核验
+
+提交 `5898c795` 的 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/49594455864)均成功。143 个公开资源、12 份运行资源指纹和桌面及移动共 4 项正常操作通过。网络连接重试后核验成功。
