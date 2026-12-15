@@ -50,6 +50,11 @@ def check_range(review=None):
         assert header[:8]==b'\x89PNG\r\n\x1a\n' and struct.unpack('>I',header[16:20])[0]==image['pixel_width']
     assert r['full_check']=={'command':'npm run check','exit':0,'browser_passed':4437,
         'configuration_skipped':15,'development_pages_loaded':426,'release_pages_loaded':426}
+    if 'publication' in r:
+        pub=r['publication']
+        assert len(pub['revision'])==40 and pub['actions_run']==49558930133 and pub['successful_jobs']==7
+        assert pub['matching_public_resources']==len(r['resources'])==5 and pub['normal_public_browser_passed']==4
+        assert pub['verified_public_resources']==143 and pub['site_files_modified'] is False
     return True
 
 

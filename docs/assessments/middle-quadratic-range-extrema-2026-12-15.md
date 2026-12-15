@@ -15,3 +15,7 @@
 模型通过 9100 组独立展开式采样与边界检查。桌面和 320 像素窄屏六项专项通过，覆盖并列、顶点在外或端点、订正、键盘、脚本故障与文件和发布路径。已查看[桌面](evidence/quadratic-range-1280.png)和[窄屏](evidence/quadratic-range-320.png)画面。指纹见[结构化记录](middle-quadratic-range-extrema-2026-12-15.json)。
 
 完整 `npm run check` 通过，浏览器 4437 项通过、15 项按配置跳过，开发站与发布包各加载 426 页。
+
+## 发布核验
+
+提交 `4dac9369` 的 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/49558930133)均成功。公开站点 143 个资源检查通过，5 份运行资源与该提交指纹一致，桌面和移动共 4 项正常操作通过。网络连接曾重试。

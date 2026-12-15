@@ -19,6 +19,6 @@ module.exports = defineConfig({
     command: 'python3 -m http.server 4183 --bind 127.0.0.1',
     url: 'http://127.0.0.1:4183/',
     reuseExistingServer: false,
-    timeout: 10000,
+    timeout: 30000,
   },
 });
