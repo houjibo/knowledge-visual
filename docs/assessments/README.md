@@ -1,5 +1,7 @@
 # 站点评估基线
 
+[高中物理运动安全计划](high-motion-safety-2026-12-15.md)补充虚构小车的距离比较与安全选择。
+
 [初中化学元素守恒推断组成](middle-reaction-composition-2026-12-15.md)补充两种反应的原子计数与化学式推断。
 
 [大学物理滚动运动学](university-rolling-kinematics-2026-12-15.md)比较平动、转动与接触速度。

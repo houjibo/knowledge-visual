@@ -4,12 +4,15 @@
 
 1. [高中生成式 AI 与公共通知](../assessments/high-ai-generative-public-notices-2026-12-15.md)已完成来源、社会影响、键盘和公开发布验收。认知段仅记录局部材料。
 2. [小学科学水样观察](../assessments/primary-science-water-observation-2026-12-15.md)已补图示与教师记录比较，已完成全量检查和公开验收，实物观察需教师指导与真实记录。
-3. [初中一次函数待定系数](../assessments/middle-linear-coefficients-2026-12-15.md)已增加两点求系数、预测与范围任务，全量检查通过，待公开验收。
-4. [大学物理滚动运动学](../assessments/university-rolling-kinematics-2026-12-15.md)已补第 35 课局部任务，全量检查通过，待公开验收。第 36、37 课仍待审。
-5. [初中化学元素守恒推断组成](../assessments/middle-reaction-composition-2026-12-15.md)已补两种反应的组成推断，全量检查通过，待公开验收。
-6. 接续核查高中物理运动学业要求第 4 段的安全选择。学习兴趣与真实表现需要持续观察，另行取证。
+3. [初中一次函数待定系数](../assessments/middle-linear-coefficients-2026-12-15.md)已增加两点求系数、预测与范围任务，全量检查和公开验收已完成。
+4. [大学物理滚动运动学](../assessments/university-rolling-kinematics-2026-12-15.md)已补第 35 课局部任务，全量检查和公开验收已完成。第 36、37 课仍待审。
+5. [初中化学元素守恒推断组成](../assessments/middle-reaction-composition-2026-12-15.md)已补两种反应的组成推断，全量检查和公开验收已完成。
+6. [高中物理运动安全计划](../assessments/high-motion-safety-2026-12-15.md)已增加距离比较与安全选择，全量检查通过，待公开验收。学习兴趣与真实表现需要持续观察。
+7. 接续轮换学科，按现有来源定位下一个尚缺直接材料的知识点。
 
 每片依次核对来源、复现差距、建立可操作任务、运行全量检查、推送并核对公开版本与资源，随后归档。学业要求和内容要求分别记录，未取得完整分母时不发布覆盖率。
+
+初中化学 `88e7ca11` 已通过 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/49522633175)，公网五份资源匹配，桌面与移动正常操作通过。
 
 大学物理滚动运动学 `b1bf19d5` 已通过 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/49516494164)，公网九份资源匹配，桌面与移动正常操作通过。
 

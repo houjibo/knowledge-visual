@@ -1,5 +1,7 @@
 # 全站课程覆盖差距：首轮基线与任务计划
 
+[高中物理运动安全计划](../assessments/high-motion-safety-2026-12-15.md)为必修 1 学业要求第 4 段增加安全诊断的局部材料。
+
 [初中化学元素守恒推断组成](../assessments/middle-reaction-composition-2026-12-15.md)使主题三内容五项、学业三段具有局部材料。第 3 段只增加组成推断诊断。
 
 [大学物理滚动运动学](../assessments/university-rolling-kinematics-2026-12-15.md)补充第 35 课的无滑动条件和接触速度判断。MIT 37 课次有限映射为 28 partial、9 unmapped、0 verified。
