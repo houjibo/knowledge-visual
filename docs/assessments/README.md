@@ -1,5 +1,7 @@
 # 站点评估基线
 
+[大学查找的一般平均界](university-search-general-average-2026-12-15.md)补充均匀位置与间隙分布下的推导和预测。
+
 [小学科学设计问题记录](primary-science-design-brief-2026-12-15.md)补充自主描述收纳需要和材料限制。
 
 [高中物理运动安全计划](high-motion-safety-2026-12-15.md)补充虚构小车的距离比较与安全选择。

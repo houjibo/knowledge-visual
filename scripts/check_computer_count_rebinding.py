@@ -20,6 +20,10 @@ def previous_bytes(name, current):
 
 def check_rebound_material(root, name, previous_hash):
     from check_reference_topic_evidence import local_file
+    from check_search_general_average_history import PAGE, PREVIOUS, previous_page
+    if name == PAGE and previous_hash == PREVIOUS:
+        previous_page(local_file(root, name).read_bytes())
+        return
     record = json.loads(local_file(root, RECORD).read_text(encoding='utf-8'))
     assert record['kind'] == 'count-only-browser-assertion-rebinding'
     from check_generative_catalog_history import AI_COUNT_TESTS, before_ai_count
@@ -37,6 +41,10 @@ def check_rebound_material(root, name, previous_hash):
 
 def check_rebound_runtime(root, name, previous_hash):
     from check_reference_topic_evidence import local_file
+    from check_search_general_average_history import PAGE, PREVIOUS, previous_page
+    if name == PAGE and previous_hash == PREVIOUS:
+        previous_page(local_file(root, name).read_bytes())
+        return
     record = json.loads(local_file(root, RECORD).read_text(encoding='utf-8'))
     entry = record['runtime_files'].get(name)
     assert entry and name in {'index.html', 'assets/topic-catalog.js'}, 'reaudit runtime changed; re-audit ' + name
