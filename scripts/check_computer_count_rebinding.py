@@ -22,6 +22,11 @@ def check_rebound_material(root, name, previous_hash):
     from check_reference_topic_evidence import local_file
     record = json.loads(local_file(root, RECORD).read_text(encoding='utf-8'))
     assert record['kind'] == 'count-only-browser-assertion-rebinding'
+    from check_generative_catalog_history import AI_COUNT_TESTS, before_ai_count
+    if name in AI_COUNT_TESTS:
+        raw = before_ai_count(name, local_file(root, name).read_bytes())
+        if hashlib.sha256(raw).hexdigest() == previous_hash:
+            return
     entry = record['files'].get(name)
     assert entry and name.startswith('tests/browser/') and name.endswith('.spec.js'), 'learning evidence changed; re-audit ' + name
     assert entry['previous_sha256'] == previous_hash, 'prior evidence hash changed'
@@ -37,6 +42,12 @@ def check_rebound_runtime(root, name, previous_hash):
     assert entry and name in {'index.html', 'assets/topic-catalog.js'}, 'reaudit runtime changed; re-audit ' + name
     assert entry['previous_sha256'] == previous_hash, 'reaudit runtime changed; re-audit ' + name
     raw = local_file(root, name).read_bytes()
+    if name == 'index.html':
+        from check_generative_catalog_history import before_ai_count
+        raw = before_ai_count(name, raw)
+    if name == 'assets/topic-catalog.js':
+        from check_generative_catalog_history import previous_catalog
+        raw = previous_catalog(raw)
     assert hashlib.sha256(raw).hexdigest() == entry['current_sha256'], 'reaudit runtime changed; re-audit ' + name
     text = raw.decode('utf-8')
     if name == 'index.html':

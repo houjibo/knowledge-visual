@@ -4,12 +4,14 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：391；已登记部分交互证据：266；尚未登记：125。
+主题总数：392；已登记部分交互证据：267；尚未登记：125。
 
 ## 已登记部分交互证据
 
 - [分类边界实验室 · 高中人工智能合成二维样本分类图](../../ai/high/classifier-lab.html)
   - 桌面与移动浏览器验证两个独立学科入口、旧主题地址跳转、四个首批主题的核心计算、正确/错误反馈、完成记录或存储失败、重置、键盘操作、旧进度迁移及 320px 窄屏；标准课程覆盖、真实设备和整页屏幕阅读器仍未验收。 [split-subjects-learning.spec.js](../../tests/browser/split-subjects-learning.spec.js)
+- [生成式 AI 与公共通知 · 高中人工智能](../../ai/high/generative-public-notices.html)
+  - 比较两种输入的脚本生成样例，核对技术特点、来源、人工审核与乘客影响，验证目录进度、窄屏和写入失败重试。 [high-ai-generative-public-notices.spec.js](../../tests/browser/high-ai-generative-public-notices.spec.js)
 - [分类阈值与误报漏报实验室 · 高中人工智能](../../ai/high/threshold-errors.html)
   - 桌面与移动视口核对虚构工件分值、阈值4/9/13、四格结果、精确率和召回率、先预测后揭晓、两种目标判断、保存失败与损坏、首页搜索、320px键盘、file直开及发布子路径；真实模型、设备、完整屏幕阅读器和学习效果未验收。 [high-ai-threshold-errors.spec.js](../../tests/browser/high-ai-threshold-errors.spec.js)
 - [训练与测试集实验室 · 高中人工智能训练集和留出测试集样本及分类阈值](../../ai/high/train-test-generalization.html)

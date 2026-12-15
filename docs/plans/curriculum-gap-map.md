@@ -1,5 +1,7 @@
 # 全站课程覆盖差距：首轮基线与任务计划
 
+[高中生成式 AI 与公共通知](../assessments/high-ai-generative-public-notices-2026-12-15.md)为指南认知段增加公共服务的局部直接材料。
+
 [大学化学初始速率](../assessments/university-chemistry-rate-law-2026-12-15.md)补充四组数据的级数、单位和预测练习。
 
 [大学物理参考来源与首个力学缺口](../assessments/university-physics-source-scope-2026-12-12.md)。MIT 8.01SC 课程、教材目录、已读页和高教社书目线索分列登记；运动学与练习有实际复现的问题，所有材料覆盖状态仍为空。
@@ -74,7 +76,7 @@
 
 ## 如何计算距离
 
-- **供给基线**：从[逐页清单](../assessments/page-inventory.json)统计主题 HTML。当前 381 个学科主题、10 个模拟场景；项目总计 425 个 HTML，其中还包括目录、首页和兼容入口。一个页面可含多个知识点，多个页面也可能重复同一目标。
+- **供给基线**：从[逐页清单](../assessments/page-inventory.json)统计主题 HTML。当前 382 个学科主题、10 个模拟场景；项目总计 426 个 HTML，其中还包括目录、首页和兼容入口。一个页面可含多个知识点，多个页面也可能重复同一目标。
 - **课程距离**：正式分母应是选定来源中逐条可观察的学习要求，分类为“已验证覆盖／部分覆盖／缺失／未映射／不适用”。只有逐条拆解、链接到页面和内容/交互核查之后，才可算已验证覆盖率。**当前 19 个适用学科×阶段均未完成完整交叉映射，故全站覆盖百分比不可计算。**[高中数学“集合”7 条 HS25 必修内容要求](curriculum-crosswalks/high-math-sets-hs25.json)已与 HS20 逐条对照，现均为部分；[“常用逻辑用语”6 条](curriculum-crosswalks/high-math-logic-language-hs25.json)也已核，6 条均为部分，条件关系与量词否定分别有有限任务；[“相等关系与不等关系”2 条](curriculum-crosswalks/high-math-equality-inequality-hs25.json)均为部分，并有有限变换预测；预备知识[“从函数观点看一元二次方程和一元二次不等式”3 条](curriculum-crosswalks/high-math-quadratic-function-hs25.json)已单列映射，3 条均为部分；[“函数概念与性质”7 条](curriculum-crosswalks/high-math-function-concept-properties-hs25.json)已单列 6 条必修和 1 条选学，当前 6 部分、1 选学缺失；有限集合对应实验已补单值和全覆盖反例，[实数定义域与同一函数增量](../assessments/high-math-function-domain-equality-2026-12-02.md)已补可变简单式子的条件预测与约分反例；开放推导及情境迁移仍待做，学业要求另核。初中信息科技第四学段三模块 19 条内容要求与初中数学“有理数”5 条已完成[2022→2025 版逐条复核](../assessments/middle-ce25-content-recheck-2026-11-13.md)；有理数乘方有限案例从“缺失”提升为“部分”，见[乘方核查](../assessments/middle-rational-powers-2026-11-13.md)；[情境列式](../assessments/middle-rational-context-problems-2026-11-14.md)为第⑤条、[数轴比较实验室](../assessments/middle-rational-order-2026-11-14.md)为第①条提供有限任务，五条现均为部分。[有理数一段学业要求](curriculum-crosswalks/middle-math-rational-numbers-ce25-academic.json)与[信息科技三个模块各一段学业要求](curriculum-crosswalks/middle-information-technology-ce25-academic.json)已另核；[传感反馈实验](../assessments/iot-sensor-feedback-2026-11-14.md)只增加局部物联证据；[网页编辑与发布实验](../assessments/middle-webpage-publishing-2026-11-14.md)把互联网第（3）条补为部分证据；[资料共享与同步实验](../assessments/middle-online-collaboration-2026-11-14.md)把第（1）条补为部分证据；[交流方式选择实验](../assessments/middle-online-learning-modes-2026-11-14.md)把第（5）条补为部分证据；[完整“数与式”22 条映射](curriculum-crosswalks/middle-math-number-expressions-ce25.json)将有理数 5 条和近似数／科学记数法 2 条作为子集，只计一次；当前 0 已验证、22 部分、0 缺失；[平方与立方开方实验室](../assessments/middle-square-cube-roots-2026-11-15.md)为实数④⑤增加局部交互证据，[无理数夹逼实验室](../assessments/middle-irrational-root-bounds-2026-11-15.md)为实数⑥增加整数和十分位界及平方比较理由；[实数对称与距离实验室](../assessments/middle-real-symmetry-distance-2026-11-15.md)为实数③增加反射与距离任务，见[核查记录](../assessments/middle-math-number-expressions-ce25-2026-11-15.md)。站内诊断点不能当作新增的官方条目；[互联智能设计五个活动](../assessments/middle-information-technology-ce25-academic-themes-2026-11-13.md)也暂不并入内容分母。两份 `CE22` 原清单仍是历史快照。完整学段质量、其余主题与跨学科实施边界待核，不能推算全站百分比。这表示审计尚未完成，不表示现有学习内容的覆盖为零。
 - **可见预警**：19 个适用格均有主题。小学和大学人工智能各有 1 个主题，大学计算机已有 3 个。它们是先核对的候选，不据页数直接判定知识缺失程度。
 - **适用边界**：小学物理和小学化学主要融入小学科学，暂不设独立站点学段；“初中科学”在义务教育课程方案中可作为物理/化学/生物学的替代安排，本站是否设置该独立入口待决；高中和大学“科学”不是本站选定的统一独立课程。五格保持“范围待定／不单列”，不算成已覆盖或缺失。
@@ -92,8 +94,8 @@
 | 化学 | — | 13 | 16 | 17 | 46 |
 | 科学 | 17 | —（初中待决） | — | — | 17 |
 | 计算机 | 7 | 13 | 11 | 3 | 34 |
-| 人工智能 | 1 | 7 | 3 | 1 | 12 |
-| **学科主题合计** | **149** | **89** | **67** | **76** | **381** |
+| 人工智能 | 1 | 7 | 4 | 1 | 13 |
+| **学科主题合计** | **149** | **89** | **68** | **76** | **382** |
 
 ## 分阶段核对与首批候选
 
@@ -118,7 +120,7 @@
 | 大学计算机 | UNI-CS | CS2023 专业框架 | 3 | [正式来源与分层准备](../assessments/university-computer-source-preparation-2026-12-10.md)区分草案/课时/知识单元；现有栈队列仅有限抽象规则，两份正式PDF指纹与算法相关页已核；[首轮基础算法证据](../assessments/university-cs2023-al-foundational-evidence-2026-12-10.md)首轮五组候选已独立验收；[图与树跨导航复核](../assessments/university-cs2023-graph-tree-evidence-2026-12-10.md)后现为10定位有限partial/39待核（含固定6a3d47e邻接表示局部任务，完整/新七项/公网26文件及106操作已验收并实际归档，文档新发布另核），不是49条可加总要求或覆盖率。本次新发布验收见记录；其余跨导航与四AL单元/16领域继续补审。随后分片补实现与算法分析，再核程序、系统、网络与安全，不以页数或课时算覆盖。 |
 | 小学人工智能 | AI25、CE25 | AI 通识指南；无独立教科书 | 1 | [小学人工智能水果分类中的独立判断](../assessments/primary-ai-fruit-prediction-2026-12-12.md)。红色弯形卡在六张训练卡中没有出现。学生先记录判断和依据，再比较颜色与形状投票，核对标签后能修订原答案。原有四张图已标明来自训练卡。 指南十二段的原始定位、初中对照和同学段计算机材料见[来源核查](../assessments/school-ai-guide-primary-scope-2026-12-12.md)。学生自建数据、实际应用与课堂表现待审。 |
 | 初中人工智能 | AI25、CE25 | AI 通识指南；无独立教科书 | 7 | [手写规则与学习阈值](../assessments/middle-ai-rule-learned-2026-11-17.md)补同一有限任务的训练与预测对照；继续核搜索、推理与其他学习方式和真实应用。 |
-| 高中人工智能 | AI25、HS25 | AI 通识指南／[中图人教版信息技术](pep-high-information-technology-books.md) | 3 | 高中 AI 页面已作为 HS25 必修1 1.2、1.7 的部分证据；生成式 AI 规范和指南目标仍需核对。HS25 必修2 2.6 的对话交互任务列在计算机导航并在其唯一交叉表中计为部分；AI 导航不另造第二份国家必修分母。 |
+| 高中人工智能 | AI25、HS25 | AI 通识指南／[中图人教版信息技术](pep-high-information-technology-books.md) | 4 | 高中 AI 页面已作为 HS25 必修1 1.2、1.7 的部分证据；[生成式公共通知](../assessments/high-ai-generative-public-notices-2026-12-15.md)补充指南认知段局部材料，其他战略场景仍待核。HS25 必修2 2.6 的对话交互任务列在计算机导航并在其唯一交叉表中计为部分；AI 导航不另造第二份国家必修分母。 |
 | 大学人工智能 | UNI-CS | CS2023 人工智能领域 | 1 | 现有单神经元计算之外，核对搜索、知识表示、学习、评估、偏差及安全；与计算机共享来源要求避免重复计数。 |
 
 模拟世界目前有 10 个场景，按场景问题、模型假设、操作、反馈和发布证据追踪；它没有统一“国家课程单元”分母，不纳入上述 377 个学科主题页或课程覆盖率。机械/工业化的下一步以[场景规划](simulation-world-curriculum.md)单独排序。
