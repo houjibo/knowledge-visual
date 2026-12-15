@@ -15,3 +15,7 @@
 模型核对 1152 组阈值、选择和原因组合，另查边界和非法输入。桌面与窄屏六项通过，催化相关六项回归通过。已查看[桌面](evidence/collision-1280.png)与[窄屏](evidence/collision-320.png)画面。
 
 完整 `npm run check` 通过，浏览器 4369 项通过、15 项按配置跳过，开发站和发布包各加载 425 页。
+
+## 发布核验
+
+实现提交 [6bba1e6d](https://github.com/houjibo/knowledge-visual/commit/6bba1e6dfc47ddbaf511d91a806844c8f563da4d) 的 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/49481546512)全部成功。公开版本与提交一致，站点文件无未提交修改，143 个发布资源通过核验。本活动七份资源的 SHA-256 与记录一致，桌面和移动正常操作共四项通过。

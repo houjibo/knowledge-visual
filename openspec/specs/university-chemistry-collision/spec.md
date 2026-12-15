@@ -1,8 +1,9 @@
+# university-chemistry-collision Specification
+
 ## Purpose
+帮助大学化学学习者通过固定的碰撞记录判断能量与取向条件，解释取向不合适的反例，理解简化阈值和实际反应速率的适用边界，并通过订正检查判断。
 
-帮助大学化学学习者通过固定的碰撞记录判断能量与取向条件，理解简化阈值和实际反应速率的适用边界。
-
-## ADDED Requirements
+## Requirements
 
 ### Requirement: 判断碰撞条件
 
