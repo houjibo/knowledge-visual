@@ -15,3 +15,7 @@
 模型检查 510 组答案组合及控制变量条件。桌面与 320 像素窄屏六项专项测试通过，覆盖订正、键盘、文件和发布路径及脚本故障。已查看[桌面](evidence/chem-inquiry-1280.png)与[窄屏](evidence/chem-inquiry-320.png)画面。来源和资源指纹见[结构化记录](high-chemistry-inquiry-design-2026-12-15.json)。
 
 完整 `npm run check` 通过，浏览器 4443 项通过、15 项按配置跳过，开发站与发布包各加载 426 页。
+
+## 发布核验
+
+提交 `13b64a78` 的 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/49586829164)均成功。公开站点 143 个资源、7 份运行资源指纹和桌面及移动共 4 项正常操作通过。

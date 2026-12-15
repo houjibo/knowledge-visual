@@ -50,7 +50,7 @@ def check_inquiry(review=None):
         'configuration_skipped':15,'development_pages_loaded':426,'release_pages_loaded':426}
     if 'publication' in r:
         p=r['publication']
-        assert len(p['revision'])==40 and p['successful_jobs']==7 and p['matching_public_resources']==len(r['resources'])
+        assert len(p['revision'])==40 and p['successful_jobs']==7 and p['matching_public_resources']==len(r['resources'])==7
         assert p['normal_public_browser_passed']==4 and p['verified_public_resources']==143
         assert p['site_files_modified'] is False
     return True

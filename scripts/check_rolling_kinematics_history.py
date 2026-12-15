@@ -2,6 +2,9 @@
 
 
 def previous_rigid_page(raw):
+    if b'<!-- rolling-dynamics:panel:start -->' in raw:
+        from check_rolling_dynamics_history import previous_dynamics_page
+        raw = previous_dynamics_page(raw)
     text = raw.decode('utf-8')
     for name in ('style', 'tab', 'panel', 'scripts'):
         start = f'    <!-- rolling-kinematics:{name}:start -->'

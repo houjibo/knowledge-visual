@@ -13,7 +13,7 @@ SOURCE_URL = "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/p
 SOURCE_SHA256 = "f13b912a3cb4d8bc49b3180c061ac3d81424be1418fd4f0cd3234ba505335228"
 SELECTED_PAGES = ["physics/uni/mechanics.html", "physics/uni/02-rigid-body.html"]
 STATES = ("verified", "partial", "missing", "unmapped", "not-applicable")
-EXPECTED_COUNTS = {"verified": 0, "partial": 28, "missing": 0, "unmapped": 9, "not-applicable": 0}
+EXPECTED_COUNTS = {"verified": 0, "partial": 29, "missing": 0, "unmapped": 8, "not-applicable": 0}
 
 
 def _local_file(root: Path, value: str) -> Path:
@@ -128,4 +128,4 @@ if __name__ == "__main__":
     map_path = ROOT / "docs/plans/curriculum-crosswalks/university-physics-mit-801sc-lessons.json"
     data = json.loads(map_path.read_text(encoding="utf-8"))
     check_university_physics_course_map(map_path, data)
-    print("MIT 8.01SC university physics map: 37 lessons, 28 partial, 9 unmapped; no coverage claim")
+    print("MIT 8.01SC university physics map: 37 lessons, 29 partial, 8 unmapped; no coverage claim")

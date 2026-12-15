@@ -11,10 +11,13 @@
 7. [小学科学设计问题记录](../assessments/primary-science-design-brief-2026-12-15.md)已增加自主记录需要与材料限制，全量检查和公开验收已完成。
 8. [大学查找的一般平均界](../assessments/university-search-general-average-2026-12-15.md)已补均匀位置和间隙下的推导，全量检查和公开验收已完成。
 9. [初中二次函数范围内最值](../assessments/middle-quadratic-range-extrema-2026-12-15.md)已增加闭区间端点和顶点比较，全量检查和公开验收已完成。
-10. [高中化学实验设计](../assessments/high-chemistry-inquiry-design-2026-12-15.md)已增加变量控制与分离任务，待全量检查与公开验收。
-11. 接续轮换学科，优先核查已有来源中缺少直接材料的知识点。
+10. [高中化学实验设计](../assessments/high-chemistry-inquiry-design-2026-12-15.md)已增加变量控制与分离任务，全量检查和公开验收已完成。
+11. [大学物理滚动动力学](../assessments/university-rolling-dynamics-2026-12-16.md)已补斜面受力和无滑动条件，全量检查通过，待公开验收。
+12. 接续轮换学科，优先核查已有来源中缺少直接材料的知识点。
 
 每片依次核对来源、复现差距、建立可操作任务、运行全量检查、推送并核对公开版本与资源，随后归档。学业要求和内容要求分别记录，未取得完整分母时不发布覆盖率。
+
+高中化学实验设计 `13b64a78` 已通过 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/49586829164)，公网七份运行资源匹配，桌面与移动正常操作通过。
 
 初中二次函数 `4dac9369` 已通过 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/49558930133)，公网五份运行资源匹配，桌面与移动正常操作通过。
 

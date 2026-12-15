@@ -7,6 +7,7 @@ from pathlib import Path
 from check_physics_measurement_evidence import lesson_resources
 from check_reference_topic_evidence import local_file
 from check_rolling_kinematics_history import previous_rigid_page
+from check_rolling_dynamics_history import previous_dynamics_page,ASSETS
 
 ROOT=Path(__file__).resolve().parents[1]
 PAGE='physics/uni/02-rigid-body.html'
@@ -48,7 +49,10 @@ def check_rolling(review=None):
     row=next(x for x in walk['lesson_audits'] if x['lesson']==35)
     assert row['source_url']==LESSON_URL and row['status']=='partial' and row['attainment_claim'] is False
     assert walk['coverage_percentage'] is None and walk['attainment_claim'] is False
-    assert r['resources']=={p:digest(p) for p in lesson_resources(ROOT,PAGE)}
+    old_page=previous_dynamics_page(local_file(ROOT,PAGE).read_bytes())
+    old_resources={p:digest(p) for p in lesson_resources(ROOT,PAGE)-ASSETS}
+    old_resources[PAGE]=hashlib.sha256(old_page).hexdigest()
+    assert r['resources']==old_resources
     assert (r['browser_test'],r['local_browser_passed'],r['related_browser_passed'],r['model_states'])==(
         'tests/browser/university-rolling-kinematics.spec.js',8,14,640)
     assert [i['width'] for i in r['images']]==[1280,320]

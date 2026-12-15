@@ -1,5 +1,9 @@
 # 项目差距与后续方向
 
+2026-12-16 [大学滚动动力学](assessments/university-rolling-dynamics-2026-12-16.md)补充斜面静摩擦与加速度。滑动过程和完整课程仍待核。
+
+2026-12-15 [高中化学实验设计](assessments/high-chemistry-inquiry-design-2026-12-15.md)补充变量控制和分离方法。性质预测、检验干扰和真实实验仍待核。
+
 2026-12-15 [初中二次函数范围内最值](assessments/middle-quadratic-range-extrema-2026-12-15.md)补充闭区间最值与对应自变量。独立建模和离散约束仍待核。
 
 2026-12-15 [大学查找的一般平均界](assessments/university-search-general-average-2026-12-15.md)补充指定算法的均匀分布分析。真实工作负载、其他分布与空间成本仍待审。
