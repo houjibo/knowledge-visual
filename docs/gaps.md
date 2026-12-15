@@ -1,5 +1,7 @@
 # 项目差距与后续方向
 
+2026-12-16 [小学四则运算选择与逆运算验算](assessments/primary-math-operation-choice-2026-12-16.md)补充八题自主选择与验算。独立解释、迁移和熟练程度仍待取证。
+
 2026-12-16 [大学人工智能智能体与环境判断](assessments/university-ai-agent-environments-2026-12-16.md)补充四场景局部材料。其余 CS2023 单元和学习者达成仍待核。
 
 2026-12-16 [大学滚动动能与角动量](assessments/university-rolling-energy-2026-12-16.md)补充参考点和动能分解。完整课程及学习者达成仍待核。

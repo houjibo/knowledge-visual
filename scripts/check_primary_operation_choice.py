@@ -40,6 +40,14 @@ def check(review=None):
         data = local_file(ROOT,path).read_bytes()
         assert image['path'] == path and image['sha256'] == digest(path) and image['actually_viewed']
         assert data[:8] == b'\x89PNG\r\n\x1a\n' and struct.unpack('>I',data[16:20])[0] == image['width']
+    if 'publication' in r:
+        assert r['full_check'] == {'command':'npm run check','exit':0,'browser_passed':4473,
+                                   'configuration_skipped':15,'development_pages_loaded':427,'release_pages_loaded':427}
+        pub = r['publication']
+        assert len(pub['revision']) == 40 and pub['actions_run'] == 49661103173
+        assert pub['successful_jobs'] == 7 and pub['site_files_modified'] is False
+        assert pub['matching_public_resources'] == len(r['resources'])
+        assert pub['normal_public_browser_passed'] == 4 and pub['verified_public_resources'] == 143
     return True
 
 

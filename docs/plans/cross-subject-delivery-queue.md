@@ -15,7 +15,8 @@
 11. [大学物理滚动动力学](../assessments/university-rolling-dynamics-2026-12-16.md)已补斜面受力和无滑动条件，全量检查和公开验收已完成。
 12. [大学物理滚动动能与角动量](../assessments/university-rolling-energy-2026-12-16.md)已补动能分解、两个参考点与滑动方向，全量检查和公开验收已完成。
 13. [大学人工智能智能体与环境判断](../assessments/university-ai-agent-environments-2026-12-16.md)已补四场景的可观测性、转移和策略判断，全量与公开验收通过。其他主题和示例结果仍待核。
-14. 轮换至小学数学，核对第一学段数与运算内容第 3 项与学业第 2 段，优先补学生自主选择运算并用逆运算检验的任务。先核现有乘除情境与题意计分。
+14. [小学四则运算选择与逆运算验算](../assessments/primary-math-operation-choice-2026-12-16.md)已完成八题任务、全量检查和公开验收。独立解释与口算熟练程度仍待核。
+15. 轮换至高中化学，核对必修主题 1 学业要求第 4 条的性质预测与检验。先审现有实验页和检验干扰，再选一项可模拟的任务，保留真实实验边界。
 
 每片依次核对来源、复现差距、建立可操作任务、运行全量检查、推送并核对公开版本与资源，随后归档。学业要求和内容要求分别记录，未取得完整分母时不发布覆盖率。
 
@@ -191,3 +192,5 @@
 大学滚动动能与角动量 `4b3b7a17` 已通过 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/49613146219)，公网十五份运行文件匹配，桌面与移动正常操作通过。
 
 大学人工智能智能体与环境判断 `d491f942` 已通过 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/49644730658)，公网六份运行文件匹配，桌面与移动正常操作通过。
+
+小学四则运算 `d699f1fb` 已通过 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/49661103173)，公网六份运行资源匹配，桌面与移动四项公开交互通过。
