@@ -1,5 +1,7 @@
 # 项目差距与后续方向
 
+2026-12-16 [大学滚动动能与角动量](assessments/university-rolling-energy-2026-12-16.md)补充参考点和动能分解。完整课程及学习者达成仍待核。
+
 2026-12-16 [大学滚动动力学](assessments/university-rolling-dynamics-2026-12-16.md)补充斜面静摩擦与加速度。滑动过程和完整课程仍待核。
 
 2026-12-15 [高中化学实验设计](assessments/high-chemistry-inquiry-design-2026-12-15.md)补充变量控制和分离方法。性质预测、检验干扰和真实实验仍待核。
