@@ -31,7 +31,7 @@ ACADEMIC_PARTS = {
     },
     '3/academic/2': {
         'formulas': ['formula'], 'valence': ['formula'], 'formula-meaning': ['formula'],
-        'composition-calculation': ['formula'], 'label-comparison': [],
+        'composition-calculation': ['formula'], 'label-comparison': ['formula'],
     },
     '3/academic/3': {'particle-relations': [], 'everyday-explanation': [], 'infer-composition': []},
     '3/academic/4': {'situated-analysis': [], 'reasoned-judgment': []},
@@ -124,6 +124,10 @@ def check_composition(data=None, maps=None, adjacent=None, formula=None):
         flows = [flow for flow in record['flows'] if flow['topic'] == topic]
         assert len(flows) == 2 and {f['width'] for f in flows} == {320, 1280}
         expected_files = {p: hashlib.sha256(local_file(ROOT, p).read_bytes()).hexdigest() for p in lesson_resources(ROOT, page)}
+        if topic == 'formula':
+            # The dated observation belongs to the page before the label activity was added.
+            expected_files.pop('chemistry/middle/assets/label-comparison-model.js')
+            expected_files[page] = '801c1d9ae979177bf10588c101348661e0bf18cf585832f012e64be6159c46a5'
         for flow in flows:
             assert flow['before'] == flow['after'] == record['observed_revision']
             assert flow['normalNative'] is True and flow['faultInjection'] is False

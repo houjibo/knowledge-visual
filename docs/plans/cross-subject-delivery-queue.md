@@ -1,6 +1,6 @@
 # 全站差距交付队列与跨学科轮换
 
-本轮小学科学增量见[普通空气观察](../assessments/primary-science-air-observation-2026-12-15.md)：第一学段物质五项内容现为五项 partial，空气仅有屏幕模拟与教师观察卡，实物观察未完成；小学科学 161 项编号要求已有 11 项局部审计记录，不代表覆盖率。接续优先回到初中化学核验 CE25 来源身份及来源范围，再根据可核原页选择一项材料审计；学校附件无法取得时保留失败证据，不从转载推定整本来源。
+本轮小学科学增量见[普通空气观察](../assessments/primary-science-air-observation-2026-12-15.md)：第一学段物质五项内容现为五项 partial，空气仅有屏幕模拟与教师观察卡，实物观察未完成；小学科学 161 项编号要求已有 11 项局部审计记录，不代表覆盖率。初中化学接续核验结果见下方学校附件与模拟标签记录。
 
 [大学物理参考来源与首个力学缺口](../assessments/university-physics-source-scope-2026-12-12.md)已完成来源边界、固定集成、全量本地检查、主线CI、公开验收与归档。[力学参数与带符号运动图](../assessments/university-mechanics-motion-display-2026-12-12.md)已完成窄屏滚动修正、公开14/14回归、资源字节核对与截图复核。[力学练习首次计分与题设条件](../assessments/university-mechanics-quiz-reliability-2026-12-12.md)已完成全量本地检查、主线CI、公开桌面/手机16/16回归、六资源字节核对、OpenSpec归档和11份归档/关联文档原始字节核对。归档收据 `0fe4deea` 的 Actions 有一项无关桌面浏览器超时，细节见[差距记录](../gaps.md)。[MIT 8.01SC 第一轮有限材料映射](../assessments/university-physics-mechanics-course-mapping-2026-12-14.md)保留37课次的首轮历史快照；[12项来源复核与 M28](../assessments/university-physics-unmapped-source-review-2026-12-14.md)核对教材节段和候选页，新增质点角动量二维任务；[M29 质心运动](../assessments/university-physics-center-of-mass-review-2026-12-14.md)新增一维双质点任务，有限映射为27 partial、10 unmapped、0 verified，当前不发布覆盖率。已由本地全量检查、Actions run [#776](https://github.com/houjibo/knowledge-visual/actions/runs/49242841594)和公网桌面/移动 8/8 验收；接续评估其余10项、滚动运动及开放解释；电磁、热学、近代物理和国内培养方案另取代表来源。
 
@@ -43,6 +43,8 @@
 [氯化钠与过氧化氢的化学式](../assessments/middle-chemistry-formula-notation-2026-12-12.md)。学生可纠正氯化钠的二比二写法，区分过氧化氢的真实原子数，并读出相对式量。主题三组成与结构仍有四项内容、两段学业要求仅具部分材料。 该片已完成公开验收、归档及归档文档发布。
 
 [初中化学原子与元素复核](../assessments/middle-chemistry-isotope-mass-2026-12-12.md)已完成同位素比较及主题三的局部材料审查。 该片已完成公开验收、归档及归档文档发布。
+
+2026-12-15 [化学模拟食品标签比较](../assessments/middle-chemistry-label-comparison-2026-12-15.md)增加等质量与每片两种基准的计算练习，已取得学校完整修订版附件并核读主题三。真实标签与学习者表现待核，主题三其余四项内容和两段学业要求尚无直接材料。下一轮按轮换队列选择其他学科阶段，之后继续审查主题 3.3 的实际材料。
 
 2026-12-11重排。适用范围为本站六学科、四阶段中的19个适用格，沿用[差距矩阵](curriculum-gap-map.md)和[来源登记](curriculum-sources.md)，不扩充国家课程或本站导航范围。当前19格都未完成完整映射；本计划规定后续顺序，不能作为实现、测试、发布或课程达成证据。
 

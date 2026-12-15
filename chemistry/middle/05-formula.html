@@ -253,6 +253,18 @@
   .compound-item.active { border-color: var(--primary); background: rgba(16,185,129,0.1); }
   .compound-item .formula { font-size: 16px; font-weight: 600; }
   .compound-item .name { font-size: 12px; color: var(--muted); }
+  .label-cards, .label-answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .label-card { background: #203046; border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+  .label-card h4 { color: #99f6e4; margin-bottom: 8px; }
+  .label-card p, #labelFeedback { line-height: 1.7; }
+  .label-field { display: grid; gap: 5px; margin: 10px 0; font-size: 14px; }
+  .label-field input, .label-field select { width: 100%; min-width: 0; color: var(--text); background: #203046; border: 1px solid #64748b; border-radius: 6px; padding: 8px; font: inherit; color-scheme: dark; }
+  #labelFeedback { margin-top: 12px; }
+  .kv-nav { position: absolute !important; }
+  @media (max-width: 600px) {
+    .label-cards, .label-answers { grid-template-columns: 1fr; }
+    .container { padding: 44px 12px 12px; }
+  }
 </style>
 </head>
 <body>
@@ -266,6 +278,7 @@
     <button type="button" class="tab active" data-tab="builder" aria-pressed="true">化学式构建</button>
     <button type="button" class="tab" data-tab="valence" aria-pressed="false">化合价规则</button>
     <button type="button" class="tab" data-tab="mass" aria-pressed="false">质量计算</button>
+    <button type="button" class="tab" data-tab="labels" aria-pressed="false">标签含量比较</button>
     <button type="button" class="tab" data-tab="quiz" aria-pressed="false">互动练习</button>
   </div>
 
@@ -404,6 +417,37 @@
     </div>
   </div>
 
+  <div class="section" id="sec-labels">
+    <div class="panel">
+      <h3>食品成分模拟标签</h3>
+      <p>两张标签仅用于计算练习。假设其他成分均不含钙。本活动不提供服用建议。</p>
+      <div class="label-cards" style="margin-top:12px">
+        <article class="label-card"><h4>标签 A</h4><p>每片总质量 1.5 g</p><p>每片含碳酸钙 CaCO₃ 0.9 g</p></article>
+        <article class="label-card"><h4>标签 B</h4><p>每片总质量 2.0 g</p><p>每片含碳酸钙 CaCO₃ 1.1 g</p></article>
+      </div>
+      <div class="info-box">课堂取相对原子质量 Ca 为 40、C 为 12、O 为 16。碳酸钙质量分数用碳酸钙质量除以总质量。每片钙质量用碳酸钙质量乘以钙在 CaCO₃ 中的质量分数。</div>
+      <form id="labelForm" novalidate>
+        <label class="label-field">标签中的含钙成分
+          <select name="ingredient"><option value="">请选择</option><option value="Ca">钙元素 Ca</option><option value="CaO">氧化钙 CaO</option><option value="CaCO3">碳酸钙 CaCO₃</option></select>
+        </label>
+        <div class="label-answers">
+          <label class="label-field">A 的碳酸钙质量分数（%）<input name="percentA" inputmode="decimal" type="number" step="any"></label>
+          <label class="label-field">B 的碳酸钙质量分数（%）<input name="percentB" inputmode="decimal" type="number" step="any"></label>
+          <label class="label-field">A 每片钙质量（g）<input name="calciumA" inputmode="decimal" type="number" step="any"></label>
+          <label class="label-field">B 每片钙质量（g）<input name="calciumB" inputmode="decimal" type="number" step="any"></label>
+          <label class="label-field">等质量食品中碳酸钙更多的是
+            <select name="equalMass"><option value="">请选择</option><option>A</option><option>B</option><option value="same">一样多</option></select>
+          </label>
+          <label class="label-field">每片钙质量更大的是
+            <select name="perTablet"><option value="">请选择</option><option>A</option><option>B</option><option value="same">一样大</option></select>
+          </label>
+        </div>
+        <div class="controls"><button class="btn" type="submit">核对标签计算</button><button class="btn secondary" type="reset">重新填写</button></div>
+        <div id="labelFeedback" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+
   <!-- 互动练习 -->
   <div class="section" id="sec-quiz">
     <div class="panel" style="max-width:700px;margin:0 auto">
@@ -422,7 +466,41 @@
 </div>
 
 <script src="assets/common.js"></script>
+<script src="assets/label-comparison-model.js"></script>
 <script>
+const labelForm = document.getElementById('labelForm');
+const labelFeedback = document.getElementById('labelFeedback');
+const labelHints = {
+  ingredient: '从标签中找出含钙成分。', percentA: '用 A 的碳酸钙质量除以 A 的总质量，再乘 100。',
+  percentB: '用 B 的碳酸钙质量除以 B 的总质量，再乘 100。',
+  calciumA: 'CaCO₃ 的相对式量为 100，其中钙占 40/100。用 A 的碳酸钙质量计算。',
+  calciumB: '用 B 的碳酸钙质量乘 40/100。', equalMass: '比较两者的碳酸钙质量分数。',
+  perTablet: '比较每片钙质量，单位都是 g。'
+};
+function clearLabelFeedback() {
+  labelFeedback.replaceChildren();
+  for (const field of labelForm.querySelectorAll('[aria-invalid]')) field.removeAttribute('aria-invalid');
+}
+labelForm.addEventListener('input', clearLabelFeedback);
+labelForm.addEventListener('reset', clearLabelFeedback);
+labelForm.addEventListener('submit', event => {
+  event.preventDefault();
+  clearLabelFeedback();
+  const result = MiddleChemistryLabelModel.check(Object.fromEntries(new FormData(labelForm)));
+  const list = document.createElement('ul');
+  for (const [key, correct] of Object.entries(result)) {
+    const item = document.createElement('li');
+    item.textContent = correct ? `${labelForm.elements[key].parentElement.firstChild.textContent.trim()}，正确。` : labelHints[key];
+    if (!correct) labelForm.elements[key].setAttribute('aria-invalid', 'true');
+    list.append(item);
+  }
+  labelFeedback.append(list);
+  if (Object.values(result).every(Boolean)) {
+    const summary = document.createElement('p');
+    summary.textContent = '全部正确。等质量时 A 的碳酸钙更多，每片时 B 的钙更多。';
+    labelFeedback.prepend(summary);
+  }
+});
 // PageProgress 完成度追踪（5 题，≥60% 记完成）
 const DONE_THRESHOLD = 3;
 const quizSolved = new Set();

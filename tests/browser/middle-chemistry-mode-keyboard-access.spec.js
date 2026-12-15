@@ -1,6 +1,6 @@
 const {test, expect} = require('@playwright/test');
 
-for (const [slug, count] of [['04-atom-element', 5], ['05-formula', 4], ['06-equation', 3]]) {
+for (const [slug, count] of [['04-atom-element', 5], ['05-formula', 5], ['06-equation', 3]]) {
   test(`${slug} 每个模式支持键盘与指针操作`, async ({page}, testInfo) => {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
