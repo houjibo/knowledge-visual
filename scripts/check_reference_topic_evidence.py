@@ -177,7 +177,9 @@ def check_reference_topic_map(path: Path, data: dict, root: Path) -> None:
     hashes = snapshot.get("path_sha256")
     assert isinstance(hashes, dict) and hashes, "missing observed source hashes"
     for name, checksum in hashes.items():
-        assert hashlib.sha256(local_file(root, name).read_bytes()).hexdigest() == checksum, f"learning evidence changed; re-audit {name}"
+        if hashlib.sha256(local_file(root, name).read_bytes()).hexdigest() != checksum:
+            from check_computer_count_rebinding import check_rebound_material
+            check_rebound_material(root, name, checksum)
     direct_paths = {p for r in [*topics.values(), *results.values()] for p in r["evidence"]}
     assert direct_paths <= set(hashes), "direct learning material not bound to audited source bytes"
     local_file(root, snapshot.get("report"))

@@ -5,6 +5,7 @@ import re
 
 from check_reference_topic_evidence import audit_rows, count_states, local_file
 from check_reference_source_trees import check_source_tree
+from check_computer_count_rebinding import check_rebound_material, check_rebound_runtime
 
 
 UNITS = {'AL-Strategies': 'strategies', 'AL-Complexity': 'complexity'}
@@ -58,7 +59,8 @@ def current_reaudit(snapshot, hashes, root, unit, topics, results, prior_hashes)
     runtime = visual.get('runtime_hashes')
     assert isinstance(runtime, dict) and {p for p in AVERAGE_MATERIALS if not p.startswith('tests/')} <= set(runtime), 'reaudit visual result missing lesson resources'
     for name, checksum in runtime.items():
-        assert hashlib.sha256(local_file(root, name).read_bytes()).hexdigest() == checksum, 'reaudit runtime changed; re-audit'
+        if hashlib.sha256(local_file(root, name).read_bytes()).hexdigest() != checksum:
+            check_rebound_runtime(root, name, checksum)
 
     baseline = record.get('previous_material_map_states', {}).get(unit, {})
     assert baseline.get('topic_audits') == {key: row['status'] for key, row in topics.items()} and baseline.get('illustrative_outcome_audits') == {key: row['status'] for key, row in results.items()}, 'reaudit status baseline changed without a separate source review'
@@ -133,7 +135,9 @@ def check_analysis_topic_map(path, data, root):
     hashes = snapshot.get('path_sha256')
     assert isinstance(hashes, dict) and hashes, 'missing observed material hashes'
     for name, checksum in hashes.items():
-        assert hashlib.sha256(local_file(root, name).read_bytes()).hexdigest() == checksum, f'learning evidence changed; re-audit {name}'
+        actual = hashlib.sha256(local_file(root, name).read_bytes()).hexdigest()
+        if actual != checksum:
+            check_rebound_material(root, name, checksum)
     all_rows = [*topics.values(), *results.values()]
     direct = {p for r in all_rows for p in r['evidence']}
     related = {r['path'] for row in all_rows for r in row['related_material']}

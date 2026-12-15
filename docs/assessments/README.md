@@ -1,5 +1,7 @@
 # 站点评估基线
 
+[小学信息科技图书编码与解码](primary-information-encoding-2026-12-15.md)。第二学段数据与编码七项内容中四项有局部材料，校验、安全及可视化仍待核。
+
 [高中化学物质的量与溶液浓度](high-chemistry-solution-concentration-2026-12-12.md)。三份给定数据支持学生自主计算物质的量、最终体积和浓度，并判断浓度公式中的体积含义；开放列式、真实配液、误差与迁移仍待补证。 本片已完成公开验收与归档。
 
 [高中化学终体积偏差与浓度关系](high-chemistry-volume-endpoint-error-2026-12-14.md)。固定 0.100 mol NaCl，学生判断 400/500/625 mL 三个简化终体积下浓度高低并独立计算；真实配液操作与学习者达成仍待核。
@@ -74,7 +76,7 @@
 
 [初中物理CE25原文取得与实验版本对照](middle-physics-ce25-source-recovery-2026-12-11.md)记录12月11日正常取得的67页学校镜像、封面/目录/实验原页与21内容编号、四段学业的分维度比较；保留此前504，完整课程和材料映射未完成，本片独立发布尚待。
 
-[页面清单](page-inventory.json) 于 2026-12-15 根据当前仓库重新生成：包含 424 个 HTML 文件，其中 390 个主题页、25 个导航页、9 个兼容页；按清单规则静态可达 415 页。具体分类和静态可达数量以 JSON 清单为准；从首页沿静态 HTML 链接可达不等于主题具有正确交互或已验证内容。2026-11-07 的 330 页浏览器基线保留在对应历史检查记录中。
+[页面清单](page-inventory.json) 于 2026-12-15 根据当前仓库重新生成：包含 425 个 HTML 文件，其中 391 个主题页、25 个导航页、9 个兼容页；按清单规则静态可达 416 页。具体分类和静态可达数量以 JSON 清单为准；从首页沿静态 HTML 链接可达不等于主题具有正确交互或已验证内容。2026-11-07 的 330 页浏览器基线保留在对应历史检查记录中。
 
 重新生成：`python3 scripts/inventory_pages.py --output docs/assessments/page-inventory.json`；运行 `python3 scripts/inventory_pages.py --check docs/assessments/page-inventory.json` 检查清单是否过期，运行 `python3 tests/inventory_test.py` 验证基本解析及导航行为。生成结果按路径稳定排序，无时间戳，可用版本差异检查变化。
 

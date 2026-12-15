@@ -1,5 +1,9 @@
 # 全站差距交付队列与跨学科轮换
 
+高中 AI 与大学化学的归档提交 `e2b7f5c9` 已通过 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/49449075385)，公网版本一致。归档及关联的 20 个文件已与 Git 原始字节核对。
+
+本轮[小学图书编码与解码](../assessments/primary-information-encoding-2026-12-15.md)核对学校修订版第二学段，新增组内唯一编码与解码任务。下一片优先补数据校验的错误识别，再审数据安全和可视化；其他学段仍需逐条映射。
+
 本轮小学科学增量见[普通空气观察](../assessments/primary-science-air-observation-2026-12-15.md)：第一学段物质五项内容现为五项 partial，空气仅有屏幕模拟与教师观察卡，实物观察未完成；小学科学 161 项编号要求已有 11 项局部审计记录，不代表覆盖率。初中化学接续核验结果见下方学校附件与模拟标签记录。
 
 [大学物理参考来源与首个力学缺口](../assessments/university-physics-source-scope-2026-12-12.md)已完成来源边界、固定集成、全量本地检查、主线CI、公开验收与归档。[力学参数与带符号运动图](../assessments/university-mechanics-motion-display-2026-12-12.md)已完成窄屏滚动修正、公开14/14回归、资源字节核对与截图复核。[力学练习首次计分与题设条件](../assessments/university-mechanics-quiz-reliability-2026-12-12.md)已完成全量本地检查、主线CI、公开桌面/手机16/16回归、六资源字节核对、OpenSpec归档和11份归档/关联文档原始字节核对。归档收据 `0fe4deea` 的 Actions 有一项无关桌面浏览器超时，细节见[差距记录](../gaps.md)。[MIT 8.01SC 第一轮有限材料映射](../assessments/university-physics-mechanics-course-mapping-2026-12-14.md)保留37课次的首轮历史快照；[12项来源复核与 M28](../assessments/university-physics-unmapped-source-review-2026-12-14.md)核对教材节段和候选页，新增质点角动量二维任务；[M29 质心运动](../assessments/university-physics-center-of-mass-review-2026-12-14.md)新增一维双质点任务，有限映射为27 partial、10 unmapped、0 verified，当前不发布覆盖率。已由本地全量检查、Actions run [#776](https://github.com/houjibo/knowledge-visual/actions/runs/49242841594)和公网桌面/移动 8/8 验收；接续评估其余10项、滚动运动及开放解释；电磁、热学、近代物理和国内培养方案另取代表来源。
@@ -22,7 +26,7 @@
 
 [小学计算机机器人的路线订正](../assessments/primary-robot-route-retry-2026-12-12.md)。学生现在能保留四右三上的自编程序回到起点，再逐步检验。七步用尽立即反馈，修改指令时停止旧路线。 该片已完成公开验收与归档。
 
-[小学信息科技范围与五个算法活动](../assessments/primary-information-scope-2026-12-12.md)。六三学制小学三个学段在教育部 2022 年历史原件中有 38 项编号内容、6 段模块学业要求。修订本小学原页待取得。五个算法活动均已操作，机器人重置会覆盖学生改好的路线。 该片已完成公开验收与归档。
+[小学信息科技范围与五个算法活动](../assessments/primary-information-scope-2026-12-12.md)。六三学制小学三个学段在教育部 2022 年历史原件中有 38 项编号内容、6 段模块学业要求。当时修订本小学原页待取得。五个算法活动均已操作，机器人重置会覆盖学生改好的路线。 该片已完成公开验收与归档。
 
 [小学数学除法题意与破十提示](../assessments/primary-math-division-context-2026-12-12.md)。学生能按每份个数求份数，或按已知份数求每份个数，并核对商的单位和乘法验算。第一学段的六项内容、两段学业仍有部分材料。 该片已完成公开验收与归档。
 
