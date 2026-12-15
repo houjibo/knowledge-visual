@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：392；已登记部分交互证据：267；尚未登记：125。
+主题总数：392；已登记部分交互证据：268；尚未登记：124。
 
 ## 已登记部分交互证据
 
@@ -265,6 +265,8 @@
   - 初中、高中、大学目录的跨标签徽章、存储异常及同名主题隔离；不代表全部主题的完成条件已核验。 [math-stage-directory-progress.spec.js](../../tests/browser/math-stage-directory-progress.spec.js)、[math-progress.spec.js](../../tests/browser/math-progress.spec.js)
 - [二元一次方程组 · 初中数学互动可视化](../../math/middle/linear-equations-2var.html)
   - 八页测验模式键盘操作、回看计分、重测、错误反馈及学段进度刷新；初高中各一页文件协议和存储失败。未全面验证探索操作、题目知识和无障碍。 [math-shared-quiz.spec.js](../../tests/browser/math-shared-quiz.spec.js)
+- [一次函数 - 初中数学八年级](../../math/middle/linear-function.html)
+  - 从两种情境的两个已知点求变化率和截距，预测新值并检查范围，验证订正、草稿、键盘与窄屏。 [middle-linear-coefficients.spec.js](../../tests/browser/middle-linear-coefficients.spec.js)
 - [概率初步 · 初中数学互动可视化](../../math/middle/probability-intro.html)
   - 八页测验模式键盘操作、回看计分、重测、错误反馈及学段进度刷新；初高中各一页文件协议和存储失败。未全面验证探索操作、题目知识和无障碍。 [math-shared-quiz.spec.js](../../tests/browser/math-shared-quiz.spec.js)
   - 固定随机数验证球数组成变更清空、单次及多次抽样、频率点、刻度、键盘滑块和移动视口滚动；题目内容及完整无障碍未全面核验。 [probability-experiment.spec.js](../../tests/browser/probability-experiment.spec.js)
@@ -750,7 +752,6 @@
 - [分式 - 初中数学可视化](../../math/middle/fractions.html)
 - [几何初步 - 初中数学七年级](../../math/middle/geometry-basics.html)
 - [整式的加减 - 初中数学七年级](../../math/middle/integral-expressions.html)
-- [一次函数 - 初中数学八年级](../../math/middle/linear-function.html)
 - [平行四边形 - 初中数学八年级](../../math/middle/parallelogram.html)
 - [整式乘除与因式分解 - 初中数学八年级](../../math/middle/polynomial-operations.html)
 - [投影与视图 - 初中数学九年级](../../math/middle/projection.html)

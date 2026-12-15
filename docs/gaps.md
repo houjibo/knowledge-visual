@@ -1,5 +1,7 @@
 # 项目差距与后续方向
 
+2026-12-15 [初中一次函数待定系数](assessments/middle-linear-coefficients-2026-12-15.md)补充两点求系数和情境预测。一般条件与真实学习者表现仍待核。
+
 2026-12-15 [小学科学水样观察](assessments/primary-science-water-observation-2026-12-15.md)补充图示与教师记录的比较。真实水样观察仍待核。
 
 2026-12-15 [高中生成式 AI 与公共通知](assessments/high-ai-generative-public-notices-2026-12-15.md)补充指南认知段的公共服务局部材料。真实系统与其他战略场景仍待审。

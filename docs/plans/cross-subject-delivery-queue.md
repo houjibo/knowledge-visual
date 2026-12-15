@@ -3,11 +3,13 @@
 ## 后续交付顺序
 
 1. [高中生成式 AI 与公共通知](../assessments/high-ai-generative-public-notices-2026-12-15.md)已完成来源、社会影响、键盘和公开发布验收。认知段仅记录局部材料。
-2. [小学科学水样观察](../assessments/primary-science-water-observation-2026-12-15.md)已补图示与教师记录比较，全量检查通过，待公开验收。实物观察需教师指导与真实记录。
-3. 回到初中数学，按第四学段函数清单选择仍待审的要求，增加自主表示或解释任务，并核对边界与错答。
+2. [小学科学水样观察](../assessments/primary-science-water-observation-2026-12-15.md)已补图示与教师记录比较，已完成全量检查和公开验收，实物观察需教师指导与真实记录。
+3. [初中一次函数待定系数](../assessments/middle-linear-coefficients-2026-12-15.md)已增加两点求系数、预测与范围任务，全量检查通过，待公开验收。
 4. 继续大学物理剩余力学来源复核。对需要真实实验、学习者表现或地区教材版本的事项保留待核状态。
 
 每片依次核对来源、复现差距、建立可操作任务、运行全量检查、推送并核对公开版本与资源，随后归档。学业要求和内容要求分别记录，未取得完整分母时不发布覆盖率。
+
+小学科学水样 `14e9075d` 已通过 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/49495746708)，公网五份资源匹配，桌面与移动正常操作通过。
 
 高中生成式 AI `e3dc55fd` 已通过 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/49491031252)，公网五份资源匹配，桌面与移动正常操作通过。
 
