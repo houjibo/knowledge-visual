@@ -15,3 +15,7 @@
 模型核对 640 组状态、轮缘点几何、速度、范围和无效输入。桌面与 320 像素窄屏八项专项测试通过，质点角动量和质心运动 14 项回归通过。已查看[桌面](evidence/rolling-kinematics-1280.png)与[窄屏](evidence/rolling-kinematics-320.png)画面。覆盖播放、暂停、归零、方向订正、脚本故障和发布路径。
 
 完整 `npm run check` 通过，浏览器 4407 项通过、15 项按配置跳过，开发站和发布包各加载 426 页。
+
+## 发布核验
+
+实现提交 [b1bf19d5](https://github.com/houjibo/knowledge-visual/commit/b1bf19d5c8f84a464350b5e03015e23853711558) 的 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/49516494164)全部成功。公开版本与提交一致，站点文件无未提交修改，143 个发布资源通过核验。活动九份资源的 SHA-256 与记录一致，桌面和移动端六项正常操作通过。公开资源检查在 TLS 握手失败后逐项重试成功。

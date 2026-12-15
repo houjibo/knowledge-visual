@@ -61,6 +61,9 @@ def check_rolling(review=None):
     assert r['student_attainment'] is None and r['course_coverage_percentage'] is None
     assert r['full_check']=={'command':'npm run check','exit':0,'browser_passed':4407,
         'configuration_skipped':15,'development_pages_loaded':426,'release_pages_loaded':426}
+    assert r['publication']=={'revision':'b1bf19d5c8f84a464350b5e03015e23853711558',
+        'actions_run':'49516494164','successful_jobs':7,'site_files_modified':False,
+        'matching_public_resources':9,'normal_public_browser_passed':6,'verified_public_resources':143}
     return True
 
 
