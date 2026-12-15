@@ -16,6 +16,8 @@
 
 [小学人工智能水果分类中的独立判断](../assessments/primary-ai-fruit-prediction-2026-12-12.md)。红色弯形卡在六张训练卡中没有出现。学生先记录判断和依据，再比较颜色与形状投票，核对标签后能修订原答案。原有四张图已标明来自训练卡。
 
+[大学化学碰撞理论](../assessments/university-chemistry-collision-2026-12-15.md)补充七条碰撞记录的能量与取向判断。
+
 [大学化学催化路径](../assessments/university-chemistry-catalysis-2026-12-15.md)补充同温度下的正逆势垒和平衡判断。仅审查动力学页的催化与能量路径。
 
 [高中人工智能质检试点判断](../assessments/high-ai-judgment-tradeoffs-2026-12-15.md)将高中指南四段分别审查为三段部分直接材料、一段仅有同学段辅助材料。模型构建、智能体和完整社会影响分析仍待补。

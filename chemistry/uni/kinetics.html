@@ -71,6 +71,10 @@
     body > .kv-nav { position: absolute !important; top: 4px !important; left: 4px !important; }
     .container { padding-top: 48px; }
   }
+/* collision-nav:start */
+  body > .kv-nav { position: absolute !important; top: 4px !important; left: 4px !important; }
+  .container { padding-top: 48px; }
+/* collision-nav:end */
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -91,6 +95,9 @@
   <div class="stage">
     <div class="canvas-wrap">
       <canvas id="mainCanvas" width="600" height="480"></canvas>
+<!-- collision-display:start -->
+      <div id="collision-chart" hidden></div>
+<!-- collision-display:end -->
       <div class="legend" id="legendArea">
         <span class="l-a">反应物分子</span>
         <span class="l-b">产物分子</span>
@@ -105,6 +112,10 @@
 <script src="assets/common.js"></script>
 <script src="assets/catalysis-model.js"></script>
 <script src="assets/catalysis-lesson.js"></script>
+<!-- collision-scripts:start -->
+<script src="assets/collision-model.js"></script>
+<script src="assets/collision-lesson.js"></script>
+<!-- collision-scripts:end -->
 <script>
 const canvas = document.getElementById('mainCanvas');
 const ctx = canvas.getContext('2d');
@@ -139,171 +150,13 @@ document.querySelectorAll('.tab').forEach(t => {
   });
 });
 
-// ===== COLLISION THEORY TAB =====
-let temperature = 300;
-let numMolecules = 20;
-let activationE = 50;
-let molecules = [];
-let collisionCount = 0;
-let effectiveCount = 0;
-
+/* collision-replacement:start */
 function initCollision() {
-  panel.innerHTML = `
-    <h3>💥 碰撞理论动画</h3>
-    <div class="slider-row">
-      <label>温度 (K)</label>
-      <input type="range" id="tempSlider" min="200" max="800" value="${temperature}" />
-      <span class="val" id="tempVal">${temperature}K</span>
-    </div>
-    <div class="slider-row">
-      <label>分子数量</label>
-      <input type="range" id="numSlider" min="5" max="40" value="${numMolecules}" />
-      <span class="val" id="numVal">${numMolecules}</span>
-    </div>
-    <div class="slider-row">
-      <label>活化能 (kJ/mol)</label>
-      <input type="range" id="eaSlider" min="20" max="100" value="${activationE}" />
-      <span class="val" id="eaVal">${activationE}</span>
-    </div>
-    <div class="formula-display" id="collisionStats"></div>
-    <div class="concept-card">
-      <div class="title">碰撞理论要点</div>
-      ① 反应物分子必须碰撞才能反应<br>
-      ② 只有<b style="color:#f59e0b">有效碰撞</b>（能量≥活化能且取向正确）才能发生反应<br>
-      ③ 温度升高 → 分子运动加快 → 有效碰撞增多 → 速率增大<br>
-      ④ 阿伦尼乌斯公式：<i>k = Ae<sup>-Ea/RT</sup></i>
-    </div>
-  `;
-  document.getElementById('tempSlider').addEventListener('input', e => {
-    temperature = parseInt(e.target.value);
-    document.getElementById('tempVal').textContent = temperature + 'K';
-    resetMolecules();
-  });
-  document.getElementById('numSlider').addEventListener('input', e => {
-    numMolecules = parseInt(e.target.value);
-    document.getElementById('numVal').textContent = numMolecules;
-    resetMolecules();
-  });
-  document.getElementById('eaSlider').addEventListener('input', e => {
-    activationE = parseInt(e.target.value);
-    document.getElementById('eaVal').textContent = activationE;
-  });
-  resetMolecules();
-  drawCollision();
+  document.getElementById('legendArea').hidden = true;
+  if (window.CollisionLesson) window.CollisionLesson.mount(panel, canvas);
+  else { canvas.hidden = true; panel.textContent = '碰撞练习未加载，请刷新页面后重试。'; }
 }
-
-function resetMolecules() {
-  molecules = [];
-  collisionCount = 0;
-  effectiveCount = 0;
-  const speed = Math.sqrt(temperature / 300) * 2;
-  for (let i = 0; i < numMolecules; i++) {
-    molecules.push({
-      x: 50 + Math.random() * 500,
-      y: 50 + Math.random() * 380,
-      vx: (Math.random() - 0.5) * speed * 2,
-      vy: (Math.random() - 0.5) * speed * 2,
-      r: 12 + Math.random() * 6,
-      type: i < numMolecules / 2 ? 'A' : 'B',
-      energy: Math.random() * 100,
-      flash: 0
-    });
-  }
-}
-
-function drawCollision() {
-  ctx.clearRect(0, 0, 600, 480);
-  const speed = Math.sqrt(temperature / 300);
-
-  // Update and draw molecules
-  molecules.forEach(m => {
-    m.x += m.vx * speed;
-    m.y += m.vy * speed;
-    if (m.x < m.r || m.x > 600 - m.r) m.vx *= -1;
-    if (m.y < m.r || m.y > 480 - m.r) m.vy *= -1;
-    m.x = Math.max(m.r, Math.min(600 - m.r, m.x));
-    m.y = Math.max(m.r, Math.min(480 - m.r, m.y));
-    m.flash = Math.max(0, m.flash - 0.05);
-  });
-
-  // Check collisions
-  for (let i = 0; i < molecules.length; i++) {
-    for (let j = i + 1; j < molecules.length; j++) {
-      const a = molecules[i], b = molecules[j];
-      if (a.type === b.type) continue;
-      const dx = a.x - b.x, dy = a.y - b.y;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-      if (dist < a.r + b.r) {
-        collisionCount++;
-        const relE = Math.abs(a.vx - b.vx) + Math.abs(a.vy - b.vy);
-        const relSpeed = relE * speed;
-        if (relSpeed * 20 > activationE) {
-          effectiveCount++;
-          a.flash = 1;
-          b.flash = 1;
-        }
-        // Bounce
-        const nx = dx / dist, ny = dy / dist;
-        const dvx = a.vx - b.vx, dvy = a.vy - b.vy;
-        const dvn = dvx * nx + dvy * ny;
-        if (dvn > 0) {
-          a.vx -= dvn * nx;
-          a.vy -= dvn * ny;
-          b.vx += dvn * nx;
-          b.vy += dvn * ny;
-        }
-        // Separate
-        const overlap = (a.r + b.r - dist) / 2;
-        a.x += nx * overlap;
-        a.y += ny * overlap;
-        b.x -= nx * overlap;
-        b.y -= ny * overlap;
-      }
-    }
-  }
-
-  // Draw molecules
-  molecules.forEach(m => {
-    if (m.flash > 0) {
-      ctx.fillStyle = `rgba(139,92,246,${m.flash * 0.5})`;
-      ctx.beginPath();
-      ctx.arc(m.x, m.y, m.r + 10, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    const gradient = ctx.createRadialGradient(m.x - 3, m.y - 3, 0, m.x, m.y, m.r);
-    if (m.type === 'A') {
-      gradient.addColorStop(0, '#fca5a5');
-      gradient.addColorStop(1, '#ef4444');
-    } else {
-      gradient.addColorStop(0, '#93c5fd');
-      gradient.addColorStop(1, '#3b82f6');
-    }
-    ctx.fillStyle = gradient;
-    ctx.beginPath();
-    ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 11px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(m.type, m.x, m.y);
-
-    // Energy indicator (small bar)
-    const eRatio = m.energy / 100;
-    ctx.fillStyle = `rgba(${255 * eRatio}, ${255 * (1 - eRatio)}, 0, 0.6)`;
-    ctx.fillRect(m.x - 8, m.y + m.r + 3, 16 * eRatio, 3);
-  });
-
-  // Update stats
-  const rate = effectiveCount > 0 ? (effectiveCount / Math.max(collisionCount, 1) * 100).toFixed(1) : '0.0';
-  document.getElementById('collisionStats').innerHTML = `
-    总碰撞：<span class="eq">${collisionCount}</span> 次 | 
-    有效碰撞：<span class="r">${effectiveCount}</span> 次 | 
-    有效比率：<span class="c">${rate}%</span>
-  `;
-
-  animFrame = requestAnimationFrame(drawCollision);
-}
+/* collision-replacement:end */
 
 // ===== RATE EQUATION TAB =====
 let rateOrder = 1;
@@ -481,6 +334,9 @@ function initEnergy() {
 
 // ===== INIT =====
 function initTab() {
+/* collision-display-reset:start */
+  document.getElementById('collision-chart').hidden = true;
+/* collision-display-reset:end */
   cancelAnimationFrame(animFrame);
   const pathView = currentTab === 'catalyst' || currentTab === 'energy';
   panel.classList.toggle('catalysis-panel', pathView);

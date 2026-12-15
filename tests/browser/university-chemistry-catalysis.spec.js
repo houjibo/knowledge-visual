@@ -76,5 +76,6 @@ test('模型加载失败时说明故障并保留其他页签', async ({page}) =>
   await expect(page.locator('#panelArea')).toContainText('催化模型未加载');
   await expect(page.locator('#mainCanvas')).toBeHidden();
   await page.getByRole('button', {name: /碰撞理论/}).press('Enter');
-  await expect(page.locator('#mainCanvas')).toBeVisible();
+  await expect(page.locator('#collision-chart')).toBeVisible();
+  await expect(page.locator('#mainCanvas')).toBeHidden();
 });

@@ -1,5 +1,7 @@
 # 项目差距与后续方向
 
+2026-12-15 [大学化学碰撞理论](assessments/university-chemistry-collision-2026-12-15.md)补充能量与取向判断。速率方程页签仍待单独核查。
+
 2026-12-15 [小学保护学校观察数据](assessments/primary-information-data-safety-2026-12-15.md)补充数据安全与平台证据判断。真实平台评估和学校规程仍待核。
 
 2026-12-15 [小学用数据讲故事](assessments/primary-information-data-story-2026-12-15.md)补充给定数据整理与图表观点练习。真实采集、数据安全和开放表达仍待核。

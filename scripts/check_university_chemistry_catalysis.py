@@ -6,6 +6,7 @@ import struct
 
 from check_physics_measurement_evidence import lesson_resources
 from check_reference_topic_evidence import local_file
+from check_university_collision_history import catalysis_resources
 
 ROOT = Path(__file__).resolve().parents[1]
 REVIEW = 'docs/assessments/university-chemistry-catalysis-2026-12-15.json'
@@ -57,7 +58,7 @@ def check_catalysis(review=None):
     a = r['activity']
     assert a['uncatalyzed_forward'] - a['delta'] == a['uncatalyzed_reverse']
     assert a['catalyzed_forward'] - a['delta'] == a['catalyzed_reverse']
-    assert r['resources'] == {p: digest(p) for p in lesson_resources(ROOT, PAGE)}
+    assert r['resources'] == catalysis_resources(ROOT, PAGE, lesson_resources(ROOT, PAGE))
     assert r['browser_test'] == 'tests/browser/university-chemistry-catalysis.spec.js'
     assert (r['local_browser_passed'], r['model_profiles']) == (6, 5780)
     assert [i['viewport_width'] for i in r['images']] == [1280, 320]
