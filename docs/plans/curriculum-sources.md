@@ -82,3 +82,5 @@
 2026-12-15 [传输记录校验](../assessments/primary-information-check-digits-2026-12-15.md)沿用学校修订版第二学段第 4 项，保留此前编码活动发布资源指纹。
 
 2026-12-15 [大学化学催化路径](../assessments/university-chemistry-catalysis-2026-12-15.md)补核 MIT 5.60 第 34 讲及 OpenStax 12.7、13.3。来源与有限材料分别记录。
+
+2026-12-15 [小学用数据讲故事](../assessments/primary-information-data-story-2026-12-15.md)定位学校修订版第二学段第 6 项、学业要求与跨学科第 3 场景。

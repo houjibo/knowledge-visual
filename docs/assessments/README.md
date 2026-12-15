@@ -1,5 +1,7 @@
 # 站点评估基线
 
+[小学信息科技用借阅数据讲故事](primary-information-data-story-2026-12-15.md)。学生整理虚构记录、阅读图表并判断观点范围。
+
 [大学化学催化路径与平衡](university-chemistry-catalysis-2026-12-15.md)以同一反应端点和正逆势垒替换分子运动加速的演示。
 
 [小学信息科技传输记录校验](primary-information-check-digits-2026-12-15.md)。三轮练习区分单数字替换和交换漏检，真实传输与数据安全仍待核。

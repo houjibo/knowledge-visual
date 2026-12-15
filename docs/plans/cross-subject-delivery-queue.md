@@ -1,5 +1,7 @@
 # 全站差距交付队列与跨学科轮换
 
+本轮[小学用数据讲故事](../assessments/primary-information-data-story-2026-12-15.md)补充数据整理、图表与观点判断。后续核查数据安全并继续轮换其他学科。
+
 小学传输校验归档 `a8e0a4b1` 已通过 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/49463883727)，公网版本一致，10 个远端 Git 文件指纹匹配。
 
 本轮[大学化学催化路径](../assessments/university-chemistry-catalysis-2026-12-15.md)修正同温度下催化作用的展示，并增加正逆势垒判断。后续核查动力学其他页签，继续轮换数据安全与可视化任务。

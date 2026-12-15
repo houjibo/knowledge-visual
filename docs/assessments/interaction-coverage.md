@@ -127,6 +127,7 @@
 - [图书编码与解码 · 小学计算机](../../computer/primary/encoding-rules.html)
   - 桌面与窄屏选择组码与序号，核查重复、解码、重新编辑、键盘和存储失败；真实学习者达成及数据校验另审。 [primary-encoding-rules.spec.js](../../tests/browser/primary-encoding-rules.spec.js)
   - 三轮传输记录核对单数字替换、交换漏检和校验位错误，并练习解释局限。桌面与窄屏验证订正、重置、键盘和模型加载失败。 [primary-data-check-digits.spec.js](../../tests/browser/primary-data-check-digits.spec.js)
+  - 整理虚构借阅记录，核对零起点条形图、本数差和观点范围；验证键盘、窄屏、重编辑与模型加载失败。 [primary-data-story.spec.js](../../tests/browser/primary-data-story.spec.js)
 - [循环指令工坊 · 小学计算机](../../computer/primary/repeat-loops.html)
   - 桌面与移动模拟检查循环体/展开的逐步坐标与轮次、两/三/四次结果、碰墙边界、暂停恢复与编辑/离开清理、重置、失败重试及损坏存储、历史完成、320px/减少动态效果/键盘、发现进度和直接文件模式；真实设备、读屏器及真实学习效果尚未验收。 [primary-computer-repeat-loops.spec.js](../../tests/browser/primary-computer-repeat-loops.spec.js)
 - [指令小机器人 · 小学计算机](../../computer/primary/robot-algorithms.html)

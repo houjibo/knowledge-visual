@@ -1,5 +1,6 @@
 """Reconstruct the published encoding page before the additive check exercise."""
 import hashlib
+from check_primary_story_history import previous_data_check_page, STORY_SCRIPTS
 from pathlib import Path
 
 NEW_SCRIPTS = {
@@ -9,7 +10,7 @@ NEW_SCRIPTS = {
 
 
 def previous_encoding_page(raw):
-    text = raw.decode('utf-8')
+    text = previous_data_check_page(raw).decode('utf-8')
     for label in ['activity', 'scripts']:
         prefix = '<!-- data-check-' + label + ':start -->'
         suffix = '<!-- data-check-' + label + ':end -->\n'
@@ -22,10 +23,10 @@ def previous_encoding_page(raw):
 
 def historical_resources(root, page, resources):
     result = {}
-    for name in resources - NEW_SCRIPTS:
+    for name in resources - NEW_SCRIPTS - STORY_SCRIPTS:
         raw = (root / name).read_bytes()
         if name == page:
             raw = previous_encoding_page(raw)
         result[name] = hashlib.sha256(raw).hexdigest()
-    assert NEW_SCRIPTS <= resources, 'check exercise scripts missing'
+    assert NEW_SCRIPTS | STORY_SCRIPTS <= resources, 'check exercise scripts missing'
     return result

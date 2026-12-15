@@ -6,6 +6,7 @@ import struct
 
 from check_physics_measurement_evidence import lesson_resources
 from check_primary_encoding_history import previous_encoding_page
+from check_primary_story_history import data_check_resources
 from check_reference_topic_evidence import local_file
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,7 +37,7 @@ def check_data_check(review=None):
         'rule': 'sum-mod-10-complement',
         'rounds': ['single-payload-substitution', 'digit-transposition', 'check-digit-substitution'],
         'progress_scope': 'session-only', 'identity_verified': False}
-    assert r['resources'] == {p: digest(p) for p in lesson_resources(ROOT, PAGE)}
+    assert r['resources'] == data_check_resources(ROOT, PAGE, lesson_resources(ROOT, PAGE))
     assert r['browser_test'] == 'tests/browser/primary-data-check-digits.spec.js'
     assert (r['local_browser_passed'], r['related_encoding_browser_passed'], r['single_digit_mutations']) == (4, 6, 36000)
     assert [i['viewport_width'] for i in r['images']] == [1280, 320]
