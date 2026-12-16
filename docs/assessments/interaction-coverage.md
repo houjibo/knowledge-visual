@@ -269,6 +269,7 @@
   - 八页测验模式键盘操作、回看计分、重测、错误反馈及学段进度刷新；初高中各一页文件协议和存储失败。未全面验证探索操作、题目知识和无障碍。 [math-shared-quiz.spec.js](../../tests/browser/math-shared-quiz.spec.js)
 - [反比例函数 - 初中数学九年级](../../math/middle/inverse-function.html)
   - 桌面与窄屏检查系数符号、开点和两支曲线，逐一核对 21 个系数与五个横坐标的读数；新增两系数各三点的自主列表、函数值订正、逐支趋势判断、键盘、重置和 320px 无溢出回归，文件直开与项目子路径通过。一般系数、真实学习者达成与实机读屏待核。 [middle-inverse-function-boundary.spec.js](../../tests/browser/middle-inverse-function-boundary.spec.js)
+  - 自填同支点和非零系数，推导差值符号、判断正负系数的分支变化并辨析跨零反例。 [middle-inverse-branch-proof.spec.js](../../tests/browser/middle-inverse-branch-proof.spec.js)
 - [无理数夹逼实验室 · 初中数学](../../math/middle/irrational-root-bounds.html)
   - 桌面与移动视口验证自选非完全平方数、正方形与数轴同步、整数/十分位夹逼、错误修正、平方比较理由、手动计算器输入、三组独立进度、目录搜索、320px 键盘、文件直开、存储失败重试及发布子路径；其他无理数、真实学习者、实体计算器、实机及整页屏幕阅读器仍待核。 [middle-irrational-root-bounds.spec.js](../../tests/browser/middle-irrational-root-bounds.spec.js)
 - [一元一次方程 - 初中数学七年级](../../math/middle/linear-equation.html)

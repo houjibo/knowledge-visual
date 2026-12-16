@@ -99,7 +99,10 @@ function sha256(path) {
 assert.equal(materials.curriculum_item_id, 'CE25-MATH-L4-FUN-INV-02');
 assert.equal(materials.status, 'partial');
 assert.equal(materials.student_attainment, null);
-assert.equal(sha256(materials.implementation.page.path), materials.implementation.page.sha256);
+// Preserve the dated page fingerprint after removing the marked later activity.
+const {previousPage} = require('../scripts/inverse_branch_proof_history.cjs');
+const priorPage = previousPage(readFileSync(resolve(repositoryRoot, materials.implementation.page.path)));
+assert.equal(createHash('sha256').update(priorPage).digest('hex'), materials.implementation.page.sha256);
 assert.equal(sha256(materials.implementation.model.path), materials.implementation.model.sha256);
 for (const screenshot of materials.verification.visual_review) {
   const path = resolve(repositoryRoot, 'docs/assessments', screenshot.path);
