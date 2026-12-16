@@ -49,6 +49,13 @@ def check(review=None):
         raw=(ROOT/path).read_bytes()
         assert image['path']==path and image['sha256']==digest(raw) and image['actually_viewed'] is True
         assert raw[:8]==b'\x89PNG\r\n\x1a\n' and struct.unpack('>I',raw[16:20])[0]==image['width']
+    if 'publication' in r:
+        p=r['publication']
+        assert p['revision']=='85d1a244f5c0ad4ae7e4c81a0e51bef7843d04c7'
+        assert p['actions_run']==49726661537 and p['successful_jobs']==7 and p['site_files_modified'] is False
+        assert p['verified_public_resources']==143 and p['matching_public_resources']==len(r['resources'])
+        assert p['normal_public_browser_passed']==4 and p['local_smoke_pages']==429
+        assert p['local_full_browser']=='interrupted; full matrix verified by Actions'
     return True
 
 

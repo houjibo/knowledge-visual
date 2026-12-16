@@ -19,8 +19,8 @@
 15. [高中化学性质预测与检验](../assessments/high-chemistry-property-evidence-2026-12-16.md)已补三项模拟任务并完成全量和公开验收。浓度未知时要求识别证据边界。真实实验、制取装置和更多干扰仍待核。
 16. [高中化学制取装置选择](../assessments/high-chemistry-apparatus-choice-2026-12-16.md)已补三项发生、收集装置和理由选择，完成全量与公开验收。真实操作仍待教师取证。
 17. [大学人工智能图灵测试与证据边界](../assessments/university-ai-turing-test-2026-12-16.md)已补五个案例，完成全量与公开验收。CS2023 第 3.a 项和示例结果 1 仅有局部材料。
-18. [小学人工智能文具数据采集与标注](../assessments/primary-ai-data-collection-2026-12-16.md)已实现观察记录、逐条复查与理解检查，专项测试通过。全量与公开验收待确认。
-19. 继续轮换核对其他学科的局部缺口，依据来源、现有材料和可观察学习行为选择下一片。
+18. [小学人工智能文具数据采集与标注](../assessments/primary-ai-data-collection-2026-12-16.md)已实现观察记录、逐条复查与理解检查，专项测试、Actions 全量矩阵与公开验收通过。实物观察准确性仍需教师核验。
+19. 轮换至初中数学，核对 CE25 第四学段反比例函数②。现有自主描点仅覆盖 k=±6；下一片补一般非零 k 下同一分支变化的代数解释与跨零反例。
 
 每片依次核对来源、复现差距、建立可操作任务、运行全量检查、推送并核对公开版本与资源，随后归档。学业要求和内容要求分别记录，未取得完整分母时不发布覆盖率。
 
@@ -204,3 +204,5 @@
 高中化学制取装置 f9cb901e 已通过 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/49702489694)，公网十三份运行资源匹配，桌面与移动四项公开交互通过。
 
 大学人工智能图灵测试 `d145a0df` 已通过 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/49717803511)，公网六份运行资源匹配，桌面与移动正常操作通过。
+
+小学文具数据采集与标注 `85d1a244` 已通过 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/49726661537)，公网六份运行资源匹配，桌面与移动四项正常操作通过。
