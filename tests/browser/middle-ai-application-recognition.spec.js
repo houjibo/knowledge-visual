@@ -124,7 +124,7 @@ test('classifies apps, judges impacts and capability boundary', async ({page}) =
   expect(remoteRequests).toEqual([]);
 
   await page.goto(siteRoot);
-  await expect(page.locator('[data-subject="ai"]')).toHaveAttribute('data-total', '15');
+  await expect(page.locator('[data-subject="ai"]')).toHaveAttribute('data-total', '16');
   await page.getByRole('combobox', {name: '学科', exact: true}).selectOption('ai');
   await page.getByRole('combobox', {name: '学段', exact: true}).selectOption('middle');
   await page.getByRole('searchbox', {name: '关键词'}).fill('AI 应用识别');

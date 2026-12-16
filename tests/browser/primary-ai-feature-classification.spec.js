@@ -54,7 +54,7 @@ test('本机进度存储被拒绝时分类实验仍可完成', async ({page}) =>
 
 test('小学 AI 目录、首页搜索和进度统计可以直达新主题', async ({page}) => {
   await page.goto('/ai/primary/index.html');
-  await expect(page.locator('#stage-progress')).toContainText('已完成 0/1');
+  await expect(page.locator('#stage-progress')).toContainText('已完成 0/2');
   await page.goto('/');
   await page.getByRole('combobox', {name: '学科', exact: true}).selectOption('ai');
   await page.getByRole('combobox', {name: '学段', exact: true}).selectOption('primary');
@@ -65,11 +65,11 @@ test('小学 AI 目录、首页搜索和进度统计可以直达新主题', asyn
   await result.click();
   await page.getByRole('button', {name: '查看真实标签'}).click();
   await page.goto('/ai/primary/index.html');
-  await expect(page.locator('#stage-progress')).toContainText('本机已记录完成 1/1');
+  await expect(page.locator('#stage-progress')).toContainText('本机已记录完成 1/2');
   await expect(page.locator('[data-topic-slug="feature-classification-lab"] [data-completion]'))
     .toHaveText('✓ 已完成');
   await page.goto('/');
-  await expect(page.locator('[data-subject="ai"] .sp-label')).toContainText('已学 1/15');
+  await expect(page.locator('[data-subject="ai"] .sp-label')).toContainText('已学 1/16');
 });
 
 test('小学人工智能主题在 320px 下无横向溢出且主要控件可见', async ({page}) => {

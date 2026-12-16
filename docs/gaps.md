@@ -1,5 +1,7 @@
 # 项目差距与后续方向
 
+2026-12-16 [小学文具数据采集与标注](assessments/primary-ai-data-collection-2026-12-16.md)补充自主观察与标签复查。实物采集准确性和课堂达成仍待教师核验。
+
 2026-12-16 [大学人工智能图灵测试与证据边界](assessments/university-ai-turing-test-2026-12-16.md)补充五个虚构案例。其他智能行为主题和真实学习者达成仍待核。
 
 2026-12-16 [高中化学制取装置选择](assessments/high-chemistry-apparatus-choice-2026-12-16.md)补充三项装置与理由选择模拟。真实操作和其他检验情境仍待取证。
