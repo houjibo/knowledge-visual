@@ -1,5 +1,7 @@
 # 项目差距与后续方向
 
+2026-12-16 [高中化学制取装置选择](assessments/high-chemistry-apparatus-choice-2026-12-16.md)补充三项装置与理由选择模拟。真实操作和其他检验情境仍待取证。
+
 2026-12-16 [高中化学性质预测与检验](assessments/high-chemistry-property-evidence-2026-12-16.md)增加三项限定候选模拟。制取装置、实际操作及其他干扰情境仍待核。
 
 2026-12-16 [小学四则运算选择与逆运算验算](assessments/primary-math-operation-choice-2026-12-16.md)补充八题自主选择与验算。独立解释、迁移和熟练程度仍待取证。

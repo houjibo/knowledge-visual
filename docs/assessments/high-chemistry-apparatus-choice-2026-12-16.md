@@ -19,3 +19,7 @@
 ## 全量验证
 
 CI 双进程配置下 `npm run check` 通过。浏览器测试 4,487 项通过，15 项按配置跳过，开发站与发布包各加载 427 页。
+
+## 发布核验
+
+提交 f9cb901e 的 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/49702489694)全部成功。143 个公开资源核验通过，13 份本页运行资源与提交一致，桌面与移动共四项公开交互通过。
