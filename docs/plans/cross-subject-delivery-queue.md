@@ -18,7 +18,8 @@
 14. [小学四则运算选择与逆运算验算](../assessments/primary-math-operation-choice-2026-12-16.md)已完成八题任务、全量检查和公开验收。独立解释与口算熟练程度仍待核。
 15. [高中化学性质预测与检验](../assessments/high-chemistry-property-evidence-2026-12-16.md)已补三项模拟任务并完成全量和公开验收。浓度未知时要求识别证据边界。真实实验、制取装置和更多干扰仍待核。
 16. [高中化学制取装置选择](../assessments/high-chemistry-apparatus-choice-2026-12-16.md)已补三项发生、收集装置和理由选择，完成全量与公开验收。真实操作仍待教师取证。
-17. 轮换至大学人工智能，核对 CS2023 AI-Introduction 第 3.a 项图灵测试及局限。现有智能体环境任务未覆盖该项，先核来源和现有页面，再设计证据判断任务。
+17. [大学人工智能图灵测试与证据边界](../assessments/university-ai-turing-test-2026-12-16.md)已补五个案例，完成全量与公开验收。CS2023 第 3.a 项和示例结果 1 仅有局部材料。
+18. 轮换至小学人工智能，依据 2025 通识指南技能段补数据采集与标注。现有水果分类使用预设标签，下一片先核已有材料，再设计学生观察、记录、标注与复查本地样例的任务。真实采集与课堂达成分别取证。
 
 每片依次核对来源、复现差距、建立可操作任务、运行全量检查、推送并核对公开版本与资源，随后归档。学业要求和内容要求分别记录，未取得完整分母时不发布覆盖率。
 
@@ -200,3 +201,5 @@
 高中化学性质预测 77d3e28d 已通过 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/49686307721)，公网十份运行资源匹配，桌面与移动四项公开交互通过。
 
 高中化学制取装置 f9cb901e 已通过 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/49702489694)，公网十三份运行资源匹配，桌面与移动四项公开交互通过。
+
+大学人工智能图灵测试 `d145a0df` 已通过 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/49717803511)，公网六份运行资源匹配，桌面与移动正常操作通过。
