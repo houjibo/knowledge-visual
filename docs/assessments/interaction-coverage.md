@@ -41,6 +41,7 @@
 - [化学实验 · 互动可视化](../../chemistry/high/12-experiment.html)
   - 桌面与移动浏览器验证四种实验模式的页签语义、选中状态与面板关联、左右方向键循环、Home/End、Enter/Space、鼠标/触屏激活、各模式既有操作及 320px 无横向溢出；真实设备、屏幕阅读器和全部实验教学内容未全面验收。 [high-chemistry-experiment-tabs-accessibility.spec.js](../../tests/browser/high-chemistry-experiment-tabs-accessibility.spec.js)
   - 三项性质预测、检验方案与证据结论，含浓度未知限制和订正。 [high-chemistry-property-evidence.spec.js](../../tests/browser/high-chemistry-property-evidence.spec.js)
+  - 三项气体制取模拟的发生装置、收集装置和理由选择，含示意图与订正。 [high-chemistry-apparatus-choice.spec.js](../../tests/browser/high-chemistry-apparatus-choice.spec.js)
 - [化学键与分子结构 · 互动可视化](../../chemistry/high/chemical-bond.html)
   - 模式和分子键盘选择、六题进度、存储失败、水与 BF₃ 键角及三种分子的化学偶极箭头；完整轨道与无障碍未验收。 [chemical-bond-learning.spec.js](../../tests/browser/chemical-bond-learning.spec.js)
 - [晶体结构 · 高中化学互动可视化](../../chemistry/high/crystal-structure.html)
