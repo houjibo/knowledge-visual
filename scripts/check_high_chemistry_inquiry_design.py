@@ -4,6 +4,7 @@ import json
 import struct
 from pathlib import Path
 from check_high_chemistry_inquiry_history import PAGE,PREVIOUS,previous_page
+from check_high_chemistry_property_history import prior_page, ASSETS
 from check_physics_measurement_evidence import lesson_resources
 from check_reference_topic_evidence import local_file
 
@@ -32,14 +33,20 @@ def check_inquiry(review=None):
     assert hashlib.sha256(previous_page(local_file(ROOT,PAGE).read_bytes())).hexdigest()==r['previous_page_sha256']==PREVIOUS
     row=next(x for x in walk['requirements'] if x['id']==r['id'])
     assert walk['inquiry_design_review']==REVIEW and row['status']=='partial' and REVIEW in row['evidence']
-    assert [(x['key'],x['status']) for x in row['diagnostic_checks']]==[
-        ('variable-control','partial'),('separation','partial'),('other-experiments','unmapped')]
+    assert [(x['key'],x['status']) for x in row['diagnostic_checks'][:2]]==[
+        ('variable-control','partial'),('separation','partial')]
+    other = row['diagnostic_checks'][2]
+    assert other['key']=='other-experiments'
+    assert other['status']=='partial' and walk['property_evidence_review'] in other['evidence']
     assert walk.get('coverage_percentage') is None and walk.get('attainment_claim') in (None,False)
     assert r['mapping']=={'status':'partial','other_requirements_upgraded':False,'student_attainment':False}
     assert r['tasks']==['temperature','size','salt','water']
     assert (r['model_combinations'],r['local_browser_passed'])==(510,6)
     assert r['browser_test']=='tests/browser/high-chemistry-inquiry-design.spec.js'
-    assert r['resources']=={p:digest(p) for p in sorted(lesson_resources(ROOT,PAGE))}
+    historical_resources = lesson_resources(ROOT,PAGE) - ASSETS
+    historical_digests = {p:digest(p) for p in sorted(historical_resources)}
+    historical_digests[PAGE] = hashlib.sha256(prior_page(local_file(ROOT,PAGE).read_bytes())).hexdigest()
+    assert r['resources']==historical_digests
     assert [i['width'] for i in r['images']]==[1280,320]
     for image in r['images']:
         path=f"docs/assessments/evidence/chem-inquiry-{image['width']}.png"

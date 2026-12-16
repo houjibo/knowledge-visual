@@ -1,13 +1,14 @@
 """Recover the lab page before the inquiry activity was added."""
 import hashlib
 import re
+from check_high_chemistry_property_history import prior_page
 
 PAGE='chemistry/high/12-experiment.html'
 PREVIOUS='cef2b95e0e02d4476b1c9e6f1933b9718d29734bfaac065efe88c94599c5f634'
 
 
 def previous_page(raw):
-    text=raw.decode('utf-8')
+    text=prior_page(raw).decode('utf-8')
     for pattern in (
         r'\n<!-- inquiry-design:assets:start -->.*?<!-- inquiry-design:assets:end -->',
         r'    <!-- inquiry-design:section:start -->.*?    <!-- inquiry-design:section:end -->\n',
