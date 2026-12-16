@@ -105,3 +105,7 @@
 ## 大学智能体与环境判断
 
 [四场景练习](../assessments/university-ai-agent-environments-2026-12-16.md)补充可观测性、状态转移与主要策略判断。CS2023 其余主题和学习结果继续按来源逐项核查。
+
+### 大学图灵测试与证据边界
+
+依据 CS2023 AI-Introduction 第 3.a 项及示例结果 1，新增[图灵测试与证据边界](../assessments/university-ai-turing-test-2026-12-16.md)。五个虚构案例比较对话条件、重复记录、中文房间与任务范围。其他智能行为主题和学习者达成仍待核。

@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：393；已登记部分交互证据：271；尚未登记：122。
+主题总数：394；已登记部分交互证据：272；尚未登记：122。
 
 ## 已登记部分交互证据
 
@@ -36,6 +36,8 @@
   - 四场景环境与主要策略判断、逐项反馈、保存重试和文件及发布路径。 [university-ai-agent-environments.spec.js](../../tests/browser/university-ai-agent-environments.spec.js)
 - [神经元前向计算器 · 大学人工智能双输入单输出神经元示意图](../../ai/uni/neuron-forward-pass.html)
   - 桌面与移动浏览器验证两个独立学科入口、旧主题地址跳转、四个首批主题的核心计算、正确/错误反馈、完成记录或存储失败、重置、键盘操作、旧进度迁移及 320px 窄屏；标准课程覆盖、真实设备和整页屏幕阅读器仍未验收。 [split-subjects-learning.spec.js](../../tests/browser/split-subjects-learning.spec.js)
+- [图灵测试与证据边界 · 大学人工智能](../../ai/uni/turing-test.html)
+  - 比较文字对话、声音干扰、重复记录、中文房间与任务范围，核对结论和理由、返回订正及保存重试。 [university-ai-turing-test.spec.js](../../tests/browser/university-ai-turing-test.spec.js)
 - [元素周期律 · 互动可视化](../../chemistry/high/02-periodic.html)
   - 桌面与移动视口验证三个主题页签的 ARIA 关系、唯一 Tab 停靠点、左右方向键循环、Home/End、Enter/Space、指针选择、内容同步及 320px 无横向溢出；真实设备、屏幕阅读器以及周期表、趋势图和测验的全部化学内容未验收。 [chemistry-periodic-tabs-accessibility.spec.js](../../tests/browser/chemistry-periodic-tabs-accessibility.spec.js)
 - [化学实验 · 互动可视化](../../chemistry/high/12-experiment.html)

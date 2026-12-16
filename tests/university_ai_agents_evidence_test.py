@@ -15,7 +15,7 @@ class AgentEvidenceTest(unittest.TestCase):
             lambda r: r['boundary'].update(student_attainment=True),
             lambda r: r['source'].update(reviewed_pdf_pages=[5]),
             lambda r: r['topics'][0].update(status='verified'),
-            lambda r: r['illustrative_outcomes'][0].update(status='partial'),
+            lambda r: r['illustrative_outcomes'][1].update(status='partial'),
             lambda r: r['resources'].update({REVIEW:'0'*64}),
         ):
             r=json.loads((ROOT/REVIEW).read_text())
