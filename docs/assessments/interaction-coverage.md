@@ -588,6 +588,7 @@
 - [动量 - 高中物理互动可视化](../../physics/high/momentum.html)
   - 桌面与窄屏验证四主题键盘导航、三张画布切换/缩放后的尺寸与绘制、可调冲量时长和动量定理、三种碰撞守恒及有符号动量柱、反冲参数锁定与重置清理，以及三道不同题的首次作答和刷新恢复。真实设备、整页屏幕阅读器和全部物理边界组合尚未全面验收。 [momentum-interaction-reliability.spec.js](../../tests/browser/momentum-interaction-reliability.spec.js)
 - [运动的描述 · 高中物理互动可视化](../../physics/high/motion.html)
+  - 比较列车研究起止位置，选择模型与证据并写理由对照。 [particle-argument.spec.js](../../tests/browser/particle-argument.spec.js)
   - 桌面和 320px 窄屏验证键盘进入练习、五道不同题按固定顺序展示、概念题隐藏无关画布、面积题和匀加速题显示对应图形与可访问名称、答案按钮 Enter/Space 作答、首次作答锁定、错题反馈、切换模式后状态保留、三道不同题完成、轮末成绩和重练去重。未全面核验运动模拟模型、真实设备及整页屏幕阅读器。 [high-motion-practice-learning-reliability.spec.js](../../tests/browser/high-motion-practice-learning-reliability.spec.js)
   - 比较虚构小车的反应和制动距离，选择安全计划并说明依据，验证订正、键盘、窄屏与脚本故障。 [high-motion-safety.spec.js](../../tests/browser/high-motion-safety.spec.js)
 - [牛顿运动定律 - 高中物理互动可视化](../../physics/high/newton-laws.html)

@@ -5,6 +5,7 @@ import struct
 from pathlib import Path
 
 from check_motion_safety_history import previous_motion_page
+from particle_argument_history import before_particle_argument
 from check_physics_measurement_evidence import lesson_resources
 from check_reference_topic_evidence import local_file
 
@@ -47,7 +48,10 @@ def check_safety(review=None):
     checks={x['key']:x for x in row['diagnostic_checks']}
     assert checks['safety']['status']=='partial' and checks['safety']['evidence']==[PAGE]
     assert checks['explanation']['status']=='unmapped' and not checks['explanation']['evidence']
-    assert r['resources']=={p:digest(p) for p in lesson_resources(ROOT,PAGE)}
+    paths=lesson_resources(ROOT,PAGE) - {'physics/high/assets/particle-argument.css','physics/high/assets/particle-argument-model.js','physics/high/assets/particle-argument.js'}
+    current={p:digest(p) for p in paths if p!=PAGE}
+    current[PAGE]=hashlib.sha256(before_particle_argument(local_file(ROOT,PAGE).read_bytes())).hexdigest()
+    assert r['resources']==current
     assert (r['browser_test'],r['local_browser_passed'],r['model_cases'])==('tests/browser/high-motion-safety.spec.js',6,6)
     assert [i['width'] for i in r['images']]==[1280,320]
     for image in r['images']:

@@ -247,4 +247,8 @@
 
 ## 第 32 片
 
-[初中有理数运算律改写](../assessments/middle-rational-laws-2026-12-21.md)补充四个固定算式的改写、运算律和结果判断。一般推导、自主构造和熟练程度待核，全量检查与公开验收待核。
+[初中有理数运算律改写](../assessments/middle-rational-laws-2026-12-21.md)补充四个固定算式的改写、运算律和结果判断。一般推导、自主构造和熟练程度待核。全量检查与公开验收已通过，提交 f1d997e0 的[七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/50686338348)成功。
+
+## 第 33 片
+
+[高中物理质点模型论证](../assessments/high-particle-argument-2026-12-21.md)增加研究起止位置、模型与证据选择和书面理由对照。自由文本质量与独立迁移待核，全量检查与公开验收待核。
