@@ -12,4 +12,4 @@
 
 ## 验证
 
-模型以数值差分复核力方向并检查各能量交点。桌面与 320px 窄屏 8 项专项通过，涵盖错误预测、势垒边界、文件直开、发布子路径和模型缺失。已查看[桌面](evidence/potential-diagram-1280.png)和[窄屏](evidence/potential-diagram-320.png)截图。来源与资源指纹见[结构化记录](university-potential-diagram-2026-12-20.json)。全量 `npm run check` 通过，浏览器 4549 项通过、15 项按配置跳过，开发与发布包各加载 430 页。公开验收待核。
+模型以数值差分复核力方向并检查各能量交点。桌面与 320px 窄屏 8 项专项通过，涵盖错误预测、势垒边界、文件直开、发布子路径和模型缺失。已查看[桌面](evidence/potential-diagram-1280.png)和[窄屏](evidence/potential-diagram-320.png)截图。来源与资源指纹见[结构化记录](university-potential-diagram-2026-12-20.json)。全量 `npm run check` 通过，浏览器 4549 项通过、15 项按配置跳过，开发与发布包各加载 430 页。[Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/50598666371)全部成功。公开版本与提交一致，143 个发布资源及 4 份活动资源匹配，桌面与移动 4 项正常操作通过。
