@@ -369,3 +369,5 @@
 2026-12-20 [大学物理斜面支持力与摩擦力](assessments/university-contact-force-2026-12-20.md)补充静摩擦临界、已滑动状态及瞬时加速度。MIT 第 6 课记为部分材料，真实测量和其他接触约束仍待核。
 
 初中人工智能的智能体项目实践已有[本地图书咨询规则任务](assessments/middle-ai-library-agent-2026-12-20.md)，真实项目和学习迁移仍待核。
+
+大学化学已补[锌铜电池电势预测](assessments/university-nernst-prediction-2026-12-20.md)的有限模型，真实电池测量和完整课程映射待核。

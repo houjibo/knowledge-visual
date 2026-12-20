@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：396；已登记部分交互证据：275；尚未登记：121。
+主题总数：396；已登记部分交互证据：276；尚未登记：120。
 
 ## 已登记部分交互证据
 
@@ -84,6 +84,8 @@
   - 从给定反应物和产物系数推断每个产物的原子数及化学式，核对依据、订正、草稿与窄屏。 [middle-reaction-composition.spec.js](../../tests/browser/middle-reaction-composition.spec.js)
 - [金属和金属材料 · 初中化学互动可视化](../../chemistry/middle/13-metals.html)
   - 测验重复计分、四题通关、刷新与写入失败；不代表整页模拟或内容已验收。 [physics-chemistry-quizzes.spec.js](../../tests/browser/physics-chemistry-quizzes.spec.js)
+- [电化学 · 能斯特方程 · 互动可视化](../../chemistry/uni/electrochem.html)
+  - 在理想锌铜电池的四种浓度情境中计算反应商、电势及其相对标准电势的变化。 [university-nernst-prediction.spec.js](../../tests/browser/university-nernst-prediction.spec.js)
 - [化学平衡 · 大学化学互动可视化](../../chemistry/uni/equilibrium.html)
   - 综合练习逐题得分、重试及完成；未覆盖平衡和相图模拟。 [equilibrium-quiz.spec.js](../../tests/browser/equilibrium-quiz.spec.js)
 - [化学动力学 · 互动可视化](../../chemistry/uni/kinetics.html)
@@ -763,7 +765,6 @@
 - [配位化学 · 大学化学互动可视化](../../chemistry/uni/10-coordination.html)
 - [应用电化学 · 互动可视化](../../chemistry/uni/applied-electrochem.html)
 - [胶体与界面化学 · 丁达尔效应 · 大学化学互动可视化](../../chemistry/uni/colloid.html)
-- [电化学 · 能斯特方程 · 互动可视化](../../chemistry/uni/electrochem.html)
 - [相平衡与相图 · 水的三相图 · 大学化学互动可视化](../../chemistry/uni/phase-equilibrium.html)
 - [高分子化学 · 互动可视化](../../chemistry/uni/polymer.html)
 - [量子化学基础 · 大学化学互动可视化](../../chemistry/uni/quantum-chemistry.html)
