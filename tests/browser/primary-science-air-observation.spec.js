@@ -22,7 +22,7 @@ async function choose(page, group, value) {
 test('先留初步记录，再对照安全观察卡订正三项描述', async ({page}, info) => {
   const reveal = page.getByRole('button', {name: '保存初步记录并查看观察卡'});
   const check = page.getByRole('button', {name: '核对我的描述'});
-  const status = page.getByRole('status');
+  const status = page.locator('#airStatus');
   await reveal.press('Enter');
   await expect(status).toContainText('先为颜色、气味和状态各选一项');
   await expect(page.locator('#airObservationCard')).toBeHidden();
@@ -72,5 +72,5 @@ test('重置会清除本轮记录并要求重新完成三项', async ({page}) =>
   await expect(page.locator('#airFirstRecord')).toBeHidden();
   await expect(page.locator('#airFinalRecord')).toBeHidden();
   await page.getByRole('button', {name: '保存初步记录并查看观察卡'}).click();
-  await expect(page.getByRole('status')).toContainText('先为颜色、气味和状态各选一项');
+  await expect(page.locator('#airStatus')).toContainText('先为颜色、气味和状态各选一项');
 });

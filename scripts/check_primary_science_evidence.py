@@ -65,12 +65,16 @@ def check_mapping(source, content, academic):
     assert [(row['source_locator'], row['printed_pages']) for row in content['requirements']] == locators
     assert [r['printed_pages'] for r in academic['requirements']] == [[23]] * 4
     # Air requires its dedicated observation record; a density calculation is not evidence.
+    observation = academic.get('observation_record_review')
+    academic_judgments = ('partial', 'partial', 'partial' if observation else 'unmapped', 'unmapped')
     for walk, judgments in ((content, ('partial', 'partial', 'partial', 'partial', 'partial')),
-                            (academic, ('partial', 'partial', 'unmapped', 'unmapped'))):
+                            (academic, academic_judgments)):
         assert [r['status'] for r in walk['requirements']] == list(judgments)
         for row in walk['requirements']:
             if row['status'] == 'partial':
-                if row['id'] == 'CE25-SCIENCE-G12-MATTER-3':
+                if row['id'] == 'CE25-SCIENCE-G12-MATTER-ACADEMIC-3':
+                    assert observation in row['evidence'] and PAGE in row['evidence']
+                elif row['id'] == 'CE25-SCIENCE-G12-MATTER-3':
                     assert PAGE in row['evidence'] and AIR_REVIEW in row['evidence']
                     assert '真实课堂观察仍待核' in row['gap']
                 else:
@@ -109,7 +113,7 @@ def check_air_review(review):
 
 
 def current_lesson_files():
-    names = lesson_resources(ROOT, PAGE) - {'science/assets/design-brief-model.js', 'science/assets/design-brief.js', 'science/assets/paper-box-trial-model.js', 'science/assets/paper-box-trial.js'}
+    names = lesson_resources(ROOT, PAGE) - {'science/assets/design-brief-model.js', 'science/assets/design-brief.js', 'science/assets/paper-box-trial-model.js', 'science/assets/paper-box-trial.js', 'science/assets/observation-record.css', 'science/assets/observation-record-model.js', 'science/assets/observation-record.js'}
     resources = {name: sha256((ROOT / name).read_bytes()).hexdigest() for name in names}
     resources[PAGE] = sha256(previous_page((ROOT / PAGE).read_bytes())).hexdigest()
     return resources

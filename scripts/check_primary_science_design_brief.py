@@ -50,7 +50,7 @@ def check_brief(review=None):
     question=academic['requirements'][0]['diagnostic_checks'][0]
     assert question['key']=='question' and question['status']=='partial' and REVIEW in question['evidence']
     assert content['summary']=={'verified':0,'partial':3,'missing':0,'unmapped':2,'not-applicable':0}
-    names=lesson_resources(ROOT,PAGE)-{'science/assets/paper-box-trial-model.js','science/assets/paper-box-trial.js'}
+    names=lesson_resources(ROOT,PAGE)-{'science/assets/paper-box-trial-model.js','science/assets/paper-box-trial.js','science/assets/observation-record.css','science/assets/observation-record-model.js','science/assets/observation-record.js'}
     resources={p:digest(p) for p in names}
     resources[PAGE]=hashlib.sha256(without_trial(local_file(ROOT,PAGE).read_bytes())).hexdigest()
     assert r['resources']==resources

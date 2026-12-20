@@ -704,6 +704,7 @@
 - [磁铁的秘密 · 小学科学互动可视化](../../science/magnets.html)
   - 水平条形磁铁的预设磁极、距离和拖动同步、翻转、键盘物品测试、铁粉零距离边界，以及测验跳题、重测和保存失败恢复；不代表真实磁场计算或整页科学内容已验收。 [science-magnet-poles.spec.js](../../tests/browser/science-magnet-poles.spec.js)
 - [材料的世界 · 小学科学互动可视化](../../science/materials.html)
+  - 记录纸片特征与直尺刻度，核对边长并整理口述或画图记录。 [observation-record.spec.js](../../tests/browser/observation-record.spec.js)
   - 测验重复计分、四题通关、刷新目录与写入失败；未覆盖整页探究和计算。 [science-quiz-topics.spec.js](../../tests/browser/science-quiz-topics.spec.js)
   - 具体材料示例、安全表述、密度题及键盘切换；不代表所有材料性质已全面核验。 [material-properties-and-safety.spec.js](../../tests/browser/material-properties-and-safety.spec.js)、[science-quiz-topics.spec.js](../../tests/browser/science-quiz-topics.spec.js)
   - 按颜色或正面形状逐件分组、修改错分、比较两份记录、单独重做，以及键盘、320 像素、原有完成标记。实物观察与跨情境独立分类待验证。 [primary-science-object-sorting.spec.js](../../tests/browser/primary-science-object-sorting.spec.js)

@@ -251,4 +251,8 @@
 
 ## 第 33 片
 
-[高中物理质点模型论证](../assessments/high-particle-argument-2026-12-21.md)增加研究起止位置、模型与证据选择和书面理由对照。自由文本质量与独立迁移待核，全量检查与公开验收待核。
+[高中物理质点模型论证](../assessments/high-particle-argument-2026-12-21.md)增加研究起止位置、模型与证据选择和书面理由对照。自由文本质量与独立迁移待核。全量检查与公开验收已通过，重试提交 d8850f19 的[七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/50703552138)成功。
+
+## 第 34 片
+
+[小学科学纸片观察记录](../assessments/primary-science-observation-record-2026-12-21.md)补充实物观察、直尺读数和口述或画图记录。真实操作和表达质量待教师核验，全量检查与公开验收待核。

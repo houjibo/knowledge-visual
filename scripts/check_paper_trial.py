@@ -4,6 +4,7 @@ import json
 import struct
 from pathlib import Path
 from check_paper_trial_history import without_trial
+from observation_record_history import before_observation_record
 from check_physics_measurement_evidence import lesson_resources
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -29,7 +30,10 @@ def check(review=None):
     assert r['prior']=={'path':PRIOR,'sha256':digest((ROOT/PRIOR).read_bytes()),
                          'page_sha256':read(PRIOR)['resources'][PAGE]}
     assert digest(without_trial((ROOT/PAGE).read_bytes()))==r['prior']['page_sha256']
-    assert r['resources']=={p:digest((ROOT/p).read_bytes()) for p in sorted(lesson_resources(ROOT,PAGE))}
+    paths=lesson_resources(ROOT,PAGE)-{'science/assets/observation-record.css','science/assets/observation-record-model.js','science/assets/observation-record.js'}
+    resources={p:digest((ROOT/p).read_bytes()) for p in sorted(paths)}
+    resources[PAGE]=digest(before_observation_record((ROOT/PAGE).read_bytes()))
+    assert r['resources']==resources
     assert r['scope']=={'physical_work_verified':False,'student_attainment':False,'interest_observed':False,
                         'content_status':'unmapped','academic_status':'unmapped','records_persisted':False}
     assert r['verification']=={'browser_passed':8,'browser_spec':'tests/browser/primary-science-paper-trial.spec.js'}
