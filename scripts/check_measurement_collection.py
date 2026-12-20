@@ -4,6 +4,7 @@ import json
 import struct
 from pathlib import Path
 from check_physics_measurement_evidence import lesson_resources
+from check_high_ai_resource import previous_page as before_ai_resource
 from check_measurement_catalog_history import previous_catalog, previous_count
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -29,12 +30,12 @@ def check(review=None):
     assert r['source']=={'review':SOURCE,'review_sha256':digest((ROOT/SOURCE).read_bytes()),
                          'url':walk['source_url'],'pdf_sha256':walk['source_sha256'],
                          'printed_page':12,'requirement':'1.2','government_attachment_verified':False}
-    prior=(ROOT/PRIOR).read_bytes()
+    prior=before_ai_resource((ROOT/PRIOR).read_bytes())
     assert prior.count(LINK)==1
     assert r['prior']=={'page':PRIOR,'without_link_sha256':digest(prior.replace(LINK,b''))}
     assert r['resources']=={p:digest((ROOT/p).read_bytes()) for p in sorted(lesson_resources(ROOT,PAGE))}
     navigation=['computer/high/data-workbench.html','computer/high/index.html','index.html','assets/topic-catalog.js']
-    assert r['navigation']=={p:digest((ROOT/p).read_bytes()) for p in navigation}
+    assert r['navigation']=={p:digest(prior if p==PRIOR else (ROOT/p).read_bytes()) for p in navigation}
     assert r['prior_catalog_sha256']==digest(previous_catalog((ROOT/'assets/topic-catalog.js').read_bytes()))
     assert r['prior_home_sha256']==digest(previous_count('index.html',(ROOT/'index.html').read_bytes()))
     counts=read('docs/assessments/measurement-count-rebinding-2026-12-20.json')

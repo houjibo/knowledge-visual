@@ -97,6 +97,7 @@
 - [算法描述与流程图实验室 · 高中计算机](../../computer/high/algorithm-flowchart.html)
   - 桌面与移动验证六步算法构造、边界检查、同步流程图/伪代码、重复值首次命中/末项命中/未命中预测与逐步轨迹、有限终止解释、本机进度与损坏/拒写重试、目录搜索与总数、320px 键盘、文件直开和发布子路径；仅为固定顺序查找模型，跨问题迁移、自由代码、真实学习者和整页屏幕阅读器仍待核。 [high-algorithm-flowchart.spec.js](../../tests/browser/high-algorithm-flowchart.spec.js)
 - [数据编码与分析工作台 · 高中计算机](../../computer/high/data-workbench.html)
+  - 预测最近邻留出结果，比较假设计算配置的用时与数据约束，核对自主可控判断。 [high-ai-resource.spec.js](../../tests/browser/high-ai-resource.spec.js)
   - 桌面与移动模拟视口验证UTF-8三符号逐字节预测、虚构记录的单位/缺失/重复处理、可编辑柱形图和均值/限定报告、首页搜索与进度、异常存储、320px键盘、减少动态、file直开及发布子路径；真实设备、屏幕阅读器和学习者效果待核验。 [high-data-workbench.spec.js](../../tests/browser/high-data-workbench.spec.js)
 - [设备与平台选择实验室 · 高中计算机](../../computer/high/device-platform-choice.html)
   - 桌面与移动验证虚构野外考察任务下的设备按离线/拍照/便携约束选择、三阶段平台匹配（离线记录与云端协作文档）、平台贡献与同步数据驱动的协作者判断和离线冲突合并、无真实平台与外部请求、损坏/拒写进度恢复、首页搜索与主题计数、320px键盘、文件直开和发布子路径；设备平台为本地脚本而非真实设备平台，真实平台实践、真实协作数据、学习者迁移和整页屏幕阅读器未验收。 [high-device-platform-choice.spec.js](../../tests/browser/high-device-platform-choice.spec.js)

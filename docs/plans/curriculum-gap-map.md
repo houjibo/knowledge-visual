@@ -245,3 +245,5 @@
 [初中图书咨询智能体](../assessments/middle-ai-library-agent-2026-12-20.md)为 AI25 技能与思维段补充局部场景练习。真实项目与学习达成继续待核，CE25 内容和学业映射状态保持原值。
 
 [大学化学锌铜电池电势预测](../assessments/university-nernst-prediction-2026-12-20.md)补充 MIT 5.111 电化学局部材料。其余候选主题和真实测量继续待核。
+
+[高中信息科技学业与质量核查](../assessments/high-information-technology-quality-hs25-2026-12-20.md)分别登记两段学业要求和三级十二项质量描述。必修 1.7 新增[数据、算法与算力对照](../assessments/high-ai-resource-comparison-2026-12-20.md)，真实云与超算案例及维护权限仍待核。
