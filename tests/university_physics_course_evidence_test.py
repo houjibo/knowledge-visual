@@ -75,7 +75,7 @@ class UniversityPhysicsCourseEvidenceTest(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, "unsupported status"):
             self.check()
         self.setUp()
-        self.data["lesson_audit_counts"]["unmapped"] = 6
+        self.data["lesson_audit_counts"]["unmapped"] = 5
         with self.assertRaisesRegex(AssertionError, "status totals drifted"):
             self.check()
 
@@ -89,8 +89,16 @@ class UniversityPhysicsCourseEvidenceTest(unittest.TestCase):
         self.assertIn("docs/assessments/university-physics-center-of-mass-review-2026-12-14.md", row["evidence"])
         self.assertIn("连续质量", row["gap"])
         self.assertIn("三维", row["gap"])
-        self.assertEqual(self.data["lesson_audit_counts"]["partial"], 30)
-        self.assertEqual(self.data["lesson_audit_counts"]["unmapped"], 7)
+        self.assertEqual(self.data["lesson_audit_counts"]["partial"], 31)
+        self.assertEqual(self.data["lesson_audit_counts"]["unmapped"], 6)
+        self.check()
+
+    def test_potential_diagram_is_a_bounded_partial_slice(self):
+        row = next(item for item in self.data["lesson_audits"] if item["lesson"] == 25)
+        self.assertEqual(row["status"], "partial")
+        self.assertFalse(row["attainment_claim"])
+        self.assertIn("physics/uni/assets/potential-diagram-model.js", row["evidence"])
+        self.assertIn("完整视频", row["gap"])
         self.check()
 
     def test_point_particle_angular_momentum_is_a_bounded_partial_slice(self):
