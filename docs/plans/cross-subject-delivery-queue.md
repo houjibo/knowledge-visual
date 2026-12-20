@@ -239,4 +239,8 @@
 
 ## 第 30 片
 
-[小学数学队列总数与位置](../assessments/primary-math-ordinal-order-2026-12-20.md)增加方向与队列变化后的独立填写。实物观察和迁移待核。全量检查与公开验收待核。
+[小学数学队列总数与位置](../assessments/primary-math-ordinal-order-2026-12-20.md)增加方向与队列变化后的独立填写。实物观察和迁移待核。全量检查与公开验收已通过，提交 dfe6db02 的[七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/50675104516)成功。
+
+## 第 31 片
+
+[大学化学电量与铜沉积质量](../assessments/university-faraday-yield-2026-12-21.md)增加恒流与给定电流效率下的质量预测。真实效率和实验数据待核。全量检查与公开验收待核。

@@ -18,7 +18,7 @@
 - [chemistry/uni/08-organic-mechanism.html](../../chemistry/uni/08-organic-mechanism.html)：100 行（tab）、101 行（tab）、102 行（tab）、129 行（mode-btn）、130 行（mode-btn）、131 行（mode-btn）、132 行（mode-btn）、169 行（mode-btn）、170 行（mode-btn）、171 行（mode-btn）、172 行（mode-btn）、205 行（mode-btn）、206 行（mode-btn）、207 行（mode-btn）、208 行（mode-btn）
 - [chemistry/uni/09-spectroscopy.html](../../chemistry/uni/09-spectroscopy.html)：110 行（tab）、111 行（tab）、112 行（tab）、113 行（tab）、127 行（mode-btn）、128 行（mode-btn）、129 行（mode-btn）、203 行（mode-btn）、204 行（mode-btn）、205 行（mode-btn）、276 行（mode-btn）、277 行（mode-btn）、278 行（mode-btn）
 - [chemistry/uni/10-coordination.html](../../chemistry/uni/10-coordination.html)：95 行（tab）、96 行（tab）、97 行（tab）、98 行（tab）
-- [chemistry/uni/applied-electrochem.html](../../chemistry/uni/applied-electrochem.html)：94 行（tab）、95 行（tab）、96 行（tab）、97 行（tab）、98 行（tab）
+- [chemistry/uni/applied-electrochem.html](../../chemistry/uni/applied-electrochem.html)：97 行（tab）、98 行（tab）、99 行（tab）、100 行（tab）、101 行（tab）
 - [chemistry/uni/colloid.html](../../chemistry/uni/colloid.html)：105 行（tab）、106 行（tab）、107 行（tab）
 - [chemistry/uni/electrochem.html](../../chemistry/uni/electrochem.html)：135 行（tab）、136 行（tab）、137 行（tab）
 - [chemistry/uni/equilibrium.html](../../chemistry/uni/equilibrium.html)：217 行（mode-btn）、218 行（mode-btn）、250 行（mode-btn）、251 行（mode-btn）
