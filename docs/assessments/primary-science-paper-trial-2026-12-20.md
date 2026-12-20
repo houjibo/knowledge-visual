@@ -14,4 +14,4 @@
 
 模型检查测量边界、缺项和尺寸余量。桌面与 320px 窄屏共 8 项专项通过，涵盖修改、换积木、文件直开、发布子路径及脚本故障。已查看[桌面](evidence/paper-trial-1280.png)和[窄屏](evidence/paper-trial-320.png)截图。来源与历史指纹见[结构化记录](primary-science-paper-trial-2026-12-20.json)。
 
-本地 `npm run check` 通过，功能矩阵 4531 项通过、15 项按配置跳过，429 页加载和发布契约检查通过。公开版本与资源待推送后核对。
+本地 `npm run check` 通过，功能矩阵 4531 项通过、15 项按配置跳过，429 页加载和发布契约检查通过。实现提交 `c88674a7` 的 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/50586106155)成功。公开版本、143 项标记、7 份运行资源指纹及桌面和移动 4 项操作已核对。
