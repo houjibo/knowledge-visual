@@ -235,4 +235,8 @@
 
 [大学化学锌铜电池电势预测](../assessments/university-nernst-prediction-2026-12-20.md)依据 MIT 第 25、26 讲补充反应商和电势变化任务。实际电池测量及完整课程映射待核。全量检查及公开验收通过，提交 a1c9c61f 的七项作业成功。
 
-[高中信息科技学业与质量核查](../assessments/high-information-technology-quality-hs25-2026-12-20.md)分别记录两个必修模块的学业要求和十二项质量描述。[算力对照](../assessments/high-ai-resource-comparison-2026-12-20.md)补充固定算法、错标与假设计算配置。全量检查与公开验收待核。
+[高中信息科技学业与质量核查](../assessments/high-information-technology-quality-hs25-2026-12-20.md)分别记录两个必修模块的学业要求和十二项质量描述。[算力对照](../assessments/high-ai-resource-comparison-2026-12-20.md)补充固定算法、错标与假设计算配置。全量检查与公开验收已通过，提交 5647a792 的[七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/50669699484)成功。
+
+## 第 30 片
+
+[小学数学队列总数与位置](../assessments/primary-math-ordinal-order-2026-12-20.md)增加方向与队列变化后的独立填写。实物观察和迁移待核。全量检查与公开验收待核。

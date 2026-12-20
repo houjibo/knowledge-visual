@@ -442,6 +442,7 @@
 - [数对与位置](../../math/topics/ordered-pairs/index.html)
   - 挑战模式两种数对问法在固定极端随机值下的有界出题、四个唯一选项、正确作答及 320 像素窄屏；其他模式和完整无障碍未全面验收。 [ordered-pairs-bounded-options.spec.js](../../tests/browser/ordered-pairs-bounded-options.spec.js)
 - [几个和第几](../../math/topics/ordinal-numbers/index.html)
+  - 改变水果队列和数数方向，分别填写总数与梨的位置并订正。 [ordinal-order.spec.js](../../tests/browser/ordinal-order.spec.js)
   - 按测试名称覆盖部分初始化或特定题目边界；不代表主题完整交互。 [primary-initialization.spec.js](../../tests/browser/primary-initialization.spec.js)
   - 固定随机值下四模式出题、目标水果、答错继续、键盘圈画及首次作答统计；未覆盖所有随机序列与整页内容。 [ordinal-numbers-learning.spec.js](../../tests/browser/ordinal-numbers-learning.spec.js)
 - [搭配中的学问](../../math/topics/pairing-combinations/index.html)
