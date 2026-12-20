@@ -92,7 +92,7 @@ def check_labels(source=None, review=None, maps=None):
     assert publication['matching_resources'] == sorted(review['resources'])
     assert (publication['browser_passed'], publication['browser_skipped']) == (4, 0)
 
-    for walk, locators, partial in zip(maps, (CONTENT, ACADEMIC), (5, 3)):
+    for walk, locators, partial in zip(maps, (CONTENT, ACADEMIC), (6, 3)):
         assert walk['current_source_review'] == SOURCE and walk['current_material_review'] == REVIEW
         assert walk['source_review'] == HISTORICAL
         assert walk['global_stage_mapping_complete'] is False and walk['coverage_percentage'] is None and walk['attainment_claim'] is False

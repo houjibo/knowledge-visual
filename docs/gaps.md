@@ -54,6 +54,8 @@
 
 2026-12-15 [高中人工智能质检试点判断](assessments/high-ai-judgment-tradeoffs-2026-12-15.md)补充部署与复检决策。指南高中四段中三段有部分直接材料，认知段仅有同学段计算机辅助材料；真实系统与学习者表现仍待核。
 
+2026-12-16 [初中水的组成与变化探究](assessments/middle-water-composition-2026-12-16.md)补充模拟读数、独立气体鉴别与组成判断。实际实验、原始记录及学习者独立解释仍需教师核验。
+
 2026-12-15 [初中化学模拟食品标签比较](assessments/middle-chemistry-label-comparison-2026-12-15.md)补充组成含量计算和比较。学校公开完整修订版已核读主题三，教育部原始发布文件同一性仍待核。真实标签、学习者表现与主题三其余要求的材料继续审查。
 
 [大学物理参考来源与首个力学缺口](assessments/university-physics-source-scope-2026-12-12.md)、[参数与带符号运动图](assessments/university-mechanics-motion-display-2026-12-12.md)及[练习首次计分与条件说明](assessments/university-mechanics-quiz-reliability-2026-12-12.md)已完成各自有限修复和公开验收；MIT 8.01SC 第一轮有限映射保留 25 partial、12 unmapped 的历史快照。[未映射来源复核与 M28 质点角动量增量](assessments/university-physics-unmapped-source-review-2026-12-14.md)复核了 12 个课程入口对应教材节段和候选页，并为第 32 课新增二维任务；M28 的公开验收见 Actions run #773。[M29 质心运动](assessments/university-physics-center-of-mass-review-2026-12-14.md)按来源增加一维双质点活动，当前有限映射为 27 partial、10 unmapped、0 verified，不表示课程或学习者达成。实现提交 `f908314e` 与映射提交 `97113754` 已通过本地全量检查和 Actions run [#776](https://github.com/houjibo/knowledge-visual/actions/runs/49242841594)，公开资源字节一致、桌面/移动交互 8/8 通过；其余 10 项及滚动运动价值继续逐片处理，连续质量、转动和三维质心仍待评估；电磁、热学、近代物理和国内培养方案另取来源。

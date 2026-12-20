@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：395；已登记部分交互证据：273；尚未登记：122。
+主题总数：395；已登记部分交互证据：274；尚未登记：121。
 
 ## 已登记部分交互证据
 
@@ -69,6 +69,8 @@
   - 桌面与窄屏逐主题检查反应速率、影响因素、化学平衡和勒夏特列原理的八张画布在切换及缩放后具有可见尺寸和绘制像素，并检查参数与平衡动画状态保留；不代表化学模型正确性、键盘无障碍或真实设备体验已全面验收。 [reaction-rate-canvas-visibility.spec.js](../../tests/browser/reaction-rate-canvas-visibility.spec.js)
   - 桌面与移动浏览器检查速率公式及模型指数前提、温度和催化文字、320px 布局、键盘主题/测验、完成刷新和保存失败重试；平衡定量模型、真实设备与屏幕阅读器人工体验未核。 [reaction-rate-concept-access.spec.js](../../tests/browser/reaction-rate-concept-access.spec.js)
   - 桌面与移动浏览器核 A⇌B 三起点份额/速率/曲线、合成氨六类 Q/K 扰动与连续操作、重置、320px 键盘、文件直开及发布子路径；真实气体/动力学与实际设备未核。 [reaction-equilibrium-model.spec.js](../../tests/browser/reaction-equilibrium-model.spec.js)
+- [水与氢气 - 初中化学](../../chemistry/middle/03-water-hydrogen.html)
+  - 记录两次模拟水电解读数，结合独立气体鉴别解释组成并区分蒸发与证据不足。 [middle-water-composition.spec.js](../../tests/browser/middle-water-composition.spec.js)
 - [原子与元素 · 初中化学互动可视化](../../chemistry/middle/04-atom-element.html)
   - 桌面与移动视口逐个验证三个主题的模式键盘切换、选中状态及内容，并模拟触摸返回；真实设备与模式内部控件尚未全面验收。 [middle-chemistry-mode-keyboard-access.spec.js](../../tests/browser/middle-chemistry-mode-keyboard-access.spec.js)
   - 比较氯-35、氯-37 的计数与共同表值，核对三种解释、前 20 号元素读数、氦的族位置、键盘与点击以及原有进度。桌面和 320 像素模拟视口，实体设备和实际学习成效待核。 [middle-chemistry-isotope-mass.spec.js](../../tests/browser/middle-chemistry-isotope-mass.spec.js)
@@ -738,7 +740,6 @@
 - [氧化还原反应 · 互动可视化](../../chemistry/high/redox.html)
 - [物质的世界 - 初中化学](../../chemistry/middle/01-matter.html)
 - [空气与氧气 - 初中化学](../../chemistry/middle/02-air-oxygen.html)
-- [水与氢气 - 初中化学](../../chemistry/middle/03-water-hydrogen.html)
 - [碳和碳的氧化物 - 初中化学](../../chemistry/middle/07-carbon-oxides.html)
 - [燃料与能源 - 初中化学互动可视化](../../chemistry/middle/08-fuel-energy.html)
 - [溶液 - 互动可视化](../../chemistry/middle/09-solution.html)

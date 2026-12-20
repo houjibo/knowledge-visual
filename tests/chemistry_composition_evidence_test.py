@@ -27,7 +27,7 @@ class ChemistryCompositionTest(unittest.TestCase):
             check_composition(maps=maps)
 
     def test_simulation_and_worked_examples_cannot_certify_performance(self):
-        for index, locator, activity in [(0, '3.5/(1)', 'water'), (1, '3/academic/4', 'equation')]:
+        for index, locator, activity in [(0, '3.5/(2)', 'water'), (1, '3/academic/4', 'equation')]:
             with self.subTest(locator=locator), self.assertRaises(AssertionError):
                 maps = [load(MAP), load(ACADEMIC_MAP)]
                 row = next(r for r in maps[index]['requirements'] if r['source_locator'] == locator)

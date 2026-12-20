@@ -18,7 +18,7 @@ PAGES = {'water': '03-water-hydrogen', 'atom': '04-atom-element', 'formula': '05
 CONTENT = {
     '3.1': ([23], ['water', 'formula']), '3.2.1': ([23], ['atom', 'water', 'equation']),
     '3.2.2': ([23], ['atom', 'formula']), '3.2.3': ([24], ['atom', 'formula']),
-    '3.3': ([24], ['equation']), '3.4': ([24], []), '3.5/(1)': ([24], []), '3.5/(2)': ([24], []),
+    '3.3': ([24], ['equation']), '3.4': ([24], []), '3.5/(1)': ([24], ['water']), '3.5/(2)': ([24], []),
 }
 ACADEMIC = {
     '3/academic/1': ([24], ['atom']), '3/academic/2': ([24, 25], ['formula']),
@@ -124,6 +124,12 @@ def check_composition(data=None, maps=None, adjacent=None, formula=None):
         flows = [flow for flow in record['flows'] if flow['topic'] == topic]
         assert len(flows) == 2 and {f['width'] for f in flows} == {320, 1280}
         expected_files = {p: hashlib.sha256(local_file(ROOT, p).read_bytes()).hexdigest() for p in lesson_resources(ROOT, page)}
+        if topic == 'water':
+            from check_water_composition_history import previous_page
+            for asset in ('water-composition.css', 'water-composition-model.js', 'water-composition.js'):
+                expected_files.pop('chemistry/middle/assets/' + asset)
+            expected_files[page] = hashlib.sha256(previous_page(local_file(ROOT, page).read_bytes())).hexdigest()
+            assert expected_files[page] == 'bfdc54b84ec2a8d8dff8c0207790bae06974601e4bbdc8971deff6ffeb2df6a3'
         if topic == 'formula':
             # The dated observation belongs to the page before the label activity was added.
             expected_files.pop('chemistry/middle/assets/label-comparison-model.js')
