@@ -14,4 +14,6 @@
 
 ## 验证
 
-模型检查 12 组静止及滑动情境。桌面与 320 像素窄屏共 6 项专项通过，涵盖临界角、减速、错误订正、文件直开、发布子路径和模型缺失。已查看[桌面](evidence/contact-force-1280.png)与[窄屏](evidence/contact-force-320.png)截图。[结构化记录](university-contact-force-2026-12-20.json)保存来源和资源指纹。全量检查通过，浏览器 4,571 项通过、15 项按配置跳过，开发站与发布包各加载 430 页。公开验收待核。
+模型检查 12 组静止及滑动情境。桌面与 320 像素窄屏共 6 项专项通过，涵盖临界角、减速、错误订正、文件直开、发布子路径和模型缺失。已查看[桌面](evidence/contact-force-1280.png)与[窄屏](evidence/contact-force-320.png)截图。[结构化记录](university-contact-force-2026-12-20.json)保存来源和资源指纹。全量检查通过，浏览器 4,571 项通过、15 项按配置跳过，开发站与发布包各加载 430 页。
+
+[提交 4df1f1d5](https://github.com/houjibo/knowledge-visual/commit/4df1f1d545f6c2e9b857cc07538028825f481c1b)的[七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/50636465708)全部成功。143 个发布资源和 4 份专题资源匹配，4 项桌面、移动公开交互通过。真实测量与其他接触约束仍待核。
