@@ -694,6 +694,7 @@
   - 按颜色或正面形状逐件分组、修改错分、比较两份记录、单独重做，以及键盘、320 像素、原有完成标记。实物观察与跨情境独立分类待验证。 [primary-science-object-sorting.spec.js](../../tests/browser/primary-science-object-sorting.spec.js)
   - 两种原纸、三种裁角的比例图，两个学生方案，提交决定前只给尺寸，判定底面与壁高、用纸与更换积木后的修订，以及纸盒与原有测验进度。实物加工与试装另核。 [primary-science-paper-box-design.spec.js](../../tests/browser/primary-science-paper-box-design.spec.js)
   - 记录自己的收纳需要、物品尺寸和原纸限制，检查固定纸张与裁角的可行性，验证修改、窄屏和故障。 [primary-science-design-brief.spec.js](../../tests/browser/primary-science-design-brief.spec.js)
+  - 记录纸盒两次实物试装尺寸、观察和改进，比较尺寸余量并展示。 [primary-science-paper-trial.spec.js](../../tests/browser/primary-science-paper-trial.spec.js)
 - [物质的变化 · 小学科学互动可视化](../../science/matter-changes.html)
   - 标准大气压下纯水相变边界、两段加热平台、暂停重置、测验回看及保存失败重试；时间、粒子与膨胀比例为示意。 [science-water-phase-learning.spec.js](../../tests/browser/science-water-phase-learning.spec.js)
   - 根据水样图示和教师气味记录填写颜色、状态与气味，保留初次记录并比较未记录信息，验证窄屏和模型故障。 [primary-science-water-observation.spec.js](../../tests/browser/primary-science-water-observation.spec.js)

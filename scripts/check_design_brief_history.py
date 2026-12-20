@@ -3,6 +3,8 @@ import re
 
 def previous_page(raw):
     page=raw.decode('utf-8')
+    from check_paper_trial_history import without_trial
+    page=without_trial(page.encode('utf-8')).decode('utf-8')
     for pattern in (
         r'\n  /\* design-brief:style:start \*/.*?  /\* design-brief:style:end \*/',
         r'\n    <!-- design-brief:section:start -->.*?    <!-- design-brief:section:end -->',

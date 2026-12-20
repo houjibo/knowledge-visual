@@ -5,6 +5,7 @@ import struct
 from pathlib import Path
 
 from check_design_brief_history import previous_page
+from check_paper_trial_history import without_trial
 from check_physics_measurement_evidence import lesson_resources
 from check_reference_topic_evidence import local_file
 
@@ -49,7 +50,10 @@ def check_brief(review=None):
     question=academic['requirements'][0]['diagnostic_checks'][0]
     assert question['key']=='question' and question['status']=='partial' and REVIEW in question['evidence']
     assert content['summary']=={'verified':0,'partial':3,'missing':0,'unmapped':2,'not-applicable':0}
-    assert r['resources']=={p:digest(p) for p in lesson_resources(ROOT,PAGE)}
+    names=lesson_resources(ROOT,PAGE)-{'science/assets/paper-box-trial-model.js','science/assets/paper-box-trial.js'}
+    resources={p:digest(p) for p in names}
+    resources[PAGE]=hashlib.sha256(without_trial(local_file(ROOT,PAGE).read_bytes())).hexdigest()
+    assert r['resources']==resources
     assert (r['browser_test'],r['local_browser_passed'])==('tests/browser/primary-science-design-brief.spec.js',6)
     assert [i['width'] for i in r['images']]==[1280,320]
     for image in r['images']:

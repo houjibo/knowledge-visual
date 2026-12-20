@@ -109,7 +109,7 @@ def check_air_review(review):
 
 
 def current_lesson_files():
-    names = lesson_resources(ROOT, PAGE) - {'science/assets/design-brief-model.js', 'science/assets/design-brief.js'}
+    names = lesson_resources(ROOT, PAGE) - {'science/assets/design-brief-model.js', 'science/assets/design-brief.js', 'science/assets/paper-box-trial-model.js', 'science/assets/paper-box-trial.js'}
     resources = {name: sha256((ROOT / name).read_bytes()).hexdigest() for name in names}
     resources[PAGE] = sha256(previous_page((ROOT / PAGE).read_bytes())).hexdigest()
     return resources
