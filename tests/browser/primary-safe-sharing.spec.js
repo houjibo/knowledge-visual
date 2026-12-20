@@ -47,7 +47,7 @@ test.describe('观察卡正常操作', () => {
     await expect(page.locator('#stage-progress')).toContainText('1/7');
     await expect(page.locator('[data-topic-slug="safe-sharing"] [data-completion]')).toContainText('已完成');
     await page.goto(url('index.html'));
-    await expect(page.locator('[data-subject="computer"] .sp-label')).toContainText('已学 1/34');
+    await expect(page.locator('[data-subject="computer"] .sp-label')).toContainText('已学 1/35');
   });
 
   test('私人材料与未获同意的合照可以订正，预览及时更新', async ({page}) => {

@@ -2,6 +2,7 @@
 import hashlib
 import json
 import re
+from check_measurement_catalog_history import previous_count as before_measurement_count
 
 RECORD = 'docs/assessments/computer-count-test-rebinding-2026-12-15.json'
 
@@ -34,7 +35,7 @@ def check_rebound_material(root, name, previous_hash):
     entry = record['files'].get(name)
     assert entry and name.startswith('tests/browser/') and name.endswith('.spec.js'), 'learning evidence changed; re-audit ' + name
     assert entry['previous_sha256'] == previous_hash, 'prior evidence hash changed'
-    raw = local_file(root, name).read_bytes()
+    raw = before_measurement_count(name,local_file(root, name).read_bytes())
     if name in AI_COUNT_TESTS:
         from check_agent_catalog_history import previous_count
         raw = previous_count(name, raw)
