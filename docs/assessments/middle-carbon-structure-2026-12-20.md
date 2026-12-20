@@ -14,4 +14,4 @@
 
 ## 验证
 
-桌面与 320px 窄屏共 6 项专项通过，覆盖键盘提交、错误订正、文件直开、发布子路径和模型缺失。已查看[桌面](evidence/carbon-structure-1280.png)与[窄屏](evidence/carbon-structure-320.png)截图。[结构化记录](middle-carbon-structure-2026-12-20.json)保存资源指纹。首次全量检查发现旧标签练习的状态定位匹配两处，桌面和移动共四项失败。将定位限定到标签反馈后，10 项相关专项通过。重跑 `npm run check` 通过，浏览器 4,555 项通过、15 项按配置跳过，开发站与发布包各加载 430 页。公开验收待核。
+桌面与 320px 窄屏共 6 项专项通过，覆盖键盘提交、错误订正、文件直开、发布子路径和模型缺失。已查看[桌面](evidence/carbon-structure-1280.png)与[窄屏](evidence/carbon-structure-320.png)截图。[结构化记录](middle-carbon-structure-2026-12-20.json)保存资源指纹。首次全量检查发现旧标签练习的状态定位匹配两处，桌面和移动共四项失败。将定位限定到标签反馈后，10 项相关专项通过。重跑 `npm run check` 通过，浏览器 4,555 项通过、15 项按配置跳过，开发站与发布包各加载 430 页。[提交 4171bac5](https://github.com/houjibo/knowledge-visual/commit/4171bac5f221cdc80f132979b2033c23f9166160)的[七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/50607203139)全部成功。公开版本、143 个发布资源和 7 份专题资源匹配，四项桌面与移动公开交互通过。
