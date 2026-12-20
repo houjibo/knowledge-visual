@@ -16,4 +16,6 @@
 
 ## 验证
 
-8 项桌面与移动专项覆盖错标、请求量、约束、错误订正、模型加载失败、文件直开与键盘操作。已查看[桌面](evidence/ai-resource-1280.png)和[320 像素窄屏](evidence/ai-resource-320.png)截图。[结构化记录](high-ai-resource-comparison-2026-12-20.json)保存资源及截图指纹。首次全量运行有 19 项移动端超时，失败项重测全部通过。第二次完整 `npm run check` 通过，浏览器 4,591 项通过、15 项按配置跳过，开发站与发布包各加载 430 页，OpenSpec 严格验证 468 项通过。公开验收待核。
+8 项桌面与移动专项覆盖错标、请求量、约束、错误订正、模型加载失败、文件直开与键盘操作。已查看[桌面](evidence/ai-resource-1280.png)和[320 像素窄屏](evidence/ai-resource-320.png)截图。[结构化记录](high-ai-resource-comparison-2026-12-20.json)保存资源及截图指纹。首次全量运行有 19 项移动端超时，失败项重测全部通过。第二次完整 `npm run check` 通过，浏览器 4,591 项通过、15 项按配置跳过，开发站与发布包各加载 430 页，OpenSpec 严格验证 468 项通过。
+
+[提交 5647a792](https://github.com/houjibo/knowledge-visual/commit/5647a792818b2b1b1abaf912729ce5a858865b7e)的[七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/50669699484)全部成功。143 个发布资源和 4 份专题资源匹配，4 项桌面、移动公开交互通过。公开版本的学习任务与资源指纹已核验。
