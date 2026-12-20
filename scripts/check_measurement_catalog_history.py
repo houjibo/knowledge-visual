@@ -24,6 +24,19 @@ def previous_catalog(raw):
 
 def previous_count(name,raw):
     text=raw.decode()
+    if name=='tests/browser/middle-ai-smart-society-system.spec.js' and 'const fromPublishedSite' in text:
+        current = '''    const url = new URL(request.url());
+    const host = url.hostname;
+    const published = publishedBase ? new URL(publishedBase) : null;
+    const fromPublishedSite = published && url.origin === published.origin &&
+      url.pathname.startsWith(published.pathname);
+    if (!fromPublishedSite && host !== '127.0.0.1' && host !== 'localhost' && host !== '::1') {
+      requests.push(request.url());
+    }'''
+        previous = '''    const host = new URL(request.url()).hostname;
+    if (host !== '127.0.0.1' && host !== 'localhost' && host !== '::1') requests.push(request.url());'''
+        assert text.count(current)==1, 'published request guard changed'
+        text=text.replace(current,previous)
     if name=='index.html':
         current='35 个知识点</span>\n      <div class="subject-progress" data-subject="computer" data-total="35">'
         if current in text:

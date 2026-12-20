@@ -21,3 +21,17 @@ for mutate in (
     except (AssertionError,KeyError):continue
     raise AssertionError('Invalid evidence accepted')
 print('Measurement collection: evidence mutations rejected.')
+
+# Preserve the earlier count evidence when the published-site request guard changes.
+from check_measurement_catalog_history import previous_count
+name='tests/browser/middle-ai-smart-society-system.spec.js'
+raw=(Path(__file__).resolve().parents[1]/name).read_bytes()
+restored=previous_count(name,raw)
+assert b'const fromPublishedSite' not in restored
+assert b"const host = new URL(request.url()).hostname;" in restored
+try:
+    previous_count(name,raw.replace(b'url.pathname.startsWith(published.pathname)',b'true',1))
+except AssertionError:
+    pass
+else:
+    raise AssertionError('Unrecognized published request guard accepted')
