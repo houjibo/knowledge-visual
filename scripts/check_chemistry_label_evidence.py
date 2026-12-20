@@ -4,6 +4,7 @@ import json
 import re
 import struct
 from fractions import Fraction
+from check_carbon_structure_history import previous_page
 from pathlib import Path
 
 from check_physics_measurement_evidence import lesson_resources
@@ -57,7 +58,11 @@ def check_labels(source=None, review=None, maps=None):
 
     assert review['source_review'] == SOURCE and review['page'] == PAGE and review['browser_test'] == BROWSER
     assert (review['content_locator'], review['academic_locator'], review['diagnostic']) == ('3.2.3', '3/academic/2', 'label-comparison')
-    assert review['resources'] == {path: digest(path) for path in lesson_resources(ROOT, PAGE)}
+    resources=lesson_resources(ROOT,PAGE)-{'chemistry/middle/assets/carbon-structure-model.js',
+        'chemistry/middle/assets/carbon-structure.js','chemistry/middle/assets/carbon-structure.css'}
+    historical={path:digest(path) for path in resources}
+    historical[PAGE]=hashlib.sha256(previous_page(local_file(ROOT,PAGE).read_bytes())).hexdigest()
+    assert review['resources']==historical
     assert review['physical_label_review_completed'] is False and review['learning_attainment_claim'] is False
     # Derive answers from the label masses and relative atomic masses independently of the page model.
     carbonate_mass = 40 + 12 + 3 * 16
@@ -92,7 +97,7 @@ def check_labels(source=None, review=None, maps=None):
     assert publication['matching_resources'] == sorted(review['resources'])
     assert (publication['browser_passed'], publication['browser_skipped']) == (4, 0)
 
-    for walk, locators, partial in zip(maps, (CONTENT, ACADEMIC), (6, 3)):
+    for walk, locators, partial in zip(maps, (CONTENT, ACADEMIC), (7, 3)):
         assert walk['current_source_review'] == SOURCE and walk['current_material_review'] == REVIEW
         assert walk['source_review'] == HISTORICAL
         assert walk['global_stage_mapping_complete'] is False and walk['coverage_percentage'] is None and walk['attainment_claim'] is False

@@ -28,11 +28,11 @@ test('读取标签并按两种基准计算和订正', async ({page}, info) => {
   await fillAnswers(page);
   await page.getByLabel('每片钙质量更大的是').selectOption('A');
   await submit.press('Enter');
-  await expect(page.getByRole('status')).toContainText('比较每片钙质量');
+  await expect(page.locator('#labelFeedback')).toContainText('比较每片钙质量');
   await page.getByLabel('每片钙质量更大的是').selectOption('B');
-  await expect(page.getByRole('status')).toBeEmpty();
+  await expect(page.locator('#labelFeedback')).toBeEmpty();
   await submit.press('Enter');
-  await expect(page.getByRole('status')).toContainText('全部正确');
+  await expect(page.locator('#labelFeedback')).toContainText('全部正确');
   expect(await page.evaluate(() => PageProgress.isDone('05-formula'))).toBe(false);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(await page.evaluate(() => innerWidth));
   if (process.env.KV_CAPTURE_MIDDLE_CHEM_LABELS === '1') {
@@ -46,7 +46,7 @@ test('重置清除答案和反馈并保留原有模式', async ({page}) => {
   await fillAnswers(page);
   await page.getByRole('button', {name: '核对标签计算'}).click();
   await page.getByRole('button', {name: '重新填写'}).click();
-  await expect(page.getByRole('status')).toBeEmpty();
+  await expect(page.locator('#labelFeedback')).toBeEmpty();
   await expect(page.getByLabel('A 的碳酸钙质量分数（%）')).toHaveValue('');
   await page.getByRole('button', {name: '质量计算'}).click();
   await expect(page.locator('#massTitle')).toBeVisible();

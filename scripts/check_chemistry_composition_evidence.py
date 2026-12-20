@@ -18,7 +18,7 @@ PAGES = {'water': '03-water-hydrogen', 'atom': '04-atom-element', 'formula': '05
 CONTENT = {
     '3.1': ([23], ['water', 'formula']), '3.2.1': ([23], ['atom', 'water', 'equation']),
     '3.2.2': ([23], ['atom', 'formula']), '3.2.3': ([24], ['atom', 'formula']),
-    '3.3': ([24], ['equation']), '3.4': ([24], []), '3.5/(1)': ([24], ['water']), '3.5/(2)': ([24], []),
+    '3.3': ([24], ['equation']), '3.4': ([24], ['formula']), '3.5/(1)': ([24], ['water']), '3.5/(2)': ([24], []),
 }
 ACADEMIC = {
     '3/academic/1': ([24], ['atom']), '3/academic/2': ([24, 25], ['formula']),
@@ -133,6 +133,8 @@ def check_composition(data=None, maps=None, adjacent=None, formula=None):
         if topic == 'formula':
             # The dated observation belongs to the page before the label activity was added.
             expected_files.pop('chemistry/middle/assets/label-comparison-model.js')
+            for asset in ('carbon-structure-model.js', 'carbon-structure.js', 'carbon-structure.css'):
+                expected_files.pop('chemistry/middle/assets/' + asset)
             expected_files[page] = '801c1d9ae979177bf10588c101348661e0bf18cf585832f012e64be6159c46a5'
         if topic == 'equation':
             from check_reaction_composition_history import previous_equation_page

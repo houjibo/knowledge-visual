@@ -75,6 +75,7 @@
   - 桌面与移动视口逐个验证三个主题的模式键盘切换、选中状态及内容，并模拟触摸返回；真实设备与模式内部控件尚未全面验收。 [middle-chemistry-mode-keyboard-access.spec.js](../../tests/browser/middle-chemistry-mode-keyboard-access.spec.js)
   - 比较氯-35、氯-37 的计数与共同表值，核对三种解释、前 20 号元素读数、氦的族位置、键盘与点击以及原有进度。桌面和 320 像素模拟视口，实体设备和实际学习成效待核。 [middle-chemistry-isotope-mass.spec.js](../../tests/browser/middle-chemistry-isotope-mass.spec.js)
 - [化学式与化合价 · 互动可视化](../../chemistry/middle/05-formula.html)
+  - 比较石墨与金刚石的结构、性质和用途，核对衍射证据与错误订正。仅覆盖一个教学实例。 [middle-chemistry-carbon-structure.spec.js](../../tests/browser/middle-chemistry-carbon-structure.spec.js)
   - 桌面与移动视口逐个验证三个主题的模式键盘切换、选中状态及内容，并模拟触摸返回；真实设备与模式内部控件尚未全面验收。 [middle-chemistry-mode-keyboard-access.spec.js](../../tests/browser/middle-chemistry-mode-keyboard-access.spec.js)
 - [化学方程式 · 互动可视化](../../chemistry/middle/06-equation.html)
   - 桌面与移动视口逐个验证三个主题的模式键盘切换、选中状态及内容，并模拟触摸返回；真实设备与模式内部控件尚未全面验收。 [middle-chemistry-mode-keyboard-access.spec.js](../../tests/browser/middle-chemistry-mode-keyboard-access.spec.js)
