@@ -243,4 +243,8 @@
 
 ## 第 31 片
 
-[大学化学电量与铜沉积质量](../assessments/university-faraday-yield-2026-12-21.md)增加恒流与给定电流效率下的质量预测。真实效率和实验数据待核。全量检查与公开验收待核。
+[大学化学电量与铜沉积质量](../assessments/university-faraday-yield-2026-12-21.md)增加恒流与给定电流效率下的质量预测。真实效率和实验数据待核。全量检查与公开验收已通过，提交 1edff20c 的[七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/50680464480)成功。
+
+## 第 32 片
+
+[初中有理数运算律改写](../assessments/middle-rational-laws-2026-12-21.md)补充四个固定算式的改写、运算律和结果判断。一般推导、自主构造和熟练程度待核，全量检查与公开验收待核。

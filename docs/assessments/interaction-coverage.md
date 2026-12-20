@@ -300,6 +300,7 @@
 - [有理数情境列式 · 初中数学](../../math/middle/rational-context-problems.html)
   - 桌面与移动视口检查四个有限情境的列式、正负和小数结果、单位方向解释、数轴分步揭晓、示例不计完成、存储失败重试、目录进度、320px键盘与file直开；开放建模、真实学习者和完整屏幕阅读器另核。 [middle-rational-context-problems.spec.js](../../tests/browser/middle-rational-context-problems.spec.js)
 - [有理数 - 初中数学七年级](../../math/middle/rational-numbers.html)
+  - 选择有理数等值改写、运算律和结果，比较减法分组反例。 [rational-laws.spec.js](../../tests/browser/rational-laws.spec.js)
   - 桌面与移动视口检查-50至100°C示例/滑块/刻度、键盘入口、绝对值界限、负数及零的四则运算、除零与近似反馈、三题预测和不同探索完成门槛、本机写入失败重试、320px与file直开；真实学习者、屏幕阅读器及全部课标要求另核。 [middle-rational-numbers-visible-accuracy.spec.js](../../tests/browser/middle-rational-numbers-visible-accuracy.spec.js)
   - 桌面与移动视口检查七个有限乘方案例的精确结果、因数个数、括号内外负号、分数两步预测、错答重试、主动展开、切换清理、320px、键盘按钮与file直开；自由构造、真实学习者理解和整页屏幕阅读器仍待核。 [middle-rational-powers-explorer.spec.js](../../tests/browser/middle-rational-powers-explorer.spec.js)
 - [数轴比较实验室 · 初中数学](../../math/middle/rational-order-number-line.html)
