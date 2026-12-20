@@ -16,4 +16,6 @@
 
 模型使用恒定电流和给定效率，实际沉积与副反应需实验核验。完整课程、设备性能和学习达成仍待审。
 
-8 项桌面与移动专项覆盖电量、时间、效率、错误订正、模型缺失、文件直开和键盘。已查看[桌面](evidence/faraday-yield-1280.png)与[窄屏](evidence/faraday-yield-320.png)截图。[结构化记录](university-faraday-yield-2026-12-21.json)保存来源与资源指纹。完整 `npm run check` 通过，4,607 项浏览器测试通过、15 项按配置跳过，开发站与发布包各 430 页通过，OpenSpec 严格验证 470 项通过。公开验收待核。
+8 项桌面与移动专项覆盖电量、时间、效率、错误订正、模型缺失、文件直开和键盘。已查看[桌面](evidence/faraday-yield-1280.png)与[窄屏](evidence/faraday-yield-320.png)截图。[结构化记录](university-faraday-yield-2026-12-21.json)保存来源与资源指纹。完整 `npm run check` 通过，4,607 项浏览器测试通过、15 项按配置跳过，开发站与发布包各 430 页通过，OpenSpec 严格验证 470 项通过。
+
+[提交 1edff20c](https://github.com/houjibo/knowledge-visual/commit/1edff20c0610aa76bdcbb383e0ff393f1416cb07)的[七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/50680464480)全部成功。143 个发布资源和 4 份专题资源匹配，4 项桌面、移动公开交互通过。公开电量与铜沉积质量预测已核验。
