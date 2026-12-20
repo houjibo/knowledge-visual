@@ -12,4 +12,4 @@
 
 ## 验证
 
-模型测试覆盖单位、零、缺失、冲突及数量边界。桌面与 320px 窄屏共 10 项专项通过，涵盖报告下载、修改失效、文件直开、发布子路径、模型缺失和进度保存重试。已查看[桌面](evidence/measurement-collection-1280.png)和[窄屏](evidence/measurement-collection-320.png)截图。来源、历史页面与运行资源指纹见[结构化记录](high-measurement-collection-2026-12-20.json)。全量 `npm run check` 通过，浏览器 4541 项通过、15 项按配置跳过，开发与发布包各加载 430 页。目录计数调整涉及 35 份历史浏览器测试，已保留修改前后指纹；8 份学段计数断言同步更新。公开发布结果待核。
+模型测试覆盖单位、零、缺失、冲突及数量边界。桌面与 320px 窄屏共 10 项专项通过，涵盖报告下载、修改失效、文件直开、发布子路径、模型缺失和进度保存重试。已查看[桌面](evidence/measurement-collection-1280.png)和[窄屏](evidence/measurement-collection-320.png)截图。来源、历史页面与运行资源指纹见[结构化记录](high-measurement-collection-2026-12-20.json)。全量 `npm run check` 通过，浏览器 4541 项通过、15 项按配置跳过，开发与发布包各加载 430 页。目录计数调整涉及 35 份历史浏览器测试，已保留修改前后指纹；8 份学段计数断言同步更新。实现提交 `2ca33b72` 的 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/50593888225)成功。公开版本、143 项标记、5 份运行资源与 4 份导航文件指纹、桌面和移动 4 项操作已核对。
