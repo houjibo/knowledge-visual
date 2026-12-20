@@ -13,8 +13,14 @@ const progressKey = 'kv-ai-middle-progress';
 function watchExternalRequests(page, requests) {
   page.on('request', request => {
     if (!/^https?:/.test(request.url())) return;
-    const host = new URL(request.url()).hostname;
-    if (host !== '127.0.0.1' && host !== 'localhost' && host !== '::1') requests.push(request.url());
+    const url = new URL(request.url());
+    const host = url.hostname;
+    const published = publishedBase ? new URL(publishedBase) : null;
+    const fromPublishedSite = published && url.origin === published.origin &&
+      url.pathname.startsWith(published.pathname);
+    if (!fromPublishedSite && host !== '127.0.0.1' && host !== 'localhost' && host !== '::1') {
+      requests.push(request.url());
+    }
   });
 }
 
