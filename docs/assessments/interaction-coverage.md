@@ -39,6 +39,7 @@
 - [智能体与环境判断 · 大学人工智能](../../ai/uni/agent-environments.html)
   - 四场景环境与主要策略判断、逐项反馈、保存重试和文件及发布路径。 [university-ai-agent-environments.spec.js](../../tests/browser/university-ai-agent-environments.spec.js)
 - [神经元前向计算器 · 大学人工智能双输入单输出神经元示意图](../../ai/uni/neuron-forward-pass.html)
+  - 依据方法证据区分人工智能、机器学习与深度学习，识别信息不足。 [university-ai-learning-types.spec.js](../../tests/browser/university-ai-learning-types.spec.js)
   - 桌面与移动浏览器验证两个独立学科入口、旧主题地址跳转、四个首批主题的核心计算、正确/错误反馈、完成记录或存储失败、重置、键盘操作、旧进度迁移及 320px 窄屏；标准课程覆盖、真实设备和整页屏幕阅读器仍未验收。 [split-subjects-learning.spec.js](../../tests/browser/split-subjects-learning.spec.js)
 - [图灵测试与证据边界 · 大学人工智能](../../ai/uni/turing-test.html)
   - 比较文字对话、声音干扰、重复记录、中文房间与任务范围，核对结论和理由、返回订正及保存重试。 [university-ai-turing-test.spec.js](../../tests/browser/university-ai-turing-test.spec.js)

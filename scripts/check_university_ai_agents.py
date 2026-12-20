@@ -37,7 +37,7 @@ def check(review=None):
     assert partial == {'2','3','3.a','4','4.a','4.c','5','5.b','7','8'}
     assert all(x['status'] in ('partial','unmapped') for x in rows)
     assert [x['id'] for x in r['illustrative_outcomes']] == ['1','2','3','4']
-    assert [x['status'] for x in r['illustrative_outcomes']] == ['partial','unmapped','unmapped','partial']
+    assert [x['status'] for x in r['illustrative_outcomes']] == ['partial','unmapped','partial','partial']
     assert r['turing_review'] == 'docs/assessments/university-ai-turing-test-2026-12-16.json'
     assert r['boundary'] == {'coverage_percentage':None,'student_attainment':False,
                               'other_units_reviewed':False,'shared_source_counted_once':True}

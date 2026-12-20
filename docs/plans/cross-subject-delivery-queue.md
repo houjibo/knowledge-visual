@@ -259,4 +259,8 @@
 
 ## 第 35 片
 
-[高中统计样本均值与方差](../assessments/high-statistics-sample-variance-2026-12-21.md)补充三个给定样本的离差平方和及方差计算。随机抽取过程、总体推断和学习迁移仍待核，全量检查与公开验收待核。
+[高中统计样本均值与方差](../assessments/high-statistics-sample-variance-2026-12-21.md)补充三个给定样本的离差平方和及方差计算。随机抽取过程、总体推断和学习迁移仍待核。全量检查与公开验收已通过，提交 75c0391c 的[七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/50712096801)成功。
+
+## 第 36 片
+
+[大学人工智能学习方法辨析](../assessments/university-ai-learning-types-2026-12-21.md)依据六个案例区分人工智能、机器学习和深度学习，保留信息不足的判断。开放解释与学习迁移待核，全量检查与公开验收待核。
