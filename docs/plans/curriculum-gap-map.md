@@ -40,7 +40,7 @@
 
 [大学化学催化路径](../assessments/university-chemistry-catalysis-2026-12-15.md)补充同温度下的正逆势垒和平衡判断。仅审查动力学页的催化与能量路径。
 
-[高中人工智能质检试点判断](../assessments/high-ai-judgment-tradeoffs-2026-12-15.md)将高中指南四段分别审查为三段部分直接材料、一段仅有同学段辅助材料。模型构建、智能体和完整社会影响分析仍待补。
+[高中人工智能质检试点判断](../assessments/high-ai-judgment-tradeoffs-2026-12-15.md)记录初审的三段部分直接材料和一段同学段辅助材料。[生成式公共通知](../assessments/high-ai-generative-public-notices-2026-12-15.md)补充认知段，[分类模型训练与评价](../assessments/high-ai-classification-stump-2026-12-20.md)补充技能段。智能体和完整社会影响分析仍待补。
 
 [中小学人工智能通识指南与小学分类活动](../assessments/school-ai-guide-primary-scope-2026-12-12.md)。两份同文指南逐段核定三个学段各四个培养目标。小学水果活动的四张练习图都复用了训练图，颜色两张正确、形状四张正确。
 
@@ -128,7 +128,7 @@
 | 初中物理 | CE25、CE22 对照、BOOK-CE | 人教版第十二套 | 20 | 从 2025 版将运动、力、能量、物质与实验探究分别映射；先核对测量误差和从数据得结论的操作。 |
 | 高中物理 | HS25、HS20 对照、BOOK-HS | 人教版第十一套 | 16 | [高中物理反向运动图与有向面积](../assessments/high-motion-signed-graphs-2026-12-12.md)。普通位移图和速度图能画出负值，深入图同步参数旁注，三段运动单独读出 9 s、0 m/s 与 27 m。必修 1.1.3 和学业第一段仍有部分材料，学生实验与独立解题待补。 [高中物理必修范围与机械运动](../assessments/high-physics-motion-hs25-2026-12-12.md)。三个必修模块有 42 项编号内容、12 段学业要求和 12 项必做实验。已审第一主题 4 项，各有部分材料。必修 1 的四个学业段中三段有部分材料，兴趣与安全意识段待取证。 剩余 38 项内容、8 段学业要求和 12 个器材实验的直接证据待审。选择性必修另有 9 个必做实验，阶段质量单列。 |
 | 大学物理 | UNI-P | MIT OCW 经典力学 | 19 | [来源范围与力学缺口](../assessments/university-physics-source-scope-2026-12-12.md)已分列课程、教材及国内书目线索；[当前有限映射](curriculum-crosswalks/university-physics-mit-801sc-lessons.json)对 37 个课程单元与力学/刚体两页做逐项对照，27 partial、10 unmapped、0 verified。[M28 质点角动量](../assessments/university-physics-unmapped-source-review-2026-12-14.md)与 [M29 质心运动](../assessments/university-physics-center-of-mass-review-2026-12-14.md)增加有限局部证据。全课视频、完整教材、电磁、热学、近代物理和国内培养方案仍待核，不计算课程覆盖率。
-| 初中化学 | CE25、CE22 对照、BOOK-CE | 人教版第十二套（逐册待核） | 13 | [氯化钠与过氧化氢的化学式](../assessments/middle-chemistry-formula-notation-2026-12-12.md)。学生可纠正氯化钠的二比二写法，区分过氧化氢的真实原子数，并读出相对式量。主题三组成与结构仍有四项内容、两段学业要求仅具部分材料。 |
+| 初中化学 | CE25、CE22 对照、BOOK-CE | 人教版第十二套（逐册待核） | 13 | [氯化钠与过氧化氢的化学式](../assessments/middle-chemistry-formula-notation-2026-12-12.md)。学生可纠正氯化钠的二比二写法，区分过氧化氢的真实原子数，并读出相对式量。主题三组成与结构的早期审查有四项内容、两段学业要求具部分材料。[碳材料结构与性质](../assessments/middle-carbon-structure-2026-12-20.md)等后续任务已使内容七项部分、一项未映射，学业要求另计。 |
 | 高中化学 | HS25、HS20 对照、BOOK-HS | 人教版第十一套；山西2024目录提供当地选用证据 | 16 | [高中化学计算订正与窄屏操作](../assessments/high-chemistry-quantitative-interaction-2026-12-12.md)。三道计算可用鼠标、触屏与键盘反复订正。实验页四模式在320像素内完整排列，定量参数可见。[高中化学必修范围与定量材料](../assessments/high-chemistry-required-scope-2026-12-12.md)已定位五主题26组内容和29条现行学业要求，余21组内容、24条学业的材料待审；必修和选择性必修各9个实验、四级质量及完整教材逐册映射仍待核。[配液教材范围](pep-high-chemistry-books.md)仅代表山西2024学年的人教版示例；[配液先修练习](../assessments/high-chemistry-solution-preparation-practice-2026-12-15.md)补固体称量、储备液稀释两条屏幕模拟路线、固体八步与储备液十步（含吸量管润洗）排序和模拟记录计算；[终体积增量](../assessments/high-chemistry-volume-endpoint-error-2026-12-14.md)补固定物质的量下的简化浓度比较。三者均不能证明真实实验或学习者达成；内容 1.3、必做实验 1.5 和学业要求第 3 条仍未映射，实际操作、原始记录、安全环保、误差、开放解释和迁移待补，其他地区教材须另核。 |
 | 大学化学 | UNI-C | MIT OCW 多门课程参考 | 17 | [参考范围与理想平衡模型](../assessments/university-chemistry-mit-scope-2026-12-15.md)登记五门课程及 17 个主题候选。仅平衡活动完成局部审查，其余候选和电化学、胶体来源待核。 |
 | 小学科学 | CE25、CE22 对照、BOOK-CE | 人教/鄂教版第十二套 | 17 | [小学科学纸盒方案设计](../assessments/primary-science-paper-box-design-2026-12-12.md)。学生能从两种纸和三种裁角中画出并修改两个纸盒方案，按给定积木的尺寸和最小壁高检验选择。三至四年级工程五项内容中两项有部分材料，四段学业要求中两段有部分材料。 加上第一学段物质已局部审计 11 项编号内容，余 150 项待审。[空气观察](../assessments/primary-science-air-observation-2026-12-15.md)只补先记录、教师卡片核对和订正的数字材料，仍为 partial；真实空气观察、实物试装、其余学业要求与阶段质量还需取证。 |

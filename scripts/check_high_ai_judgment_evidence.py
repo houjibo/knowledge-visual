@@ -7,6 +7,7 @@ import struct
 from check_physics_measurement_evidence import lesson_resources
 from check_reference_topic_evidence import local_file
 from check_school_ai_guide import check as check_guide
+from check_classification_stump_history import previous_page
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = 'docs/assessments/school-ai-guide-primary-materials-2026-12-12.json'
@@ -51,6 +52,10 @@ def check_judgment(review=None, source=None):
         assert row['status'] == ('partial' if direct else 'unmapped')
         assert row['evidence'].strip() and row['gap'].strip()
     expected = {p: digest(p) for page in PAGES.values() for p in lesson_resources(ROOT, page)}
+    for asset in ('classification-stump-model.js', 'classification-stump.js', 'classification-stump.css'):
+        expected.pop('ai/high/assets/' + asset)
+    expected[PAGES['classifier']] = hashlib.sha256(previous_page(local_file(ROOT, PAGES['classifier']).read_bytes())).hexdigest()
+    assert expected[PAGES['classifier']] == '30da5ed12fab0481c8f17859ca9d69aea382577fc1d9019aa68e08ab4189ea89'
     assert review['resources'] == expected
     activity = review['activity']
     assert activity['page'] == PAGES['threshold']

@@ -9,6 +9,7 @@
 ## 已登记部分交互证据
 
 - [分类边界实验室 · 高中人工智能合成二维样本分类图](../../ai/high/classifier-lab.html)
+  - 选择特征训练单层分类树，比较验证结果后锁定并评估测试集。活动使用固定虚构样本。 [high-ai-classification-stump.spec.js](../../tests/browser/high-ai-classification-stump.spec.js)
   - 桌面与移动浏览器验证两个独立学科入口、旧主题地址跳转、四个首批主题的核心计算、正确/错误反馈、完成记录或存储失败、重置、键盘操作、旧进度迁移及 320px 窄屏；标准课程覆盖、真实设备和整页屏幕阅读器仍未验收。 [split-subjects-learning.spec.js](../../tests/browser/split-subjects-learning.spec.js)
 - [生成式 AI 与公共通知 · 高中人工智能](../../ai/high/generative-public-notices.html)
   - 比较两种输入的脚本生成样例，核对技术特点、来源、人工审核与乘客影响，验证目录进度、窄屏和写入失败重试。 [high-ai-generative-public-notices.spec.js](../../tests/browser/high-ai-generative-public-notices.spec.js)
