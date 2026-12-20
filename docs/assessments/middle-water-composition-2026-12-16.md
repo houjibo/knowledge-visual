@@ -16,4 +16,4 @@
 
 资源和历史页面指纹见[结构化记录](middle-water-composition-2026-12-16.json)。
 
-本地 `npm run check` 通过，功能矩阵 4523 项通过、15 项按配置跳过，429 页加载和发布契约检查通过。公开版本与资源待推送后核对。
+本地 `npm run check` 通过，功能矩阵 4523 项通过、15 项按配置跳过，429 页加载和发布契约检查通过。实现提交 `fbefb67d` 的 [Actions 七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/50580598316)均成功。公开版本与提交一致，143 项资源检查、7 份运行文件字节匹配和桌面移动 4 项正常操作通过。
