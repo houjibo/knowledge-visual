@@ -255,4 +255,8 @@
 
 ## 第 34 片
 
-[小学科学纸片观察记录](../assessments/primary-science-observation-record-2026-12-21.md)补充实物观察、直尺读数和口述或画图记录。真实操作和表达质量待教师核验，全量检查与公开验收待核。
+[小学科学纸片观察记录](../assessments/primary-science-observation-record-2026-12-21.md)补充实物观察、直尺读数和口述或画图记录。真实操作和表达质量待教师核验。全量检查与公开验收已通过，提交 5bcada80 的[七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/50706336524)成功。
+
+## 第 35 片
+
+[高中统计样本均值与方差](../assessments/high-statistics-sample-variance-2026-12-21.md)补充三个给定样本的离差平方和及方差计算。随机抽取过程、总体推断和学习迁移仍待核，全量检查与公开验收待核。
