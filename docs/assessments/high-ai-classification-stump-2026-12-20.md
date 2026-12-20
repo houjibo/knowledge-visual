@@ -14,4 +14,4 @@
 
 ## 验证
 
-独立模型测试核对候选阈值和分类数。桌面与 320 像素窄屏共 6 项专项通过，覆盖错误选择、锁定、键盘、重置、文件直开、发布子路径及模型缺失。已查看[桌面](evidence/ai-stump-1280.png)与[窄屏](evidence/ai-stump-320.png)截图。[结构化记录](high-ai-classification-stump-2026-12-20.json)保留来源与资源指纹。完整 `npm run check` 通过，浏览器 4,565 项通过、15 项按配置跳过，开发站与发布包各加载 430 页。OpenSpec 严格验证 464 项通过。公开验收待核。
+独立模型测试核对候选阈值和分类数。桌面与 320 像素窄屏共 6 项专项通过，覆盖错误选择、锁定、键盘、重置、文件直开、发布子路径及模型缺失。已查看[桌面](evidence/ai-stump-1280.png)与[窄屏](evidence/ai-stump-320.png)截图。[结构化记录](high-ai-classification-stump-2026-12-20.json)保留来源与资源指纹。完整 `npm run check` 通过，浏览器 4,565 项通过、15 项按配置跳过，开发站与发布包各加载 430 页。OpenSpec 严格验证 464 项通过。[提交 b2a5e4f6](https://github.com/houjibo/knowledge-visual/commit/b2a5e4f6763a25c812390d4d0450d702cc9d0587)的[七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/50614975214)全部成功。143 个发布资源和 6 份专题资源匹配，新模型与原分类边界共四项桌面、移动公开交互通过。
