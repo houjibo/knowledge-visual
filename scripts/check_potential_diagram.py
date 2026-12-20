@@ -4,6 +4,7 @@ import json
 import struct
 from pathlib import Path
 from check_potential_diagram_history import previous_page
+from check_contact_force_history import previous_page as before_contact
 
 ROOT=Path(__file__).resolve().parents[1]
 PAGE='physics/uni/mechanics.html'
@@ -33,8 +34,11 @@ def check(review=None):
       'section':'14.6','example':'14.1','file_pages':[16,17,18,19,20,21],
       'printed_pages':['14-15','14-16','14-17','14-18','14-19','14-20'],
       'complete_lesson_reviewed':False}
-    assert digest(previous_page((ROOT/PAGE).read_bytes()))==r['previous_page_sha256']
-    assert r['resources']=={p:digest((ROOT/p).read_bytes()) for p in ASSETS}
+    prior=before_contact((ROOT/PAGE).read_bytes())
+    assert digest(previous_page(prior))==r['previous_page_sha256']
+    expected={p:digest((ROOT/p).read_bytes()) for p in ASSETS}
+    expected[PAGE]=digest(prior)
+    assert r['resources']==expected
     assert r['scope']=={'status':'partial','other_lessons_upgraded':False,'student_attainment':False,
                         'full_video_reviewed':False,'general_3d_model':False}
     assert r['activity']=={'x1_m':1,'u1_j':27,'energies_j':[0,1,2,3,4,6,8],
