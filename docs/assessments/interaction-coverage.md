@@ -140,6 +140,7 @@
   - 桌面与移动核对实际练习文件下载和选择、校验预览、草稿保护、异步读取竞争、恢复、存储故障、320px 键盘、文件直开及发布子路径；真实独立设备、云端、硬件故障、学习迁移和整页屏幕阅读器仍待核。 [middle-local-backup-restore.spec.js](../../tests/browser/middle-local-backup-restore.spec.js)
 - [消息传输实验室 · 初中计算机](../../computer/middle/message-transfer.html)
   - 桌面与移动视口核对真实 UTF-8 字节、按序与乱序送达、缺块重发、预测和逐块完成门槛、进度保存失败重试、320px 键盘、file 直开及发布子路径；真实网络通信、实机和学习者理解仍待核查。 [middle-computer-message-transfer.spec.js](../../tests/browser/middle-computer-message-transfer.spec.js)
+  - 比较 HTTP/1.1 响应、正文编码和呈现，判断字符集不匹配、缺失字节与 404。 [middle-http-evidence.spec.js](../../tests/browser/middle-http-evidence.spec.js)
 - [数据包路径实验室 · 初中计算机](../../computer/middle/network-paths.html)
   - 桌面与移动视口核对最少跳数与最小指定代价、断线改道和不可达、预测门槛、逐跳图文同步、四项完成与本机保存、拒绝/损坏存储、搜索与初中进度、320px键盘、file直开及发布子路径；真实设备、完整屏幕阅读器和学习效果仍待核查。 [middle-computer-network-paths.spec.js](../../tests/browser/middle-computer-network-paths.spec.js)
 - [资料共享与同步实验室 · 初中计算机](../../computer/middle/online-collaboration.html)

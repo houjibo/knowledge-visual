@@ -1,0 +1,15 @@
+const assert = require('node:assert/strict');
+const m = require('../computer/middle/assets/http-evidence-model');
+const normal = m.response('normal');
+assert.equal(normal.length, 13);
+assert.equal(normal.decoded, '<p>你好</p>');
+assert.equal(m.hex(normal.received), '3C 70 3E E4 BD A0 E5 A5 BD 3C 2F 70 3E');
+assert.match(normal.header, /Content-Length: 13\r\n\r\n$/);
+assert.notEqual(m.response('charset').decoded, normal.decoded);
+assert.equal(m.response('missing').decoded, null);
+assert.equal(m.response('missing').received.length, 4);
+assert.equal(m.response('missing', true).decoded, normal.decoded);
+assert.equal(m.response('notfound').status, 404);
+assert.equal(m.response('notfound').decoded, '<p>未找到</p>');
+assert.throws(() => m.response('unknown'), RangeError);
+console.log('HTTP evidence model passed.');
