@@ -51,6 +51,7 @@
   - 三项性质预测、检验方案与证据结论，含浓度未知限制和订正。 [high-chemistry-property-evidence.spec.js](../../tests/browser/high-chemistry-property-evidence.spec.js)
   - 三项气体制取模拟的发生装置、收集装置和理由选择，含示意图与订正。 [high-chemistry-apparatus-choice.spec.js](../../tests/browser/high-chemistry-apparatus-choice.spec.js)
   - 提出化学探究问题，预测并设计控制变量的比较，依据重复模拟记录解释与反思。 [high-inquiry-process.spec.js](../../tests/browser/high-inquiry-process.spec.js)
+  - 按回收目标选择过滤、蒸发结晶或蒸馏，核对理想分离质量。 [high-separation-balance.spec.js](../../tests/browser/high-separation-balance.spec.js)
 - [化学键与分子结构 · 互动可视化](../../chemistry/high/chemical-bond.html)
   - 模式和分子键盘选择、六题进度、存储失败、水与 BF₃ 键角及三种分子的化学偶极箭头；完整轨道与无障碍未验收。 [chemical-bond-learning.spec.js](../../tests/browser/chemical-bond-learning.spec.js)
 - [晶体结构 · 高中化学互动可视化](../../chemistry/high/crystal-structure.html)

@@ -4,6 +4,7 @@ import json
 import struct
 from pathlib import Path
 from inquiry_process_history import ASSETS as HISTORY_ASSETS, before_inquiry_process
+from separation_balance_history import before_separation_balance
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = 'chemistry/high/12-experiment.html'
@@ -29,11 +30,14 @@ def check():
     assert source['sha256'] == 'f731543b5cd3fe3dc95657d410ab92d91fe081b31045ee62693cdad8eebeef7f'
     assert r['scope'] == dict(question=True, prediction=True, controlled_comparison=True, simulated_repeats=3,
                               reflection=True, physical_experiment=False, attainment_claim=False)
-    assert r['resources'] == {p: digest((ROOT / p).read_bytes()) for p in ASSETS}
+    page = (ROOT / PAGE).read_bytes()
+    if b'<!-- separation-balance:activity:start -->' in page:
+        page = before_separation_balance(page)
+    assert r['resources'] == {p: digest(page if p == PAGE else (ROOT / p).read_bytes()) for p in ASSETS}
     assert r['prior_page_sha256'] == digest(before_inquiry_process((ROOT / PAGE).read_bytes()))
     assert walk['inquiry_process_review'] == REVIEW and row['status'] == 'partial'
     assert {*ASSETS, REVIEW} <= set(row['evidence'])
-    assert walk['summary'] == dict(verified=0, partial=3, missing=0, unmapped=2, **{'not-applicable': 0})
+    assert walk['summary'] == dict(verified=0, partial=4, missing=0, unmapped=1, **{'not-applicable': 0})
     for width, image in zip((1280, 320), r['images'], strict=True):
         path = f'docs/assessments/evidence/inquiry-process-{width}.png'
         raw = (ROOT / path).read_bytes()

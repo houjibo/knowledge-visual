@@ -1,5 +1,7 @@
 # 全站课程覆盖差距：首轮基线与任务计划
 
+[高中化学分离质量](../assessments/high-separation-balance-2026-12-21.md)补充分离方法与质量守恒的局部材料。
+
 [大学物理低速线性阻力](../assessments/university-linear-drag-2026-12-21.md)为 MIT 第 14 课增加局部材料，37 课中 34 项部分、3 项未映射。
 
 [初中函数概念与图像](../assessments/middle-function-concepts-2026-12-21.md)补充常量、变量、图像分析和表示方法的局部材料。

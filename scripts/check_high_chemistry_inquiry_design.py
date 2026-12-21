@@ -8,6 +8,7 @@ from check_high_chemistry_property_history import prior_page, ASSETS
 from check_high_chemistry_apparatus_history import ASSETS as APPARATUS_ASSETS
 from inquiry_process_history import ASSETS as PROCESS_ASSETS
 from check_physics_measurement_evidence import lesson_resources
+from separation_balance_history import ASSETS as SEPARATION_ASSETS
 from check_reference_topic_evidence import local_file
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -45,7 +46,7 @@ def check_inquiry(review=None):
     assert r['tasks']==['temperature','size','salt','water']
     assert (r['model_combinations'],r['local_browser_passed'])==(510,6)
     assert r['browser_test']=='tests/browser/high-chemistry-inquiry-design.spec.js'
-    historical_resources = lesson_resources(ROOT,PAGE) - ASSETS - APPARATUS_ASSETS - PROCESS_ASSETS
+    historical_resources = lesson_resources(ROOT,PAGE) - ASSETS - APPARATUS_ASSETS - PROCESS_ASSETS - SEPARATION_ASSETS
     historical_digests = {p:digest(p) for p in sorted(historical_resources)}
     historical_digests[PAGE] = hashlib.sha256(prior_page(local_file(ROOT,PAGE).read_bytes())).hexdigest()
     assert r['resources']==historical_digests
