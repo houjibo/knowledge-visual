@@ -298,6 +298,7 @@
   - 八页测验模式键盘操作、回看计分、重测、错误反馈及学段进度刷新；初高中各一页文件协议和存储失败。未全面验证探索操作、题目知识和无障碍。 [math-shared-quiz.spec.js](../../tests/browser/math-shared-quiz.spec.js)
 - [一次函数 - 初中数学八年级](../../math/middle/linear-function.html)
   - 从两种情境的两个已知点求变化率和截距，预测新值并检查范围，验证订正、草稿、键盘与窄屏。 [middle-linear-coefficients.spec.js](../../tests/browser/middle-linear-coefficients.spec.js)
+  - 从连续排水和离散计费图像识别变量、常量、关系及函数值。 [middle-function-concepts.spec.js](../../tests/browser/middle-function-concepts.spec.js)
 - [概率初步 · 初中数学互动可视化](../../math/middle/probability-intro.html)
   - 八页测验模式键盘操作、回看计分、重测、错误反馈及学段进度刷新；初高中各一页文件协议和存储失败。未全面验证探索操作、题目知识和无障碍。 [math-shared-quiz.spec.js](../../tests/browser/math-shared-quiz.spec.js)
   - 固定随机数验证球数组成变更清空、单次及多次抽样、频率点、刻度、键盘滑块和移动视口滚动；题目内容及完整无障碍未全面核验。 [probability-experiment.spec.js](../../tests/browser/probability-experiment.spec.js)

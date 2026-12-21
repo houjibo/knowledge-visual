@@ -5,6 +5,7 @@ import struct
 from pathlib import Path
 
 from check_linear_coefficients_history import previous_linear_page
+from function_concepts_history import ASSETS as CONCEPT_ASSETS, before_function_concepts
 from check_physics_measurement_evidence import lesson_resources
 from check_reference_topic_evidence import local_file
 
@@ -49,7 +50,14 @@ def check_coefficients(review=None):
     row = next(item for item in walk['requirements'] if item['id'] == r['id'])
     assert row['status'] == 'partial' and REVIEW in row['evidence']
     assert walk.get('coverage_percentage') is None and walk.get('attainment_claim') in (None, False)
-    assert r['resources'] == {p:digest(p) for p in lesson_resources(ROOT, PAGE)}
+    resources = lesson_resources(ROOT, PAGE)
+    if (ROOT / PAGE).read_text().find('<!-- function-concepts:style:start -->') != -1:
+        resources -= CONCEPT_ASSETS
+        expected = {p: hashlib.sha256(before_function_concepts((ROOT / PAGE).read_text()).encode()).hexdigest()
+                    if p == PAGE else digest(p) for p in resources}
+    else:
+        expected = {p: digest(p) for p in resources}
+    assert r['resources'] == expected
     assert (r['browser_test'],r['local_browser_passed']) == ('tests/browser/middle-linear-coefficients.spec.js',8)
     assert [i['width'] for i in r['images']] == [1280,320]
     for image in r['images']:
