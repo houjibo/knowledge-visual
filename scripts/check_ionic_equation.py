@@ -42,9 +42,9 @@ def check():
     assert walk['source_sha256'] == source['sha256']
     rows = walk['requirements']
     assert [x['source_number'] for x in rows] == [x['number'] for x in inventory['themes'][1]['content_requirements']]
-    assert [x['status'] for x in rows] == ['unmapped','unmapped','partial','unmapped','unmapped','unmapped','unmapped']
+    assert [x['status'] for x in rows] == ['unmapped','partial','partial','unmapped','unmapped','unmapped','unmapped']
     assert {PAGE,*ASSETS,REVIEW} <= set(rows[2]['evidence'])
-    assert walk['summary'] == dict(verified=0,partial=1,missing=0,unmapped=6,**{'not-applicable':0})
+    assert walk['summary'] == dict(verified=0,partial=2,missing=0,unmapped=5,**{'not-applicable':0})
     for width, image in zip((1280,320),r['images'],strict=True):
         path = f'docs/assessments/evidence/ionic-equation-{width}.png'
         raw = (ROOT / path).read_bytes()

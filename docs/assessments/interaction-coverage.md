@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：396；已登记部分交互证据：277；尚未登记：119。
+主题总数：396；已登记部分交互证据：278；尚未登记：118。
 
 ## 已登记部分交互证据
 
@@ -76,6 +76,8 @@
   - 桌面与窄屏逐主题检查反应速率、影响因素、化学平衡和勒夏特列原理的八张画布在切换及缩放后具有可见尺寸和绘制像素，并检查参数与平衡动画状态保留；不代表化学模型正确性、键盘无障碍或真实设备体验已全面验收。 [reaction-rate-canvas-visibility.spec.js](../../tests/browser/reaction-rate-canvas-visibility.spec.js)
   - 桌面与移动浏览器检查速率公式及模型指数前提、温度和催化文字、320px 布局、键盘主题/测验、完成刷新和保存失败重试；平衡定量模型、真实设备与屏幕阅读器人工体验未核。 [reaction-rate-concept-access.spec.js](../../tests/browser/reaction-rate-concept-access.spec.js)
   - 桌面与移动浏览器核 A⇌B 三起点份额/速率/曲线、合成氨六类 Q/K 扰动与连续操作、重置、320px 键盘、文件直开及发布子路径；真实气体/动力学与实际设备未核。 [reaction-equilibrium-model.spec.js](../../tests/browser/reaction-equilibrium-model.spec.js)
+- [氧化还原反应 · 互动可视化](../../chemistry/high/redox.html)
+  - 根据化合价变化判断试剂和电子转移数。 [high-redox-transfer.spec.js](../../tests/browser/high-redox-transfer.spec.js)
 - [水与氢气 - 初中化学](../../chemistry/middle/03-water-hydrogen.html)
   - 记录两次模拟水电解读数，结合独立气体鉴别解释组成并区分蒸发与证据不足。 [middle-water-composition.spec.js](../../tests/browser/middle-water-composition.spec.js)
 - [原子与元素 · 初中化学互动可视化](../../chemistry/middle/04-atom-element.html)
@@ -774,7 +776,6 @@
 - [烃的衍生物 - 醇酚醛羧酸酯](../../chemistry/high/10-derivatives.html)
 - [生命中的基础有机物 - 糖类·油脂·蛋白质](../../chemistry/high/11-biomolecules.html)
 - [有机化学基础 · 互动可视化](../../chemistry/high/organic.html)
-- [氧化还原反应 · 互动可视化](../../chemistry/high/redox.html)
 - [物质的世界 - 初中化学](../../chemistry/middle/01-matter.html)
 - [空气与氧气 - 初中化学](../../chemistry/middle/02-air-oxygen.html)
 - [碳和碳的氧化物 - 初中化学](../../chemistry/middle/07-carbon-oxides.html)
