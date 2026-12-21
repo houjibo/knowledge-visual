@@ -5,6 +5,7 @@ import struct
 from pathlib import Path
 from check_potential_diagram_history import previous_page
 from check_contact_force_history import previous_page as before_contact
+from pulley_constraint_history import before_pulley_constraint
 
 ROOT=Path(__file__).resolve().parents[1]
 PAGE='physics/uni/mechanics.html'
@@ -34,7 +35,8 @@ def check(review=None):
       'section':'14.6','example':'14.1','file_pages':[16,17,18,19,20,21],
       'printed_pages':['14-15','14-16','14-17','14-18','14-19','14-20'],
       'complete_lesson_reviewed':False}
-    prior=before_contact((ROOT/PAGE).read_bytes())
+    current=before_pulley_constraint((ROOT/PAGE).read_bytes())
+    prior=before_contact(current)
     assert digest(previous_page(prior))==r['previous_page_sha256']
     expected={p:digest((ROOT/p).read_bytes()) for p in ASSETS}
     expected[PAGE]=digest(prior)

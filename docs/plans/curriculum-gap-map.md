@@ -1,5 +1,7 @@
 # 全站课程覆盖差距：首轮基线与任务计划
 
+[大学双滑轮约束](../assessments/university-pulley-constraint-2026-12-21.md)为 MIT 第 12 课增加局部直接材料，其他课次保持原状态。
+
 [初中网页协议与呈现](../assessments/middle-http-evidence-2026-12-21.md)补充协议字段与编码呈现的对照。信息科技互联网第 4 项保持部分材料状态。
 
 [高中自由落体证据](../assessments/high-free-fall-evidence-2026-12-21.md)补充模拟记录与历史推理，物理 1.1.4 保持部分材料状态。
