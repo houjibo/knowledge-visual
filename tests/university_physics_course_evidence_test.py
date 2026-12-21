@@ -89,8 +89,8 @@ class UniversityPhysicsCourseEvidenceTest(unittest.TestCase):
         self.assertIn("docs/assessments/university-physics-center-of-mass-review-2026-12-14.md", row["evidence"])
         self.assertIn("连续质量", row["gap"])
         self.assertIn("三维", row["gap"])
-        self.assertEqual(self.data["lesson_audit_counts"]["partial"], 33)
-        self.assertEqual(self.data["lesson_audit_counts"]["unmapped"], 4)
+        self.assertEqual(self.data["lesson_audit_counts"]["partial"], 34)
+        self.assertEqual(self.data["lesson_audit_counts"]["unmapped"], 3)
         self.check()
 
     def test_potential_diagram_is_a_bounded_partial_slice(self):
