@@ -295,4 +295,4 @@
 
 ## 第 44 片
 
-[大学双滑轮约束](../assessments/university-pulley-constraint-2026-12-21.md)补充 MIT 第 12 课的有限直接材料。真实装置和迁移待核。全量检查已通过，公开验收待核。
+[大学双滑轮约束](../assessments/university-pulley-constraint-2026-12-21.md)补充 MIT 第 12 课的有限直接材料。真实装置和迁移待核。全量检查与公开验收已通过，OpenSpec 已归档。

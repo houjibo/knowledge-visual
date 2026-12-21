@@ -10,4 +10,6 @@
 
 ## 验证
 
-九组质量的模型检验受力与约束残差。六项桌面与移动专项覆盖位移、质量变化、正负加速度及脚本失败。已查看[桌面](evidence/pulley-constraint-1280.png)与[窄屏](evidence/pulley-constraint-320.png)截图。图片从完整页面截取练习区域。[结构化记录](university-pulley-constraint-2026-12-21.json)保存来源与资源指纹。全量检查通过，4,691 项浏览器测试通过，15 项按配置跳过，开发与发布包各 430 页，OpenSpec 严格检查 483 项通过。公开验收待核。
+九组质量的模型检验受力与约束残差。六项桌面与移动专项覆盖位移、质量变化、正负加速度及脚本失败。已查看[桌面](evidence/pulley-constraint-1280.png)与[窄屏](evidence/pulley-constraint-320.png)截图。图片从完整页面截取练习区域。[结构化记录](university-pulley-constraint-2026-12-21.json)保存来源与资源指纹。全量检查通过，4,691 项浏览器测试通过，15 项按配置跳过，开发与发布包各 430 页，OpenSpec 严格检查 483 项通过。
+
+[提交 f6240fe1](https://github.com/houjibo/knowledge-visual/commit/f6240fe17e8897e1c83f137421b53def83f83a7f)的[七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/50749013474)全部成功。143 个发布资源和 4 份专题资源匹配，4 项桌面、移动公开交互通过。双滑轮约束的公开交互已核验。
