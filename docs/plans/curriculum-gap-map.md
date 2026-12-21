@@ -1,5 +1,7 @@
 # 全站课程覆盖差距：首轮基线与任务计划
 
+[高中自由落体证据](../assessments/high-free-fall-evidence-2026-12-21.md)补充模拟记录与历史推理，物理 1.1.4 保持部分材料状态。
+
 [初中性质与反应证据推断](../assessments/middle-property-inference-2026-12-21.md)补充有限候选的组成判断。化学 3.3 保持部分材料状态。
 
 [小学万以内数排序](../assessments/primary-number-ordering-2026-12-21.md)补充第一学段数的大小关系材料。CE25 数与运算第 2 项保持部分材料状态。

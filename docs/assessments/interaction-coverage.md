@@ -591,6 +591,7 @@
   - 桌面与窄屏验证磁感线、安培力、洛伦兹力和带电粒子轨道四张画布的尺寸与绘制；检查磁针相对位置、磁体类型、方向与滑块反馈、隐藏动画暂停/返回恢复，以及同题去重、三道不同题完成和刷新恢复。未全面核验全部物理模型、真实设备及整页键盘/屏幕阅读器无障碍。 [magnetic-field-canvas-reliability.spec.js](../../tests/browser/magnetic-field-canvas-reliability.spec.js)
 - [机械能 - 高中物理互动可视化](../../physics/high/mechanical-energy.html)
   - 桌面与窄屏验证三张主题画布进入/切换/缩放、键盘主题导航、平均功率与正负零功边界、动能定理动画功-能一致、无耗散自由落体能量守恒与拖拽释放，以及三道不同题完成并刷新恢复。未覆盖真实设备、整页屏幕阅读器和其他物理模型的完整依据审查。 [mechanical-energy-learning-reliability.spec.js](../../tests/browser/mechanical-energy-learning-reliability.spec.js)
+  - 分析模拟落体距离与时间，比较空气阻力，判断伽利略斜面实验的证据。 [high-free-fall-evidence.spec.js](../../tests/browser/high-free-fall-evidence.spec.js)
 - [动量 - 高中物理互动可视化](../../physics/high/momentum.html)
   - 桌面与窄屏验证四主题键盘导航、三张画布切换/缩放后的尺寸与绘制、可调冲量时长和动量定理、三种碰撞守恒及有符号动量柱、反冲参数锁定与重置清理，以及三道不同题的首次作答和刷新恢复。真实设备、整页屏幕阅读器和全部物理边界组合尚未全面验收。 [momentum-interaction-reliability.spec.js](../../tests/browser/momentum-interaction-reliability.spec.js)
 - [运动的描述 · 高中物理互动可视化](../../physics/high/motion.html)
