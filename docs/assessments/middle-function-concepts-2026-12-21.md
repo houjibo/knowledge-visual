@@ -14,4 +14,6 @@
 
 模型测试检查边界、连续与离散输入。六项浏览器专项覆盖桌面、窄屏、订正、切换和脚本失败。已查看[桌面](evidence/function-concepts-1280.png)与[窄屏](evidence/function-concepts-320.png)截图。[结构化记录](middle-function-concepts-2026-12-21.json)保存来源和资源指纹。
 
-全量检查通过，4,709 项浏览器测试通过，15 项按配置跳过，开发与发布包各 430 页，OpenSpec 严格检查 486 项通过。公开验收待核。
+全量检查通过，4,709 项浏览器测试通过，15 项按配置跳过，开发与发布包各 430 页，OpenSpec 严格检查 486 项通过。
+
+[提交 33f41979](https://github.com/houjibo/knowledge-visual/commit/33f4197945c6bac5d4fd3d76b4bd5986cc2033b0)的[七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/50764942711)全部成功。143 个发布资源和 4 份专题资源匹配，4 项桌面、移动公开交互通过。函数概念的公开交互已核验。
