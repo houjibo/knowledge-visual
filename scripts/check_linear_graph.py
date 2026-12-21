@@ -3,6 +3,7 @@ import hashlib
 import json
 import struct
 from pathlib import Path
+from linear_equation_link_history import before_linear_equation_link
 from linear_graph_history import ASSETS, before_linear_graph
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,12 +26,14 @@ def check():
         sha256=source['sha256'], pdf_page=60, printed_page=57,
         locator='第四学段／内容要求／3.函数／(2)一次函数②', visually_reviewed=True)
     assert r['scope'] == dict(cases=4, integer_grid=True, attainment_claim=False)
-    assert r['resources'] == {p: digest((ROOT / p).read_bytes()) for p in {PAGE, *ASSETS}}
+    page = (ROOT / PAGE).read_text()
+    previous = before_linear_equation_link(page) if '<!-- linear-equation-link:style:start -->' in page else page
+    assert r['resources'] == {p: digest(previous.encode() if p == PAGE else (ROOT / p).read_bytes()) for p in {PAGE, *ASSETS}}
     assert r['prior_page_sha256'] == digest(before_linear_graph((ROOT / PAGE).read_text()).encode())
     assert walk['linear_graph_review'] == REVIEW
     row = next(x for x in walk['requirements'] if x['id'] == r['item'])
     assert row['status'] == 'partial' and {PAGE, *ASSETS, REVIEW} <= set(row['evidence'])
-    assert walk['summary'] == dict(verified=0, partial=10, missing=0, unmapped=6, **{'not-applicable':0})
+    assert walk['summary'] == dict(verified=0, partial=11, missing=0, unmapped=5, **{'not-applicable':0})
     for width, image in zip((1280,320), r['images'], strict=True):
         path = f'docs/assessments/evidence/linear-graph-{width}.png'
         raw = (ROOT / path).read_bytes()

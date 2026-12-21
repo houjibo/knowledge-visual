@@ -307,15 +307,15 @@
 
 ## 第 47 片
 
-[初中函数概念与图像](../assessments/middle-function-concepts-2026-12-21.md)增加连续排水和离散计费的变量、关系与函数值任务。自主举例和迁移待核。全量检查与公开验收已通过，OpenSpec 已归档。
+[初中函数概念与图像](../assessments/middle-function-concepts-2026-12-21.md)增加连续排水和离散计费的变量、关系与函数值任务。自主举例和迁移待核。全量检查与公开验收待核。
 
 ## 第 48 片
 
-[大学物理低速线性阻力](../assessments/university-linear-drag-2026-12-21.md)增加 MIT 第 14 课的速度分量与终端条件练习。真实测量和其他阻力模型待核。全量检查与公开验收已通过，OpenSpec 已归档。
+[大学物理低速线性阻力](../assessments/university-linear-drag-2026-12-21.md)增加 MIT 第 14 课的速度分量与终端条件练习。真实测量和其他阻力模型待核。全量检查已通过，公开验收待核。
 
 ## 第 49 片
 
-[高中化学分离方案与质量守恒](../assessments/high-separation-balance-2026-12-21.md)增加过滤后的质量账和回收方案比较。真实操作与误差待核。全量检查与公开验收已通过，OpenSpec 已归档。
+[高中化学分离方案与质量守恒](../assessments/high-separation-balance-2026-12-21.md)增加过滤后的质量账和回收方案比较。真实操作与误差待核。全量检查已通过，公开验收待核。
 
 ## 第 50 片
 
@@ -324,3 +324,7 @@
 ## 第 51 片
 
 [发布浏览器检查分组](../assessments/release-browser-batching-2026-12-21.md)合并无筛选桌面文件，保留独立筛选和配置。全量执行与远端验收已通过，OpenSpec 已归档。
+
+## 第 52 片
+
+[一次函数与二元一次方程](../assessments/middle-linear-equation-link-2026-12-21.md)增加数对代入与竖直直线判断。一般系数和迁移待核。全量检查已通过，公开验收待核。

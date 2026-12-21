@@ -36,7 +36,7 @@ def check():
     for item in ids:
         row = next(x for x in walk['requirements'] if x['id'] == item)
         assert row['status'] == 'partial' and {*ASSETS, REVIEW} <= set(row['evidence'])
-    assert walk['summary'] == dict(verified=0, partial=10, missing=0, unmapped=6, **{'not-applicable': 0})
+    assert walk['summary'] == dict(verified=0, partial=11, missing=0, unmapped=5, **{'not-applicable': 0})
     for width, image in zip((1280, 320), r['images'], strict=True):
         path = f'docs/assessments/evidence/function-concepts-{width}.png'
         raw = (ROOT / path).read_bytes()
