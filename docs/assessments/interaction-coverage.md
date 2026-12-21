@@ -654,6 +654,7 @@
 - [压强 · 初中物理互动可视化](../../physics/middle/pressure.html)
   - 固体压力箭头、液体深度换算与各向压强、密度选择、理想液压比例、首次作答和保存失败重试；大气模型与全页无障碍未全面验收。 [pressure-exploration.spec.js](../../tests/browser/pressure-exploration.spec.js)
 - [简单机械 · 初中物理互动可视化](../../physics/middle/simple-machines.html)
+  - 预测杠杆转向，调节力臂并说明条件变化；自由探索覆盖力值、支点、两侧力臂、平衡集星和重置。原练习继续按首次答案及落盘结果记录。 [middle-lever-learning.spec.js](../../tests/browser/middle-lever-learning.spec.js)
   - 桌面及移动视口逐个验证三个主题模式入口的键盘切换、状态和面板变化，并验证移动触摸返回；真实设备及模式内控件未全面验收。 [middle-physics-mode-keyboard-access.spec.js](../../tests/browser/middle-physics-mode-keyboard-access.spec.js)
 - [声现象 · 初中物理互动可视化](../../physics/middle/sound.html)
   - 桌面与窄屏验证键盘作答、错题重试、重复计数、保存及失败恢复；真实设备及整页无障碍尚未全面验收。 [sound-quiz-learning-completion.spec.js](../../tests/browser/sound-quiz-learning-completion.spec.js)

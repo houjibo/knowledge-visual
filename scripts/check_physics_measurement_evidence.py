@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from liquid_density_history import PAGE as LIQUID_PAGE, ASSETS as LIQUID_ASSETS, before_liquid_density
+from lever_learning_history import before_lever_learning as before_lever
 from build_site import References
 from check_reference_topic_evidence import local_file
 
@@ -76,6 +77,8 @@ def historical_digest(root, page):
     path = local_file(root, page)
     if page == LIQUID_PAGE:
         return hashlib.sha256(before_liquid_density(path.read_text()).encode()).hexdigest()
+    if page == 'physics/middle/simple-machines.html':
+        return hashlib.sha256(before_lever(path.read_text()).encode()).hexdigest()
     return digest(path)
 
 
