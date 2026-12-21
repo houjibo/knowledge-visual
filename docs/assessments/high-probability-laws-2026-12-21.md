@@ -14,4 +14,6 @@
 
 模型测试检查五组结果、边界与数据隔离。六项浏览器专项覆盖重叠、互斥、键盘、切换与脚本失败。已查看[桌面](evidence/probability-laws-1280.png)与[窄屏](evidence/probability-laws-320.png)截图。[结构化记录](high-probability-laws-2026-12-21.json)保存来源和资源指纹。
 
-全量检查通过，4,703 项浏览器测试通过，15 项按配置跳过，开发与发布包各 430 页，OpenSpec 严格检查 485 项通过。公开验收待核。
+全量检查通过，4,703 项浏览器测试通过，15 项按配置跳过，开发与发布包各 430 页，OpenSpec 严格检查 485 项通过。
+
+[提交 77875c31](https://github.com/houjibo/knowledge-visual/commit/77875c310e72b73cf8f104bd54726faeabb9cf79)的[七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/50759961731)全部成功。143 个发布资源和 4 份专题资源匹配，4 项桌面、移动公开交互通过。概率法则的公开交互已核验。
