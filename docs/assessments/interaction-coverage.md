@@ -440,6 +440,7 @@
   - 桌面与移动视口验证七类数序边界、固定随机、四项活动计分、整数输入、刷新目录及保存失败恢复；真实设备及整页无障碍尚未全面验收。 [numbers-within-100-learning-reliability.spec.js](../../tests/browser/numbers-within-100-learning-reliability.spec.js)
 - [万以内数的认识](../../math/topics/numbers-within-10000/index.html)
   - 六类挑战固定随机值、部分数位与读数边界、拨珠键盘及重置时序；未覆盖所有数字和完整页面。 [number-place-challenge.spec.js](../../tests/browser/number-place-challenge.spec.js)
+  - 对万以内数卡排序，处理相同数，选择关系符号与首个不同数位，支持撤回和切换。 [primary-number-ordering.spec.js](../../tests/browser/primary-number-ordering.spec.js)
 - [认识数字 0-100](../../math/topics/numbers/index.html)
   - 按测试名称覆盖部分初始化或特定题目边界；不代表主题完整交互。 [primary-initialization.spec.js](../../tests/browser/primary-initialization.spec.js)
 - [一一对应](../../math/topics/one-to-one-correspondence/index.html)
