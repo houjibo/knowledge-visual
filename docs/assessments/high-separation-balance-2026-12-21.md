@@ -14,4 +14,6 @@
 
 模型测试检查各物质的质量守恒和可行方法。八项浏览器专项覆盖桌面、窄屏、订正、切换和脚本失败。已查看[桌面](evidence/separation-balance-1280.png)与[窄屏](evidence/separation-balance-320.png)截图。[结构化记录](high-separation-balance-2026-12-21.json)保存来源与资源指纹。
 
-全量检查通过，4,723 项浏览器测试通过，15 项按配置跳过，开发与发布包各 430 页，OpenSpec 严格检查 488 项通过。公开验收待核。
+全量检查通过，4,723 项浏览器测试通过，15 项按配置跳过，开发与发布包各 430 页，OpenSpec 严格检查 488 项通过。
+
+[提交 e264bed3](https://github.com/houjibo/knowledge-visual/commit/e264bed3aac0f05c36b70644a5fd2998d4d7cbc2)的[七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/50774416219)全部成功。143 个发布资源和 4 份专题资源匹配，4 项桌面、移动公开交互通过。化学分离的公开交互已核验。
