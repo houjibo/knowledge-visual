@@ -267,4 +267,8 @@
 
 ## 第 37 片
 
-[大学人工智能目标最优与人类行为](../assessments/university-ai-rational-behavior-2026-12-21.md)增加五个给定场景的动作比较。内部推理和开放解释仍待核，全量检查与公开验收待核。
+[大学人工智能目标最优与人类行为](../assessments/university-ai-rational-behavior-2026-12-21.md)增加五个给定场景的动作比较。内部推理和开放解释仍待核。全量检查、公开验收与 OpenSpec 归档已完成。
+
+## 第 38 片
+
+[初中液体密度测量](../assessments/middle-liquid-density-2026-12-21.md)补充同一容器空载与装液的质量差、体积和密度计算。实体操作与重复测量待核，全量检查与公开验收待核。

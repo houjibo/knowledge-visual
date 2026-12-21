@@ -6,6 +6,7 @@ from collections import Counter
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+from liquid_density_history import PAGE as LIQUID_PAGE, ASSETS as LIQUID_ASSETS, before_liquid_density
 from build_site import References
 from check_reference_topic_evidence import local_file
 
@@ -55,11 +56,11 @@ ACTIVITIES = {
 # Keys are parts of a single source requirement, never additional curriculum units.
 # A directed link is an accepted bounded learning action, not a claim of attainment.
 DIRECT = {
-    '1.2.2': {'mass-meaning': ['mass-concept'], 'solid-mass': ['balance'], 'liquid-mass': []},
-    '1.2.3': {'density-experiment': ['solid-displacement'], 'solid-density': ['solid-displacement'], 'liquid-density': [], 'density-phenomena': ['buoyancy', 'float-fraction']},
+    '1.2.2': {'mass-meaning': ['mass-concept'], 'solid-mass': ['balance'], 'liquid-mass': ['liquid-density']},
+    '1.2.3': {'density-experiment': ['solid-displacement'], 'solid-density': ['solid-displacement'], 'liquid-density': ['liquid-density'], 'density-phenomena': ['buoyancy', 'float-fraction']},
     '2.2.1': {'length-tool': [], 'time-tool': [], 'length-estimate': ['ruler'], 'time-estimate': []},
     '2.2.2': {'speed-description': ['motion'], 'speed-calculation': ['motion'], 'speed-measurement': []},
-    '4.1.1': {'tray-balance': ['balance']}, '4.1.2': {'solid-density': ['solid-displacement'], 'liquid-density': []},
+    '4.1.1': {'tray-balance': ['balance']}, '4.1.2': {'solid-density': ['solid-displacement'], 'liquid-density': ['liquid-density']},
     '1/academic/(1)': {'states-temperature': ['phase'], 'mass-density': ['mass-concept', 'float-fraction'], 'scale': [], 'phenomena': ['water-cycle', 'float-fraction'], 'application': []},
     '1/academic/(2)': {'model-structure': ['atom'], 'phase-heat': ['phase'], 'cite-evidence': [], 'critique': []},
     '1/academic/(3)': {'question': [], 'hypothesis': [], 'design': [], 'use-apparatus': ['balance', 'solid-displacement'], 'obtain-data': ['balance', 'solid-displacement'], 'graph': [], 'interpret': [], 'report': []},
@@ -69,6 +70,13 @@ DIRECT = {
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def historical_digest(root, page):
+    path = local_file(root, page)
+    if page == LIQUID_PAGE:
+        return hashlib.sha256(before_liquid_density(path.read_text()).encode()).hexdigest()
+    return digest(path)
 
 
 def record_path(root, name):
@@ -157,12 +165,15 @@ def check_activity(root, key, entry, record):
     expected_images = sorted(i['sha256'] for i in images)
     assert entry['images'] == expected_images and len(set(expected_images)) == len(images), f'{key}: image identity drift'
     paths = lesson_resources(root, page)
+    if page == LIQUID_PAGE:
+        assert LIQUID_ASSETS <= paths
+        paths -= LIQUID_ASSETS
     assert set(entry['resources']) == paths, f'{key}: omitted page or direct dependency'
     for flow in flows:
         observed = {r['path']: r['sha256'] for r in flow['loaded'] if r['path'] in paths}
         assert observed == entry['resources'], f'{key}: bytes differ from source receipt at {flow["width"]}'
     for path, expected in entry['resources'].items():
-        assert digest(local_file(root, path)) == expected, f'{key}: material changed, re-audit {path}'
+        assert historical_digest(root, path) == expected, f'{key}: material changed, re-audit {path}'
 
 
 def check_map(data, ledger, academic):
@@ -172,6 +183,8 @@ def check_map(data, ledger, academic):
               'evidence_review', 'unreviewed_locators', 'unreviewed_status', 'coverage_percentage',
               'global_stage_mapping_complete', 'attainment_claim', 'summary', 'requirements'}
     fields.update({'companion_map', 'non_additive_with'} if academic else {'companion_academic_map'})
+    fields.add('liquid_density_review')
+    assert data['liquid_density_review'] == 'docs/assessments/middle-liquid-density-2026-12-21.json'
     assert set(data) == fields, 'unexpected fields can introduce unsupported coverage or attainment'
     source_rows = ledger['topic_academic_paragraphs' if academic else 'content_nodes']
     assert data['schema_version'] == 1 and data['id'] == ('CE25-PHY-MAT-ACA' if academic else 'CE25-PHY-MEAS') and data['baseline_status'] == 'current'
@@ -204,7 +217,7 @@ def check_map(data, ledger, academic):
             assert part['direct_observations'] == direct, f'{loc}/{part["key"]}: unreviewed or mismatched teaching claim'
             related = part['related_observations']
             assert len(set(related)) == len(related) and set(related) <= ACTIVITIES.keys() and not set(related).intersection(direct)
-            evidence = sorted({ACTIVITIES[key][2] for key in direct})
+            evidence = sorted({(LIQUID_PAGE if key == 'liquid-density' else ACTIVITIES[key][2]) for key in direct})
             assert part['status'] == ('partial' if direct else 'unmapped') and part['evidence'] == evidence and part['gap'] and part['objective'], f'{loc}: unsupported component status'
             pages.update(evidence)
         assert row['evidence'] == sorted(pages) and row['status'] == ('partial' if pages else 'unmapped'), f'{loc}: unsupported source status'
@@ -264,7 +277,7 @@ def check_solid_update(root, review, update):
     updated = update['updated_topic']
     page = ACTIVITIES['solid-displacement'][2]
     assert updated == {'page': page, 'prior_sha256': review['static_topic_review'][page]['rebound_sha256'],
-                       'current_sha256': digest(local_file(root, page))}
+                       'current_sha256': historical_digest(root, page)}
     stages = {'mass-concept': {'apple'}, 'balance': {'measured'},
               'solid-displacement': {'initial-level', 'immersed-level', 'result', 'new-sample'}}
     expected = {(topic, state, width) for topic, states in stages.items()
@@ -347,7 +360,7 @@ def check_measurement_evidence(root=ROOT, *, maps=None, review=None, update=None
         expected = record['rebound_sha256']
         if name == update['updated_topic']['page']:
             expected = update['updated_topic']['current_sha256']
-        assert expected == digest(local_file(root, name)), f'static material changed: {name}'
+        assert expected == historical_digest(root, name), f'static material changed: {name}'
     current = {**review['activities'], **update['activities'], **atom_update['activities']}
     for key, entry in current.items():
         check_activity(root, key, entry, records[ACTIVITIES[key][0]])

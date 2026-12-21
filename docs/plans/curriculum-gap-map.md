@@ -1,5 +1,7 @@
 # 全站课程覆盖差距：首轮基线与任务计划
 
+[初中液体密度测量](../assessments/middle-liquid-density-2026-12-21.md)补充同一容器的质量差与体积读数。物理 1.2.2、1.2.3、4.1.2 的材料保持部分状态。
+
 [初中二次函数范围内最值](../assessments/middle-quadratic-range-extrema-2026-12-15.md)为 QUA-03 增加实际范围的局部材料。
 
 [大学查找的一般平均界](../assessments/university-search-general-average-2026-12-15.md)补充 CS2023 AL-Complexity:2 的局部材料。
