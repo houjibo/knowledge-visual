@@ -273,3 +273,5 @@
 [高中信息科技学业与质量核查](../assessments/high-information-technology-quality-hs25-2026-12-20.md)分别登记两段学业要求和三级十二项质量描述。必修 1.7 新增[数据、算法与算力对照](../assessments/high-ai-resource-comparison-2026-12-20.md)，真实云与超算案例及维护权限仍待核。
 
 [小学几个和第几队列任务](../assessments/primary-math-ordinal-order-2026-12-20.md)补充第一学段顺序诊断的局部材料。独立书写与真实情境迁移仍待核。
+
+[高中化学必修主题 2](curriculum-crosswalks/high-chemistry-inorganic-hs25.json)补充七组内容对照。电离与离子反应有三组净离子式的部分材料，其他六组材料待审。主题 3–5 的 14 组内容及主题 2–5 的 24 条学业要求继续待审。

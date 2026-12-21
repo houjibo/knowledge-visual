@@ -62,6 +62,7 @@
   - 桌面与移动浏览器验证四个离子平衡主题的页签语义、选中状态与面板关联、左右方向键循环、Home/End、Enter/Space、点击/触屏、电离及 pH 滑块、盐类水解、滴定操作和每个面板在 320px 下无横向溢出；真实设备、屏幕阅读器和完整教学内容未全面验收。 [high-chemistry-ion-equilibrium-tabs-accessibility.spec.js](../../tests/browser/high-chemistry-ion-equilibrium-tabs-accessibility.spec.js)
 - [离子反应 · 高中化学互动可视化](../../chemistry/high/ionic-reactions.html)
   - 测验重复计分、四题通关、刷新与写入失败；不代表整页模拟或内容已验收。 [physics-chemistry-quizzes.spec.js](../../tests/browser/physics-chemistry-quizzes.spec.js)
+  - 从三个水溶液完整离子式识别净离子式和旁观离子。 [high-ionic-equation.spec.js](../../tests/browser/high-ionic-equation.spec.js)
 - [物质的量 · 高中化学互动可视化](../../chemistry/high/mole-concept.html)
   - 测验重复计分、四题通关、刷新与写入失败；不代表整页模拟或内容已验收。 [physics-chemistry-quizzes.spec.js](../../tests/browser/physics-chemistry-quizzes.spec.js)
   - 物质的量图示比例、选项与测验部分场景；未覆盖全部计算及教学内容。 [mole-visualization.spec.js](../../tests/browser/mole-visualization.spec.js)、[physics-chemistry-quizzes.spec.js](../../tests/browser/physics-chemistry-quizzes.spec.js)、[start-here.spec.js](../../tests/browser/start-here.spec.js)
