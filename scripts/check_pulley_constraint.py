@@ -36,7 +36,7 @@ def check():
     assert r['prior_page_sha256'] == digest(before_pulley_constraint((ROOT / PAGE).read_bytes()))
     assert walk['pulley_constraint_review'] == REVIEW and row['status'] == 'partial'
     assert row['attainment_claim'] is False and set(ASSETS) <= set(row['evidence'])
-    assert walk['lesson_audit_counts'] == {'verified': 0, 'partial': 34, 'missing': 0, 'unmapped': 3, 'not-applicable': 0}
+    assert walk['lesson_audit_counts'] == {'verified': 0, 'partial': 35, 'missing': 0, 'unmapped': 2, 'not-applicable': 0}
     for width, image in zip((1280, 320), r['images'], strict=True):
         path = f'docs/assessments/evidence/pulley-constraint-{width}.png'
         raw = (ROOT / path).read_bytes()

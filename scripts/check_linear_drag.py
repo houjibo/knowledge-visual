@@ -3,6 +3,7 @@ import hashlib
 import json
 import struct
 from pathlib import Path
+from scalar_work_history import before_scalar_work
 from linear_drag_history import ASSETS as HISTORY_ASSETS, before_linear_drag
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,11 +30,14 @@ def check():
             r['source']['full_video_reviewed']) == (5, 5, True, False)
     assert r['scope'] == dict(linear_drag=True, masses_kg=[0.2, 0.4], time_constants=[1, 2, 4],
                               buoyancy=False, attainment_claim=False)
-    assert r['resources'] == {p: digest((ROOT / p).read_bytes()) for p in ASSETS}
+    assert r['resources'] == {
+        p: digest(before_scalar_work((ROOT / p).read_bytes()) if p == PAGE else (ROOT / p).read_bytes())
+        for p in ASSETS
+    }
     assert r['prior_page_sha256'] == digest(before_linear_drag((ROOT / PAGE).read_bytes()))
     assert walk['linear_drag_review'] == REVIEW and row['status'] == 'partial'
     assert row['attainment_claim'] is False and {*ASSETS, REVIEW} <= set(row['evidence'])
-    assert walk['lesson_audit_counts'] == {'verified': 0, 'partial': 34, 'missing': 0, 'unmapped': 3, 'not-applicable': 0}
+    assert walk['lesson_audit_counts'] == {'verified': 0, 'partial': 35, 'missing': 0, 'unmapped': 2, 'not-applicable': 0}
     for width, image in zip((1280, 320), r['images'], strict=True):
         path = f'docs/assessments/evidence/linear-drag-{width}.png'
         raw = (ROOT / path).read_bytes()

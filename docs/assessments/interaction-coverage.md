@@ -686,6 +686,7 @@
   - 从一维势能曲线和机械能预测力方向与允许位置，核对交点、势垒与平衡边界。完整课程与学习迁移仍待核。 [university-potential-diagram.spec.js](../../tests/browser/university-potential-diagram.spec.js)
   - 拖动双滑轮示意图，联立绳长约束和受力方程，核对带符号加速度。 [university-pulley-constraint.spec.js](../../tests/browser/university-pulley-constraint.spec.js)
   - 比较低速线性阻力的速度分量、方向和终端条件。 [university-linear-drag.spec.js](../../tests/browser/university-linear-drag.spec.js)
+  - 计算二维恒力做功的分量、总功和倍增关系。 [university-scalar-work.spec.js](../../tests/browser/university-scalar-work.spec.js)
 - [相变与临界现象 · 大学物理互动可视化](../../physics/uni/phase-transitions.html)
   - 五个大学物理主题的顶层模式键盘切换、可见面板与焦点；未核验主题内容或内部交互。 [university-physics-mode-accessibility.spec.js](../../tests/browser/university-physics-mode-accessibility.spec.js)
   - 五个大学物理同构测验键盘答题、修改答案、计分及保存异常重试；不代表教学内容或其他交互已全面核验。 [university-physics-quiz-accessibility.spec.js](../../tests/browser/university-physics-quiz-accessibility.spec.js)
