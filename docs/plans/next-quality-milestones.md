@@ -10,7 +10,7 @@
 
 ## 第二阶段  扩展大学物理与信息科技
 
-- [MIT 力学课次](curriculum-crosswalks/university-physics-mit-801sc-lessons.json)共 37 课。第 13、19、21 课仍待映射，分别涉及有质量绳、连续质量交换和多维做功。先核对对应课次、教材与习题，再为选定课次补可操作模型。
+- [MIT 力学课次](curriculum-crosswalks/university-physics-mit-801sc-lessons.json)共 37 课，35 课有部分材料。第 13、19 课仍待映射，涉及有质量绳和连续质量交换。先核对对应课次、教材与习题，再为选定课次补可操作模型。
 - [初中信息科技](curriculum-crosswalks/middle-information-technology.json)保留 CE22 来源记录。扩展前核对适用版本，优先审查网页数据组成、编辑发布和在线活动。先建离线可复现任务，外部平台与账号行为单独核验。
 - 完成条件是新增任务通过来源、模型、桌面和窄屏检查。大学参考课次与国家课程要求分别记录。
 
