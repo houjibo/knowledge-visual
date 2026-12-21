@@ -10,4 +10,6 @@
 
 ## 验证
 
-模型检查排序、相等和数位边界。六项桌面与移动专项覆盖订正、切换、窄屏和模型加载失败。已查看[桌面](evidence/number-ordering-1280.png)与[窄屏](evidence/number-ordering-320.png)截图。图片从完整页面截取练习区域。[结构化记录](primary-number-ordering-2026-12-21.json)保存来源与资源指纹。全量检查通过，4,667 项浏览器测试通过，15 项按配置跳过，开发与发布包各 430 页，OpenSpec 严格检查 479 项通过。公开验收待核。
+模型检查排序、相等和数位边界。六项桌面与移动专项覆盖订正、切换、窄屏和模型加载失败。已查看[桌面](evidence/number-ordering-1280.png)与[窄屏](evidence/number-ordering-320.png)截图。图片从完整页面截取练习区域。[结构化记录](primary-number-ordering-2026-12-21.json)保存来源与资源指纹。全量检查通过，4,667 项浏览器测试通过，15 项按配置跳过，开发与发布包各 430 页，OpenSpec 严格检查 479 项通过。
+
+[提交 23080714](https://github.com/houjibo/knowledge-visual/commit/230807146f5fd57552c445d67ed7c4495574c58e)的[七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/50732479905)全部成功。143 个发布资源和 4 份专题资源匹配，4 项桌面、移动公开交互通过。小学数卡排序的公开交互已核验。
