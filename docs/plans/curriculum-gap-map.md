@@ -1,5 +1,7 @@
 # 全站课程覆盖差距：首轮基线与任务计划
 
+[高中概率法则](../assessments/high-probability-laws-2026-12-21.md)补充并集、交集和对立事件的计数任务。
+
 [高中化学探究过程](../assessments/high-chemistry-inquiry-process-2026-12-21.md)补充课标 1.2 的问题、预测、对照与证据反思。真实操作和学习达成待核。
 
 [大学双滑轮约束](../assessments/university-pulley-constraint-2026-12-21.md)为 MIT 第 12 课增加局部直接材料，其他课次保持原状态。

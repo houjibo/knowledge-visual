@@ -4,6 +4,7 @@ import json
 import struct
 from pathlib import Path
 from event_independence_history import before_event_independence
+from probability_laws_history import before_probability_laws
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = 'math/high/probability.html'
@@ -22,8 +23,9 @@ def check():
     assert (r['source_pdf_page'], r['printed_page'], r['source_page_viewed']) == (33, 30, True)
     assert r['scope'] == {'cases': 4, 'equally_likely_ordered_pairs': True,
                            'physical_experiment_verified': False, 'attainment_claim': False}
-    assert r['resources'] == {p: digest((ROOT / p).read_bytes()) for p in ASSETS}
-    assert r['prior_page_sha256'] == digest(before_event_independence((ROOT / PAGE).read_text()).encode())
+    prior = before_probability_laws((ROOT / PAGE).read_text())
+    assert r['resources'] == {p: digest(prior.encode() if p == PAGE else (ROOT / p).read_bytes()) for p in ASSETS}
+    assert r['prior_page_sha256'] == digest(before_event_independence(prior).encode())
     for width, image in zip((1280, 320), r['images'], strict=True):
         path = f'docs/assessments/evidence/event-independence-{width}.png'
         raw = (ROOT / path).read_bytes()
