@@ -14,4 +14,6 @@
 
 模型测试核对三组反应的电子守恒与错误反馈。十项浏览器专项覆盖选择、订正、窄屏键盘和脚本失败。已查看[桌面](evidence/redox-transfer-1280.png)与[窄屏](evidence/redox-transfer-320.png)截图。[结构化记录](high-redox-transfer-2026-12-21.json)保存来源与资源指纹。
 
-全量命令首次运行中，主站 4,799 项浏览器测试和 430 页冒烟通过，发布组有六项几何测试超时。36 项相关测试复跑通过，随后四组发布浏览器检查全部通过。OpenSpec 严格检查 495 项通过。公开验收待核。
+全量命令首次运行中，主站 4,799 项浏览器测试和 430 页冒烟通过，发布组有六项几何测试超时。36 项相关测试复跑通过，随后四组发布浏览器检查全部通过。OpenSpec 严格检查 495 项通过。
+
+[提交 c9b5c5dc](https://github.com/houjibo/knowledge-visual/commit/c9b5c5dc819f6aba7bd78b34d9521c9f8205db0f)的[七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/50824982107)全部成功。143 个发布资源和 4 份专题资源匹配，4 项桌面、移动公开交互通过。氧化还原专题的公开交互已核验。
