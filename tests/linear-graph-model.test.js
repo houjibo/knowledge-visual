@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict');
+const {cases,check}=require('../math/middle/assets/linear-graph-model.js');
+assert.equal(cases.length,4);
+assert.equal(check(0,[[0,1],[1,3]],'increase','no'),'correct');
+assert.equal(check(1,[[0,2],[2,0]],'decrease','no'),'correct');
+assert.equal(check(2,[[-2,-4],[0,0]],'increase','yes'),'correct');
+assert.equal(check(3,[[-1,2],[1,-2]],'decrease','yes'),'correct');
+assert.equal(check(0,[[0,1],[0,1]],'increase','no'),'distinct');
+assert.equal(check(0,[[0,0],[1,3]],'increase','no'),'points');
+assert.equal(check(0,[[0,1],[1,3]],'decrease','no'),'trend');
+assert.equal(check(0,[[0,1],[1,3]],'increase','yes'),'proportional');
+assert.equal(check(0,[[0,1],[4,3]],'increase','no'),'input');
+assert.equal(check(9,[],'',''),'input');
+console.log('Linear graph model passed.');

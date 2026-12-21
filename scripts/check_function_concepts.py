@@ -3,6 +3,7 @@ import hashlib
 import json
 import struct
 from pathlib import Path
+from linear_graph_history import before_linear_graph
 from function_concepts_history import ASSETS as HISTORY_ASSETS, before_function_concepts
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,12 +29,14 @@ def check():
         locator='第四学段／内容要求／3.函数／(1)函数的概念①②④', visually_reviewed=True)
     assert source['sha256'] == '01f4a577f991c4a5c63eaeeed22008c0e99172d0d8771b3636efcacea7e4d601'
     assert r['scope'] == dict(contexts=2, continuous_and_discrete=True, attainment_claim=False)
-    assert r['resources'] == {p: digest((ROOT / p).read_bytes()) for p in ASSETS}
+    page = (ROOT / PAGE).read_text()
+    previous = before_linear_graph(page) if '<!-- linear-graph:style:start -->' in page else page
+    assert r['resources'] == {p: digest(previous.encode() if p == PAGE else (ROOT / p).read_bytes()) for p in ASSETS}
     assert r['prior_page_sha256'] == digest(before_function_concepts((ROOT / PAGE).read_text()).encode())
     for item in ids:
         row = next(x for x in walk['requirements'] if x['id'] == item)
         assert row['status'] == 'partial' and {*ASSETS, REVIEW} <= set(row['evidence'])
-    assert walk['summary'] == dict(verified=0, partial=9, missing=0, unmapped=7, **{'not-applicable': 0})
+    assert walk['summary'] == dict(verified=0, partial=10, missing=0, unmapped=6, **{'not-applicable': 0})
     for width, image in zip((1280, 320), r['images'], strict=True):
         path = f'docs/assessments/evidence/function-concepts-{width}.png'
         raw = (ROOT / path).read_bytes()

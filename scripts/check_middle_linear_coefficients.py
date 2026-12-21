@@ -5,6 +5,7 @@ import struct
 from pathlib import Path
 
 from check_linear_coefficients_history import previous_linear_page
+from linear_graph_history import ASSETS as GRAPH_ASSETS
 from function_concepts_history import ASSETS as CONCEPT_ASSETS, before_function_concepts
 from check_physics_measurement_evidence import lesson_resources
 from check_reference_topic_evidence import local_file
@@ -52,7 +53,7 @@ def check_coefficients(review=None):
     assert walk.get('coverage_percentage') is None and walk.get('attainment_claim') in (None, False)
     resources = lesson_resources(ROOT, PAGE)
     if (ROOT / PAGE).read_text().find('<!-- function-concepts:style:start -->') != -1:
-        resources -= CONCEPT_ASSETS
+        resources -= CONCEPT_ASSETS | GRAPH_ASSETS
         expected = {p: hashlib.sha256(before_function_concepts((ROOT / PAGE).read_text()).encode()).hexdigest()
                     if p == PAGE else digest(p) for p in resources}
     else:
