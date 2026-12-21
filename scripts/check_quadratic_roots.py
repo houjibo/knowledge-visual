@@ -3,6 +3,7 @@ import hashlib
 import json
 import struct
 from pathlib import Path
+from quadratic_plot_history import before_quadratic_plot
 from quadratic_roots_history import ASSETS, before_quadratic_roots
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,12 +26,14 @@ def check():
         locator='第四学段／内容要求／3.函数／(3)二次函数④', visually_reviewed=True)
     assert r['source']['sha256'] == '01f4a577f991c4a5c63eaeeed22008c0e99172d0d8771b3636efcacea7e4d601'
     assert r['scope'] == dict(irrational_brackets=2, tangent=1, no_real_roots=1, attainment_claim=False)
-    assert r['resources'] == {p: digest((ROOT / p).read_bytes()) for p in {PAGE, *ASSETS}}
+    page = (ROOT / PAGE).read_bytes()
+    previous = before_quadratic_plot(page) if b'<!-- quadratic-plot:style:start -->' in page else page
+    assert r['resources'] == {p: digest(previous if p == PAGE else (ROOT / p).read_bytes()) for p in {PAGE, *ASSETS}}
     assert r['prior_page_sha256'] == digest(before_quadratic_roots((ROOT / PAGE).read_bytes()))
     row = next(x for x in walk['requirements'] if x['id'] == r['item'])
     assert walk['quadratic_roots_review'] == REVIEW and row['status'] == 'partial'
     assert {PAGE, *ASSETS, REVIEW} <= set(row['evidence'])
-    assert walk['summary'] == dict(verified=0, partial=12, missing=0, unmapped=4, **{'not-applicable': 0})
+    assert walk['summary'] == dict(verified=0, partial=13, missing=0, unmapped=3, **{'not-applicable': 0})
     assert walk.get('coverage_percentage') is None and walk.get('attainment_claim') in (None, False)
     for width, image in zip((1280, 320), r['images'], strict=True):
         path = f'docs/assessments/evidence/quadratic-roots-{width}.png'

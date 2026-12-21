@@ -3,6 +3,7 @@ import hashlib
 import json
 import struct
 from pathlib import Path
+from quadratic_plot_history import ASSETS as PLOT_ASSETS
 from quadratic_roots_history import ASSETS as ROOTS_ASSETS, before_quadratic_roots
 from check_quadratic_range_history import PAGE,PREVIOUS,previous_page
 from check_physics_measurement_evidence import lesson_resources
@@ -43,7 +44,7 @@ def check_range(review=None):
     current = local_file(ROOT,PAGE).read_bytes()
     resources = lesson_resources(ROOT,PAGE)
     if b'<!-- quadratic-roots:style:start -->' in current:
-        resources -= ROOTS_ASSETS
+        resources -= ROOTS_ASSETS | PLOT_ASSETS
         current = before_quadratic_roots(current)
     assert r['resources']=={p:(hashlib.sha256(current).hexdigest() if p==PAGE else digest(p)) for p in sorted(resources)}
     assert (r['model_cases'],r['local_browser_passed'])==(9100,6)

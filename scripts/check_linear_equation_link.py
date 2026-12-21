@@ -29,7 +29,7 @@ def check():
     assert walk['linear_equation_link_review'] == REVIEW
     row = next(x for x in walk['requirements'] if x['id'] == r['item'])
     assert row['status'] == 'partial' and {PAGE, *ASSETS, REVIEW} <= set(row['evidence'])
-    assert walk['summary'] == dict(verified=0, partial=12, missing=0, unmapped=4, **{'not-applicable':0})
+    assert walk['summary'] == dict(verified=0, partial=13, missing=0, unmapped=3, **{'not-applicable':0})
     for width, image in zip((1280,320), r['images'], strict=True):
         path = f'docs/assessments/evidence/linear-equation-link-{width}.png'
         raw = (ROOT / path).read_bytes()
