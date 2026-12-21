@@ -37,6 +37,7 @@
 - [特征线索分类实验室 · 小学人工智能](../../ai/primary/feature-classification-lab.html)
   - 桌面与窄屏验证独立分类、观察依据、两条多数规则的票数、修改判断与标签揭示，并核对四张复习图的来源、键盘、原有进度和文件及发布子路径。真实图像、学习迁移、实机与整页读屏待核。 [primary-ai-feature-classification.spec.js](../../tests/browser/primary-ai-feature-classification.spec.js)
 - [智能体与环境判断 · 大学人工智能](../../ai/uni/agent-environments.html)
+  - 比较给定目标下的最优动作与示例人选，核对两种标准可同时满足。 [university-ai-rational-behavior.spec.js](../../tests/browser/university-ai-rational-behavior.spec.js)
   - 四场景环境与主要策略判断、逐项反馈、保存重试和文件及发布路径。 [university-ai-agent-environments.spec.js](../../tests/browser/university-ai-agent-environments.spec.js)
 - [神经元前向计算器 · 大学人工智能双输入单输出神经元示意图](../../ai/uni/neuron-forward-pass.html)
   - 依据方法证据区分人工智能、机器学习与深度学习，识别信息不足。 [university-ai-learning-types.spec.js](../../tests/browser/university-ai-learning-types.spec.js)

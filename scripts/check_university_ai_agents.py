@@ -5,6 +5,7 @@ import struct
 from pathlib import Path
 from check_physics_measurement_evidence import lesson_resources
 from check_reference_topic_evidence import local_file
+from rational_behavior_history import before_rational_behavior
 
 ROOT = Path(__file__).resolve().parents[1]
 REVIEW = 'docs/plans/curriculum-crosswalks/university-ai-cs2023-introduction.json'
@@ -37,13 +38,15 @@ def check(review=None):
     assert partial == {'2','3','3.a','4','4.a','4.c','5','5.b','7','8'}
     assert all(x['status'] in ('partial','unmapped') for x in rows)
     assert [x['id'] for x in r['illustrative_outcomes']] == ['1','2','3','4']
-    assert [x['status'] for x in r['illustrative_outcomes']] == ['partial','unmapped','partial','partial']
+    assert [x['status'] for x in r['illustrative_outcomes']] == ['partial','partial','partial','partial']
     assert r['turing_review'] == 'docs/assessments/university-ai-turing-test-2026-12-16.json'
     assert r['boundary'] == {'coverage_percentage':None,'student_attainment':False,
                               'other_units_reviewed':False,'shared_source_counted_once':True}
     assert r['activity'] == {'scenarios':4,'answer_combinations':48,'browser_local':8,
                              'browser_test':'tests/browser/university-ai-agent-environments.spec.js'}
-    assert r['resources'] == {p:digest(p) for p in sorted(lesson_resources(ROOT,PAGE))}
+    resources=lesson_resources(ROOT,PAGE)-{'ai/uni/assets/rational-behavior-model.js','ai/uni/assets/rational-behavior.js','ai/uni/assets/rational-behavior.css'}
+    original=before_rational_behavior((ROOT/PAGE).read_text()).encode()
+    assert r['resources'] == {p:(hashlib.sha256(original).hexdigest() if p==PAGE else digest(p)) for p in sorted(resources)}
     assert r['full_check'] == {'command':'npm run check','exit':0,'browser_passed':4463,
         'configuration_skipped':15,'development_pages_loaded':427,'release_pages_loaded':427}
     assert [image['width'] for image in r['images']] == [1280, 320]

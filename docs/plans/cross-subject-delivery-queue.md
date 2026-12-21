@@ -263,4 +263,8 @@
 
 ## 第 36 片
 
-[大学人工智能学习方法辨析](../assessments/university-ai-learning-types-2026-12-21.md)依据六个案例区分人工智能、机器学习和深度学习，保留信息不足的判断。开放解释与学习迁移待核，全量检查与公开验收待核。
+[大学人工智能学习方法辨析](../assessments/university-ai-learning-types-2026-12-21.md)依据六个案例区分人工智能、机器学习和深度学习，保留信息不足的判断。开放解释与学习迁移待核。全量检查与公开验收已通过，提交 7fcbdb9f 的[七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/50715411886)成功。
+
+## 第 37 片
+
+[大学人工智能目标最优与人类行为](../assessments/university-ai-rational-behavior-2026-12-21.md)增加五个给定场景的动作比较。内部推理和开放解释仍待核，全量检查与公开验收待核。
