@@ -3,6 +3,7 @@ import hashlib
 import json
 import struct
 from pathlib import Path
+from quadratic_roots_history import ASSETS as ROOTS_ASSETS, before_quadratic_roots
 from check_quadratic_range_history import PAGE,PREVIOUS,previous_page
 from check_physics_measurement_evidence import lesson_resources
 from check_reference_topic_evidence import local_file
@@ -39,7 +40,12 @@ def check_range(review=None):
     assert r['mapping']=={'status':'partial','other_requirements_upgraded':False,'student_attainment':False}
     assert r['scenes']=={'garden':{'a':-1,'h':6,'k':36,'intervals':[[2,4],[3,9],[7,10]]},
         'cost':{'a':1,'h':4,'k':20,'intervals':[[1,3],[2,6],[4,7]]}}
-    assert r['resources']=={p:digest(p) for p in sorted(lesson_resources(ROOT,PAGE))}
+    current = local_file(ROOT,PAGE).read_bytes()
+    resources = lesson_resources(ROOT,PAGE)
+    if b'<!-- quadratic-roots:style:start -->' in current:
+        resources -= ROOTS_ASSETS
+        current = before_quadratic_roots(current)
+    assert r['resources']=={p:(hashlib.sha256(current).hexdigest() if p==PAGE else digest(p)) for p in sorted(resources)}
     assert (r['model_cases'],r['local_browser_passed'])==(9100,6)
     assert r['browser_test']=='tests/browser/middle-quadratic-range-extrema.spec.js'
     assert [i['width'] for i in r['images']]==[1280,320]

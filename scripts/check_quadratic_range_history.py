@@ -1,10 +1,13 @@
 """Recover the previous quadratic page after removing the bounded activity."""
 import hashlib
 import re
+from quadratic_roots_history import before_quadratic_roots
 PAGE='math/middle/quadratic-function.html'
 PREVIOUS='99b5828f65355e5b39877294d45b744bf8f4e4d0e2888198e94275fa73a2a09f'
 
 def previous_page(raw):
+    if b'<!-- quadratic-roots:style:start -->' in raw:
+        raw=before_quadratic_roots(raw)
     text=raw.decode('utf-8')
     for pattern in (
         r'        /\* quadratic-range:style:start \*/.*?        /\* quadratic-range:style:end \*/\n',

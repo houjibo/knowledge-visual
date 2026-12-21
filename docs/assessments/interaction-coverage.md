@@ -308,6 +308,7 @@
   - 固定随机数验证球数组成变更清空、单次及多次抽样、频率点、刻度、键盘滑块和移动视口滚动；题目内容及完整无障碍未全面核验。 [probability-experiment.spec.js](../../tests/browser/probability-experiment.spec.js)
 - [二次函数 - 初中数学九年级](../../math/middle/quadratic-function.html)
   - 比较花坛面积与模拟成本在闭区间内的顶点和端点，核对最值、全部对应自变量及顶点位置，验证订正与窄屏。 [middle-quadratic-range-extrema.spec.js](../../tests/browser/middle-quadratic-range-extrema.spec.js)
+  - 从抛物线读出异号区间、相切零点和无实根。 [middle-quadratic-roots.spec.js](../../tests/browser/middle-quadratic-roots.spec.js)
 - [二次根式 - 初中数学八年级](../../math/middle/quadratic-radicals.html)
   - 桌面与移动视口验证 √4、4/2、√1.44、√1.3、π/2、e-1 的数轴分类与位置、非法和超界输入、面积滑块特例及约等号、二次根式面积和零的说明、320px 键盘与文件直开；立方根、完整根式题库、真实学习者及整页屏幕阅读器仍待核。 [middle-real-number-accuracy.spec.js](../../tests/browser/middle-real-number-accuracy.spec.js)
 - [有理数情境列式 · 初中数学](../../math/middle/rational-context-problems.html)
