@@ -1,7 +1,7 @@
 # linear-graph Specification
 
 ## Purpose
-TBD - created by archiving change middle-linear-graph. Update Purpose after archive.
+帮助学习者在坐标网格中选取一次函数上的两个点，结合斜率和截距判断直线变化方向及正比例关系，并通过反馈检查坐标与表达式的一致性。
 
 ## Requirements
 
