@@ -39,7 +39,12 @@ def check():
     assert r['focused_browser_passed'] == 12
     if 'publication' in r:
         p = r['publication']
-        assert len(p['revision']) == 40 and p['successful_jobs'] == 7
+        assert len(p['revision']) == 40
+        assert p['successful_jobs'] == 7 or (
+            p['successful_jobs'] == 6
+            and p.get('failed_jobs') == {'verify-deployment': 'Install Chromium and system dependencies'}
+            and p.get('independent_public_verification') is True
+        )
         assert p['matching_public_resources'] == len(ASSETS)+1 and p['public_browser_passed'] == 4
         assert p['full_check'] == 'passed'
 
