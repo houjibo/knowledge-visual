@@ -4,6 +4,7 @@ import json
 import struct
 from pathlib import Path
 from check_high_chemistry_apparatus_history import previous_apparatus_page, PREVIOUS
+from inquiry_process_history import before_inquiry_process, ASSETS as PROCESS_ASSETS
 from check_physics_measurement_evidence import lesson_resources
 from check_reference_topic_evidence import local_file
 
@@ -38,7 +39,9 @@ def check(review=None):
     assert r['mapping'] == {'status':'partial','student_attainment':False,'real_experiment':False}
     assert r['activity'] == {'tasks':['carbon','peroxide','permanganate'],'model_combinations':375,
                              'browser_passed':8,'test':'tests/browser/high-chemistry-apparatus-choice.spec.js'}
-    assert r['resources'] == {p:digest(p) for p in sorted(lesson_resources(ROOT, PAGE))}
+    expected = {p:digest(p) for p in sorted(lesson_resources(ROOT, PAGE) - PROCESS_ASSETS)}
+    expected[PAGE] = hashlib.sha256(before_inquiry_process(local_file(ROOT, PAGE).read_bytes())).hexdigest()
+    assert r['resources'] == expected
     assert [(i['variant'],i['width']) for i in r['images']] == [
         ('air',1280),('air',320),('water',1280),('water',320)]
     for image in r['images']:
