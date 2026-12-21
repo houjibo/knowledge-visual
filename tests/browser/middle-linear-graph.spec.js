@@ -1,5 +1,7 @@
 const {test,expect}=require('@playwright/test');
-const pagePath='/math/middle/linear-function.html';
+const pagePath=process.env.KV_PUBLISHED_BASE_URL
+  ? new URL('math/middle/linear-function.html',process.env.KV_PUBLISHED_BASE_URL.replace(/\/?$/, '/')).href
+  : '/math/middle/linear-function.html';
 async function fill(page,values){
   for(const [id,value] of Object.entries(values)) await page.locator('#lg'+id).selectOption(String(value));
 }

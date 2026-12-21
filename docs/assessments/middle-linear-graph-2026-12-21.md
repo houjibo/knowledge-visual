@@ -14,4 +14,6 @@
 
 模型与 16 项桌面、移动浏览器专项通过。已查看[桌面](evidence/linear-graph-1280.png)与[窄屏](evidence/linear-graph-320.png)截图。[结构化记录](middle-linear-graph-2026-12-21.json)保存来源和资源指纹。
 
-全量检查通过，4,739 项浏览器测试通过，15 项按配置跳过，开发与发布包各 430 页，OpenSpec 严格检查 489 项通过。公开验收待核。
+全量检查通过，4,739 项浏览器测试通过，15 项按配置跳过，开发与发布包各 430 页，OpenSpec 严格检查 489 项通过。
+
+[提交 f2056a13](https://github.com/houjibo/knowledge-visual/commit/f2056a13ca9eebd06874fffe42224b0fc51f2068)的[七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/50779833897)全部成功。143 个发布资源和 4 份专题资源匹配，4 项桌面、移动公开交互通过。公开测试入口已支持站点子路径。
