@@ -1,8 +1,9 @@
+# liquid-density Specification
+
 ## Purpose
+帮助学习者依据同一容器的空载与装液读数计算液体质量和密度，结合体积单位解释计算过程，并判断将容器质量计入液体质量时对密度结果的影响。
 
-帮助学习者依据同一容器的空载与装液读数计算液体质量和密度，解释容器质量对测量结果的影响。
-
-## ADDED Requirements
+## Requirements
 
 ### Requirement: Measure liquid density
 

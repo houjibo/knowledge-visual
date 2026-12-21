@@ -10,4 +10,6 @@
 
 ## 验证
 
-模型覆盖三个样品和输入边界。四项桌面与移动专项测试检查顺序、订正、切换和窄屏。已实际查看[桌面](evidence/liquid-density-1280.png)与[窄屏](evidence/liquid-density-320.png)截图。[结构化记录](middle-liquid-density-2026-12-21.json)保存来源与资源指纹。首次全量检查在既有化学专项遇到系统 Chrome 启动超时。使用 Playwright 自带 Chromium 重跑该专项 4 项通过，随后全量检查通过。4,655 项浏览器测试通过，15 项按配置跳过，开发与发布包各 430 页，OpenSpec 严格检查 477 项通过。公开验收待核。
+模型覆盖三个样品和输入边界。四项桌面与移动专项测试检查顺序、订正、切换和窄屏。已实际查看[桌面](evidence/liquid-density-1280.png)与[窄屏](evidence/liquid-density-320.png)截图。[结构化记录](middle-liquid-density-2026-12-21.json)保存来源与资源指纹。首次全量检查在既有化学专项遇到系统 Chrome 启动超时。使用 Playwright 自带 Chromium 重跑该专项 4 项通过，随后全量检查通过。4,655 项浏览器测试通过，15 项按配置跳过，开发与发布包各 430 页，OpenSpec 严格检查 477 项通过。
+
+[提交 1d447908](https://github.com/houjibo/knowledge-visual/commit/1d447908f8d0523f858d5704d2f38240882c1952)的[七项作业](https://github.com/houjibo/knowledge-visual/actions/runs/50725746777)全部成功。143 个发布资源和 4 份专题资源匹配，4 项桌面、移动公开交互通过。液体密度的公开交互已核验。
