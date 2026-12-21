@@ -299,4 +299,4 @@
 
 ## 第 45 片
 
-[高中化学从问题到证据的探究](../assessments/high-chemistry-inquiry-process-2026-12-21.md)增加提问、预测、对照、模拟记录与反思。真实操作、合作和迁移待核。全量检查已通过，公开验收待核。
+[高中化学从问题到证据的探究](../assessments/high-chemistry-inquiry-process-2026-12-21.md)增加提问、预测、对照、模拟记录与反思。真实操作、合作和迁移待核。全量检查与公开验收已通过，OpenSpec 已归档。
