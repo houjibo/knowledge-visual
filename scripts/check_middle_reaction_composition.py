@@ -7,6 +7,7 @@ from pathlib import Path
 from check_physics_measurement_evidence import lesson_resources
 from check_reference_topic_evidence import local_file
 from check_reaction_composition_history import previous_equation_page
+from property_inference_history import before_property_inference
 
 ROOT=Path(__file__).resolve().parents[1]
 PAGE='chemistry/middle/06-equation.html'
@@ -38,7 +39,7 @@ def check_reaction(review=None):
         'national_issuer_file_identity_verified':False}
     assert source['attachment']['selected_pdf_pages_visually_read']==[1,2,3,26,27,28]
     assert source['identity']['national_issuer_file_identity_verified'] is False
-    previous=previous_equation_page(local_file(ROOT,PAGE).read_bytes())
+    previous=previous_equation_page(before_property_inference(local_file(ROOT,PAGE).read_bytes()))
     old_hash=hashlib.sha256(previous).hexdigest()
     prior_hashes={f['sha256'] for flow in read(ADJACENT)['flows'] if flow['topic']=='equation'
                   for f in flow['loaded'] if f['path']==PAGE}
@@ -61,7 +62,12 @@ def check_reaction(review=None):
     checks={x['key']:x for x in row['diagnostic_checks']}
     assert checks['infer-composition']['status']=='partial' and checks['infer-composition']['evidence']==[PAGE]
     assert all(checks[k]['status']=='unmapped' for k in ('particle-relations','everyday-explanation'))
-    assert r['resources']=={p:digest(p) for p in lesson_resources(ROOT,PAGE)}
+    resources=lesson_resources(ROOT,PAGE)
+    for asset in ('property-inference.css','property-inference-model.js','property-inference.js'):
+        resources.remove('chemistry/middle/assets/'+asset)
+    expected={p:digest(p) for p in resources}
+    expected[PAGE]=hashlib.sha256(before_property_inference(local_file(ROOT,PAGE).read_bytes())).hexdigest()
+    assert r['resources']==expected
     assert (r['browser_test'],r['local_browser_passed'])==('tests/browser/middle-reaction-composition.spec.js',6)
     assert [i['width'] for i in r['images']]==[1280,320]
     for image in r['images']:

@@ -84,6 +84,7 @@
 - [化学方程式 · 互动可视化](../../chemistry/middle/06-equation.html)
   - 桌面与移动视口逐个验证三个主题的模式键盘切换、选中状态及内容，并模拟触摸返回；真实设备与模式内部控件尚未全面验收。 [middle-chemistry-mode-keyboard-access.spec.js](../../tests/browser/middle-chemistry-mode-keyboard-access.spec.js)
   - 从给定反应物和产物系数推断每个产物的原子数及化学式，核对依据、订正、草稿与窄屏。 [middle-reaction-composition.spec.js](../../tests/browser/middle-reaction-composition.spec.js)
+  - 根据给定候选的溶解、导电性和酸反应记录推断组成，识别证据不足并核对元素。 [middle-property-inference.spec.js](../../tests/browser/middle-property-inference.spec.js)
 - [金属和金属材料 · 初中化学互动可视化](../../chemistry/middle/13-metals.html)
   - 测验重复计分、四题通关、刷新与写入失败；不代表整页模拟或内容已验收。 [physics-chemistry-quizzes.spec.js](../../tests/browser/physics-chemistry-quizzes.spec.js)
 - [应用电化学 · 互动可视化](../../chemistry/uni/applied-electrochem.html)

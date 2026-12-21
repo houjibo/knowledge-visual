@@ -140,7 +140,10 @@ def check_composition(data=None, maps=None, adjacent=None, formula=None):
             from check_reaction_composition_history import previous_equation_page
             expected_files.pop('chemistry/middle/assets/reaction-composition-model.js')
             expected_files.pop('chemistry/middle/assets/reaction-composition.js')
-            old = previous_equation_page(local_file(ROOT, page).read_bytes())
+            from property_inference_history import before_property_inference
+            for asset in ('property-inference.css', 'property-inference-model.js', 'property-inference.js'):
+                expected_files.pop('chemistry/middle/assets/' + asset)
+            old = previous_equation_page(before_property_inference(local_file(ROOT, page).read_bytes()))
             expected_files[page] = hashlib.sha256(old).hexdigest()
             assert expected_files[page] == '1cfa79a371e0c0155dbfd991ec773e9f7def123f67b5fbed367f2c06571345d6'
         for flow in flows:
