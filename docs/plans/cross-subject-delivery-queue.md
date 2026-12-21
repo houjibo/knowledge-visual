@@ -323,4 +323,4 @@
 
 ## 第 51 片
 
-[发布浏览器检查分组](../assessments/release-browser-batching-2026-12-21.md)合并无筛选桌面文件，保留独立筛选和配置。全量执行已通过，远端验收待核。
+[发布浏览器检查分组](../assessments/release-browser-batching-2026-12-21.md)合并无筛选桌面文件，保留独立筛选和配置。全量执行与远端验收已通过，OpenSpec 已归档。
