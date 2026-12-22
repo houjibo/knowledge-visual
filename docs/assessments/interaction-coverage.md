@@ -508,6 +508,7 @@
   - 固定重复随机值下的图示方向、四类挑战题及正确反馈；未覆盖迷宫与整页内容。 [position-direction-questions.spec.js](../../tests/browser/position-direction-questions.spec.js)
 - [位置与顺序](../../math/topics/position-basic/index.html)
   - 按测试名称覆盖部分初始化或特定题目边界；不代表主题完整交互。 [primary-initialization.spec.js](../../tests/browser/primary-initialization.spec.js)
+  - 在 320px 与 390px 检查位置与顺序页面场景容器、排队操作和模式键盘切换反馈。 [responsive-canvas-layout-round10.spec.js](../../tests/browser/responsive-canvas-layout-round10.spec.js)
 - [质数与合数](../../math/topics/prime-composite/index.html)
   - 桌面及移动视口验证 1–50 质数判断、6–36 因数选项、键盘筛选与三类活动完成、刷新目录及保存失败恢复；真实设备及整页无障碍尚未全面验收。 [prime-composite-learning-reliability.spec.js](../../tests/browser/prime-composite-learning-reliability.spec.js)
 - [认识四边形](../../math/topics/quadrilaterals/index.html)
