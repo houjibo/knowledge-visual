@@ -4,7 +4,7 @@
 > 仅扫描仓库内 HTML 的静态 div 标签和内联脚本；以下是调查线索，不能证明存在缺陷或功能已验收。
 > div 可能已有键盘处理；while 可能有确定终止条件。脚本字符串、注释可能产生误报；外部脚本、其他标签及 for 循环未覆盖。
 
-含候选 div 控件的页面：47；含内联 while 的页面：21。同一页面可能出现在两类中。
+含候选 div 控件的页面：46；含内联 while 的页面：21。同一页面可能出现在两类中。
 
 核查时先确认控件是否响应键盘，或循环是否有有限候选与退出条件；复现后再按问题解决工作流建立变更。
 
@@ -18,7 +18,6 @@
 - [chemistry/uni/09-spectroscopy.html](../../chemistry/uni/09-spectroscopy.html)：110 行（tab）、111 行（tab）、112 行（tab）、113 行（tab）、127 行（mode-btn）、128 行（mode-btn）、129 行（mode-btn）、203 行（mode-btn）、204 行（mode-btn）、205 行（mode-btn）、276 行（mode-btn）、277 行（mode-btn）、278 行（mode-btn）
 - [chemistry/uni/10-coordination.html](../../chemistry/uni/10-coordination.html)：95 行（tab）、96 行（tab）、97 行（tab）、98 行（tab）
 - [chemistry/uni/applied-electrochem.html](../../chemistry/uni/applied-electrochem.html)：97 行（tab）、98 行（tab）、99 行（tab）、100 行（tab）、101 行（tab）
-- [chemistry/uni/equilibrium.html](../../chemistry/uni/equilibrium.html)：217 行（mode-btn）、218 行（mode-btn）、250 行（mode-btn）、251 行（mode-btn）
 - [chemistry/uni/polymer.html](../../chemistry/uni/polymer.html)：90 行（tab）、91 行（tab）、92 行（tab）、93 行（tab）、94 行（tab）
 - [chemistry/uni/stereochemistry.html](../../chemistry/uni/stereochemistry.html)：94 行（tab）、95 行（tab）、96 行（tab）、97 行（tab）、125 行（mode-btn）、126 行（mode-btn）、127 行（mode-btn）、160 行（mode-btn）、161 行（mode-btn）、162 行（mode-btn）、195 行（mode-btn）、196 行（mode-btn）、197 行（mode-btn）、198 行（mode-btn）
 - [chemistry/uni/thermodynamics.html](../../chemistry/uni/thermodynamics.html)：97 行（tab）、98 行（tab）、99 行（tab）、100 行（tab）、163 行（mode-btn）、164 行（mode-btn）、165 行（mode-btn）、166 行（mode-btn）

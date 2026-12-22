@@ -14,6 +14,10 @@
 - `npm run check:static` 与浏览器项目覆盖检查通过。严格 OpenSpec 校验 506 项通过，Markdown 链接检查覆盖 3120 个文档和 4146 个本地链接。
 - 全量发布浏览器套件四组共 1604 项通过，Playwright 最终结果为 passed 且无失败项。
 
+## 发布核验
+
+提交 `1215f734` 的 [GitHub Actions #904](https://github.com/houjibo/knowledge-visual/actions/runs/50979634911) 状态为 Success，部署和公开版本核验通过。该运行包含第五轮和此前累计更改。
+
 ## 边界
 
 本轮没有量测首屏文字变化，也没有核实三页全部教学内容、无脚本后备或整页屏幕阅读器体验。没有进行真实手机、Safari、Firefox或学生试用。自动化通过只覆盖登记的布局、参数反馈、模式切换和圆柱/圆锥相关回归。
