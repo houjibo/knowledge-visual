@@ -17,7 +17,7 @@ class ReleaseArtifactTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / 'site'
             self.assertGreater(builder.build(output), 300)
-            for name in ['index.html', 'favicon.ico', 'assets/topic-catalog.js',
+            for name in ['index.html', 'favicon.ico', 'assets/topic-catalog.js', 'assets/task-catalog.js',
                          'physics/high/assets/gravitation-model.js',
                          'physics/high/assets/electrostatic-model.js',
                          'math/topics/addition/index.html', 'physics/middle/motion.html',

@@ -12,6 +12,7 @@ from urllib.request import Request, urlopen
 CHECKS = (
     ('', 'id="site-search"'),
     ('assets/topic-catalog.js', 'window.KV_TOPIC_CATALOG'),
+    ('assets/task-catalog.js', 'window.KV_TASK_CATALOG'),
     ('math/topics/addition/index.html', '<title>10以内加减法</title>'),
     ('physics/middle/motion.html', '<title>机械运动 · 初中物理互动可视化</title>'),
     ('physics/middle/mass-density.html', '<title>质量与密度 · 初中物理互动可视化</title>'),

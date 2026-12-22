@@ -17,7 +17,7 @@
 - `math/index.html` 是小学数学知识地图，支持基于现有名称、描述和 G1–G6 标签的本地查找；`math/topics/<主题>/index.html` 是主题页；其余学段通常是 `学科/学段/index.html` 和同目录主题 HTML。
 - 主题页面采用静态 HTML、CSS 和 JavaScript；一些目录下 `assets/` 保存共享资源，具体依赖以各页面为准。页面之间也存在自包含实现，不假设已经统一。
 - `assets/math-quiz.js` 为八个同构的初高中数学页面提供逐题计分；题目、学段进度和页面布局仍由调用页面维护，变更需回归全部调用页及直接打开文件。
-- 首页查找数据 `assets/topic-catalog.js` 从主题标题和导航文字生成；内容变更后运行 `python3 scripts/build_topic_catalog.py`，`npm run check:static` 会检查是否过期。数据已随站点提供，浏览器使用时无需构建或联网。
+- 首页主题查找数据 `assets/topic-catalog.js` 从主题标题和导航文字生成；内容变更后运行 `python3 scripts/build_topic_catalog.py`。显式登记的互动任务由 `docs/plans/interaction-redesign/task-index.json` 生成到 `assets/task-catalog.js`，构建器同时验证页面片段与标题。`npm run check:static` 检查两个目录是否过期。数据随站点提供，浏览器使用时无需构建或联网。
 - 无仓库级构建系统或服务端。直接用浏览器打开 `index.html`，也可在仓库根目录运行 `python3 -m http.server 8000`，访问 `http://localhost:8000/`。
 - 初中、高中和大学数学目录通过 `math/assets/js/stage-directory-progress.js` 刷新完成徽章并提示存储不可读；小学目录另有学习路线与汇总。
 - 数学新学习进度以学段与主题为标识写入 `kv-math-progress-v2`；旧记录兼容和不可判定情况见 [进度说明](assessments/math-progress-2026-11-07.md)。

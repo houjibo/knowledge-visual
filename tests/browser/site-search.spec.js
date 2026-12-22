@@ -57,6 +57,31 @@ test('旧合并学科别名只命中计算机和人工智能主题', async ({pag
   await expect(results).toHaveCount(35);
 });
 
+test('二次函数描点任务从首页直达交互区', async ({page}) => {
+  await page.goto('/');
+  const query = page.getByRole('searchbox', {name: '关键词'});
+  const results = page.locator('#site-results a');
+  await query.fill('二次函数描点');
+  await expect(results).toHaveCount(1);
+  await expect(results.first()).toHaveAttribute('href', 'math/middle/quadratic-function.html#quadraticPlot');
+  await expect(results.first().locator('span')).toContainText('学习任务');
+  await query.fill('抛物线描点');
+  await expect(results).toHaveCount(1);
+  await query.fill('二次函数描点');
+  await expect(results).toHaveCount(1);
+  await page.getByRole('combobox', {name: '学科', exact: true}).selectOption('math');
+  await expect(results).toHaveCount(1);
+  await page.getByRole('combobox', {name: '学段', exact: true}).selectOption('middle');
+  await expect(results).toHaveCount(1);
+  await page.getByRole('combobox', {name: '学科', exact: true}).selectOption('computer');
+  await expect(results).toHaveCount(0);
+  await page.getByRole('combobox', {name: '学科', exact: true}).selectOption('math');
+  await results.first().click();
+  await expect(page).toHaveURL(/math\/middle\/quadratic-function\.html#quadraticPlot$/);
+  await expect(page.locator('#quadraticPlot')).toBeInViewport();
+  await expect(page.getByRole('heading', {name: '二次函数描点与对称轴'})).toBeVisible();
+});
+
 test('计算机和人工智能主题可独立按学科、学段和导航别名查找', async ({page}) => {
   await page.goto('/');
   await page.getByRole('combobox', {name: '学科', exact: true}).selectOption('computer');
@@ -84,6 +109,34 @@ test('本地文件可搜索并进入主题', async ({page}) => {
   await page.getByRole('searchbox', {name: '关键词'}).fill('加法');
   await page.locator('#site-results a[href="math/topics/addition/index.html"]').click();
   await expect(page).toHaveURL(/math\/topics\/addition\/index\.html$/);
+  await page.goto(pathToFileURL(path.resolve(__dirname, '../../index.html')).href);
+  await page.getByRole('searchbox', {name: '关键词'}).fill('二次函数描点');
+  await page.locator('#site-results a[href="math/middle/quadratic-function.html#quadraticPlot"]').click();
+  await expect(page).toHaveURL(/math\/middle\/quadratic-function\.html#quadraticPlot$/);
+  await expect(page.locator('#quadraticPlot')).toBeInViewport();
+});
+
+test('站点子路径保留任务目录资源和锚点', async ({page}) => {
+  await page.route('**/knowledge-visual/**', async route => {
+    const requested = new URL(route.request().url());
+    const path = requested.pathname.replace(/^\/knowledge-visual(?=\/|$)/, '') || '/';
+    const response = await route.fetch({url: `http://127.0.0.1:4183${path}${requested.search}`});
+    await route.fulfill({response});
+  });
+  await page.goto('http://127.0.0.1:4183/knowledge-visual/');
+  await page.getByRole('searchbox', {name: '关键词'}).fill('二次函数描点');
+  await page.locator('#site-results a').click();
+  await expect(page).toHaveURL(/\/knowledge-visual\/math\/middle\/quadratic-function\.html#quadraticPlot$/);
+  await expect(page.locator('#quadraticPlot')).toBeInViewport();
+});
+
+test('任务目录不可用时主题查找仍可用', async ({page}) => {
+  await page.route('**/assets/task-catalog.js', route => route.abort());
+  await page.goto('/');
+  await page.getByRole('searchbox', {name: '关键词'}).fill('加法');
+  await expect(page.locator('#site-results a[href="math/topics/addition/index.html"]')).toBeVisible();
+  await page.getByRole('searchbox', {name: '关键词'}).fill('二次函数描点');
+  await expect(page.locator('#site-search-status')).toContainText('没有找到相关主题');
 });
 
 test('脚本关闭时保留学科入口', async ({browser}) => {
