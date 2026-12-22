@@ -6,6 +6,12 @@ const {startReleaseServer} = require('./release-server');
 const topic = process.env.KV_PUBLISHED_BASE_URL
   ? new URL('math/high/function.html', process.env.KV_PUBLISHED_BASE_URL.replace(/\/?$/, '/')).href
   : '/math/high/function.html';
+
+async function openFunctionConceptDetails(page) {
+  const disclosure = page.locator('#function-concepts');
+  if (await disclosure.count()) await disclosure.locator('summary').click();
+}
+
 const taxi = {kind: 'continuous', start: '0', startClosed: 'no', end: '8', endClosed: 'yes',
   boundary: '3', boundaryBranch: 'first', firstSlope: '0', firstIntercept: '10',
   secondSlope: '2', secondIntercept: '4'};
@@ -23,6 +29,7 @@ async function fillModel(page, answer) {
 
 test('连续车费：自主填写、指出错误并画出正确端点', async ({page}) => {
   await page.goto(topic);
+  await openFunctionConceptDetails(page);
   await page.locator('#builder-check').click();
   await expect(page.locator('#builder-feedback')).toContainText('请填写');
   await fillModel(page, {...taxi, secondIntercept: '10'});
@@ -47,6 +54,7 @@ test('连续车费：自主填写、指出错误并画出正确端点', async ({
 test('整数页数：320px 键盘操作、离散点及情境重置', async ({page}) => {
   await page.setViewportSize({width: 320, height: 740});
   await page.goto(topic);
+  await openFunctionConceptDetails(page);
   await page.locator('#builder-scenario').selectOption('print');
   await fillModel(page, print);
   await page.locator('#builder-check').focus();
@@ -76,6 +84,7 @@ test('文件直开与发布子路径都能载入自主建模', async ({page}) =>
       new URL('math/high/function.html', release.base).href
     ]) {
       await page.goto(url);
+      await openFunctionConceptDetails(page);
       await fillModel(page, taxi);
       await page.locator('#builder-check').click();
       await expect(page.locator('#builder-feedback')).toContainText('模型正确');

@@ -7,8 +7,15 @@ const topic = process.env.KV_PUBLISHED_BASE_URL
   ? new URL('math/high/function.html', process.env.KV_PUBLISHED_BASE_URL.replace(/\/?$/, '/')).href
   : '/math/high/function.html';
 
+async function openFunctionConceptDetails(page) {
+  const disclosure = page.locator('#function-concepts');
+  if (await disclosure.count()) await disclosure.locator('summary').click();
+}
+
+
 test('寄件分档：零不在定义域，2 属前档，超过 2 属后档', async ({page}) => {
   await page.goto(topic);
+  await openFunctionConceptDetails(page);
   await page.locator('#piecewise-check').click();
   await expect(page.locator('#piecewise-feedback')).toContainText('先选');
   await page.locator('input[name="piecewise-rule"][value="correct"]').check();
@@ -43,6 +50,7 @@ test('寄件分档：零不在定义域，2 属前档，超过 2 属后档', asy
 test('两段注水：分界点连续，320px 键盘可完成并重置反馈', async ({page}) => {
   await page.setViewportSize({width: 320, height: 740});
   await page.goto(topic);
+  await openFunctionConceptDetails(page);
   await page.locator('#piecewise-scenario').selectOption('tank');
   await page.locator('input[name="piecewise-rule"][value="correct"]').check();
   await page.locator('input[name="piecewise-boundary"][value="first"]').check();
@@ -69,6 +77,7 @@ test('文件直开与发布子路径都能运行分段模型', async ({page}) =>
       new URL('math/high/function.html', release.base).href
     ]) {
       await page.goto(url);
+      await openFunctionConceptDetails(page);
       await page.locator('input[name="piecewise-rule"][value="correct"]').check();
       await page.locator('input[name="piecewise-boundary"][value="first"]').check();
       await page.locator('#piecewise-value').fill('5');

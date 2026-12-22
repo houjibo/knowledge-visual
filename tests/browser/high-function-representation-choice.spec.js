@@ -7,6 +7,12 @@ const topic = process.env.KV_PUBLISHED_BASE_URL
   ? new URL('math/high/function.html', process.env.KV_PUBLISHED_BASE_URL.replace(/\/?$/, '/')).href
   : '/math/high/function.html';
 
+async function openFunctionConceptDetails(page) {
+  const disclosure = page.locator('#function-concepts');
+  if (await disclosure.count()) await disclosure.locator('summary').click();
+}
+
+
 async function answer(page, method, reason, value) {
   await page.locator('#representation-method').selectOption(method);
   await page.locator('#representation-reason').selectOption(reason);
@@ -16,6 +22,7 @@ async function answer(page, method, reason, value) {
 
 test('测量记录：缺项、错误选择、只画实测点且不虚构解析式', async ({page}) => {
   await page.goto(topic);
+  await openFunctionConceptDetails(page);
   await page.locator('#representation-check').click();
   await expect(page.locator('#representation-feedback')).toContainText('请选择表示方法');
   await expect(page.locator('#representation-results')).toBeHidden();
@@ -35,6 +42,7 @@ test('测量记录：缺项、错误选择、只画实测点且不虚构解析�
 
 test('连续注水：图象折点和表式同源，切换清空旧判断', async ({page}) => {
   await page.goto(topic);
+  await openFunctionConceptDetails(page);
   await page.locator('#representation-case').selectOption('tank');
   await answer(page, 'graph', 'trend', '2');
   await expect(page.locator('#representation-feedback')).toContainText('判断正确');
@@ -52,6 +60,7 @@ test('连续注水：图象折点和表式同源，切换清空旧判断', async
 test('表外计费：精确解析式与 320px 键盘核对', async ({page}) => {
   await page.setViewportSize({width: 320, height: 740});
   await page.goto(topic);
+  await openFunctionConceptDetails(page);
   await page.locator('#representation-case').selectOption('rental');
   await page.locator('#representation-method').selectOption('formula');
   await page.locator('#representation-reason').selectOption('calculate');
@@ -73,6 +82,7 @@ test('文件直开和发布子路径可加载表示选择模型', async ({page})
       new URL('math/high/function.html', release.base).href
     ]) {
       await page.goto(url);
+      await openFunctionConceptDetails(page);
       await answer(page, 'table', 'record', '13.6');
       await expect(page.locator('#representation-feedback')).toContainText('判断正确');
     }

@@ -7,8 +7,15 @@ const topic = process.env.KV_PUBLISHED_BASE_URL
   ? new URL('math/high/function.html', process.env.KV_PUBLISHED_BASE_URL.replace(/\/?$/, '/')).href
   : '/math/high/function.html';
 
+async function openFunctionConceptDetails(page) {
+  const disclosure = page.locator('#function-concepts');
+  if (await disclosure.count()) await disclosure.locator('summary').click();
+}
+
+
 test('组合式处理内点排除、边界重合及范围外排除', async ({page}) => {
   await page.goto(topic);
+  await openFunctionConceptDetails(page);
   await page.locator('#real-domain-check').click();
   await expect(page.locator('#real-domain-feedback')).toContainText('先选择');
   await page.locator('input[name="real-domain-lower"][value="ge"]').check();
@@ -39,6 +46,7 @@ test('组合式处理内点排除、边界重合及范围外排除', async ({pag
 
 test('根式与分式各自的边界约束和预测重置', async ({page}) => {
   await page.goto(topic);
+  await openFunctionConceptDetails(page);
   await page.locator('#real-domain-family').selectOption('radical');
   await page.locator('#real-domain-a').selectOption('-2');
   await page.locator('input[name="real-domain-lower"][value="ge"]').check();
@@ -58,6 +66,7 @@ test('根式与分式各自的边界约束和预测重置', async ({page}) => {
 
 test('同域同法则、同法则异域和同域异法则分别判定', async ({page}) => {
   await page.goto(topic);
+  await openFunctionConceptDetails(page);
   await page.locator('#equal-function-check').click();
   await expect(page.locator('#equal-function-feedback')).toContainText('先判断');
   await page.locator('input[name="equal-function-answer"][value="yes"]').check();
@@ -86,6 +95,7 @@ test('同域同法则、同法则异域和同域异法则分别判定', async ({
 test('320px 键盘可核对定义域，无页面横向溢出', async ({page}) => {
   await page.setViewportSize({width: 320, height: 740});
   await page.goto(topic);
+  await openFunctionConceptDetails(page);
   await page.locator('input[name="real-domain-lower"][value="ge"]').focus();
   await page.keyboard.press('Space');
   await page.locator('#real-domain-exclude').focus();
@@ -105,6 +115,7 @@ test('文件直开与发布子路径均能加载模型并完成核对', async ({
       new URL('math/high/function.html', release.base).href
     ]) {
       await page.goto(url);
+      await openFunctionConceptDetails(page);
       await page.locator('input[name="real-domain-lower"][value="ge"]').check();
       await page.locator('#real-domain-exclude').check();
       await page.locator('#real-domain-check').click();

@@ -1,5 +1,10 @@
 const {test, expect} = require('@playwright/test');
 
+async function openFunctionConceptDetails(page) {
+  const disclosure = page.locator('#function-concepts');
+  if (await disclosure.count()) await disclosure.locator('summary').click();
+}
+
 test('五种定义域图像共用坐标并支持键盘选择', async ({page}) => {
   await page.addInitScript(() => {
     window.paths = [];
@@ -15,6 +20,7 @@ test('五种定义域图像共用坐标并支持键盘选择', async ({page}) =>
     };
   });
   await page.goto('/math/high/function.html');
+  await openFunctionConceptDetails(page);
   const choices = page.locator('#domainExplorer button');
   await expect(choices).toHaveCount(5);
   await expect(choices.first()).toHaveAttribute('aria-pressed','true');
