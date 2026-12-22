@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：396；已登记部分交互证据：293；尚未登记：103。
+主题总数：396；已登记部分交互证据：294；尚未登记：102。
 
 ## 已登记部分交互证据
 
@@ -584,6 +584,7 @@
   - 按测试名称覆盖部分初始化或特定题目边界；不代表主题完整交互。 [primary-initialization.spec.js](../../tests/browser/primary-initialization.spec.js)
 - [导数与微分 · 大学数学互动可视化](../../math/uni/derivative.html)
   - 初中、高中、大学目录的跨标签徽章、存储异常及同名主题隔离；不代表全部主题的完成条件已核验。 [math-stage-directory-progress.spec.js](../../tests/browser/math-stage-directory-progress.spec.js)、[math-progress.spec.js](../../tests/browser/math-progress.spec.js)
+  - 修复导数定义初始切点与有限读数，支持具名模式/函数/动画按钮、稳定参数焦点、画布独立动画和按需说明。 [university-derivative-interaction-first.spec.js](../../tests/browser/university-derivative-interaction-first.spec.js)
 - [离散数学 · 图论互动可视化](../../math/uni/discrete-math.html)
   - 桌面/移动覆盖七个外层模式按钮的唯一选择状态，以及自由建图四种操作模式与六个预设入口的原生按钮语义、键盘激活和焦点保持；图论基础说明默认收起并可按需展开；320px/390px 检查可见性和无水平溢出。Canvas 节点定位仍需指针操作，真实手机、整页屏幕阅读器与学习者理解未验证。 [university-graph-mode-control-accessibility.spec.js](../../tests/browser/university-graph-mode-control-accessibility.spec.js)、[university-graph-authoring-control-accessibility.spec.js](../../tests/browser/university-graph-authoring-control-accessibility.spec.js)
   - 桌面/移动模拟视口核生成树模式的有环孤立反例、连通真树/添环/删断边、空/单点、失效选择、画布与复选框同步、键盘焦点、移动实际tap、320px、文件直开及单次桌面发布包；仅修该模式的有限反馈，最小生成树、其余模式准确性、真实设备和整页无障碍未全面验收。 [university-spanning-tree-validity.spec.js](../../tests/browser/university-spanning-tree-validity.spec.js)
@@ -632,6 +633,8 @@
   - 桌面与窄屏检查四主题键盘标签、隐藏画布进入/缩放尺寸及位置参数保留；验证磁铁位置键盘调节、按住拖动及悬停不误移；控制 RAF 验证磁铁与交流模拟暂停续播仅留一帧、交流相位按实际时间推进；核对四种磁极/运动方向、相对量与匝数一次线性关系，以及三道不同题首次答对后完成、错答不计、选项锁定和刷新恢复。未覆盖真实设备、整页屏幕阅读器及完整电磁场定量模型。 [em-induction-learning-reliability.spec.js](../../tests/browser/em-induction-learning-reliability.spec.js)
 - [万有引力 - 高中物理互动可视化](../../physics/high/gravitation.html)
   - 桌面与移动视口验证四主题键盘导航、切向发射的撞击/圆/椭圆/抛物/双曲分类与暂停续播、近地/同步/月球高度和地心距离读数、画布重绘及参数保留，以及三道不同题首次答对完成和重复题去重；Node 测试覆盖反平方加速度、圆轨道能量漂移和地表交点。未覆盖真实设备、整页屏幕阅读器及球形地球二体模型以外的摄动。 [gravitation-orbit-visual-model-correctness.spec.js](../../tests/browser/gravitation-orbit-visual-model-correctness.spec.js)
+- [相互作用 · 高中物理互动可视化](../../physics/high/interactions.html)
+  - 五个主模式、力类型、力分解方式、练习答案和题目导航使用具名原生按钮；核对 aria-pressed、焦点恢复、状态播报、320px 触控目标和既有答题完成行为。 [high-interactions-control-accessibility.spec.js](../../tests/browser/high-interactions-control-accessibility.spec.js)、[interactions-reliability.spec.js](../../tests/browser/interactions-reliability.spec.js)
 - [磁场 - 高中物理互动可视化](../../physics/high/magnetic-field.html)
   - 桌面与窄屏验证磁感线、安培力、洛伦兹力和带电粒子轨道四张画布的尺寸与绘制；检查磁针相对位置、磁体类型、方向与滑块反馈、隐藏动画暂停/返回恢复，以及同题去重、三道不同题完成和刷新恢复。未全面核验全部物理模型、真实设备及整页键盘/屏幕阅读器无障碍。 [magnetic-field-canvas-reliability.spec.js](../../tests/browser/magnetic-field-canvas-reliability.spec.js)
 - [机械能 - 高中物理互动可视化](../../physics/high/mechanical-energy.html)
@@ -911,7 +914,6 @@
 - [数理统计 · 互动可视化](../../math/uni/statistics.html)
 - [矩形矩阵的奇异值分解 · 大学数学互动可视化](../../math/uni/svd.html)
 - [拓扑学入门 · 互动可视化](../../math/uni/topology.html)
-- [相互作用 · 高中物理互动可视化](../../physics/high/interactions.html)
 - [近代物理 · 高中物理互动可视化](../../physics/high/modern-physics.html)
 - [力 · 初中物理互动可视化](../../physics/middle/force.html)
 - [透镜及其应用 · 初中物理互动可视化](../../physics/middle/lens.html)

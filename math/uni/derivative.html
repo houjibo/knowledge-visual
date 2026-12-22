@@ -26,9 +26,10 @@
   header p { color: #94a3b8; font-size: 0.95rem; margin-top: 4px; }
 
   .tabs { display: flex; gap: 10px; justify-content: center; margin-bottom: 20px; flex-wrap: wrap; }
-  .tab { padding: 10px 22px; border-radius: 999px; background: rgba(255,255,255,0.06); cursor: pointer; transition: all .25s; border: 1px solid rgba(255,255,255,0.1); font-size: 15px; user-select: none; }
+  .tab { min-height: 44px; padding: 10px 22px; border-radius: 999px; background: rgba(255,255,255,0.06); cursor: pointer; transition: all .25s; border: 1px solid rgba(255,255,255,0.1); color: var(--light); font: inherit; font-size: 15px; user-select: none; }
   .tab.active { background: var(--primary); border-color: var(--primary); box-shadow: 0 4px 24px rgba(124,58,237,.4); }
   .tab:hover:not(.active) { background: rgba(255,255,255,0.12); }
+  .tab:focus-visible, .func-btn:focus-visible, .mode-btn:focus-visible, .definition-explanation summary:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
 
   .stage { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; }
   @media (max-width: 960px) { .stage { grid-template-columns: 1fr; } }
@@ -59,7 +60,7 @@
   .slider-row .val { flex: 0 0 80px; text-align: right; font-family: monospace; color: var(--deriv); font-weight: 600; font-size: 13px; }
 
   .func-select, .mode-switch { display: flex; gap: 8px; margin: 12px 0; flex-wrap: wrap; }
-  .func-btn, .mode-btn { padding: 6px 14px; border-radius: 8px; background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.3); cursor: pointer; font-size: 13px; color: #93c5fd; transition: all .2s; user-select: none; }
+  .func-btn, .mode-btn { min-height: 44px; padding: 6px 14px; border-radius: 8px; background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.3); cursor: pointer; font-family: inherit; font-size: 13px; color: #93c5fd; transition: all .2s; user-select: none; }
   .func-btn.active, .mode-btn.active { background: var(--primary); border-color: var(--primary); color: white; }
   .func-btn:hover:not(.active), .mode-btn:hover:not(.active) { background: rgba(255,255,255,0.1); }
 
@@ -74,6 +75,8 @@
   .step.active .sn { background: var(--deriv); }
 
   .desc { font-size: 13px; color: #94a3b8; line-height: 1.7; margin: 10px 0; padding: 10px; background: rgba(255,255,255,0.03); border-radius: 8px; }
+  .definition-explanation { margin-top: 10px; }
+  .definition-explanation summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: #c4b5fd; font-size: 13px; }
 
   .quiz { margin-top: 14px; padding: 16px; background: rgba(124,58,237,0.08); border-radius: 12px; border: 1px solid rgba(124,58,237,0.3); }
   .quiz-q { font-size: 14px; margin-bottom: 12px; line-height: 1.6; }
@@ -104,12 +107,12 @@
     <p>导数定义 · 求导公式推导 · 高阶导数 · 微分 · 互动练习</p>
   </header>
 
-  <div class="tabs">
-    <div class="tab active" data-mode="definition">📐 导数定义</div>
-    <div class="tab" data-mode="derive">📝 公式推导</div>
-    <div class="tab" data-mode="higher">📊 高阶导数</div>
-    <div class="tab" data-mode="differential">💧 微分</div>
-    <div class="tab" data-mode="quiz">🏆 互动练习</div>
+  <div class="tabs" role="group" aria-label="导数与微分学习模式">
+    <button type="button" class="tab active" data-mode="definition" aria-pressed="true">📐 导数定义</button>
+    <button type="button" class="tab" data-mode="derive" aria-pressed="false">📝 公式推导</button>
+    <button type="button" class="tab" data-mode="higher" aria-pressed="false">📊 高阶导数</button>
+    <button type="button" class="tab" data-mode="differential" aria-pressed="false">💧 微分</button>
+    <button type="button" class="tab" data-mode="quiz" aria-pressed="false">🏆 互动练习</button>
   </div>
 
   <div class="stage">
@@ -135,6 +138,7 @@
   let animId = null;
 
   const fmt = (v, d=4) => Number(v).toFixed(d);
+  const formatValue = (value, digits=4) => Number.isFinite(value) ? fmt(value, digits) : '未定义';
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
   /* 视图状态 */
@@ -266,10 +270,11 @@
   /* ========== 模式 1: 导数定义 ========== */
   let defState = { x0: 1, dx: 1.5, funcKey: 'x³', animating: false };
 
-  function renderDefinition() {
+  function renderDefinition({updatePanel = true} = {}) {
     clearCV(); drawGrid();
     const fd = funcs[defState.funcKey];
-    const { x0, f, df } = fd;
+    const x0 = defState.x0;
+    const { f, df } = fd;
     const dx = defState.dx;
     const slope = df(x0);
 
@@ -283,15 +288,17 @@
     const secExtend = 6;
     const sy1 = y0 + secSlope * (-secExtend - x0);
     const sy2 = y0 + secSlope * (secExtend - x0);
-    drawLine(-secExtend, sy1, secExtend, sy2, 'rgba(251,191,36,0.6)', 2, [6,4]);
+    if (Number.isFinite(secSlope) && Number.isFinite(y0)) {
+      drawLine(-secExtend, sy1, secExtend, sy2, 'rgba(251,191,36,0.6)', 2, [6,4]);
+    }
 
     /* 切线 (tangent) */
     const ty1 = y0 + slope * (-secExtend - x0);
     const ty2 = y0 + slope * (secExtend - x0);
-    drawLine(-secExtend, ty1, secExtend, ty2, '#ef4444', 2.5);
+    if (Number.isFinite(slope) && Number.isFinite(y0)) drawLine(-secExtend, ty1, secExtend, ty2, '#ef4444', 2.5);
 
     /* Δx 和 Δy 标注 */
-    if (dx > 0.05) {
+    if (dx > 0.05 && Number.isFinite(y0) && Number.isFinite(y1)) {
       drawLine(x0, y0, x1, y0, 'rgba(251,191,36,0.5)', 1, [3,3]);
       drawLine(x1, y0, x1, y1, 'rgba(239,68,68,0.5)', 1, [3,3]);
       const [px0, py0] = toP(x0, y0);
@@ -304,18 +311,28 @@
     }
 
     /* 标注点 */
-    drawPoint(x0, y0, 6, '#ef4444', `(${fmt(x0,1)}, ${fmt(y0,2)})`, 'bottom');
-    if (dx > 0.1) {
+    if (Number.isFinite(y0)) drawPoint(x0, y0, 6, '#ef4444', `(${fmt(x0,1)}, ${fmt(y0,2)})`, 'bottom');
+    if (dx > 0.1 && Number.isFinite(y1)) {
       drawPoint(x1, y1, 5, '#fbbf24', `(${fmt(x1,2)}, ${fmt(y1,2)})`, 'top');
     }
 
     /* 动画粒子 */
     if (defState.animating) {
       const t = (Date.now() / 3000) % 1;
-      const adx = 2.5 * (1 - t);
+      const adx = 0.7 * (1 - t);
       const ax = x0 + adx;
       const ay = f(ax);
       if (isFinite(ay)) drawPoint(ax, ay, 4, 'rgba(124,58,237,0.8)');
+    }
+
+    if (!updatePanel) {
+      document.getElementById('x0Value')?.replaceChildren(document.createTextNode(fmt(x0, 1)));
+      document.getElementById('dxValue')?.replaceChildren(document.createTextNode(fmt(dx, 2)));
+      document.getElementById('sampleValue')?.replaceChildren(document.createTextNode(formatValue(y0, 4)));
+      document.getElementById('slopeValue')?.replaceChildren(document.createTextNode(formatValue(slope, 4)));
+      document.getElementById('secantValue')?.replaceChildren(document.createTextNode(formatValue(secSlope, 4)));
+      document.getElementById('errorValue')?.replaceChildren(document.createTextNode(formatValue(Math.abs(secSlope - slope), 6)));
+      return;
     }
 
     legendEl.innerHTML = '<span class="l-f">f(x)</span><span class="l-tan">切线 (斜率=f\'(x₀))</span><span class="l-df">割线 (斜率=Δy/Δx)</span>';
@@ -326,42 +343,96 @@
         f'(x₀) = lim<sub>Δx→0</sub> <span class="eq-hlr">Δy</span>/<span class="eq-hl">Δx</span>
         = lim<sub>Δx→0</sub> [f(x₀+Δx) − f(x₀)] / Δx
       </div>
-      <div class="func-select">
-        ${Object.keys(funcs).map(k => `<div class="func-btn ${defState.funcKey===k?'active':''}" data-fk="${k}">${k}</div>`).join('')}
+      <div class="func-select" role="group" aria-label="选择函数">
+        ${Object.keys(funcs).map(k => `<button type="button" class="func-btn ${defState.funcKey===k?'active':''}" data-fk="${k}" aria-pressed="${defState.funcKey===k}">${k}</button>`).join('')}
       </div>
       <div class="slider-row">
-        <label>x₀ =</label>
+        <label for="x0Slider">x₀ =</label>
         <input type="range" min="-2" max="2" step="0.1" value="${x0}" id="x0Slider" />
-        <span class="val">${fmt(x0, 1)}</span>
+        <span class="val" id="x0Value">${fmt(x0, 1)}</span>
       </div>
       <div class="slider-row">
-        <label>Δx =</label>
+        <label for="dxSlider">Δx =</label>
         <input type="range" min="0.01" max="2.5" step="0.01" value="${fmt(dx,2)}" id="dxSlider" />
-        <span class="val" style="color:var(--deriv2)">${fmt(dx, 2)}</span>
+        <span class="val" id="dxValue" style="color:var(--deriv2)">${fmt(dx, 2)}</span>
       </div>
-      <div class="mode-switch">
-        <div class="mode-btn ${defState.animating?'active':''}" id="animBtn">▶ 动画趋近</div>
-        <div class="mode-btn ${!defState.animating?'active':''}" id="stopBtn">⏸ 暂停</div>
+      <div class="mode-switch" role="group" aria-label="导数定义动画控制">
+        <button type="button" class="mode-btn ${defState.animating?'active':''}" id="animBtn" aria-pressed="${defState.animating}">▶ 动画趋近</button>
+        <button type="button" class="mode-btn ${!defState.animating?'active':''}" id="stopBtn" aria-pressed="${!defState.animating}">⏸ 暂停</button>
       </div>
       <div class="info-grid">
-        <div><b>f(x₀)</b> = ${fmt(y0, 4)}</div>
-        <div><b>f'(x₀)</b> = ${fmt(slope, 4)}</div>
-        <div><b>割线斜率</b> = ${fmt(secSlope, 4)}</div>
-        <div><b>误差</b> = ${fmt(Math.abs(secSlope - slope), 6)}</div>
+        <div><b>f(x₀)</b> = <span id="sampleValue">${formatValue(y0, 4)}</span></div>
+        <div><b>f'(x₀)</b> = <span id="slopeValue">${formatValue(slope, 4)}</span></div>
+        <div><b>割线斜率</b> = <span id="secantValue">${formatValue(secSlope, 4)}</span></div>
+        <div><b>误差</b> = <span id="errorValue">${formatValue(Math.abs(secSlope - slope), 6)}</span></div>
       </div>
-      <div class="desc">
-        💡 <b>核心思想：</b>当 Δx → 0 时，割线（黄色虚线）的斜率 Δy/Δx 趋近于切线（红色）的斜率 f'(x₀)。拖动 Δx 滑块观察这个过程。
-      </div>
+      <details class="definition-explanation">
+        <summary>为什么割线会逼近切线？</summary>
+        <div class="desc">当 Δx → 0 时，割线（黄色虚线）的斜率 Δy/Δx 趋近于切线（红色）的斜率 f'(x₀)。拖动 Δx 滑块观察这个过程。</div>
+      </details>
     `;
 
     /* 事件 */
     const x0s = document.getElementById('x0Slider');
     const dxs = document.getElementById('dxSlider');
-    if (x0s) x0s.addEventListener('input', e => { defState.x0 = parseFloat(e.target.value); renderDefinition(); });
-    if (dxs) dxs.addEventListener('input', e => { defState.dx = parseFloat(e.target.value); defState.animating = false; renderDefinition(); });
-    panel.querySelectorAll('.func-btn').forEach(b => b.addEventListener('click', () => { defState.funcKey = b.dataset.fk; renderDefinition(); }));
-    document.getElementById('animBtn')?.addEventListener('click', () => { defState.animating = true; });
-    document.getElementById('stopBtn')?.addEventListener('click', () => { defState.animating = false; renderDefinition(); });
+    if (x0s) x0s.addEventListener('input', e => { defState.x0 = parseFloat(e.target.value); renderDefinition({updatePanel: false}); });
+    if (dxs) dxs.addEventListener('input', e => {
+      defState.dx = parseFloat(e.target.value);
+      if (defState.animating) {
+        defState.animating = false;
+        stopDefinitionAnimation();
+        updateDefinitionAnimationButtons();
+      }
+      renderDefinition({updatePanel: false});
+    });
+    panel.querySelectorAll('.func-btn').forEach(button => button.addEventListener('click', () => {
+      const restoreFocus = button === document.activeElement;
+      defState.funcKey = button.dataset.fk;
+      renderDefinition();
+      if (restoreFocus) {
+        Array.from(panel.querySelectorAll('.func-btn')).find(next => next.dataset.fk === defState.funcKey)?.focus();
+      }
+    }));
+    document.getElementById('animBtn')?.addEventListener('click', () => {
+      defState.animating = true;
+      updateDefinitionAnimationButtons();
+      renderDefinition({updatePanel: false});
+      startDefinitionAnimation();
+    });
+    document.getElementById('stopBtn')?.addEventListener('click', () => {
+      defState.animating = false;
+      stopDefinitionAnimation();
+      updateDefinitionAnimationButtons();
+      renderDefinition({updatePanel: false});
+    });
+  }
+
+  function updateDefinitionAnimationButtons() {
+    const start = document.getElementById('animBtn');
+    const stop = document.getElementById('stopBtn');
+    if (!start || !stop) return;
+    start.classList.toggle('active', defState.animating);
+    start.setAttribute('aria-pressed', String(defState.animating));
+    stop.classList.toggle('active', !defState.animating);
+    stop.setAttribute('aria-pressed', String(!defState.animating));
+  }
+
+  function stopDefinitionAnimation() {
+    if (animId) cancelAnimationFrame(animId);
+    animId = null;
+  }
+
+  function startDefinitionAnimation() {
+    stopDefinitionAnimation();
+    const drawFrame = () => {
+      if (mode !== 'definition' || !defState.animating) {
+        animId = null;
+        return;
+      }
+      renderDefinition({updatePanel: false});
+      animId = requestAnimationFrame(drawFrame);
+    };
+    animId = requestAnimationFrame(drawFrame);
   }
 
   /* ========== 模式 2: 公式推导 ========== */
@@ -708,8 +779,13 @@
 
   /* ========== 主循环 ========== */
   function switchMode(m) {
+    if (mode === 'definition' && m !== 'definition') defState.animating = false;
     mode = m;
-    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.mode === m));
+    document.querySelectorAll('.tab').forEach(tab => {
+      const selected = tab.dataset.mode === m;
+      tab.classList.toggle('active', selected);
+      tab.setAttribute('aria-pressed', String(selected));
+    });
     V.xMin = -4; V.xMax = 4; V.yMin = -3; V.yMax = 5;
     render();
   }
@@ -726,17 +802,11 @@
     }
   }
 
-  function animLoop() {
-    render();
-    animId = requestAnimationFrame(animLoop);
-  }
-
   document.querySelectorAll('.tab').forEach(tab => {
     tab.addEventListener('click', () => switchMode(tab.dataset.mode));
   });
 
   render();
-  animLoop();
 })();
 </script>
   <script src="assets/nav.js" data-home="../../index.html" data-back="index.html" data-label="大学数学"></script>
