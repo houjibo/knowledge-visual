@@ -13,4 +13,4 @@
 
 - [x] 3.1 Ran page-specific browser tests on desktop and mobile, including reload, 320px, and direct file access.
 - [x] 3.2 Register the browser test and evidence, run full checks, and update the interaction coverage record.
-- [ ] 3.3 Validate OpenSpec, commit, push, and verify the resulting CI and deployed page when available.
+- [x] 3.3 Validate OpenSpec, commit, push, and verify successful CI plus the matching published revision and page bytes.
