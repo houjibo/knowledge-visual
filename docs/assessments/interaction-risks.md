@@ -4,7 +4,7 @@
 > 仅扫描仓库内 HTML 的静态 div 标签和内联脚本；以下是调查线索，不能证明存在缺陷或功能已验收。
 > div 可能已有键盘处理；while 可能有确定终止条件。脚本字符串、注释可能产生误报；外部脚本、其他标签及 for 循环未覆盖。
 
-含候选 div 控件的页面：60；含内联 while 的页面：21。同一页面可能出现在两类中。
+含候选 div 控件的页面：58；含内联 while 的页面：21。同一页面可能出现在两类中。
 
 核查时先确认控件是否响应键盘，或循环是否有有限候选与退出条件；复现后再按问题解决工作流建立变更。
 
@@ -19,7 +19,6 @@
 - [chemistry/uni/10-coordination.html](../../chemistry/uni/10-coordination.html)：95 行（tab）、96 行（tab）、97 行（tab）、98 行（tab）
 - [chemistry/uni/applied-electrochem.html](../../chemistry/uni/applied-electrochem.html)：97 行（tab）、98 行（tab）、99 行（tab）、100 行（tab）、101 行（tab）
 - [chemistry/uni/colloid.html](../../chemistry/uni/colloid.html)：105 行（tab）、106 行（tab）、107 行（tab）
-- [chemistry/uni/electrochem.html](../../chemistry/uni/electrochem.html)：135 行（tab）、136 行（tab）、137 行（tab）
 - [chemistry/uni/equilibrium.html](../../chemistry/uni/equilibrium.html)：217 行（mode-btn）、218 行（mode-btn）、250 行（mode-btn）、251 行（mode-btn）
 - [chemistry/uni/phase-equilibrium.html](../../chemistry/uni/phase-equilibrium.html)：104 行（tab）、105 行（tab）、106 行（tab）
 - [chemistry/uni/polymer.html](../../chemistry/uni/polymer.html)：90 行（tab）、91 行（tab）、92 行（tab）、93 行（tab）、94 行（tab）
@@ -59,7 +58,6 @@
 - [physics/middle/force.html](../../physics/middle/force.html)：117 行（tab）、118 行（tab）、119 行（tab）、120 行（tab）、121 行（tab）、172 行（mode-btn）、173 行（mode-btn）、174 行（mode-btn）、226 行（mode-btn）、227 行（mode-btn）、228 行（mode-btn）、281 行（mode-btn）、282 行（mode-btn）、283 行（mode-btn）、342 行（mode-btn）、343 行（mode-btn）、344 行（mode-btn）
 - [physics/middle/lens.html](../../physics/middle/lens.html)：90 行（tab）、91 行（tab）、92 行（tab）、93 行（tab）
 - [physics/middle/motion-force.html](../../physics/middle/motion-force.html)：111 行（tab）、112 行（tab）、113 行（tab）、114 行（tab）、145 行（mode-btn）、146 行（mode-btn）、187 行（mode-btn）、188 行（mode-btn）、189 行（mode-btn）、237 行（mode-btn）、238 行（mode-btn）、239 行（mode-btn）
-- [physics/uni/08-wave-optics.html](../../physics/uni/08-wave-optics.html)：88 行（tab）、89 行（tab）、90 行（tab）、91 行（tab）、92 行（tab）
 - [physics/uni/electrostatic-field.html](../../physics/uni/electrostatic-field.html)：234 行（tab）、235 行（tab）、236 行（tab）、237 行（tab）、238 行（tab）
 - [physics/uni/em-induction.html](../../physics/uni/em-induction.html)：151 行（tab）、152 行（tab）、153 行（tab）、154 行（tab）
 - [physics/uni/entropy.html](../../physics/uni/entropy.html)：88 行（tab）、89 行（tab）、90 行（tab）、91 行（tab）、92 行（tab）

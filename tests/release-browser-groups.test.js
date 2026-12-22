@@ -10,6 +10,7 @@ assert.equal(groups[0].workers, 2);
 assert.ok(groups[0].files.includes('tests/browser/university-search-average-disclosure.spec.js'));
 assert.ok(groups[0].files.includes('tests/browser/cross-subject-interactive-entry.spec.js'));
 assert.ok(groups[0].files.includes('tests/browser/simulation-world-line-shaft-workshop.spec.js'));
+  assert.ok(groups[0].files.includes('tests/browser/responsive-canvas-layout.spec.js'));
 assert.equal(groups[1].project, undefined);
 assert.ok(groups[2].grep && groups[3].grep);
 assert.throws(() => argumentsFor({files: ['../outside.spec.js']}));

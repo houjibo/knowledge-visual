@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：396；已登记部分交互证据：280；尚未登记：116。
+主题总数：396；已登记部分交互证据：281；尚未登记：115。
 
 ## 已登记部分交互证据
 
@@ -98,6 +98,7 @@
   - 依据恒流、时间与给定电流效率预测铜沉积质量，核对电量和理论质量。 [faraday-yield.spec.js](../../tests/browser/faraday-yield.spec.js)
 - [电化学 · 能斯特方程 · 互动可视化](../../chemistry/uni/electrochem.html)
   - 在理想锌铜电池的四种浓度情境中计算反应商、电势及其相对标准电势的变化。 [university-nernst-prediction.spec.js](../../tests/browser/university-nernst-prediction.spec.js)
+  - 在 320px 与 390px 视口检查波动光学、多普勒和大学电化学画布/面板边界及实际参数反馈；验证波动光学方向键页签和电化学模式按钮。 [responsive-canvas-layout.spec.js](../../tests/browser/responsive-canvas-layout.spec.js)
 - [化学平衡 · 大学化学互动可视化](../../chemistry/uni/equilibrium.html)
   - 综合练习逐题得分、重试及完成；未覆盖平衡和相图模拟。 [equilibrium-quiz.spec.js](../../tests/browser/equilibrium-quiz.spec.js)
 - [化学动力学 · 互动可视化](../../chemistry/uni/kinetics.html)
@@ -674,11 +675,14 @@
   - 桌面及移动视口逐个验证三个主题模式入口的键盘切换、状态和面板变化，并验证移动触摸返回；真实设备及模式内控件未全面验收。 [middle-physics-mode-keyboard-access.spec.js](../../tests/browser/middle-physics-mode-keyboard-access.spec.js)
 - [刚体力学 - 大学物理互动可视化](../../physics/uni/02-rigid-body.html)
   - 比较无滑动和独立平动的轮心位移、轮缘弧长与接触速度，核对方向、时间控制、窄屏与脚本故障。 [university-rolling-kinematics.spec.js](../../tests/browser/university-rolling-kinematics.spec.js)
+- [波动光学 · 互动可视化](../../physics/uni/08-wave-optics.html)
+  - 在 320px 与 390px 视口检查波动光学、多普勒和大学电化学画布/面板边界及实际参数反馈；验证波动光学方向键页签和电化学模式按钮。 [responsive-canvas-layout.spec.js](../../tests/browser/responsive-canvas-layout.spec.js)
 - [多普勒效应 · 大学物理互动可视化](../../physics/uni/doppler.html)
   - 五个大学物理主题的顶层模式键盘切换、可见面板与焦点；未核验主题内容或内部交互。 [university-physics-mode-accessibility.spec.js](../../tests/browser/university-physics-mode-accessibility.spec.js)
   - 五个大学物理同构测验键盘答题、修改答案、计分及保存异常重试；不代表教学内容或其他交互已全面核验。 [university-physics-quiz-accessibility.spec.js](../../tests/browser/university-physics-quiz-accessibility.spec.js)
   - 一维声源和观察者方向、亚声速频率、声速边界与练习；波前不按频率比例绘制，宇宙学内容未全面核验。 [doppler-direction-and-sonic-boundary.spec.js](../../tests/browser/doppler-direction-and-sonic-boundary.spec.js)、[university-physics-quiz-accessibility.spec.js](../../tests/browser/university-physics-quiz-accessibility.spec.js)
   - 三页动画暂停、继续、减少动态效果偏好及暂停时参数更新；不代表其余页面动画已核验。 [university-physics-animation-controls.spec.js](../../tests/browser/university-physics-animation-controls.spec.js)
+  - 在 320px 与 390px 视口检查波动光学、多普勒和大学电化学画布/面板边界及实际参数反馈；验证波动光学方向键页签和电化学模式按钮。 [responsive-canvas-layout.spec.js](../../tests/browser/responsive-canvas-layout.spec.js)
 - [流体力学 · 伯努利方程 · 互动可视化](../../physics/uni/fluid-mechanics.html)
   - 五个大学物理主题的顶层模式键盘切换、可见面板与焦点；未核验主题内容或内部交互。 [university-physics-mode-accessibility.spec.js](../../tests/browser/university-physics-mode-accessibility.spec.js)
   - 五个大学物理同构测验键盘答题、修改答案、计分及保存异常重试；不代表教学内容或其他交互已全面核验。 [university-physics-quiz-accessibility.spec.js](../../tests/browser/university-physics-quiz-accessibility.spec.js)
@@ -881,7 +885,6 @@
 - [透镜及其应用 · 初中物理互动可视化](../../physics/middle/lens.html)
 - [光现象 - 初中物理互动可视化](../../physics/middle/light.html)
 - [运动和力 · 初中物理互动可视化](../../physics/middle/motion-force.html)
-- [波动光学 · 互动可视化](../../physics/uni/08-wave-optics.html)
 - [玻尔原子模型 - 大学物理互动可视化](../../physics/uni/atom-physics.html)
 - [静电场 · 互动可视化](../../physics/uni/electrostatic-field.html)
 - [电磁感应 · 互动可视化](../../physics/uni/em-induction.html)

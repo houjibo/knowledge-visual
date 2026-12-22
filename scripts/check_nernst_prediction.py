@@ -4,6 +4,7 @@ import json
 import re
 import struct
 from pathlib import Path
+from electrochem_responsive_history import before_responsive_canvas_layout
 
 ROOT=Path(__file__).resolve().parents[1]
 PAGE='chemistry/uni/electrochem.html'
@@ -18,7 +19,7 @@ def digest(raw):
 
 
 def previous_page(raw):
-    page=raw.decode()
+    page=before_responsive_canvas_layout(raw).decode()
     for name in ('style','section','assets'):
         pattern=rf'<!-- nernst-prediction:{name}:start -->.*?<!-- nernst-prediction:{name}:end -->\n'
         page,count=re.subn(pattern,'',page,flags=re.S)
@@ -39,7 +40,9 @@ def check(review=None):
     assert r['scope']=={'ideal_solution':True,'temperature_kelvin':298.15,'electrons':2,
       'full_course_reviewed':False,'measured_cell':False,'student_attainment':False}
     assert r['prior_page_sha256']==digest(previous_page((ROOT/PAGE).read_bytes()))
-    assert r['resources']=={p:digest((ROOT/p).read_bytes()) for p in ASSETS}
+    resources={p:digest((ROOT/p).read_bytes()) for p in ASSETS if p != PAGE}
+    resources[PAGE]=digest(before_responsive_canvas_layout((ROOT/PAGE).read_bytes()))
+    assert r['resources']==resources
     for width,image in zip([1280,320],r['images'],strict=True):
         path=f'docs/assessments/evidence/nernst-prediction-{width}.png';raw=(ROOT/path).read_bytes()
         assert raw[:8]==bytes.fromhex('89504e470d0a1a0a')
