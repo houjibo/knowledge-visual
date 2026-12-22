@@ -36,7 +36,7 @@
 
 ## 交互与学习体验标准
 
-[互动改版与跷跷板试点](interaction-redesign/README.md)提供逐页复核、少读多动的设计和离线样例。杠杆交互已按交接包接入初中简单机械页，回归和边界记录见[接入证据](../assessments/middle-lever-learning-2026-12-22.md)。
+[互动改版与跷跷板试点](interaction-redesign/README.md)提供逐页复核、少读多动的设计和离线样例。杠杆与勾股定理已分别接入正式页面，见[杠杆接入证据](../assessments/middle-lever-learning-2026-12-22.md)和[勾股定理交互修复](../assessments/middle-pythagorean-reliability-2026-12-22.md)。按队列继续核验大学滴定和后续发现体验切片。
 
 每个新建或实质修改的主题，以可验证的学习目标为先，至少检查：
 

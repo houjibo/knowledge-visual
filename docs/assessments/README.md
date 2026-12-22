@@ -1,5 +1,7 @@
 # 站点评估基线
 
+[初中勾股定理交互可靠性](middle-pythagorean-reliability-2026-12-22.md)记录默认状态不再自动计完成、应用题主动作答、四个面板键盘导航和窄屏修复；保留页面原进度键，已有错误记录不自动清理。
+
 [初中二次函数范围内最值](middle-quadratic-range-extrema-2026-12-15.md)补充端点、顶点与并列自变量判断。
 
 [大学查找的一般平均界](university-search-general-average-2026-12-15.md)补充均匀位置与间隙分布下的推导和预测。
