@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：396；已登记部分交互证据：281；尚未登记：115。
+主题总数：396；已登记部分交互证据：284；尚未登记：112。
 
 ## 已登记部分交互证据
 
@@ -96,6 +96,8 @@
   - 强强、弱酸强碱、强酸弱碱的定量曲线；实际操作曲线、指示剂与有效计算后才可完成；手动与动画滴定、重置、输入纠错、首答计分、保存重试、键盘、320px、文件直开和发布子路径。 [university-titration-reliability.spec.js](../../tests/browser/university-titration-reliability.spec.js)
 - [应用电化学 · 互动可视化](../../chemistry/uni/applied-electrochem.html)
   - 依据恒流、时间与给定电流效率预测铜沉积质量，核对电量和理论质量。 [faraday-yield.spec.js](../../tests/browser/faraday-yield.spec.js)
+- [胶体与界面化学 · 丁达尔效应 · 大学化学互动可视化](../../chemistry/uni/colloid.html)
+  - 在 320px 与 390px 视口检查相平衡、胶体和 RLC 画布边界、温度/粒径/频率反馈及练习模式原生按钮切换。 [responsive-canvas-layout-round2.spec.js](../../tests/browser/responsive-canvas-layout-round2.spec.js)
 - [电化学 · 能斯特方程 · 互动可视化](../../chemistry/uni/electrochem.html)
   - 在理想锌铜电池的四种浓度情境中计算反应商、电势及其相对标准电势的变化。 [university-nernst-prediction.spec.js](../../tests/browser/university-nernst-prediction.spec.js)
   - 在 320px 与 390px 视口检查波动光学、多普勒和大学电化学画布/面板边界及实际参数反馈；验证波动光学方向键页签和电化学模式按钮。 [responsive-canvas-layout.spec.js](../../tests/browser/responsive-canvas-layout.spec.js)
@@ -105,6 +107,8 @@
   - 核对同一反应有无催化路径的端点与正逆势垒，调整合法参数，判断平衡常数和平均平动动能，验证键盘、窄屏和模型故障。 [university-chemistry-catalysis.spec.js](../../tests/browser/university-chemistry-catalysis.spec.js)
   - 固定碰撞记录同时核对能量与取向，调整阈值清除旧答案，验证反例、窄屏和模型故障。 [university-chemistry-collision.spec.js](../../tests/browser/university-chemistry-collision.spec.js)
   - 从四组初始速率比较推断级数、常数单位和预测，核对积分规律图、订正、页签切换、窄屏和模型故障。 [university-chemistry-rate-law.spec.js](../../tests/browser/university-chemistry-rate-law.spec.js)
+- [相平衡与相图 · 水的三相图 · 大学化学互动可视化](../../chemistry/uni/phase-equilibrium.html)
+  - 在 320px 与 390px 视口检查相平衡、胶体和 RLC 画布边界、温度/粒径/频率反馈及练习模式原生按钮切换。 [responsive-canvas-layout-round2.spec.js](../../tests/browser/responsive-canvas-layout-round2.spec.js)
 - [信息系统对话交互实验室 · 高中计算机](../../computer/high/ai-system-dialogue.html)
   - 桌面与移动验证同一虚构记录下的表单/对话路径、预测门槛、预约冲突和人工核验、未执行续借、损坏/拒写进度恢复、首页搜索与主题计数、320px键盘、文件直开和发布子路径；回复为脚本而非真实生成式 AI，真实系统、学习者迁移和整页屏幕阅读器未验收。 [high-ai-system-dialogue.spec.js](../../tests/browser/high-ai-system-dialogue.spec.js)
 - [算法描述与流程图实验室 · 高中计算机](../../computer/high/algorithm-flowchart.html)
@@ -710,6 +714,8 @@
   - 五个大学物理同构测验键盘答题、修改答案、计分及保存异常重试；不代表教学内容或其他交互已全面核验。 [university-physics-quiz-accessibility.spec.js](../../tests/browser/university-physics-quiz-accessibility.spec.js)
   - 截止频率边界、光强与最大动能关系及倍频题；真实光电流和全部材料数据未核验。 [photoelectric-threshold-and-quiz.spec.js](../../tests/browser/photoelectric-threshold-and-quiz.spec.js)、[university-physics-quiz-accessibility.spec.js](../../tests/browser/university-physics-quiz-accessibility.spec.js)
   - 三页动画暂停、继续、减少动态效果偏好及暂停时参数更新；不代表其余页面动画已核验。 [university-physics-animation-controls.spec.js](../../tests/browser/university-physics-animation-controls.spec.js)
+- [RLC 交流电路 · 阻抗与谐振 · 互动可视化](../../physics/uni/rlc-circuit.html)
+  - 在 320px 与 390px 视口检查相平衡、胶体和 RLC 画布边界、温度/粒径/频率反馈及练习模式原生按钮切换。 [responsive-canvas-layout-round2.spec.js](../../tests/browser/responsive-canvas-layout-round2.spec.js)
 - [动物分类 · 小学科学互动可视化](../../science/animals.html)
   - 测验重复计分、四题通关、刷新目录与写入失败；未覆盖整页探究和计算。 [science-quiz-topics.spec.js](../../tests/browser/science-quiz-topics.spec.js)
   - 六个类群选择、分类示例例外、练习和测验导航；不代表动物分类学内容已全面核验。 [animal-classification-exceptions.spec.js](../../tests/browser/animal-classification-exceptions.spec.js)、[science-quiz-topics.spec.js](../../tests/browser/science-quiz-topics.spec.js)
@@ -800,8 +806,6 @@
 - [有机反应机理 · 大学化学互动可视化](../../chemistry/uni/08-organic-mechanism.html)
 - [波谱分析 · 大学化学互动可视化](../../chemistry/uni/09-spectroscopy.html)
 - [配位化学 · 大学化学互动可视化](../../chemistry/uni/10-coordination.html)
-- [胶体与界面化学 · 丁达尔效应 · 大学化学互动可视化](../../chemistry/uni/colloid.html)
-- [相平衡与相图 · 水的三相图 · 大学化学互动可视化](../../chemistry/uni/phase-equilibrium.html)
 - [高分子化学 · 互动可视化](../../chemistry/uni/polymer.html)
 - [量子化学基础 · 大学化学互动可视化](../../chemistry/uni/quantum-chemistry.html)
 - [立体化学 · 手性与对映异构 · 大学化学互动可视化](../../chemistry/uni/stereochemistry.html)
@@ -892,7 +896,6 @@
 - [原子核物理 · 大学物理互动可视化](../../physics/uni/nuclear.html)
 - [量子力学基础 - 大学物理互动可视化](../../physics/uni/quantum.html)
 - [相对论 · 互动可视化](../../physics/uni/relativity.html)
-- [RLC 交流电路 · 阻抗与谐振 · 互动可视化](../../physics/uni/rlc-circuit.html)
 - [稳恒磁场 · 互动可视化](../../physics/uni/steady-magnetic.html)
 - [热学基础 · 互动可视化](../../physics/uni/thermodynamics.html)
 - [振动与波 · 互动可视化](../../physics/uni/vibration-wave.html)
