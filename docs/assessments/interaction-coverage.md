@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：396；已登记部分交互证据：289；尚未登记：107。
+主题总数：396；已登记部分交互证据：292；尚未登记：104。
 
 ## 已登记部分交互证据
 
@@ -585,6 +585,8 @@
   - 桌面与移动视口核验满秩、秩亏、零、矩形与方阵的基和维数、替代基、精确分数乘积、错误输入、学习完成、320px、键盘、文件直开与发布子路径；矩阵限 2–3 行列及 −5 到 5 整数，真实学习者与完整屏幕阅读器待核。 [university-four-subspaces-workbench.spec.js](../../tests/browser/university-four-subspaces-workbench.spec.js)
 - [Gram–Schmidt 与 QR · 大学数学互动可视化](../../math/uni/gram-schmidt-qr.html)
   - 桌面与移动视口核验独立、相关、首列零、次列零、零矩阵、分数投影、秩揭示薄 QR、精确乘回、预测与揭示完成条件、无效输入、320px、键盘、文件直开及发布子路径；模型限 3×2 与 −5 到 5 整数，真实学习者及完整屏幕阅读器待核。 [university-gram-schmidt-qr.spec.js](../../tests/browser/university-gram-schmidt-qr.spec.js)
+- [积分 · 概念、方法与应用互动可视化](../../math/uni/integral.html)
+  - 在 320px 与 390px 视口检查热学基础、积分和概率论画布边界及现有参数反馈，并验证外层模式和热学过程类型键盘切换。 [responsive-canvas-layout-round6.spec.js](../../tests/browser/responsive-canvas-layout-round6.spec.js)
 - [投影与最小二乘 · 大学数学互动可视化](../../math/uni/least-squares.html)
   - 桌面与移动视口核验预测与揭示完成条件、精确投影和残差、相关列非唯一系数、零矩阵、零残差、零投影、候选误差、无效输入、320px、键盘、文件直开及发布子路径；模型限 3×2 与 −5 到 5 整数，真实学习者及完整屏幕阅读器待核。 [university-least-squares-projection.spec.js](../../tests/browser/university-least-squares-projection.spec.js)
 - [线性方程组 · 大学数学互动可视化](../../math/uni/linear-systems.html)
@@ -595,6 +597,8 @@
   - 二分法连续性、端点根、同号/异号反例及一道保证条件题；桌面/移动、320px文字、原生单步键盘、文件和发布子路径。其他数值算法、其余题库与完整无障碍未验收。 [university-bisection-continuity-conditions.spec.js](../../tests/browser/university-bisection-continuity-conditions.spec.js)
 - [正定性与二次型 · 大学数学互动可视化](../../math/uni/positive-definite.html)
   - 桌面与移动视口核验六类二次型符号、对称与非对称矩阵、首个顺序主子式与行列式反例、非零符号及零方向见证、预测完成条件、无效输入、320px、键盘、文件直开及发布子路径；模型限 2×2 与 −5 到 5 整数，真实学习者及完整屏幕阅读器待核。 [university-positive-definite-quadratic-forms.spec.js](../../tests/browser/university-positive-definite-quadratic-forms.spec.js)
+- [概率论基础 · 互动可视化](../../math/uni/probability.html)
+  - 在 320px 与 390px 视口检查热学基础、积分和概率论画布边界及现有参数反馈，并验证外层模式和热学过程类型键盘切换。 [responsive-canvas-layout-round6.spec.js](../../tests/browser/responsive-canvas-layout-round6.spec.js)
 - [随机过程入门 · 马尔可夫链 / 泊松过程 / 布朗运动](../../math/uni/stochastic-process.html)
   - 校验固定转移矩阵的平稳向量、单轨迹频率距离与重置、周期反例及练习反馈；不覆盖全部随机过程内容、真实设备和整页无障碍。 [university-markov-stationary-correctness.spec.js](../../tests/browser/university-markov-stationary-correctness.spec.js)
   - 二维布朗模拟的受控正态增量、尺度相关理论径向均值、参数重置、零随机数和有限样本说明；不涵盖泊松过程、整页无障碍或真实设备。 [university-brownian-distance-correctness.spec.js](../../tests/browser/university-brownian-distance-correctness.spec.js)
@@ -730,6 +734,8 @@
   - 在 320px 与 390px 视口检查相平衡、胶体和 RLC 画布边界、温度/粒径/频率反馈及练习模式原生按钮切换。 [responsive-canvas-layout-round2.spec.js](../../tests/browser/responsive-canvas-layout-round2.spec.js)
 - [稳恒磁场 · 互动可视化](../../physics/uni/steady-magnetic.html)
   - 在 320px 与 390px 视口检查熵、圆柱和圆锥、稳恒磁场的图形边界与参数反馈，并验证外层页签和磁场源模式的键盘切换状态。 [responsive-canvas-layout-round5.spec.js](../../tests/browser/responsive-canvas-layout-round5.spec.js)
+- [热学基础 · 互动可视化](../../physics/uni/thermodynamics.html)
+  - 在 320px 与 390px 视口检查热学基础、积分和概率论画布边界及现有参数反馈，并验证外层模式和热学过程类型键盘切换。 [responsive-canvas-layout-round6.spec.js](../../tests/browser/responsive-canvas-layout-round6.spec.js)
 - [动物分类 · 小学科学互动可视化](../../science/animals.html)
   - 测验重复计分、四题通关、刷新目录与写入失败；未覆盖整页探究和计算。 [science-quiz-topics.spec.js](../../tests/browser/science-quiz-topics.spec.js)
   - 六个类群选择、分类示例例外、练习和测验导航；不代表动物分类学内容已全面核验。 [animal-classification-exceptions.spec.js](../../tests/browser/animal-classification-exceptions.spec.js)、[science-quiz-topics.spec.js](../../tests/browser/science-quiz-topics.spec.js)
@@ -879,7 +885,6 @@
 - [群论入门 · 互动可视化](../../math/uni/group-theory.html)
 - [Haar 基变换与图像系数截断 · 大学数学互动可视化](../../math/uni/haar-basis-compression.html)
 - [积分变换 · 傅里叶与拉普拉斯变换互动可视化](../../math/uni/integral-transform.html)
-- [积分 · 概念、方法与应用互动可视化](../../math/uni/integral.html)
 - [极限与连续 · 大学数学互动可视化](../../math/uni/limit.html)
 - [集合与逻辑入门 · 互动可视化](../../math/uni/logic-set.html)
 - [大学数学 - 重积分可视化](../../math/uni/multiple-integrals.html)
@@ -888,7 +893,6 @@
 - [常微分方程 · 概念、求解与应用互动可视化](../../math/uni/ode.html)
 - [偏微分方程 · 热方程、波动方程与拉普拉斯方程互动可视化](../../math/uni/pde.html)
 - [消元与 PLU 分解 · 大学数学互动可视化](../../math/uni/plu-elimination.html)
-- [概率论基础 · 互动可视化](../../math/uni/probability.html)
 - [随机变量及其分布 · 互动可视化](../../math/uni/random-variable.html)
 - [级数 · 互动可视化](../../math/uni/series.html)
 - [数理统计 · 互动可视化](../../math/uni/statistics.html)
@@ -906,6 +910,5 @@
 - [原子核物理 · 大学物理互动可视化](../../physics/uni/nuclear.html)
 - [量子力学基础 - 大学物理互动可视化](../../physics/uni/quantum.html)
 - [相对论 · 互动可视化](../../physics/uni/relativity.html)
-- [热学基础 · 互动可视化](../../physics/uni/thermodynamics.html)
 - [振动与波 · 互动可视化](../../physics/uni/vibration-wave.html)
 - [共享传动轴工坊模拟 · 模拟世界](../../simulation-world/line-shaft-workshop.html)
