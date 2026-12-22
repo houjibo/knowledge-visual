@@ -140,7 +140,8 @@ class AnalysisEvidenceTest(unittest.TestCase):
         self.mutate(lambda d, rows: d['evidence_snapshot'].pop('current_native_reaudit'), 'inherited cost material changed; re-audit')
         for data in self.maps:
             self.assertEqual(len(data['evidence_snapshot']['observation_records']), 2)
-            self.assertEqual(len(data['evidence_snapshot']['path_sha256']), 29)
+            self.assertEqual(len(data['evidence_snapshot']['path_sha256']), 30)
+            self.assertIn('tests/browser/university-graph-mode-control-accessibility.spec.js', data['evidence_snapshot']['path_sha256'])
 
     def test_current_review_locator_and_record_fingerprint_are_bound(self):
         self.mutate(lambda d, rows: d['evidence_snapshot']['current_native_reaudit'].__setitem__('path', '../outside.json'), 'unsafe evidence|reaudit locator')

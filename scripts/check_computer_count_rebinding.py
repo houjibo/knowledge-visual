@@ -5,6 +5,59 @@ import re
 from check_measurement_catalog_history import previous_count as before_measurement_count
 
 RECORD = 'docs/assessments/computer-count-test-rebinding-2026-12-15.json'
+DISCRETE_PAGE = 'math/uni/discrete-math.html'
+DISCRETE_PRIOR = '0d02c29f1b858a95de6e052823eec1bb0154a4a210057937ff14527baedbb61b'
+DISCRETE_REBIND = 'docs/assessments/university-graph-mode-control-accessibility-2026-12-22.json'
+
+
+def previous_discrete_mode_controls_page(raw):
+    text = raw.decode('utf-8')
+    replacements = [
+        ('<div class="tabs" role="group" aria-label="图论互动模式">', '<div class="tabs">'),
+        ('<button type="button" class="tab active" data-mode="explore" aria-pressed="true">🖱️ 自由建图</button>', '<div class="tab active" data-mode="explore">🖱️ 自由建图</div>'),
+        ('<button type="button" class="tab" data-mode="euler" aria-pressed="false">🔗 欧拉路径</button>', '<button type="button" class="tab" data-mode="euler">🔗 欧拉路径</button>'),
+        ('<button type="button" class="tab" data-mode="hamilton" aria-pressed="false">🔄 哈密顿回路</button>', '<button type="button" class="tab" data-mode="hamilton">🔄 哈密顿回路</button>'),
+        ('<button type="button" class="tab" data-mode="tree" aria-pressed="false">🌲 树与生成树</button>', '<button type="button" class="tab" data-mode="tree">🌲 树与生成树</button>'),
+        ('<button type="button" class="tab" data-mode="adjacency" aria-pressed="false">▦ 图的表示</button>', '<button type="button" class="tab" data-mode="adjacency">▦ 图的表示</button>'),
+        ('<button type="button" class="tab" data-mode="bfs" aria-pressed="false">🔍 遍历算法</button>', '<button type="button" class="tab" data-mode="bfs">🔍 遍历算法</button>'),
+        ('<button type="button" class="tab" data-mode="quiz" aria-pressed="false">🎯 互动练习</button>', '<button type="button" class="tab" data-mode="quiz">🎯 互动练习</button>'),
+        ("""    document.querySelectorAll('.tab').forEach(t => {
+      t.classList.remove('active');
+      t.setAttribute('aria-pressed', 'false');
+    });
+    tab.classList.add('active');
+    tab.setAttribute('aria-pressed', 'true');""", """    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');"""),
+    ]
+    for current, previous in replacements:
+        assert text.count(current) == 1, 'discrete mode-control rebind boundary changed'
+        text = text.replace(current, previous, 1)
+    return text.encode('utf-8')
+
+
+def check_discrete_mode_rebind(root, name, previous_hash):
+    from check_reference_topic_evidence import local_file
+    assert name == DISCRETE_PAGE and previous_hash == DISCRETE_PRIOR, 'unexpected discrete page rebind'
+    record = json.loads(local_file(root, DISCRETE_REBIND).read_text(encoding='utf-8'))
+    assert record.get('kind') == 'university-graph-mode-control-accessibility-material-rebind', 'invalid discrete rebind kind'
+    current_page = local_file(root, name).read_bytes()
+    assert hashlib.sha256(current_page).hexdigest() == record.get('current_page_sha256'), 'discrete page changed beyond reviewed rebind'
+    assert hashlib.sha256(previous_discrete_mode_controls_page(current_page)).hexdigest() == previous_hash, 'discrete page changed beyond mode controls'
+    test_name = record.get('browser_test')
+    assert test_name == 'tests/browser/university-graph-mode-control-accessibility.spec.js', 'discrete browser test scope changed'
+    assert hashlib.sha256(local_file(root, test_name).read_bytes()).hexdigest() == record.get('browser_test_sha256'), 'discrete browser test changed'
+    browser = record.get('browser', {})
+    assert test_name in browser.get('test_files', []) and browser.get('projects') == ['desktop', 'mobile'], 'discrete browser scope incomplete'
+    assert type(browser.get('passed')) is int and browser['passed'] > 0 and browser.get('unexpected') == browser.get('flaky') == 0, 'discrete browser result failed'
+    skips = browser.get('configuration_skips')
+    assert isinstance(skips, list) and len(skips) == browser.get('configuration_skipped'), 'discrete browser skip list incomplete'
+    assert all(skip.get('file') in browser['test_files'] and skip.get('project') == 'mobile' and skip.get('reason') == '发布包单次桌面检查' for skip in skips), 'unexpected discrete browser skip'
+    assert browser.get('configuration_skipped') == 10, 'discrete browser skip scope changed'
+    visual = record.get('visual', {})
+    assert visual.get('actually_viewed') is True and visual.get('viewport_width') == 320, 'discrete visual review missing'
+    image = local_file(root, visual.get('image', ''))
+    assert hashlib.sha256(image.read_bytes()).hexdigest() == visual.get('image_sha256'), 'discrete visual review changed'
+    assert record.get('course_mapping_status_changed') is False and record.get('course_coverage_claim_added') is False and record.get('learner_attainment_claim_added') is False, 'discrete rebind expanded course claims'
 
 
 def previous_bytes(name, current):
@@ -24,6 +77,9 @@ def check_rebound_material(root, name, previous_hash):
     from check_search_general_average_history import PAGE, PREVIOUS, previous_page
     if name == PAGE and previous_hash == PREVIOUS:
         previous_page(local_file(root, name).read_bytes())
+        return
+    if name == DISCRETE_PAGE and previous_hash == DISCRETE_PRIOR:
+        check_discrete_mode_rebind(root, name, previous_hash)
         return
     record = json.loads(local_file(root, RECORD).read_text(encoding='utf-8'))
     assert record['kind'] == 'count-only-browser-assertion-rebinding'
