@@ -8,6 +8,7 @@ RECORD = 'docs/assessments/computer-count-test-rebinding-2026-12-15.json'
 DISCRETE_PAGE = 'math/uni/discrete-math.html'
 DISCRETE_PRIOR = '0d02c29f1b858a95de6e052823eec1bb0154a4a210057937ff14527baedbb61b'
 DISCRETE_REBIND = 'docs/assessments/university-graph-mode-control-accessibility-2026-12-22.json'
+DISCRETE_AUTHORING_REBIND = 'docs/assessments/university-graph-authoring-control-accessibility-2026-12-22.json'
 
 
 def previous_discrete_mode_controls_page(raw):
@@ -35,29 +36,113 @@ def previous_discrete_mode_controls_page(raw):
     return text.encode('utf-8')
 
 
+def previous_graph_authoring_controls_page(raw):
+    text = raw.decode('utf-8')
+    replacements = [
+        ('  .graph-control-group { display: flex; flex-wrap: wrap; gap: 4px; }\n', ''),
+        ('  .graph-control-group .mode-btn { min-height: 44px; margin: 0; color: inherit; font-family: inherit; }\n', ''),
+        ('  .graph-control-group .mode-btn:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }\n', ''),
+        ('  .graph-basics summary { min-height: 44px; padding: 10px 0; cursor: pointer; font-weight: 600; color: #c4b5fd; }\n', ''),
+        ('  .graph-basics summary:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }\n', ''),
+        ('  .graph-basics-content { padding: 8px 0 2px; }\n', ''),
+        ('''        <div class="graph-control-group" role="group" aria-label="建图操作" style="margin:10px 0">
+          <button type="button" class="mode-btn ${exploreMode==='add'?'active':''}" data-em="add" aria-pressed="${exploreMode==='add'}">➕ 添加节点</button>
+          <button type="button" class="mode-btn ${exploreMode==='link'?'active':''}" data-em="link" aria-pressed="${exploreMode==='link'}">🔗 连边</button>
+          <button type="button" class="mode-btn ${exploreMode==='delete'?'active':''}" data-em="delete" aria-pressed="${exploreMode==='delete'}">🗑️ 删除</button>
+          <button type="button" class="mode-btn ${exploreMode==='move'?'active':''}" data-em="move" aria-pressed="${exploreMode==='move'}">✋ 移动</button>
+        </div>''', '''        <div style="display:flex;flex-wrap:wrap;gap:4px;margin:10px 0">
+          <div class="mode-btn ${exploreMode==='add'?'active':''}" data-em="add">➕ 添加节点</div>
+          <div class="mode-btn ${exploreMode==='link'?'active':''}" data-em="link">🔗 连边</div>
+          <div class="mode-btn ${exploreMode==='delete'?'active':''}" data-em="delete">🗑️ 删除</div>
+          <div class="mode-btn ${exploreMode==='move'?'active':''}" data-em="move">✋ 移动</div>
+        </div>'''),
+        ('''        <div class="graph-control-group" role="group" aria-label="选择预设图" style="margin:6px 0">
+          <button type="button" class="mode-btn" data-preset="complete5">K₅ 完全图</button>
+          <button type="button" class="mode-btn" data-preset="complete6">K₆ 完全图</button>
+          <button type="button" class="mode-btn" data-preset="cycle6">C₆ 环</button>
+          <button type="button" class="mode-btn" data-preset="petersen">Petersen图</button>
+          <button type="button" class="mode-btn" data-preset="tree">树</button>
+          <button type="button" class="mode-btn" data-preset="clear">🗑️ 清空</button>
+        </div>''', '''        <div style="display:flex;flex-wrap:wrap;gap:4px;margin:6px 0">
+          <div class="mode-btn" data-preset="complete5">K₅ 完全图</div>
+          <div class="mode-btn" data-preset="complete6">K₆ 完全图</div>
+          <div class="mode-btn" data-preset="cycle6">C₆ 环</div>
+          <div class="mode-btn" data-preset="petersen">Petersen图</div>
+          <div class="mode-btn" data-preset="tree">树</div>
+          <div class="mode-btn" data-preset="clear">🗑️ 清空</div>
+        </div>'''),
+        ('''        <details class="prop-card graph-basics">
+          <summary>图论基础（需要时展开）</summary>
+          <div class="graph-basics-content">
+            <b>节点度</b> = 与该节点相连的边数<br>
+            <b>握手定理</b>：所有节点度数之和 = 2×边数<br>
+            <b>完全图 Kₙ</b>：每对节点都有边，共 n(n-1)/2 条边
+          </div>
+        </details>''', '''        <div class="prop-card">
+          <div class="prop-title">图论基础</div>
+          <b>节点度</b> = 与该节点相连的边数<br>
+          <b>握手定理</b>：所有节点度数之和 = 2×边数<br>
+          <b>完全图 Kₙ</b>：每对节点都有边，共 n(n-1)/2 条边
+        </div>'''),
+        ('''      content.querySelectorAll('[data-em]').forEach(btn => {
+        btn.addEventListener('click', event => {
+          const {em} = event.currentTarget.dataset;
+          const restoreFocus = event.currentTarget === document.activeElement;
+          exploreMode = em;
+          linkStart = null;
+          updatePanel();
+          draw();
+          if (restoreFocus) document.querySelector(`[data-em="${em}"]`)?.focus();
+        });
+      });''', '''      content.querySelectorAll('[data-em]').forEach(btn => {
+        btn.addEventListener('click', () => { exploreMode = btn.dataset.em; linkStart = null; updatePanel(); draw(); });
+      });'''),
+        ('''          const preset = btn.dataset.preset;
+          const restoreFocus = btn === document.activeElement;
+          switch (preset) {''', '''          switch (btn.dataset.preset) {'''),
+        ('          if (restoreFocus) document.querySelector(`[data-preset="${preset}"]`)?.focus();\n', ''),
+    ]
+    for current, previous in replacements:
+        assert text.count(current) == 1, 'graph authoring-control rebind boundary changed'
+        text = text.replace(current, previous, 1)
+    return text.encode('utf-8')
+
+
 def check_discrete_mode_rebind(root, name, previous_hash):
     from check_reference_topic_evidence import local_file
     assert name == DISCRETE_PAGE and previous_hash == DISCRETE_PRIOR, 'unexpected discrete page rebind'
-    record = json.loads(local_file(root, DISCRETE_REBIND).read_text(encoding='utf-8'))
-    assert record.get('kind') == 'university-graph-mode-control-accessibility-material-rebind', 'invalid discrete rebind kind'
+    mode_record = json.loads(local_file(root, DISCRETE_REBIND).read_text(encoding='utf-8'))
+    authoring_record = json.loads(local_file(root, DISCRETE_AUTHORING_REBIND).read_text(encoding='utf-8'))
+    assert mode_record.get('kind') == 'university-graph-mode-control-accessibility-material-rebind', 'invalid discrete rebind kind'
+    assert authoring_record.get('kind') == 'university-graph-authoring-control-accessibility-material-rebind', 'invalid graph authoring rebind kind'
     current_page = local_file(root, name).read_bytes()
-    assert hashlib.sha256(current_page).hexdigest() == record.get('current_page_sha256'), 'discrete page changed beyond reviewed rebind'
-    assert hashlib.sha256(previous_discrete_mode_controls_page(current_page)).hexdigest() == previous_hash, 'discrete page changed beyond mode controls'
-    test_name = record.get('browser_test')
-    assert test_name == 'tests/browser/university-graph-mode-control-accessibility.spec.js', 'discrete browser test scope changed'
-    assert hashlib.sha256(local_file(root, test_name).read_bytes()).hexdigest() == record.get('browser_test_sha256'), 'discrete browser test changed'
-    browser = record.get('browser', {})
-    assert test_name in browser.get('test_files', []) and browser.get('projects') == ['desktop', 'mobile'], 'discrete browser scope incomplete'
-    assert type(browser.get('passed')) is int and browser['passed'] > 0 and browser.get('unexpected') == browser.get('flaky') == 0, 'discrete browser result failed'
-    skips = browser.get('configuration_skips')
-    assert isinstance(skips, list) and len(skips) == browser.get('configuration_skipped'), 'discrete browser skip list incomplete'
-    assert all(skip.get('file') in browser['test_files'] and skip.get('project') == 'mobile' and skip.get('reason') == '发布包单次桌面检查' for skip in skips), 'unexpected discrete browser skip'
-    assert browser.get('configuration_skipped') == 10, 'discrete browser skip scope changed'
-    visual = record.get('visual', {})
-    assert visual.get('actually_viewed') is True and visual.get('viewport_width') == 320, 'discrete visual review missing'
-    image = local_file(root, visual.get('image', ''))
-    assert hashlib.sha256(image.read_bytes()).hexdigest() == visual.get('image_sha256'), 'discrete visual review changed'
-    assert record.get('course_mapping_status_changed') is False and record.get('course_coverage_claim_added') is False and record.get('learner_attainment_claim_added') is False, 'discrete rebind expanded course claims'
+    assert hashlib.sha256(current_page).hexdigest() == authoring_record.get('current_page_sha256'), 'discrete page changed beyond reviewed rebind'
+    prior_authoring = previous_graph_authoring_controls_page(current_page)
+    assert hashlib.sha256(prior_authoring).hexdigest() == mode_record.get('current_page_sha256'), 'graph authoring page changed beyond reviewed controls'
+    assert hashlib.sha256(previous_discrete_mode_controls_page(prior_authoring)).hexdigest() == previous_hash, 'discrete page changed beyond mode controls'
+    for record, expected_kind, expected_test in [
+        (mode_record, 'university-graph-mode-control-accessibility-material-rebind', 'tests/browser/university-graph-mode-control-accessibility.spec.js'),
+        (authoring_record, 'university-graph-authoring-control-accessibility-material-rebind', 'tests/browser/university-graph-authoring-control-accessibility.spec.js'),
+    ]:
+        assert record.get('kind') == expected_kind, 'invalid discrete rebind kind'
+        test_name = record.get('browser_test')
+        assert test_name == expected_test, 'discrete browser test scope changed'
+        assert hashlib.sha256(local_file(root, test_name).read_bytes()).hexdigest() == record.get('browser_test_sha256'), 'discrete browser test changed'
+        browser = record.get('browser', {})
+        assert test_name in browser.get('test_files', []) and browser.get('projects') == ['desktop', 'mobile'], 'discrete browser scope incomplete'
+        assert type(browser.get('passed')) is int and browser['passed'] > 0 and browser.get('unexpected') == browser.get('flaky') == 0, 'discrete browser result failed'
+        skips = browser.get('configuration_skips')
+        assert isinstance(skips, list) and len(skips) == browser.get('configuration_skipped'), 'discrete browser skip list incomplete'
+        if test_name == 'tests/browser/university-graph-mode-control-accessibility.spec.js':
+            assert browser.get('configuration_skipped') == 10, 'discrete browser skip scope changed'
+            assert all(skip.get('file') in browser['test_files'] and skip.get('project') == 'mobile' and skip.get('reason') == '发布包单次桌面检查' for skip in skips), 'unexpected discrete browser skip'
+        else:
+            assert not skips and browser.get('configuration_skipped') == 0, 'unexpected graph authoring browser skip'
+        visual = record.get('visual', {})
+        assert visual.get('actually_viewed') is True and visual.get('viewport_width') == 320, 'discrete visual review missing'
+        image = local_file(root, visual.get('image', ''))
+        assert hashlib.sha256(image.read_bytes()).hexdigest() == visual.get('image_sha256'), 'discrete visual review changed'
+        assert record.get('course_mapping_status_changed') is False and record.get('course_coverage_claim_added') is False and record.get('learner_attainment_claim_added') is False, 'discrete rebind expanded course claims'
 
 
 def previous_bytes(name, current):

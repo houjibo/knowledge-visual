@@ -113,6 +113,12 @@
   .mode-btn { padding: 6px 14px; border-radius: 8px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); cursor: pointer; font-size: 13px; color: #e2e8f0; transition: all .2s; display: inline-block; margin: 3px; }
   .mode-btn.active { background: var(--primary); border-color: var(--primary); }
   .mode-btn:hover { background: rgba(255,255,255,0.12); }
+  .graph-control-group { display: flex; flex-wrap: wrap; gap: 4px; }
+  .graph-control-group .mode-btn { min-height: 44px; margin: 0; color: inherit; font-family: inherit; }
+  .graph-control-group .mode-btn:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
+  .graph-basics summary { min-height: 44px; padding: 10px 0; cursor: pointer; font-weight: 600; color: #c4b5fd; }
+  .graph-basics summary:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
+  .graph-basics-content { padding: 8px 0 2px; }
   .slider-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; font-size: 13px; }
   .slider-row label { flex: 0 0 100px; color: #cbd5e1; }
   .slider-row input[type=range] { flex: 1; accent-color: var(--primary); }
@@ -1157,37 +1163,49 @@ function updatePanel() {
           选择一种操作，然后在画布上点击/拖拽。
           <p id="graphActionStatus" role="status" aria-live="polite"></p>
         </div>
-        <div style="display:flex;flex-wrap:wrap;gap:4px;margin:10px 0">
-          <div class="mode-btn ${exploreMode==='add'?'active':''}" data-em="add">➕ 添加节点</div>
-          <div class="mode-btn ${exploreMode==='link'?'active':''}" data-em="link">🔗 连边</div>
-          <div class="mode-btn ${exploreMode==='delete'?'active':''}" data-em="delete">🗑️ 删除</div>
-          <div class="mode-btn ${exploreMode==='move'?'active':''}" data-em="move">✋ 移动</div>
+        <div class="graph-control-group" role="group" aria-label="建图操作" style="margin:10px 0">
+          <button type="button" class="mode-btn ${exploreMode==='add'?'active':''}" data-em="add" aria-pressed="${exploreMode==='add'}">➕ 添加节点</button>
+          <button type="button" class="mode-btn ${exploreMode==='link'?'active':''}" data-em="link" aria-pressed="${exploreMode==='link'}">🔗 连边</button>
+          <button type="button" class="mode-btn ${exploreMode==='delete'?'active':''}" data-em="delete" aria-pressed="${exploreMode==='delete'}">🗑️ 删除</button>
+          <button type="button" class="mode-btn ${exploreMode==='move'?'active':''}" data-em="move" aria-pressed="${exploreMode==='move'}">✋ 移动</button>
         </div>
         <div class="prop-card">
           <div class="prop-title">预设图</div>
         </div>
-        <div style="display:flex;flex-wrap:wrap;gap:4px;margin:6px 0">
-          <div class="mode-btn" data-preset="complete5">K₅ 完全图</div>
-          <div class="mode-btn" data-preset="complete6">K₆ 完全图</div>
-          <div class="mode-btn" data-preset="cycle6">C₆ 环</div>
-          <div class="mode-btn" data-preset="petersen">Petersen图</div>
-          <div class="mode-btn" data-preset="tree">树</div>
-          <div class="mode-btn" data-preset="clear">🗑️ 清空</div>
+        <div class="graph-control-group" role="group" aria-label="选择预设图" style="margin:6px 0">
+          <button type="button" class="mode-btn" data-preset="complete5">K₅ 完全图</button>
+          <button type="button" class="mode-btn" data-preset="complete6">K₆ 完全图</button>
+          <button type="button" class="mode-btn" data-preset="cycle6">C₆ 环</button>
+          <button type="button" class="mode-btn" data-preset="petersen">Petersen图</button>
+          <button type="button" class="mode-btn" data-preset="tree">树</button>
+          <button type="button" class="mode-btn" data-preset="clear">🗑️ 清空</button>
         </div>
-        <div class="prop-card">
-          <div class="prop-title">图论基础</div>
-          <b>节点度</b> = 与该节点相连的边数<br>
-          <b>握手定理</b>：所有节点度数之和 = 2×边数<br>
-          <b>完全图 Kₙ</b>：每对节点都有边，共 n(n-1)/2 条边
-        </div>
+        <details class="prop-card graph-basics">
+          <summary>图论基础（需要时展开）</summary>
+          <div class="graph-basics-content">
+            <b>节点度</b> = 与该节点相连的边数<br>
+            <b>握手定理</b>：所有节点度数之和 = 2×边数<br>
+            <b>完全图 Kₙ</b>：每对节点都有边，共 n(n-1)/2 条边
+          </div>
+        </details>
       `;
       document.getElementById('graphActionStatus').textContent = graphActionStatus;
       content.querySelectorAll('[data-em]').forEach(btn => {
-        btn.addEventListener('click', () => { exploreMode = btn.dataset.em; linkStart = null; updatePanel(); draw(); });
+        btn.addEventListener('click', event => {
+          const {em} = event.currentTarget.dataset;
+          const restoreFocus = event.currentTarget === document.activeElement;
+          exploreMode = em;
+          linkStart = null;
+          updatePanel();
+          draw();
+          if (restoreFocus) document.querySelector(`[data-em="${em}"]`)?.focus();
+        });
       });
       content.querySelectorAll('[data-preset]').forEach(btn => {
         btn.addEventListener('click', () => {
-          switch (btn.dataset.preset) {
+          const preset = btn.dataset.preset;
+          const restoreFocus = btn === document.activeElement;
+          switch (preset) {
             case 'complete5': graph = presetComplete(5); break;
             case 'complete6': graph = presetComplete(6); break;
             case 'cycle6': graph = presetCycle(6); break;
@@ -1198,6 +1216,7 @@ function updatePanel() {
           resetEulerTraversal(); resetBFSTraversal(true); invalidateAdjacency(); resetHamiltonRoute('图已改变，旧路径已清除。'); treeEdges = [];
           graphActionStatus = '已替换当前图，旧欧拉路线已清除。';
           updatePanel(); draw();
+          if (restoreFocus) document.querySelector(`[data-preset="${preset}"]`)?.focus();
         });
       });
       break;
