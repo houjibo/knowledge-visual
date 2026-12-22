@@ -17,6 +17,7 @@ assert.ok(groups[0].files.includes('tests/browser/responsive-canvas-layout-round
 assert.ok(groups[0].files.includes('tests/browser/responsive-canvas-layout-round5.spec.js'));
 assert.ok(groups[0].files.includes('tests/browser/responsive-canvas-layout-round6.spec.js'));
 assert.ok(groups[0].files.includes('tests/browser/responsive-canvas-layout-round7.spec.js'));
+assert.ok(groups[0].files.includes('tests/browser/responsive-canvas-layout-round8.spec.js'));
 assert.equal(groups[1].project, undefined);
 assert.ok(groups[2].grep && groups[3].grep);
 assert.throws(() => argumentsFor({files: ['../outside.spec.js']}));
