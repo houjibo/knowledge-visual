@@ -38,10 +38,12 @@
 - 尚未进行学生或教师试用。当前结果只证明自动化覆盖的操作、计算与保存边界。暂不扩展到其他页面，待真实试用后决定。
 - 杆的倾角是方向提示，课程不把它当作动态力学的数值模拟。
 
-最终专项回归结果为桌面 10 项通过、移动 10 项通过。数值模型覆盖 54,756 组组合。OpenSpec 严格校验为 497 项通过。全量 `npm run check` 通过，随后又在最终文件上补跑静态链和杠杆专项测试。已形成单一可回退本地提交。本次没有部署或推送。
+首轮本地记录包含桌面 10 项和移动 10 项专项回归、54,756 组模型组合，以及 497 项 OpenSpec 严格校验。全量 `npm run check` 通过，随后又补跑静态检查和杠杆专项测试。该轮记录尚未部署或推送，后续发布核验见下文。
 
 ## 后续公开部署核验
 
 上述结果记录于首轮本地交付当时。杠杆切片随后随 `7a6c93e46bfcda71b4c43640d49df563a03fd0b9` 部署。GitHub Actions [#51017100202](https://github.com/houjibo/knowledge-visual/actions/runs/51017100202) 的公开版本核验已通过，并确认公开修订与提交一致。
 
-在包含后续页面更新的主线提交 [`99834519`](https://github.com/houjibo/knowledge-visual/commit/998345191a2be7b04b778e0c5acbbe1318a337b0) 上复核时，[Actions #51058010720](https://github.com/houjibo/knowledge-visual/actions/runs/51058010720) 全部成功，公开 revision 匹配，`site_files_modified` 为 `false`。正式页及 3 个杠杆资源与本地文件逐字节一致；公开桌面和移动 Chromium 模拟浏览器在 320px、390px 共通过 14 项断言。另用 Playwright WebKit 27.2 对公开页在 320、390、640 和 1280px 运行 24 项断言，全部通过。真实手机、原生 Safari、Firefox、屏幕阅读器和真实师生试用仍未进行。
+在包含后续页面更新的主线提交 [`99834519`](https://github.com/houjibo/knowledge-visual/commit/998345191a2be7b04b778e0c5acbbe1318a337b0) 上复核时，[Actions #51058010720](https://github.com/houjibo/knowledge-visual/actions/runs/51058010720) 全部成功，公开 revision 匹配，`site_files_modified` 为 `false`。正式页及 3 个杠杆资源与本地文件逐字节一致；公开桌面和移动 Chromium 模拟浏览器在 320px、390px 共通过 14 项断言。另用 Playwright WebKit 27.2 对公开页在 320、390、640 和 1280px 运行 24 项断言，全部通过。
+
+随后仅含文档和回归测试更新的主线提交 [`26e453f2`](https://github.com/houjibo/knowledge-visual/commit/26e453f254f40c8efd287dae38e7228b79222cde) 由 [Actions #51089975247](https://github.com/houjibo/knowledge-visual/actions/runs/51089975247) 完成桌面、移动全量交互回归，发布构建、部署与公开版本验收均成功，`site_files_modified=false`。该提交相对 `99834519` 未修改任何站点文件。真实手机、原生 Safari、Firefox、屏幕阅读器和真实师生试用仍未进行。

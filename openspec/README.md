@@ -60,4 +60,4 @@
 
 [大学导数定义互动](changes/archive/2026-12-22-university-derivative-interaction-first/proposal.md)与[高中相互作用控件可访问性](changes/archive/2026-12-22-high-interactions-control-accessibility/proposal.md)完成首批控件修复、回归和归档。提交 `99834519` 的 Actions 与部署验收成功，公开页资源与本地字节一致，桌面及移动公网断言分别通过 14 项和 16 项；严格 OpenSpec 517 项及完整本地检查通过。导数页的其他四种模式和高中相互作用页的滑块标签关联、全页屏幕阅读器体验仍待复核，两页继续保留 B 类。
 
-[初中简单机械杠杆先玩挑战](changes/archive/2026-12-22-pilot-lever-interaction/proposal.md)已在原页面隔离接入，保留其他模式、原练习和历史记录。模型、26 项桌面/移动浏览器回归、旧页可逆摘要与发布登记均通过；当前发布 revision `99834519` 的四个杠杆文件与本地字节一致，公开 Chromium 桌面/移动专项 14 项、Playwright WebKit 27.2 多视口专项 24 项通过。交接中“缩放”项含桌面 640px 布局视口、移动 2 倍页面缩放与减少动态偏好自动验证。原生 Safari、Firefox、真实手机、屏幕阅读器和师生试用仍待开展。
+[初中简单机械杠杆先玩挑战](changes/archive/2026-12-22-pilot-lever-interaction/proposal.md)已在原页面隔离接入，保留其他模式、原练习和历史记录。模型、26 项桌面/移动浏览器回归、旧页可逆摘要与发布登记均通过；最近一次改动站点文件的 revision `99834519` 中，四个杠杆文件与本地字节一致，公开 Chromium 桌面/移动专项 14 项、Playwright WebKit 27.2 多视口专项 24 项通过。后续文档与测试提交 `26e453f2` 的 [Actions #51089975247](https://github.com/houjibo/knowledge-visual/actions/runs/51089975247) 完成检查和部署验收，`site_files_modified=false`，因此杠杆站点文件保持不变。交接中“缩放”项含桌面 640px 布局视口、移动 2 倍页面缩放与减少动态偏好自动验证。原生 Safari、Firefox、真实手机、屏幕阅读器和师生试用仍待开展。
