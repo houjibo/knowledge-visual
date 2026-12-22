@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：396；已登记部分交互证据：284；尚未登记：112。
+主题总数：396；已登记部分交互证据：285；尚未登记：111。
 
 ## 已登记部分交互证据
 
@@ -596,6 +596,8 @@
   - 泊松过程固定强度与受控事件间隔、零样本、强度更改清样本、异常密集轨迹上限和说明；不覆盖全部题库、真实设备及整页无障碍。 [university-poisson-simulation-consistency.spec.js](../../tests/browser/university-poisson-simulation-consistency.spec.js)
 - [实对称矩阵的谱分解 · 大学数学互动可视化](../../math/uni/symmetric-spectral.html)
   - 桌面与移动视口核验不同实根、有理与无理特征值、标量重根、零矩阵、零向量、精确正交投影与谱重构、预测完成条件、无效输入、320px、键盘、文件直开及发布子路径；模型限 2×2 与 −5 到 5 对称整数矩阵，真实学习者及完整屏幕阅读器待核。 [university-symmetric-spectral-decomposition.spec.js](../../tests/browser/university-symmetric-spectral-decomposition.spec.js)
+- [矢量分析 · 梯度 散度 旋度 · 互动可视化](../../math/uni/vector-calculus.html)
+  - 在 320px 与 390px 视口检查矢量分析、激光原理和光电效应画布边界及实际参数反馈，并验证模式按钮键盘切换。 [responsive-canvas-layout-round3.spec.js](../../tests/browser/responsive-canvas-layout-round3.spec.js)
 - [交变电流 · 高中物理互动可视化](../../physics/high/alternating-current.html)
   - 测验重复计分、四题通关、刷新与写入失败；不代表整页模拟或内容已验收。 [physics-chemistry-quizzes.spec.js](../../tests/browser/physics-chemistry-quizzes.spec.js)
 - [恒定电流 - 高中物理互动可视化](../../physics/high/constant-current.html)
@@ -696,6 +698,7 @@
   - 五个大学物理主题的顶层模式键盘切换、可见面板与焦点；未核验主题内容或内部交互。 [university-physics-mode-accessibility.spec.js](../../tests/browser/university-physics-mode-accessibility.spec.js)
   - 五个大学物理同构测验键盘答题、修改答案、计分及保存异常重试；不代表教学内容或其他交互已全面核验。 [university-physics-quiz-accessibility.spec.js](../../tests/browser/university-physics-quiz-accessibility.spec.js)
   - 简化三能级反转、阈值目标可达及键盘滑杆；不表示真实激光输出或全部知识已核验。 [laser-population-inversion-model.spec.js](../../tests/browser/laser-population-inversion-model.spec.js)、[university-physics-quiz-accessibility.spec.js](../../tests/browser/university-physics-quiz-accessibility.spec.js)
+  - 在 320px 与 390px 视口检查矢量分析、激光原理和光电效应画布边界及实际参数反馈，并验证模式按钮键盘切换。 [responsive-canvas-layout-round3.spec.js](../../tests/browser/responsive-canvas-layout-round3.spec.js)
 - [力学基础 · 互动可视化](../../physics/uni/mechanics.html)
   - 比较斜面静摩擦临界与已滑动状态，核对支持力、摩擦力和加速度。模型限固定斜面。 [university-contact-force.spec.js](../../tests/browser/university-contact-force.spec.js)
   - 核三个运动模型的参数方程、带符号位置和实际着色点、速度图与等比例抛体轴，检查暂停定位、模型终点、跨主题返回、四种宽度与键盘。其他力学模式的内容、练习计数和真实设备继续待审。 [university-mechanics-motion-display.spec.js](../../tests/browser/university-mechanics-motion-display.spec.js)
@@ -714,6 +717,7 @@
   - 五个大学物理同构测验键盘答题、修改答案、计分及保存异常重试；不代表教学内容或其他交互已全面核验。 [university-physics-quiz-accessibility.spec.js](../../tests/browser/university-physics-quiz-accessibility.spec.js)
   - 截止频率边界、光强与最大动能关系及倍频题；真实光电流和全部材料数据未核验。 [photoelectric-threshold-and-quiz.spec.js](../../tests/browser/photoelectric-threshold-and-quiz.spec.js)、[university-physics-quiz-accessibility.spec.js](../../tests/browser/university-physics-quiz-accessibility.spec.js)
   - 三页动画暂停、继续、减少动态效果偏好及暂停时参数更新；不代表其余页面动画已核验。 [university-physics-animation-controls.spec.js](../../tests/browser/university-physics-animation-controls.spec.js)
+  - 在 320px 与 390px 视口检查矢量分析、激光原理和光电效应画布边界及实际参数反馈，并验证模式按钮键盘切换。 [responsive-canvas-layout-round3.spec.js](../../tests/browser/responsive-canvas-layout-round3.spec.js)
 - [RLC 交流电路 · 阻抗与谐振 · 互动可视化](../../physics/uni/rlc-circuit.html)
   - 在 320px 与 390px 视口检查相平衡、胶体和 RLC 画布边界、温度/粒径/频率反馈及练习模式原生按钮切换。 [responsive-canvas-layout-round2.spec.js](../../tests/browser/responsive-canvas-layout-round2.spec.js)
 - [动物分类 · 小学科学互动可视化](../../science/animals.html)
@@ -882,7 +886,6 @@
 - [数理统计 · 互动可视化](../../math/uni/statistics.html)
 - [矩形矩阵的奇异值分解 · 大学数学互动可视化](../../math/uni/svd.html)
 - [拓扑学入门 · 互动可视化](../../math/uni/topology.html)
-- [矢量分析 · 梯度 散度 旋度 · 互动可视化](../../math/uni/vector-calculus.html)
 - [相互作用 · 高中物理互动可视化](../../physics/high/interactions.html)
 - [近代物理 · 高中物理互动可视化](../../physics/high/modern-physics.html)
 - [力 · 初中物理互动可视化](../../physics/middle/force.html)
