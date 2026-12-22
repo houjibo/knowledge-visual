@@ -15,6 +15,14 @@ test.describe('初中杠杆新手挑战与旧模式兼容', () => {
     await press(page,'[data-guess=right]');
     await expect(page.locator('#leverFeedback')).toContainText('左端');
     await expect(page.locator('#leverFirstGuess')).toContainText('右端');
+    const explanation=page.locator('#leverReason');
+    await expect(explanation).toBeVisible();
+    await expect(explanation).toHaveJSProperty('open',false);
+    await explanation.locator('summary').click();
+    await expect(page.locator('#leverMomentBars')).toContainText('80.0 N·m');
+    await expect(page.locator('#leverMomentBars')).toContainText('60.0 N·m');
+    expect(await page.locator('#leverMomentBars i').nth(0).evaluate(el=>el.style.width)).toBe('100%');
+    expect(await page.locator('#leverMomentBars i').nth(1).evaluate(el=>el.style.width)).toBe('75%');
     await expect(page.locator('#leverBalanceNext')).toBeDisabled();
     await press(page,'[data-lever-position="20"]','ArrowLeft');
     await expect(page.locator('[data-lever-position="15"]')).toBeFocused();
@@ -102,6 +110,30 @@ test.describe('初中杠杆新手挑战与旧模式兼容', () => {
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
     await page.locator('[data-guess=right]').click();
     await expect(page.locator('#leverFeedback')).toContainText('左端');
+  });
+  test('桌面缩放等效窄视口、手机二倍页面缩放与减少动态设置下仍可操作', async ({page},testInfo) => {
+    await page.setViewportSize(testInfo.project.name==='mobile'?{width:390,height:844}:{width:640,height:800});
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await visit(page);
+    if(testInfo.project.name==='mobile'){
+      const client=await page.context().newCDPSession(page);
+      await client.send('Emulation.setPageScaleFactor',{pageScaleFactor:2});
+      await expect.poll(()=>page.evaluate(()=>visualViewport.scale)).toBe(2);
+      await client.detach();
+    }
+    const mode=page.locator('#leverModeFree');
+    if(testInfo.project.name==='mobile'){
+      await mode.focus();
+      await page.keyboard.press('Enter');
+    }else await mode.click();
+    const control=page.locator('#leverFreeArmLeft');
+    await expect(control).toBeVisible();
+    expect(await page.evaluate(()=>Math.max(document.documentElement.scrollWidth,document.body.scrollWidth)<=innerWidth)).toBeTruthy();
+    expect(await control.evaluate(el=>getComputedStyle(el).transitionProperty)).toBe('none');
+    await control.fill('2.1');
+    await expect(control).toHaveValue('2.1');
+    await expect(page.locator('#leverFreePivotValue')).toContainText('2.1 m');
+    expect(await page.evaluate(()=>Math.max(document.documentElement.scrollWidth,document.body.scrollWidth)<=innerWidth)).toBeTruthy();
   });
   test('SVG 砝码支持直接拖到刻度并同步平衡反馈',async ({page},testInfo)=>{
     await page.setViewportSize({width:390,height:844});await visit(page);await page.locator('[data-guess=even]').click();
