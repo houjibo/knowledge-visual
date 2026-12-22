@@ -28,3 +28,4 @@ assert.throws(() => argumentsFor({files: [groups[0].files[0]], workers: 0}));
 assert.throws(() => argumentsFor({files: [groups[0].files[0]], grep: ''}));
 console.log('Release browser groups checked.');
 assert.ok(groups[0].files.includes('tests/browser/task-first-function-exploration-round11.spec.js'));
+assert.ok(groups[0].files.includes('tests/browser/task-first-mechanics-exploration-round12.spec.js'));

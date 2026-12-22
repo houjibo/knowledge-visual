@@ -731,6 +731,7 @@
   - 拖动双滑轮示意图，联立绳长约束和受力方程，核对带符号加速度。 [university-pulley-constraint.spec.js](../../tests/browser/university-pulley-constraint.spec.js)
   - 比较低速线性阻力的速度分量、方向和终端条件。 [university-linear-drag.spec.js](../../tests/browser/university-linear-drag.spec.js)
   - 计算二维恒力做功的分量、总功和倍增关系。 [university-scalar-work.spec.js](../../tests/browser/university-scalar-work.spec.js)
+  - 首屏调参观察先向右后向左的速度反转，按需展开运动方程与五个补充实验；从首页任务和历史片段进入，覆盖键盘、文件直开、无脚本回退与不写课程完成记录。 [task-first-mechanics-exploration-round12.spec.js](../../tests/browser/task-first-mechanics-exploration-round12.spec.js)
 - [相变与临界现象 · 大学物理互动可视化](../../physics/uni/phase-transitions.html)
   - 五个大学物理主题的顶层模式键盘切换、可见面板与焦点；未核验主题内容或内部交互。 [university-physics-mode-accessibility.spec.js](../../tests/browser/university-physics-mode-accessibility.spec.js)
   - 五个大学物理同构测验键盘答题、修改答案、计分及保存异常重试；不代表教学内容或其他交互已全面核验。 [university-physics-quiz-accessibility.spec.js](../../tests/browser/university-physics-quiz-accessibility.spec.js)

@@ -15,15 +15,16 @@ const cases=[
  {Case:2,X:-6,Y:4,Work:-2,Sign:'negative',Scaled:-4},
  {Case:3,X:0,Y:8,Work:8,Sign:'positive',Scaled:16}
 ];
+async function openWork(page){await page.goto(path);await page.locator('#mechanics-work > summary').click();}
 for(const [i,values] of cases.entries()){
  test('计算二维恒力分量功和倍增关系 '+i,async({page})=>{
-   await page.goto(path);await fill(page,values);await page.locator('#swCheck').click();
+   await openWork(page);await fill(page,values);await page.locator('#swCheck').click();
    await expect(page.locator('#swFeedback')).toContainText('均正确');
    await expect(page.locator('#swExplanation')).toBeVisible();
  });
 }
 test('缺失、分量、总功、符号和倍增错误可订正',async({page})=>{
- await page.goto(path);await page.locator('#swCheck').click();
+ await openWork(page);await page.locator('#swCheck').click();
  await expect(page.locator('#swFeedback')).toContainText('完整填写');
  await fill(page,{X:2,Y:0,Work:6,Sign:'positive',Scaled:12});await page.locator('#swCheck').click();
  await expect(page.locator('#swFeedback')).toContainText('分量相乘');
@@ -35,16 +36,16 @@ test('缺失、分量、总功、符号和倍增错误可订正',async({page})=>
  await expect(page.locator('#swFeedback')).toContainText('加倍');
 });
 test('切换和重做清除旧结果',async({page})=>{
- await page.goto(path);await fill(page,cases[0]);await page.locator('#swCheck').click();
+ await openWork(page);await fill(page,cases[0]);await page.locator('#swCheck').click();
  await fill(page,{Case:1});await expect(page.locator('#swExplanation')).toBeHidden();
  await expect(page.locator('#swWork')).toHaveValue('');
  await fill(page,{X:12});await page.locator('#swReset').click();await expect(page.locator('#swX')).toHaveValue('');
 });
 test('窄屏键盘和脚本失败保留说明',async({page})=>{
- await page.setViewportSize({width:320,height:800});await page.goto(path);
+ await page.setViewportSize({width:320,height:800});await openWork(page);
  const section=page.locator('#scalarWork');await section.scrollIntoViewIfNeeded();
  expect(await section.evaluate(e=>e.scrollWidth<=e.clientWidth)).toBeTruthy();
  await page.locator('#swX').focus();await page.keyboard.press('Tab');await expect(page.locator('#swY')).toBeFocused();
  await page.route('**/scalar-work*.js',r=>r.abort());await page.reload();
- await expect(page.locator('#swX')).toBeDisabled();await expect(page.getByRole('heading',{name:'二维恒力做功与标量积'})).toBeVisible();
+ await expect(page.locator('#swX')).toBeDisabled();await page.locator('#mechanics-work > summary').click();await expect(page.getByRole('heading',{name:'二维恒力做功与标量积'})).toBeVisible();
 });

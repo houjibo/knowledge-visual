@@ -1,7 +1,7 @@
 (function() {
   const state={kind:'uniform',v0:3,a:.5,fraction:0,playing:false};
   const color={point:'#3b82f6',velocity:'#ef4444',acceleration:'#10b981',axis:'#94a3b8',text:'#e2e8f0'};
-  let active=null,frame=null,previous=null,observer=null;
+  let active=null,frame=null,previous=null,observer=null,missionRoot=null;
   const number=(value,digits=2)=>(Math.abs(value)<.5*10**(-digits)?0:value).toFixed(digits).replace('-','−');
   const tick=(value,step)=>number(value,Math.max(0,-Math.floor(Math.log10(step))));
 
@@ -119,10 +119,11 @@
   }
   function mount(elements) {
     stop();active=elements;const p=active.panel;
+    missionRoot=p.querySelector('#kin-reversal-mission')||missionRoot;
     active.legend.innerHTML='<span class="l-motion">位置</span><span class="l-force">速度</span><span class="l-energy">加速度 / 竖直速度</span>';
     p.innerHTML=`<h3>📐 质点运动学</h3>
       <div class="mode-switch" id="kinSwitch" aria-label="运动模型"><button type="button" class="mode-btn" data-type="uniform" aria-pressed="false">匀速运动</button><button type="button" class="mode-btn" data-type="accel" aria-pressed="false">匀加速</button><button type="button" class="mode-btn" data-type="projectile" aria-pressed="false">抛体运动</button></div>
-      <p id="kinNote" class="kin-note"></p><div class="equation" id="kinEq"></div>
+      <details id="kin-explanation" class="kin-explanation"><summary>查看运动方程与假设</summary><p id="kinNote" class="kin-note"></p><div class="equation" id="kinEq"></div></details>
       <div class="slider-row"><label for="v0Slider">初速度 v₀ (m/s)</label><input type="range" id="v0Slider" min="1" max="10" step="0.5" value="3"><output class="val" id="v0Val" for="v0Slider"></output></div>
       <div class="slider-row" id="kinAccelRow"><label for="aSlider">加速度 a (m/s²)</label><input type="range" id="aSlider" min="-2" max="2" step="0.1" value="0.5"><output class="val" id="aVal" for="aSlider"></output></div>
       <div class="slider-row"><label for="kinTime">观察时刻 t</label><input type="range" id="kinTime" min="0" max="100" step="1" value="0"><output class="val" id="kinTimeVal" for="kinTime"></output></div>
@@ -130,9 +131,20 @@
       <div class="mode-switch"><button type="button" class="mode-btn" id="kinPlay" aria-pressed="false">播放运动</button><button type="button" class="mode-btn" id="kinReset">回到起点</button></div>
       <p id="kinStatus" class="kin-note" role="status"></p>
       <div class="info-grid" id="kinInfo"><div>时间 <b id="kinT"></b></div><div>位置 x <b id="kinX"></b></div><div>速度 vₓ <b id="kinVx"></b></div><div>加速度 <b id="kinA"></b></div><div id="kinYCell">位置 y <b id="kinY"></b></div><div id="kinVyCell">速度 vᵧ <b id="kinVy"></b></div></div>`;
+    if(missionRoot) { p.insertBefore(missionRoot,p.firstChild);p.querySelector('#kinmission-check').disabled=false;p.querySelector('#kinmission-check').textContent='检查挑战'; }
     active.canvas.setAttribute('role','img');
-    p.querySelectorAll('[data-type]').forEach(button=>button.addEventListener('click',()=>{if(state.kind!==button.dataset.type){pause();state.kind=button.dataset.type;state.fraction=0;}paint();}));
-    for(const [id,key] of [['v0Slider','v0'],['aSlider','a'],['kinTime','fraction']]) p.querySelector('#'+id).addEventListener('input',event=>{pause();state[key]=Number(event.target.value)/(key==='fraction'?100:1);paint();});
+    const clearMissionFeedback=()=>{p.querySelector('#kinmission-feedback').textContent='';};
+    p.querySelectorAll('[data-type]').forEach(button=>button.addEventListener('click',()=>{if(state.kind!==button.dataset.type){pause();state.kind=button.dataset.type;state.fraction=0;clearMissionFeedback();}paint();}));
+    for(const [id,key] of [['v0Slider','v0'],['aSlider','a'],['kinTime','fraction']]) p.querySelector('#'+id).addEventListener('input',event=>{pause();state[key]=Number(event.target.value)/(key==='fraction'?100:1);clearMissionFeedback();paint();});
+    p.querySelector('#kinmission-check').addEventListener('click',()=>{
+      const feedback=p.querySelector('#kinmission-feedback');
+      const current=KinematicsModel.describe(state.kind,state.v0,state.a,state.fraction);
+      if(state.kind!=='accel') feedback.textContent='试试匀加速，再把加速度调成负值。';
+      else if(state.a>=0) feedback.textContent='加速度还没有指向左边，向左调一调。';
+      else if(current.vx>=0) feedback.textContent='还没掉头，继续把时刻往后调。';
+      else if(current.x<=0) feedback.textContent='小车已经越过起点。把时刻调回掉头后、起点右侧的位置。';
+      else feedback.textContent='观察到了反向。小车在 '+number(state.v0/(-state.a))+' s 时速度为零，现在仍在起点右侧。';
+    });
     p.querySelector('#kinPlay').addEventListener('click',()=>{if(state.playing) pause();else {if(state.fraction===1) state.fraction=0;state.playing=true;previous=null;frame=requestAnimationFrame(advance);}paint();});
     p.querySelector('#kinReset').addEventListener('click',()=>{pause();state.fraction=0;paint();});
     observer=new ResizeObserver(()=>paint());observer.observe(active.canvas.parentElement);paint();

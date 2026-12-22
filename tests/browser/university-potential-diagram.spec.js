@@ -16,7 +16,7 @@ test.beforeEach(async({page},info)=>{
 });
 test('势能斜率与可达性预测对应图和数值',async({page},info)=>{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(url);
+  await page.goto(url);await page.locator('#mechanics-potential > summary').click();
   await expect(page.locator('#potential-graph path')).toHaveCount(1);
   await predict(page,'0.25','2','positive','yes');
   await expect(page.locator('#potential-feedback')).toContainText('订正');
@@ -34,7 +34,7 @@ test('势能斜率与可达性预测对应图和数值',async({page},info)=>{
   expect(errors).toEqual([]);
 });
 test('势垒平衡、禁止区与越过势垒分别判断',async({page})=>{
-  await page.goto(url);
+  await page.goto(url);await page.locator('#mechanics-potential > summary').click();
   await predict(page,'0.6666666666666666','4','zero','yes');
   await expect(page.locator('#potential-regime')).toContainText('不稳定平衡');
   await predict(page,'0.5','0','negative','no');
@@ -49,7 +49,7 @@ test('文件和发布子路径保留势能交互',async({page})=>{
   const server=await startReleaseServer();
   try{
     for(const entry of [pathToFileURL(path.resolve(topic)).href,new URL(topic,server.base).href]){
-      await page.goto(entry);
+      await page.goto(entry);await page.locator('#mechanics-potential > summary').click();
       await predict(page,'0','0','zero','yes');
       await expect(page.locator('#potential-feedback')).toContainText('预测正确');
     }
@@ -58,7 +58,7 @@ test('文件和发布子路径保留势能交互',async({page})=>{
 test('模型缺失时原能量练习仍可用',async({page})=>{
   test.skip(Boolean(base),'本地故障注入');
   await page.route('**/potential-diagram-model.js',r=>r.abort());
-  await page.goto(url);
+  await page.goto(url);await page.locator('#mechanics-potential > summary').click();
   await expect(page.locator('#potential-check')).toBeDisabled();
   await expect(page.locator('#potential-feedback')).toContainText('暂不可用');
   await page.locator('[data-mode="energy"]').click();

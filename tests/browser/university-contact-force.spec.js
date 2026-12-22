@@ -28,7 +28,7 @@ async function answer(page,angle,motion){
   await expect(page.locator('#contact-feedback')).toContainText('判断正确');
 }
 test('斜面临界、静摩擦与已滑动的加速度分别判断',async({page},info)=>{
-  const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(url);
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(url);await page.locator('#mechanics-contact > summary').click();
   for(const angle of ['0','15','25','limit','30','40'])for(const motion of ['rest','sliding'])
     await answer(page,angle,motion);
   await page.locator('#contact-angle').selectOption('25');
@@ -47,16 +47,17 @@ test('文件直开和发布子路径可判断摩擦',async({page})=>{
   const server=await startReleaseServer();
   try{
     for(const entry of [pathToFileURL(path.resolve(topic)).href,new URL(topic,server.base).href]){
-      await page.goto(entry);await answer(page,'30','rest');
+      await page.goto(entry);await page.locator('#mechanics-contact > summary').click();await answer(page,'30','rest');
       await expect(page.locator('#contact-feedback')).toContainText('开始向下滑动');
     }
   }finally{await server.close();}
 });
 test('模型缺失保留原力学模式',async({page})=>{
   test.skip(Boolean(base),'本地故障注入');
-  await page.route('**/contact-force-model.js',route=>route.abort());await page.goto(url);
+  await page.route('**/contact-force-model.js',route=>route.abort());await page.goto(url);await page.locator('#mechanics-contact > summary').click();
   await expect(page.locator('#contact-check')).toBeDisabled();
   await expect(page.locator('#contact-feedback')).toContainText('暂不可用');
   await page.locator('[data-mode="energy"]').click();
+  await page.locator('#mechanics-potential > summary').click();
   await expect(page.locator('#potential-position')).toBeVisible();
 });
