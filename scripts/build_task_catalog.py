@@ -16,11 +16,11 @@ OUTPUT = ROOT / 'assets/task-catalog.js'
 HEADINGS = {'h1', 'h2', 'h3', 'h4', 'h5', 'h6'}
 
 
-class SectionHeading(HTMLParser):
+class TaskHeading(HTMLParser):
     def __init__(self, fragment):
         super().__init__(convert_charrefs=True)
         self.fragment = fragment
-        self.section_depth = 0
+        self.container_depth = 0
         self.target_depth = None
         self.matches = 0
         self.heading_tag = None
@@ -28,12 +28,13 @@ class SectionHeading(HTMLParser):
         self.title = None
 
     def handle_starttag(self, tag, attrs):
-        if tag == 'section':
-            self.section_depth += 1
+        if tag in {'section', 'details'}:
+            self.container_depth += 1
             if dict(attrs).get('id') == self.fragment:
                 self.matches += 1
-                self.target_depth = self.section_depth
-        elif self.target_depth is not None and self.heading_tag is None and tag in HEADINGS:
+                if self.matches == 1:
+                    self.target_depth = self.container_depth
+        elif self.target_depth is not None and self.title is None and self.heading_tag is None and tag in HEADINGS:
             self.heading_tag = tag
 
     def handle_data(self, data):
@@ -45,10 +46,10 @@ class SectionHeading(HTMLParser):
             self.title = ' '.join(''.join(self.parts).split())
             self.heading_tag = None
             self.parts = []
-        if tag == 'section' and self.section_depth:
-            if self.section_depth == self.target_depth:
+        if tag in {'section', 'details'} and self.container_depth:
+            if self.container_depth == self.target_depth:
                 self.target_depth = None
-            self.section_depth -= 1
+            self.container_depth -= 1
 
 
 def build_catalog(root):
@@ -82,10 +83,10 @@ def build_catalog(root):
         if not isinstance(aliases, list) or any(not isinstance(alias, str) or not alias.strip() for alias in aliases):
             raise ValueError(f'Task aliases must be non-empty strings: {raw_path}')
         page = root / page_path
-        parser = SectionHeading(fragment)
+        parser = TaskHeading(fragment)
         parser.feed(page.read_text(encoding='utf-8'))
         if parser.matches != 1 or parser.title is None:
-            raise ValueError(f'Task section must exist exactly once and have a heading: {raw_path}')
+            raise ValueError(f'Task target must be a titled section or details element and exist exactly once: {raw_path}')
         expected_title = record.get('title')
         if not isinstance(expected_title, str) or not expected_title.strip():
             raise ValueError(f'Task title must be a non-empty string: {raw_path}')

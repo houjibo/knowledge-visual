@@ -59,7 +59,7 @@ class TaskCatalogTest(unittest.TestCase):
                              encoding='utf-8')
         stale = self.run_builder('--check', str(self.output))
         self.assertNotEqual(stale.returncode, 0)
-        self.assertIn('Task section must exist exactly once', stale.stderr)
+        self.assertIn('Task target must be a titled section or details element and exist exactly once', stale.stderr)
 
         self.page.write_text(
             '<title>二次函数 - 初中数学九年级</title>'
@@ -67,7 +67,23 @@ class TaskCatalogTest(unittest.TestCase):
             '<section id="quadraticPlot"><h2>重复描点</h2></section>', encoding='utf-8')
         duplicate_anchor = self.run_builder('--check', str(self.output))
         self.assertNotEqual(duplicate_anchor.returncode, 0)
-        self.assertIn('Task section must exist exactly once', duplicate_anchor.stderr)
+        self.assertIn('Task target must be a titled section or details element and exist exactly once', duplicate_anchor.stderr)
+
+    def test_builds_direct_task_link_to_titled_details(self):
+        self.page.write_text(
+            '<title>高中统计</title>'
+            '<details id="statistics-sampling-design"><summary>'
+            '<h2>自己定抽样方案，再核实际样本</h2></summary>'
+            '<fieldset><legend>操作</legend></fieldset></details>', encoding='utf-8')
+        self.write_index([{
+            'path': 'math/middle/quadratic-function.html#statistics-sampling-design',
+            'title': '自己定抽样方案，再核实际样本',
+            'aliases': ['抽样方案'],
+        }])
+        built = self.run_builder('--output', str(self.output))
+        self.assertEqual(built.returncode, 0, built.stderr)
+        source = self.output.read_text(encoding='utf-8')
+        self.assertIn('statistics-sampling-design', source)
 
     def test_rejects_title_mismatch_and_duplicate_addresses(self):
         self.write_index([{

@@ -4,7 +4,7 @@ import json
 import struct
 from pathlib import Path
 
-from check_search_general_average_history import PAGE,PREVIOUS,previous_page
+from check_search_general_average_history import PAGE,PREVIOUS,previous_page,restore_current_discovery_ui_bytes
 from check_physics_measurement_evidence import lesson_resources
 from check_reference_topic_evidence import local_file
 
@@ -42,7 +42,13 @@ def check_general(review=None):
     mapping=read(MAP)
     row=next(x for x in mapping['topic_audits'] if x['source_key']==node['source_key'])
     assert mapping['general_average_review']==row['supplemental_review']==REVIEW and row['status']=='partial'
-    assert r['resources']=={p:digest(p) for p in sorted(lesson_resources(ROOT,PAGE)|NEW)}
+    resources={}
+    for path in sorted(lesson_resources(ROOT,PAGE)|NEW):
+        raw=local_file(ROOT,path).read_bytes()
+        if path==PAGE:
+            raw=restore_current_discovery_ui_bytes(raw)
+        resources[path]=hashlib.sha256(raw).hexdigest()
+    assert r['resources']==resources
     assert (r['tree_sizes'],r['mixtures_per_size'],r['large_recurrences'],r['local_browser_passed'])==(1024,5,6,6)
     for image in r['images']:
         path=f"docs/assessments/evidence/search-general-average-{image['width']}.png"

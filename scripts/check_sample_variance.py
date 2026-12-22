@@ -17,12 +17,21 @@ def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
+def restore_default_open_disclosures(text):
+    """Ignore the newer collapsed-by-default state in this historical check."""
+    for task_id in ('statistics-data-sources', 'statistics-sampling-design'):
+        pattern = r'(<details id="' + re.escape(task_id) + r'" class="card")(?= aria-labelledby=)'
+        text, count = re.subn(pattern, r'\1 open', text)
+        assert count == 1
+    return text
+
+
 def before_task(text):
     for part in ('style', 'entry', 'content'):
         text, count = re.subn(r'<!-- sample-variance:' + part + r':start -->.*?<!-- sample-variance:' + part + r':end -->\n',
                               '', text, flags=re.S)
         assert count == 1
-    return text
+    return restore_default_open_disclosures(text)
 
 
 def check(r=None):
@@ -35,7 +44,9 @@ def check(r=None):
     walk = json.loads((ROOT / 'docs/plans/curriculum-crosswalks/high-math-statistics-hs25.json').read_text())
     row = walk['requirements'][2]
     assert row['id'] == r['requirement'] and row['status'] == 'partial' and REVIEW.replace('.json', '.md') in row['evidence']
-    assert r['resources'] == {p: digest((ROOT / p).read_bytes()) for p in ASSETS}
+    resources = {p: digest((ROOT / p).read_bytes()) for p in ASSETS}
+    resources[PAGE] = digest(restore_default_open_disclosures((ROOT / PAGE).read_text()).encode())
+    assert r['resources'] == resources
     assert digest(before_task((ROOT / PAGE).read_text()).encode()) == r['prior_page_sha256']
     for width, image in zip((1280, 320), r['images'], strict=True):
         path = f'docs/assessments/evidence/statistics-sample-variance-{width}.png'

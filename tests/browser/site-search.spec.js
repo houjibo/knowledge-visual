@@ -41,7 +41,7 @@ test('旧合并学科别名只命中计算机和人工智能主题', async ({pag
   const query = page.getByRole('searchbox', {name: '关键词'});
   const results = page.locator('#site-results a');
   await query.fill('计算机');
-  await expect(results).toHaveCount(51);
+  await expect(results).toHaveCount(52);
   const paths = await results.evaluateAll(links => links.map(link => link.getAttribute('href')));
   expect(paths.every(path => path.startsWith('computer/') || path.startsWith('ai/'))).toBe(true);
 
@@ -80,6 +80,41 @@ test('二次函数描点任务从首页直达交互区', async ({page}) => {
   await expect(page).toHaveURL(/math\/middle\/quadratic-function\.html#quadraticPlot$/);
   await expect(page.locator('#quadraticPlot')).toBeInViewport();
   await expect(page.getByRole('heading', {name: '二次函数描点与对称轴'})).toBeVisible();
+});
+
+test('首页任务直达高中统计与大学平均查找互动', async ({page}) => {
+  const tasks = [
+    ['统计数据来源', 'math/high/statistics.html#statistics-data-sources'],
+    ['抽样方案', 'math/high/statistics.html#statistics-sampling-design'],
+    ['百分位数估计', 'math/high/statistics.html#statistics-percentile-estimation'],
+    ['平均查找成本实验', 'computer/uni/search-average.html#average-distribution'],
+  ];
+  for (const [query, href] of tasks) {
+    await page.goto('/');
+    await page.getByRole('searchbox', {name: '关键词'}).fill(query);
+    const result = page.locator('#site-results a[href="' + href + '"]');
+    await expect(result).toBeVisible();
+    await expect(result.locator('span')).toContainText('学习任务');
+    await result.click();
+    await expect(page).toHaveURL(new RegExp(href.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$'));
+    if (href.includes('statistics.html#statistics-data-sources')) {
+      await expect(page.locator('#panel0')).toHaveClass(/active/);
+      await expect(page.locator('#statistics-data-sources')).toHaveAttribute('open', '');
+      await expect(page.locator('#sources-config')).toBeVisible();
+    } else if (href.includes('statistics.html#statistics-sampling-design')) {
+      await expect(page.locator('#panel0')).toHaveClass(/active/);
+      await expect(page.locator('#statistics-sampling-design')).toHaveAttribute('open', '');
+      await expect(page.locator('#sampling-config')).toBeVisible();
+    } else if (href.includes('statistics.html#statistics-percentile-estimation')) {
+      await expect(page.locator('#panel1')).toHaveClass(/active/);
+      await expect(page.locator('#statistics-percentile-estimation')).toHaveAttribute('open', '');
+      await expect(page.locator('#pe-controls')).toBeVisible();
+    } else {
+      await expect(page.locator('#average-distribution')).toBeInViewport();
+      await expect(page.locator('#weight-inputs input')).toHaveCount(15);
+      expect(await page.evaluate(() => localStorage.getItem('kv-computer-uni-progress'))).toBeNull();
+    }
+  }
 });
 
 test('计算机和人工智能主题可独立按学科、学段和导航别名查找', async ({page}) => {
