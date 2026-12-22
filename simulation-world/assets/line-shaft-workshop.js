@@ -13,6 +13,7 @@
   const prediction = byId('b-prediction');
   const feedback = byId('prediction-feedback');
   const runtime = byId('runtime-status');
+  const optionalGoalStatus = byId('optional-goal-status');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const relationLabel = {stopped: '停转', slower: '较慢', same: '一样快', faster: '较快'};
   let elapsed = 0;
@@ -121,7 +122,33 @@
     prediction.value = '';
     feedback.textContent = '条件已改变，请重新预测机器 B。';
     runtime.textContent = '模型初始暂停；揭晓后可单步或主动播放。';
+    optionalGoalStatus.textContent = '条件已变。自由探索仍可继续，想再试目标时请重新预测。';
     render();
+  }
+
+  function checkOptionalGoal() {
+    if (!revealed) {
+      optionalGoalStatus.textContent = '先预测并揭晓，再检查这项目标。';
+      return;
+    }
+    const state = model.calculate(config());
+    if (!state.aEngaged || state.aRpm !== state.shaftRpm) {
+      optionalGoalStatus.textContent = '还差一步：让机器 A 与主轴同速。';
+      return;
+    }
+    if (!state.bEngaged) {
+      optionalGoalStatus.textContent = '还差一步：接合机器 B 支路。';
+      return;
+    }
+    if (state.bRpm !== state.shaftRpm * 2) {
+      optionalGoalStatus.textContent = '还差一步：调整 B 轮径，让机器 B 比主轴快一倍。';
+      return;
+    }
+    if (prediction.value !== 'faster' || state.bRelation !== 'faster') {
+      optionalGoalStatus.textContent = '先把预测改为“较快”，再检查这项目标。';
+      return;
+    }
+    optionalGoalStatus.textContent = `目标达成：A 与主轴均为 ${state.shaftRpm} rpm，B 为 ${state.bRpm} rpm。你可以继续自由探索。`;
   }
 
   function preset(values) {
@@ -149,7 +176,11 @@
   }
 
   for (const element of Object.values(fields)) element.addEventListener('change', resetConditions);
-  prediction.addEventListener('change', () => { feedback.textContent = '预测已选择，可以揭晓传动关系。'; render(); });
+  prediction.addEventListener('change', () => {
+    feedback.textContent = '预测已选择，可以揭晓传动关系。';
+    optionalGoalStatus.textContent = '预测已变更；揭晓后可以重新检查目标。';
+    render();
+  });
   byId('preset-one').addEventListener('click', () => preset(model.defaults));
   byId('preset-two').addEventListener('click', () => preset({...model.defaults, bEngaged: true}));
   byId('preset-small').addEventListener('click', () => preset({...model.defaults, bEngaged: true, bDiameter: 10}));
@@ -180,6 +211,7 @@
   byId('reset-button').addEventListener('click', () => { stopPlaying(); elapsed = 0; runtime.textContent = '已回到 0 s，可单步或主动播放。'; render(); });
   byId('view-a').addEventListener('click', () => setView('a'));
   byId('view-b').addEventListener('click', () => setView('b'));
+  byId('check-optional-goal').addEventListener('click', checkOptionalGoal);
   window.addEventListener('resize', () => setView(view));
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && playing) { stopPlaying(); runtime.textContent = '页面已隐藏，演示自动暂停；返回后需手动继续。'; }

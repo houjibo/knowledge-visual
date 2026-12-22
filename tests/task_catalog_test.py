@@ -85,6 +85,29 @@ class TaskCatalogTest(unittest.TestCase):
         source = self.output.read_text(encoding='utf-8')
         self.assertIn('statistics-sampling-design', source)
 
+    def test_builds_science_and_ai_task_destinations_with_page_metadata(self):
+        science = self.root / 'science/sink-float.html'
+        science.parent.mkdir(parents=True, exist_ok=True)
+        science.write_text(
+            '<title>沉与浮</title><section id="sink-float-experiment">'
+            '<h2>选择物体，调一调液体密度</h2></section>', encoding='utf-8')
+        ai = self.root / 'ai/middle/output-verification.html'
+        ai.parent.mkdir(parents=True, exist_ok=True)
+        ai.write_text(
+            '<title>回答核验实验室</title><section id="claim-verification">'
+            '<h2>逐条判断证据关系</h2></section>', encoding='utf-8')
+        self.write_index([
+            {'path': 'science/sink-float.html#sink-float-experiment',
+             'title': '选择物体，调一调液体密度', 'aliases': ['沉浮实验']},
+            {'path': 'ai/middle/output-verification.html#claim-verification',
+             'title': '逐条判断证据关系', 'aliases': ['证据不足']},
+        ])
+        built = self.run_builder('--output', str(self.output))
+        self.assertEqual(built.returncode, 0, built.stderr)
+        source = self.output.read_text(encoding='utf-8')
+        self.assertIn('science/sink-float.html#sink-float-experiment', source)
+        self.assertIn('ai/middle/output-verification.html#claim-verification', source)
+
     def test_rejects_title_mismatch_and_duplicate_addresses(self):
         self.write_index([{
             'path': 'math/middle/quadratic-function.html#quadraticPlot',

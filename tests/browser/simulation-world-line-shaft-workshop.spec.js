@@ -25,6 +25,7 @@ test('先预测后揭晓，主轴、双机读数和真实 SVG 角度一致', asy
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(topic);
+  await expect(page.locator('#optional-goal')).not.toHaveAttribute('open', '');
   await expect(page.locator('#shaft-speed')).toHaveText('—');
   await expect(page.locator('#reveal-button')).toBeDisabled();
   await expect(page.locator('#step-button')).toBeDisabled();
@@ -120,6 +121,73 @@ test('播放、暂停、减少动态与页面隐藏不会自动恢复', async ({
   await expect(page.locator('#pause-button')).toBeDisabled();
   await page.evaluate(() => { Object.defineProperty(document, 'hidden', {configurable:true, value:false}); document.dispatchEvent(new Event('visibilitychange')); });
   await expect(page.locator('#pause-button')).toBeDisabled();
+});
+
+test('可选挑战按当前条件与预测核对，且不记录学科进度', async ({page}) => {
+  await page.goto(topic);
+  const challenge = page.locator('#optional-goal');
+  await expect(challenge).not.toHaveAttribute('open', '');
+  await challenge.locator('summary').click();
+  await page.locator('#check-optional-goal').click();
+  await expect(page.locator('#optional-goal-status')).toContainText('先预测并揭晓');
+
+  await page.locator('#b-prediction').selectOption('stopped');
+  await page.locator('#reveal-button').click();
+  await page.locator('#check-optional-goal').click();
+  await expect(page.locator('#optional-goal-status')).toContainText('接合机器 B');
+
+  await page.locator('#machine-b-engaged').check();
+  await page.locator('#machine-b-diameter').selectOption('10');
+  await page.locator('#b-prediction').selectOption('stopped');
+  await page.locator('#reveal-button').click();
+  await page.locator('#check-optional-goal').click();
+  await expect(page.locator('#optional-goal-status')).toContainText('把预测改为“较快”');
+  await page.locator('#b-prediction').selectOption('faster');
+  await page.locator('#check-optional-goal').click();
+  await expect(page.locator('#machine-a-speed')).toHaveText('60 rpm');
+  await expect(page.locator('#machine-b-speed')).toHaveText('120 rpm');
+  await expect(page.locator('#optional-goal-status')).toContainText('目标达成');
+  expect(await page.evaluate(() => localStorage.length)).toBe(0);
+});
+
+test('错误挑战给出下一步提示，改变条件后清除旧反馈', async ({page}) => {
+  await page.goto(topic);
+  await page.locator('#optional-goal summary').click();
+  await page.locator('#machine-a-engaged').uncheck();
+  await page.locator('#b-prediction').selectOption('stopped');
+  await page.locator('#reveal-button').click();
+  await page.locator('#check-optional-goal').click();
+  await expect(page.locator('#optional-goal-status')).toContainText('让机器 A 与主轴同速');
+
+  await page.locator('#preset-two').click();
+  await page.locator('#b-prediction').selectOption('slower');
+  await page.locator('#reveal-button').click();
+  await page.locator('#check-optional-goal').click();
+  await expect(page.locator('#optional-goal-status')).toContainText('让机器 B 比主轴快一倍');
+
+  await page.locator('#shaft-rpm').selectOption('90');
+  await expect(page.locator('#optional-goal-status')).toContainText('条件已变');
+  await expect(page.locator('#reveal-button')).toBeDisabled();
+  expect(await page.evaluate(() => localStorage.length)).toBe(0);
+});
+
+test('320px 下可用键盘展开并检查可选挑战，页面无横向溢出', async ({page}) => {
+  await page.setViewportSize({width: 320, height: 720});
+  await page.goto(topic);
+  const summary = page.locator('#optional-goal summary');
+  await summary.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#optional-goal')).toHaveAttribute('open', '');
+  await page.locator('#machine-b-engaged').focus();
+  await page.keyboard.press('Space');
+  await page.locator('#machine-b-diameter').selectOption('10');
+  await page.locator('#b-prediction').selectOption('faster');
+  await page.locator('#reveal-button').focus();
+  await page.keyboard.press('Enter');
+  await page.locator('#check-optional-goal').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#optional-goal-status')).toContainText('目标达成');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
 });
 
 test('十二秒边界、无脚本降级、文件直开和发布子路径可用', async ({page}) => {

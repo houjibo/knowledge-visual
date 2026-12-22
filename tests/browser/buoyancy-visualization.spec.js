@@ -29,5 +29,6 @@ test('沉浮图的浸入比例与液面位置一致', async ({page}) => {
   await expect(page.locator('#infoState')).toContainText('下沉');
   await expect(page.locator('#infoForce')).toContainText('浮力 < 重力');
   await expect(page.locator('#infoSubmerged')).toContainText('100%');
+  await page.locator('#float-explanations summary').click();
   await expect(page.getByText(/沉底时还受到容器向上的支持力/)).toBeVisible();
 });

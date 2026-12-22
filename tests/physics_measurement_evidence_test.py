@@ -10,6 +10,7 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 from check_physics_measurement_evidence import (ACADEMIC, ACTIVITIES, ATOM_UPDATE, CONTENT, LEDGER, REVIEW, UPDATE, WALKS,
                                                 check_activity, check_map, check_material_parent,
                                                 check_measurement_evidence, record_path)
+from sink_float_history import before_sink_float_task
 
 
 def read(path):
@@ -88,6 +89,15 @@ class PhysicsMeasurementEvidenceTest(unittest.TestCase):
                     if r['path'] == page:
                         r['sha256'] = 'f' * 64
         self.reject_observation('motion', rewrite_receipts)
+
+    def test_sink_float_history_normalizes_only_the_task_first_ui(self):
+        source = (ROOT / 'science/sink-float.html').read_text(encoding='utf-8')
+        normalized = before_sink_float_task(source)
+        self.assertIn('<div class="panel">\n        <h3>选择物体</h3>', normalized)
+        self.assertNotIn('sink-float-experiment', normalized)
+        self.assertNotIn('float-explanations', normalized)
+        with self.assertRaises(AssertionError):
+            before_sink_float_task(source.replace('🎯 先选物体，再试液体密度', '🧪 新的挑战', 1))
 
     def test_case_selection_and_actual_images(self):
         self.reject_observation('volume-units', lambda entry, _: entry.update(page='physics/middle/buoyancy.html'))

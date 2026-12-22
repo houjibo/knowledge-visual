@@ -14,4 +14,4 @@
 
 - [x] 3.1 Run task-catalog unit tests, relevant statistics/average browser suites, `npm run check:static`, `npm run check:browser-projects` and `npm run test:release`
 - [x] 3.2 Update the interaction plan and assessment with before/after visible-text counts, public-path evidence and remaining coverage limits
-- [ ] 3.3 Run strict OpenSpec validation, commit and push, then verify Actions and the published revision
+- [x] 3.3 Run strict OpenSpec validation, commit and push, then verify Actions and the published revision

@@ -25,7 +25,7 @@
 - `npm run check:static`、`npm run check:browser-projects` 和 `openspec validate --all --strict` 通过，严格验证为 502 项。
 - `npm run test:release` 四组均通过，分别为 1539、22、2、4 项，共 1567 项。
 - 桌面/移动浏览器项目收集清单分别为 2442 项。历史切片的资源守卫已仅对这次统计折叠和平均查找入口恢复旧 UI 后再比对，其他页面内容与支持资源仍按历史摘要检查。
-- 前一批 `3690e487` 已有 144 项公开资源核验通过。本切片尚未推送，因此当前公开站仍不包含这四个任务入口。
+- 前一批 `3690e487` 已有 144 项公开资源核验通过。提交 `2be5487cd3a1dfe74723dc8f57a83b8dd5a52146` 已推送。GitHub Actions 运行 [50959463477](https://github.com/houjibo/knowledge-visual/actions/runs/50959463477) 的核心、桌面/移动、部署和部署后公开版本核验全部通过，公开站精确 revision 与提交一致。
 
 ## 边界
 

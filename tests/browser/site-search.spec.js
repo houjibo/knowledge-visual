@@ -46,13 +46,13 @@ test('旧合并学科别名只命中计算机和人工智能主题', async ({pag
   expect(paths.every(path => path.startsWith('computer/') || path.startsWith('ai/'))).toBe(true);
 
   await query.fill('人工智能');
-  await expect(results).toHaveCount(51);
+  await expect(results).toHaveCount(52);
   await page.getByRole('combobox', {name: '学科', exact: true}).selectOption('math');
   await expect(results).toHaveCount(0);
   await expect(page.locator('#site-search-status')).toContainText('没有找到');
 
   await page.getByRole('combobox', {name: '学科', exact: true}).selectOption('ai');
-  await expect(results).toHaveCount(16);
+  await expect(results).toHaveCount(17);
   await page.getByRole('combobox', {name: '学科', exact: true}).selectOption('computer');
   await expect(results).toHaveCount(35);
 });
