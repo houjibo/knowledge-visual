@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：396；已登记部分交互证据：292；尚未登记：104。
+主题总数：396；已登记部分交互证据：293；尚未登记：103。
 
 ## 已登记部分交互证据
 
@@ -199,6 +199,7 @@
   - 桌面与移动视口验证轨迹随参数与曲线切换、键盘模式、逐题锁定和存储失败重试；真实设备与整页无障碍尚未全面验收。 [conic-learning-interaction-reliability.spec.js](../../tests/browser/conic-learning-interaction-reliability.spec.js)
   - 桌面与移动视口验证纵向椭圆、圆与双曲线的文字和画布焦点坐标；其他曲线互动、轨迹模式与实机尚未全面验收。 [conic-section-focus-accuracy.spec.js](../../tests/browser/conic-section-focus-accuracy.spec.js)
   - 桌面与移动视口验证六个主题顶层模式的键盘顺序、Enter／空格、选中状态、内容与指针切换；页面内部控件、真实设备和整页无障碍尚未全面验收。 [high-math-mode-keyboard-access.spec.js](../../tests/browser/high-math-mode-keyboard-access.spec.js)
+  - 在 320px 与 390px 视口检查轴对称、圆锥曲线和周长活动图形边界及现有交互反馈，并验证模式键盘激活和选中状态。 [responsive-canvas-layout-round9.spec.js](../../tests/browser/responsive-canvas-layout-round9.spec.js)
 - [计数原理 - 高中数学互动可视化](../../math/high/counting.html)
   - 桌面与移动视口核对互斥分类求和、连续分步求积、2–4组路线枚举与高亮、五个键盘页签、排列组合及杨辉三角选择、八题首次答案计分与保存重试、普通演示改参、320px和无画布、file直开及发布子路径；真实屏幕阅读器和学习理解仍待核查。 [high-counting-principles-reliability.spec.js](../../tests/browser/high-counting-principles-reliability.spec.js)
 - [导数 · 概念、运算与应用互动可视化](../../math/high/derivative.html)
@@ -378,6 +379,8 @@
   - 面积单位示意图的网格数、单位说明及四种相邻换算提示；真实设备及其他教学内容未全面验收。 [area-units-visual-meaning.spec.js](../../tests/browser/area-units-visual-meaning.spec.js)
 - [运算律](../../math/topics/arithmetic-laws/index.html)
   - 桌面及移动视口用固定随机值和受控时钟验证唯一选项、重复提交、超时答案、每题计时、切换恢复及存储失败重试；其他随机值、演示和真实设备尚未全面验收。 [arithmetic-laws-challenge-reliability.spec.js](../../tests/browser/arithmetic-laws-challenge-reliability.spec.js)
+- [轴对称图形](../../math/topics/axis-symmetry/index.html)
+  - 在 320px 与 390px 视口检查轴对称、圆锥曲线和周长活动图形边界及现有交互反馈，并验证模式键盘激活和选中状态。 [responsive-canvas-layout-round9.spec.js](../../tests/browser/responsive-canvas-layout-round9.spec.js)
 - [条形统计图](../../math/topics/bar-charts/index.html)
   - 读图差值题以相同计数为固定边界，验证“相差”题意、四个唯一答案选项、零差值计分及桌面/移动回归；其他题型、图表绘制与完整无障碍未全面验收。 [bar-chart-read-difference-consistency.spec.js](../../tests/browser/bar-chart-read-difference-consistency.spec.js)
 - [年月日的认识](../../math/topics/calendar-units/index.html)
@@ -496,6 +499,7 @@
   - 挑战题的分数转百分数、增长率、答题反馈与键盘部分场景；其余探索和应用未全面验证。 [percentage-challenge.spec.js](../../tests/browser/percentage-challenge.spec.js)
 - [认识周长](../../math/topics/perimeter/index.html)
   - 固定随机值下五类计算题、花坛题单位及五关、边长查看键盘操作与重置；未覆盖整页内容。 [perimeter-question-correctness.spec.js](../../tests/browser/perimeter-question-correctness.spec.js)
+  - 在 320px 与 390px 视口检查轴对称、圆锥曲线和周长活动图形边界及现有交互反馈，并验证模式键盘激活和选中状态。 [responsive-canvas-layout-round9.spec.js](../../tests/browser/responsive-canvas-layout-round9.spec.js)
 - [认识平面图形](../../math/topics/plane-shapes/index.html)
   - 桌面/移动固定随机 0、0.5、0.999999 验证页面初始化与下一题；从可见 SVG 独立核验找图形题同时包含目标和非目标，从线索核对猜图形的正确项、四个互异选项；320px 检查猜图形选项可见且不溢出。真实设备和整页无障碍尚未验收。 [plane-shapes-bounded-generators.spec.js](../../tests/browser/plane-shapes-bounded-generators.spec.js)
 - [多边形的面积](../../math/topics/polygon-area/index.html)
@@ -853,7 +857,6 @@
 - [三角形与全等 - 初中数学八年级](../../math/middle/triangle-congruence.html)
 - [锐角三角函数 - 初中数学九年级](../../math/middle/trigonometric-functions.html)
 - [平均数](../../math/topics/average/index.html)
-- [轴对称图形](../../math/topics/axis-symmetry/index.html)
 - [统计图表的选择](../../math/topics/chart-selection/index.html)
 - [分类与规律](../../math/topics/classification-and-patterns/index.html)
 - [组合图形](../../math/topics/composite-shapes/index.html)
