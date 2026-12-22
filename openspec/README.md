@@ -55,3 +55,5 @@
 [高中化学配液操作先修练习](changes/archive/2026-12-15-high-chemistry-solution-preparation-practice/proposal.md)在固体八步与储备液十步路线中补充吸量管预润洗、关键偏差判断和模拟记录计算。提交 `725e2aa` 的 Actions、部署验收、线上资源字节及桌面/移动各14项通过；必做实验1.5、主题1.3和学业要求第3条仍未映射，安全环保和教师指导下的真实操作、原始记录继续待补，详见[课程材料报告](../docs/assessments/high-chemistry-solution-preparation-practice-2026-12-15.md)。
 
 [高中化学安全环保情境判断](changes/archive/2026-12-15-high-chemistry-lab-safety-decisions/proposal.md)以 2025 课标主题 1.4 和教育部实验室安全要求为依据，增加固定屏幕情境，1.4 仅记有限 `partial`；学业要求第 2 条、真实实验表现和学校具体规程仍待证据。实现提交 `6164a1e2` 的 Actions、部署后校验、公开资源字节和桌面/移动专项均通过；课程边界与验收证据见[评估记录](../docs/assessments/high-chemistry-lab-safety-decisions-2026-12-15.md)。
+
+[离散数学图论模式和自由建图控件](changes/archive/2026-12-22-university-graph-mode-control-accessibility/proposal.md)与[自由建图按需说明](changes/archive/2026-12-22-university-graph-authoring-control-accessibility/proposal.md)分别将七种活动模式、四种建图操作和六个图形入口改为具名原生按钮，并将补充定义设为默认收起。提交 `90dd412c` 的七项 Actions 与部署校验全部成功；公开页面与本地字节一致，桌面及移动公网断言 26 项通过。严格 OpenSpec 515 项和静态检查通过，3,171 个 Markdown 文件与 4,167 条本地链接通过。课程映射、算法答案和学习进度规则保持原状。Canvas 节点定位仍依赖指针，离散数学页面继续保留 B 类。
