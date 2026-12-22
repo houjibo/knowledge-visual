@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：396；已登记部分交互证据：285；尚未登记：111。
+主题总数：396；已登记部分交互证据：287；尚未登记：109。
 
 ## 已登记部分交互证据
 
@@ -109,6 +109,8 @@
   - 从四组初始速率比较推断级数、常数单位和预测，核对积分规律图、订正、页签切换、窄屏和模型故障。 [university-chemistry-rate-law.spec.js](../../tests/browser/university-chemistry-rate-law.spec.js)
 - [相平衡与相图 · 水的三相图 · 大学化学互动可视化](../../chemistry/uni/phase-equilibrium.html)
   - 在 320px 与 390px 视口检查相平衡、胶体和 RLC 画布边界、温度/粒径/频率反馈及练习模式原生按钮切换。 [responsive-canvas-layout-round2.spec.js](../../tests/browser/responsive-canvas-layout-round2.spec.js)
+- [量子化学基础 · 大学化学互动可视化](../../chemistry/uni/quantum-chemistry.html)
+  - 在 320px 与 390px 视口检查圆的进阶、量子化学基础和流体力学活动画布边界及实际参数反馈，并验证主题/模式按钮键盘切换。 [responsive-canvas-layout-round4.spec.js](../../tests/browser/responsive-canvas-layout-round4.spec.js)
 - [信息系统对话交互实验室 · 高中计算机](../../computer/high/ai-system-dialogue.html)
   - 桌面与移动验证同一虚构记录下的表单/对话路径、预测门槛、预约冲突和人工核验、未执行续借、损坏/拒写进度恢复、首页搜索与主题计数、320px键盘、文件直开和发布子路径；回复为脚本而非真实生成式 AI，真实系统、学习者迁移和整页屏幕阅读器未验收。 [high-ai-system-dialogue.spec.js](../../tests/browser/high-ai-system-dialogue.spec.js)
 - [算法描述与流程图实验室 · 高中计算机](../../computer/high/algorithm-flowchart.html)
@@ -285,6 +287,8 @@
   - 桌面/移动核旧λ1/0/−2实际canvas端点与分量/模/方向、统一角度固定模与共同留白、演示暂停和退出；三条数乘性质/漏乘特殊相等主动精确答案、实际SVG伸缩/首尾路径/共单位与零无方向、草稿/参考/整体折叠/改答失效、320px与中间宽度有效字号、三旧任务/五入口/八题非零前提/进度、file/发布子路径和独立资源失败。仅有限窗结构化材料，不代表自主一般证明、有单位情境或整页科学/无障碍全面达标。 [high-vector-scalar-properties.spec.js](../../tests/browser/high-vector-scalar-properties.spec.js)
 - [代数推理实验室 · 初中数学](../../math/middle/algebraic-reasoning.html)
   - 桌面与移动视口验证例 66 的四位数整除和末位 5 平方两条推理链：构造、预测、位值或按比例面积图、错误修正、一般式理由、四类独立完成、示例不计、存储失败重试、目录进度、320px 键盘、文件直开与发布子路径；开放证明、真实学习者、实机及完整屏幕阅读器仍待核。 [middle-algebraic-reasoning.spec.js](../../tests/browser/middle-algebraic-reasoning.spec.js)
+- [圆的进阶 - 互动可视化](../../math/middle/circle.html)
+  - 在 320px 与 390px 视口检查圆的进阶、量子化学基础和流体力学活动画布边界及实际参数反馈，并验证主题/模式按钮键盘切换。 [responsive-canvas-layout-round4.spec.js](../../tests/browser/responsive-canvas-layout-round4.spec.js)
 - [平面直角坐标系 · 初中数学互动可视化](../../math/middle/coordinate-plane.html)
   - 滑块、鼠标和触摸的坐标同步，原点及第二象限、原点对称画布位置，测验回看计分、刷新和存储失败；其他对称方式与完整无障碍未全面验收。 [coordinate-plane.spec.js](../../tests/browser/coordinate-plane.spec.js)
   - 八页测验模式键盘操作、回看计分、重测、错误反馈及学段进度刷新；初高中各一页文件协议和存储失败。未全面验证探索操作、题目知识和无障碍。 [math-shared-quiz.spec.js](../../tests/browser/math-shared-quiz.spec.js)
@@ -694,6 +698,7 @@
   - 五个大学物理同构测验键盘答题、修改答案、计分及保存异常重试；不代表教学内容或其他交互已全面核验。 [university-physics-quiz-accessibility.spec.js](../../tests/browser/university-physics-quiz-accessibility.spec.js)
   - 管径单位、连续性、水平理想伯努利压差、部分练习及测验；不覆盖真实流体损耗。 [fluid-pipe-units-and-pressure.spec.js](../../tests/browser/fluid-pipe-units-and-pressure.spec.js)、[university-physics-quiz-accessibility.spec.js](../../tests/browser/university-physics-quiz-accessibility.spec.js)
   - 三页动画暂停、继续、减少动态效果偏好及暂停时参数更新；不代表其余页面动画已核验。 [university-physics-animation-controls.spec.js](../../tests/browser/university-physics-animation-controls.spec.js)
+  - 在 320px 与 390px 视口检查圆的进阶、量子化学基础和流体力学活动画布边界及实际参数反馈，并验证主题/模式按钮键盘切换。 [responsive-canvas-layout-round4.spec.js](../../tests/browser/responsive-canvas-layout-round4.spec.js)
 - [激光原理 · 受激辐射与粒子数反转 · 互动可视化](../../physics/uni/laser-physics.html)
   - 五个大学物理主题的顶层模式键盘切换、可见面板与焦点；未核验主题内容或内部交互。 [university-physics-mode-accessibility.spec.js](../../tests/browser/university-physics-mode-accessibility.spec.js)
   - 五个大学物理同构测验键盘答题、修改答案、计分及保存异常重试；不代表教学内容或其他交互已全面核验。 [university-physics-quiz-accessibility.spec.js](../../tests/browser/university-physics-quiz-accessibility.spec.js)
@@ -811,7 +816,6 @@
 - [波谱分析 · 大学化学互动可视化](../../chemistry/uni/09-spectroscopy.html)
 - [配位化学 · 大学化学互动可视化](../../chemistry/uni/10-coordination.html)
 - [高分子化学 · 互动可视化](../../chemistry/uni/polymer.html)
-- [量子化学基础 · 大学化学互动可视化](../../chemistry/uni/quantum-chemistry.html)
 - [立体化学 · 手性与对映异构 · 大学化学互动可视化](../../chemistry/uni/stereochemistry.html)
 - [化学热力学 · 大学化学互动可视化](../../chemistry/uni/thermodynamics.html)
 - [直线与圆 - 高中数学](../../math/high/line-circle.html)
@@ -820,7 +824,6 @@
 - [空间向量与立体几何 - 高中数学](../../math/high/space-vectors.html)
 - [三角恒等变换 - 高中数学](../../math/high/trig-identities.html)
 - [轴对称 - 初中数学八年级](../../math/middle/axial-symmetry.html)
-- [圆的进阶 - 互动可视化](../../math/middle/circle.html)
 - [分式 - 初中数学可视化](../../math/middle/fractions.html)
 - [几何初步 - 初中数学七年级](../../math/middle/geometry-basics.html)
 - [整式的加减 - 初中数学七年级](../../math/middle/integral-expressions.html)
