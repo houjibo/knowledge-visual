@@ -57,3 +57,5 @@
 [高中化学安全环保情境判断](changes/archive/2026-12-15-high-chemistry-lab-safety-decisions/proposal.md)以 2025 课标主题 1.4 和教育部实验室安全要求为依据，增加固定屏幕情境，1.4 仅记有限 `partial`；学业要求第 2 条、真实实验表现和学校具体规程仍待证据。实现提交 `6164a1e2` 的 Actions、部署后校验、公开资源字节和桌面/移动专项均通过；课程边界与验收证据见[评估记录](../docs/assessments/high-chemistry-lab-safety-decisions-2026-12-15.md)。
 
 [离散数学图论模式和自由建图控件](changes/archive/2026-12-22-university-graph-mode-control-accessibility/proposal.md)与[自由建图按需说明](changes/archive/2026-12-22-university-graph-authoring-control-accessibility/proposal.md)分别将七种活动模式、四种建图操作和六个图形入口改为具名原生按钮，并将补充定义设为默认收起。提交 `90dd412c` 的七项 Actions 与部署校验全部成功；公开页面与本地字节一致，桌面及移动公网断言 26 项通过。严格 OpenSpec 515 项和静态检查通过，3,171 个 Markdown 文件与 4,167 条本地链接通过。课程映射、算法答案和学习进度规则保持原状。Canvas 节点定位仍依赖指针，离散数学页面继续保留 B 类。
+
+[大学导数定义互动](changes/archive/2026-12-22-university-derivative-interaction-first/proposal.md)与[高中相互作用控件可访问性](changes/archive/2026-12-22-high-interactions-control-accessibility/proposal.md)完成首批控件修复、回归和归档。提交 `99834519` 的 Actions 与部署验收成功，公开页资源与本地字节一致，桌面及移动公网断言分别通过 14 项和 16 项；严格 OpenSpec 517 项及完整本地检查通过。导数页的其他四种模式和高中相互作用页的滑块标签关联、全页屏幕阅读器体验仍待复核，两页继续保留 B 类。

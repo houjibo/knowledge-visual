@@ -18,7 +18,9 @@
 - 本地浏览器画面见[320px 相互作用控件首态](../plans/interaction-redesign/images/high-interactions-controls-320-2026-12-22.png)，SHA-256 为 `b42a8724470a36cb600cba02e8842c22160270b8df3cde48599f6f177df28e15`。
 - 页面 SHA-256 为 `a1798f3e7178cdc8a155b26cb028f6106ac4fc5d419216541d647e1356915089`。
 - 专项测试 SHA-256 为 `eb8f842f3902e866a698597333734c7e856e33ec9ce466422a57e098979bbc4c`，既有交互回归 SHA-256 为 `799caad4e1b13e04845dabb551700b9a0e057ad1d4c87c8c5f868fe6036633cb`。
+- 主线提交 [`99834519`](https://github.com/houjibo/knowledge-visual/commit/998345191a2be7b04b778e0c5acbbe1318a337b0) 的 [Actions](https://github.com/houjibo/knowledge-visual/actions/runs/51058010720) 全部成功，发布 revision 匹配，`site_files_modified` 为 `false`。
+- 直接访问 GitHub Pages 的桌面与移动模拟浏览器在 320px/390px 合计 16 项断言通过。公开页为 40,489 字节，SHA-256 与本地一致。
 
 ## 边界
 
-未修改课程映射或学习成效判断。页面保留 B 类，因为滑块与标签的程序化关联及全页屏幕阅读器体验尚未完整验收。公开部署核验随包含本改动的发布提交完成后补入。
+未修改课程映射或学习成效判断。页面保留 B 类，因为滑块与标签的程序化关联及全页屏幕阅读器体验尚未完整验收。

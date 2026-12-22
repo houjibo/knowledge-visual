@@ -18,7 +18,9 @@
 - 本地浏览器画面见[320px 导数定义首态](../plans/interaction-redesign/images/university-derivative-definition-320-2026-12-22.png)，SHA-256 为 `67984b8ff12bafc1d911fa26b42bb354b45a429567a5a208b3d26b9f0330de71`。
 - 页面 SHA-256 为 `8cf03608c2de4eedb3de841dd6d65652cf00851bec276c077eab3f1cea1bf0eb`。
 - 浏览器专项 SHA-256 为 `f362fa08ede2e31aeac0ad55e5acec46b85832a06027577ae0d292e663009693`。
+- 主线提交 [`99834519`](https://github.com/houjibo/knowledge-visual/commit/998345191a2be7b04b778e0c5acbbe1318a337b0) 的 [Actions](https://github.com/houjibo/knowledge-visual/actions/runs/51058010720) 全部成功，发布 revision 匹配，`site_files_modified` 为 `false`。
+- 直接访问 GitHub Pages 的桌面与移动模拟浏览器在 320px/390px 合计 14 项断言通过。公开页为 39,001 字节，SHA-256 与本地一致。
 
 ## 边界
 
-此改动不修改课程映射、练习答案或完成规则，也不宣称学习成效。页面仍列为 B 类，因为定义以外的四个模式和内部练习尚待逐项复核。公开部署核验随包含本改动的发布提交完成后补入。
+此改动不修改课程映射、练习答案或完成规则，也不宣称学习成效。页面仍列为 B 类，因为定义以外的四个模式和内部练习尚待逐项复核。
