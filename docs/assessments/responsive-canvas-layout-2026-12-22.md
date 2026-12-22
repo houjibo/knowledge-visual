@@ -14,6 +14,10 @@
 - 电化学原能斯特预测桌面/移动共 6 项通过；`npm run check:static`、`npm run check:browser-projects` 与 `npm run test:release` 均通过。当前浏览器项目覆盖桌面/移动各 2448 项，发布套件四组共 1583 项。
 - 新测试加入 `test:browser`、发布浏览器组和交互证据索引。更新页面清单与 396 页队列状态。
 
+## 发布核验
+
+首轮已包含在 `f5a5e1f9b24bba2a8e70f69feb9c947fe091ecf5` 部署中。GitHub Actions 工作流运行 [50969974649](https://github.com/houjibo/knowledge-visual/actions/runs/50969974649) 对该精确 revision 的全部检查、Pages 部署和公开版本核验均通过。
+
 ## 边界
 
 本轮没有重写教学文本或改变初始文字量，也没有重新扫描整站优先级。页面在模拟 viewport 中通过，不等于真实手机实测。没有进行学生试用，测试只覆盖列明的画布边界、模式操作和参数反馈，不能据此宣称全页内容或学习成效已验收。

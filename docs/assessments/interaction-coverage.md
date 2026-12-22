@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：396；已登记部分交互证据：287；尚未登记：109。
+主题总数：396；已登记部分交互证据：289；尚未登记：107。
 
 ## 已登记部分交互证据
 
@@ -396,6 +396,7 @@
 - [圆柱和圆锥](../../math/topics/cylinder-cone/index.html)
   - 探索模式半径高度边界、圆锥母线和面积、比较练习与重复提交；挑战、真实设备及整页无障碍未全面验收。 [cylinder-cone-exploration-correctness.spec.js](../../tests/browser/cylinder-cone-exploration-correctness.spec.js)
   - 圆柱圆锥随机边界、闯关反馈、五关保存、十关重玩及失败恢复；真实设备和整页无障碍未全面验收。 [cylinder-cone-challenge-reliability.spec.js](../../tests/browser/cylinder-cone-challenge-reliability.spec.js)
+  - 在 320px 与 390px 视口检查熵、圆柱和圆锥、稳恒磁场的图形边界与参数反馈，并验证外层页签和磁场源模式的键盘切换状态。 [responsive-canvas-layout-round5.spec.js](../../tests/browser/responsive-canvas-layout-round5.spec.js)
 - [小数加减法](../../math/topics/decimal-addition-subtraction/index.html)
   - 桌面与移动固定随机值 0 验证页面初始化；独立生成加减应用题和四类挑战题，核对题面计算、选项唯一及正确答案标记；覆盖最小候选和 320px 窄屏。真实设备和整页无障碍尚未全面验收。 [decimal-addition-subtraction-reliability.spec.js](../../tests/browser/decimal-addition-subtraction-reliability.spec.js)
 - [小数乘除法](../../math/topics/decimal-multiplication-division/index.html)
@@ -693,6 +694,8 @@
   - 一维声源和观察者方向、亚声速频率、声速边界与练习；波前不按频率比例绘制，宇宙学内容未全面核验。 [doppler-direction-and-sonic-boundary.spec.js](../../tests/browser/doppler-direction-and-sonic-boundary.spec.js)、[university-physics-quiz-accessibility.spec.js](../../tests/browser/university-physics-quiz-accessibility.spec.js)
   - 三页动画暂停、继续、减少动态效果偏好及暂停时参数更新；不代表其余页面动画已核验。 [university-physics-animation-controls.spec.js](../../tests/browser/university-physics-animation-controls.spec.js)
   - 在 320px 与 390px 视口检查波动光学、多普勒和大学电化学画布/面板边界及实际参数反馈；验证波动光学方向键页签和电化学模式按钮。 [responsive-canvas-layout.spec.js](../../tests/browser/responsive-canvas-layout.spec.js)
+- [热力学第二定律与熵 · 互动可视化](../../physics/uni/entropy.html)
+  - 在 320px 与 390px 视口检查熵、圆柱和圆锥、稳恒磁场的图形边界与参数反馈，并验证外层页签和磁场源模式的键盘切换状态。 [responsive-canvas-layout-round5.spec.js](../../tests/browser/responsive-canvas-layout-round5.spec.js)
 - [流体力学 · 伯努利方程 · 互动可视化](../../physics/uni/fluid-mechanics.html)
   - 五个大学物理主题的顶层模式键盘切换、可见面板与焦点；未核验主题内容或内部交互。 [university-physics-mode-accessibility.spec.js](../../tests/browser/university-physics-mode-accessibility.spec.js)
   - 五个大学物理同构测验键盘答题、修改答案、计分及保存异常重试；不代表教学内容或其他交互已全面核验。 [university-physics-quiz-accessibility.spec.js](../../tests/browser/university-physics-quiz-accessibility.spec.js)
@@ -725,6 +728,8 @@
   - 在 320px 与 390px 视口检查矢量分析、激光原理和光电效应画布边界及实际参数反馈，并验证模式按钮键盘切换。 [responsive-canvas-layout-round3.spec.js](../../tests/browser/responsive-canvas-layout-round3.spec.js)
 - [RLC 交流电路 · 阻抗与谐振 · 互动可视化](../../physics/uni/rlc-circuit.html)
   - 在 320px 与 390px 视口检查相平衡、胶体和 RLC 画布边界、温度/粒径/频率反馈及练习模式原生按钮切换。 [responsive-canvas-layout-round2.spec.js](../../tests/browser/responsive-canvas-layout-round2.spec.js)
+- [稳恒磁场 · 互动可视化](../../physics/uni/steady-magnetic.html)
+  - 在 320px 与 390px 视口检查熵、圆柱和圆锥、稳恒磁场的图形边界与参数反馈，并验证外层页签和磁场源模式的键盘切换状态。 [responsive-canvas-layout-round5.spec.js](../../tests/browser/responsive-canvas-layout-round5.spec.js)
 - [动物分类 · 小学科学互动可视化](../../science/animals.html)
   - 测验重复计分、四题通关、刷新目录与写入失败；未覆盖整页探究和计算。 [science-quiz-topics.spec.js](../../tests/browser/science-quiz-topics.spec.js)
   - 六个类群选择、分类示例例外、练习和测验导航；不代表动物分类学内容已全面核验。 [animal-classification-exceptions.spec.js](../../tests/browser/animal-classification-exceptions.spec.js)、[science-quiz-topics.spec.js](../../tests/browser/science-quiz-topics.spec.js)
@@ -898,11 +903,9 @@
 - [玻尔原子模型 - 大学物理互动可视化](../../physics/uni/atom-physics.html)
 - [静电场 · 互动可视化](../../physics/uni/electrostatic-field.html)
 - [电磁感应 · 互动可视化](../../physics/uni/em-induction.html)
-- [热力学第二定律与熵 · 互动可视化](../../physics/uni/entropy.html)
 - [原子核物理 · 大学物理互动可视化](../../physics/uni/nuclear.html)
 - [量子力学基础 - 大学物理互动可视化](../../physics/uni/quantum.html)
 - [相对论 · 互动可视化](../../physics/uni/relativity.html)
-- [稳恒磁场 · 互动可视化](../../physics/uni/steady-magnetic.html)
 - [热学基础 · 互动可视化](../../physics/uni/thermodynamics.html)
 - [振动与波 · 互动可视化](../../physics/uni/vibration-wave.html)
 - [共享传动轴工坊模拟 · 模拟世界](../../simulation-world/line-shaft-workshop.html)
