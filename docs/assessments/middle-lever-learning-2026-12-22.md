@@ -41,4 +41,6 @@
 
 ## 后续公开部署核验
 
-上述结果记录于首轮本地交付当时。杠杆切片随后随 `7a6c93e46bfcda71b4c43640d49df563a03fd0b9` 部署。GitHub Actions [#51017100202](https://github.com/houjibo/knowledge-visual/actions/runs/51017100202) 的公开版本核验已通过，并确认公开修订与提交一致。真实学生或教师试用仍未进行。
+上述结果记录于首轮本地交付当时。杠杆切片随后随 `7a6c93e46bfcda71b4c43640d49df563a03fd0b9` 部署。GitHub Actions [#51017100202](https://github.com/houjibo/knowledge-visual/actions/runs/51017100202) 的公开版本核验已通过，并确认公开修订与提交一致。
+
+在包含后续页面更新的主线提交 [`99834519`](https://github.com/houjibo/knowledge-visual/commit/998345191a2be7b04b778e0c5acbbe1318a337b0) 上复核时，[Actions #51058010720](https://github.com/houjibo/knowledge-visual/actions/runs/51058010720) 全部成功，公开 revision 匹配，`site_files_modified` 为 `false`。正式页及 3 个杠杆资源与本地文件逐字节一致；公开桌面和移动模拟浏览器在 320px、390px 共通过 14 项断言。真实手机、Safari、Firefox、屏幕阅读器和真实师生试用仍未进行。

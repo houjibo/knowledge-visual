@@ -11,6 +11,7 @@ from lever_learning_history import before_lever_learning, PAGE
 REVIEW='docs/assessments/middle-lever-learning-2026-12-22.json'
 ASSETS=['physics/middle/assets/lever-model.js','physics/middle/assets/lever-learning.js','physics/middle/assets/lever-learning.css']
 TEST='tests/browser/middle-lever-learning.spec.js'
+ARCHIVED_TASKS='openspec/changes/archive/2026-12-22-pilot-lever-interaction/tasks.md'
 
 def digest(raw):return hashlib.sha256(raw).hexdigest()
 def check():
@@ -37,7 +38,7 @@ def check():
     evidence=json.loads((ROOT/'docs/assessments/interaction-evidence.json').read_text())
     group=next(g for g in evidence['groups'] if g.get('id')=='middle-lever-learning')
     assert group['pages']==[PAGE] and group['tests']==[TEST]
-    assert (ROOT/'openspec/changes/pilot-lever-interaction/tasks.md').read_text().count('- [ ]')==0
+    assert (ROOT/ARCHIVED_TASKS).read_text().count('- [ ]')==0
 if __name__=='__main__':
     check()
     print('Lever learning historical page, model, resources, tests, progress boundary and registrations checked.')

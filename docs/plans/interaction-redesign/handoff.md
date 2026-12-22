@@ -2,7 +2,7 @@
 
 ## 可直接提交给下一位开发者的任务
 
-> 在 knowledge-visual 仓库中先阅读 AGENTS.md、docs/plans/interaction-redesign/README.md、design.md、audit.md 和 openspec/changes/pilot-lever-interaction。打开样例玩一局，再复现原初中简单机械页的支点、力矩与焦点问题。
+> 在 knowledge-visual 仓库中先阅读 AGENTS.md、docs/plans/interaction-redesign/README.md、design.md、audit.md 和 openspec/changes/archive/2026-12-22-pilot-lever-interaction。打开样例玩一局，再复现原初中简单机械页的支点、力矩与焦点问题。
 >
 > 第一轮只处理 physics/middle/simple-machines.html 的杠杆模式。先写能暴露旧问题的测试，保留旧链接、另外四个模式、学科进度和离线访问。把「选一幅图 → 松手 → 动手调平 → 换条件解释」接到主页面。学生第一屏能直接选图，默认折叠公式和定义。自由玩和闯关互相隔离。保留原有连续调节能力并修正力臂与支点关系，不能只用五格样例替代全部旧功能。
 >
@@ -77,7 +77,7 @@ python3 "$D/checks/baseline.py" --paths
 node "$D/checks/journeys.cjs" > /tmp/kv-journeys-new.json
 node "$D/checks/scan.cjs" --output /tmp/kv-scan-new.json
 python3 "$D/checks/queue.py" /tmp/kv-scan-new.json > /tmp/kv-queue-new.csv
-npx openspec validate pilot-lever-interaction --strict
+openspec validate --all --strict
 npm run check:static
 ```
 

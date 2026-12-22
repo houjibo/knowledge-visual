@@ -5,7 +5,7 @@ import argparse
 
 DESIGN = Path(__file__).resolve().parents[1]
 ROOT = DESIGN.parents[2]
-CHANGE = ROOT / 'openspec/changes/pilot-lever-interaction'
+CHANGE = ROOT / 'openspec/changes/archive/2026-12-22-pilot-lever-interaction'
 DEMO = DESIGN / 'demo'
 
 

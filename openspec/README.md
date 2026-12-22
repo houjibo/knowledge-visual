@@ -59,3 +59,5 @@
 [离散数学图论模式和自由建图控件](changes/archive/2026-12-22-university-graph-mode-control-accessibility/proposal.md)与[自由建图按需说明](changes/archive/2026-12-22-university-graph-authoring-control-accessibility/proposal.md)分别将七种活动模式、四种建图操作和六个图形入口改为具名原生按钮，并将补充定义设为默认收起。提交 `90dd412c` 的七项 Actions 与部署校验全部成功；公开页面与本地字节一致，桌面及移动公网断言 26 项通过。严格 OpenSpec 515 项和静态检查通过，3,171 个 Markdown 文件与 4,167 条本地链接通过。课程映射、算法答案和学习进度规则保持原状。Canvas 节点定位仍依赖指针，离散数学页面继续保留 B 类。
 
 [大学导数定义互动](changes/archive/2026-12-22-university-derivative-interaction-first/proposal.md)与[高中相互作用控件可访问性](changes/archive/2026-12-22-high-interactions-control-accessibility/proposal.md)完成首批控件修复、回归和归档。提交 `99834519` 的 Actions 与部署验收成功，公开页资源与本地字节一致，桌面及移动公网断言分别通过 14 项和 16 项；严格 OpenSpec 517 项及完整本地检查通过。导数页的其他四种模式和高中相互作用页的滑块标签关联、全页屏幕阅读器体验仍待复核，两页继续保留 B 类。
+
+[初中简单机械杠杆先玩挑战](changes/archive/2026-12-22-pilot-lever-interaction/proposal.md)已在原页面隔离接入，保留其他模式、原练习和历史记录。模型、24 项桌面/移动浏览器回归、旧页可逆摘要与发布登记均通过；当前发布 revision `99834519` 的四个杠杆文件与本地字节一致，公开桌面/移动专项 14 项通过。杠杆的真实手机、屏幕阅读器和师生试用仍待开展。
