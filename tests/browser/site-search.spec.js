@@ -36,6 +36,27 @@ test('筛选、无结果和键盘清空', async ({page}) => {
   await expect(page.getByRole('link', {name: /物理 初中/})).toBeVisible();
 });
 
+test('旧合并学科别名只命中计算机和人工智能主题', async ({page}) => {
+  await page.goto('/');
+  const query = page.getByRole('searchbox', {name: '关键词'});
+  const results = page.locator('#site-results a');
+  await query.fill('计算机');
+  await expect(results).toHaveCount(51);
+  const paths = await results.evaluateAll(links => links.map(link => link.getAttribute('href')));
+  expect(paths.every(path => path.startsWith('computer/') || path.startsWith('ai/'))).toBe(true);
+
+  await query.fill('人工智能');
+  await expect(results).toHaveCount(51);
+  await page.getByRole('combobox', {name: '学科', exact: true}).selectOption('math');
+  await expect(results).toHaveCount(0);
+  await expect(page.locator('#site-search-status')).toContainText('没有找到');
+
+  await page.getByRole('combobox', {name: '学科', exact: true}).selectOption('ai');
+  await expect(results).toHaveCount(16);
+  await page.getByRole('combobox', {name: '学科', exact: true}).selectOption('computer');
+  await expect(results).toHaveCount(35);
+});
+
 test('计算机和人工智能主题可独立按学科、学段和导航别名查找', async ({page}) => {
   await page.goto('/');
   await page.getByRole('combobox', {name: '学科', exact: true}).selectOption('computer');
