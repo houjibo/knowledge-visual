@@ -19,6 +19,7 @@
 - 390px 两种状态已在浏览器实看，见[首屏 pH 任务](../plans/interaction-redesign/images/university-acid-base-task-390-2026-12-23.png)和[缓冲实验](../plans/interaction-redesign/images/university-acid-base-buffer-390-2026-12-23.png)。
 - `npm run check:static` 通过，浏览器项目收集为桌面/移动各 2,549 项。完整 `npm run check` 通过：5,083 项浏览器回归通过、15 项按配置跳过、430 项页面冒烟通过，发布分组通过 1,660、22、2、4 项。`openspec validate --all --strict` 通过 520 项。
 - 页面 SHA-256 为 `c4f28f3f9b57009f8c9b7c7bdee07452e1b8e2065182e55d8a59260910c531c8`。专项测试 SHA-256 为 `4f1551d84d305d5884c221f279d54be509273be55a32875ad80addd3d51fde73`。
+- 提交 `158e34d5dfcb695178ff24838d8cbc6565099bb5` 的 GitHub Actions 工作流 [#931](https://github.com/houjibo/knowledge-visual/actions/runs/51289716039) 已成功。公开 manifest 指向该 revision，公开页面 SHA 与本地一致。
 
 ## 边界
 
