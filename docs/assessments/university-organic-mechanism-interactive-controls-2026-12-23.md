@@ -19,7 +19,7 @@
 - 实现后桌面与移动各 7 项通过，共 14 项。专项涵盖主题和模式键盘状态、播放、三个滑杆读数、解释展开、题目首答计分以及 320px 目标。
 - 390px 下反应机理、立体化学和合成三个状态已查看截图，见[反应机理](../plans/interaction-redesign/images/university-organic-mechanism-mechanism-390-2026-12-23.png)、[立体化学](../plans/interaction-redesign/images/university-organic-mechanism-stereo-390-2026-12-23.png)和[合成设计](../plans/interaction-redesign/images/university-organic-mechanism-synthesis-390-2026-12-23.png)。
 - `npm run check:static` 通过。浏览器项目收集桌面/移动各 2,562 项，指纹为 `a401130b84077c54cc4b6778e956ac702b74aee555c1ab63bf1b5ff64970792c`。严格 OpenSpec 检查通过 522 项。完整检查日志显示 5,109 项浏览器回归通过、15 项按配置跳过、430 项页面冒烟通过，发布分组通过 1,673、22、2、4 项。
-- 外层 zsh 收集命令结束时因我使用只读特殊变量名 `status` 返回 1。npm 检查的静态、浏览器、页面冒烟与发布分组均结束并产出通过汇总。公开部署验证仍待完成。
+- 外层 zsh 收集命令结束时因我使用只读特殊变量名 `status` 返回 1。npm 检查的静态、浏览器、页面冒烟与发布分组均结束并产出通过汇总。提交 `144daa17` 的 [Actions #51309440844](https://github.com/houjibo/knowledge-visual/actions/runs/51309440844) 检查、部署和线上校验均成功；公开 manifest revision 匹配，`site_files_modified=false`，页面字节与本地 SHA 一致。
 - 页面 SHA-256 为 `a02daa4bda953311990a51ad32bae8114abdbebdb0268d0d96fc1556d1851db6`。专项测试 SHA-256 为 `21d55f6a3c059e2000125ab3759dda0b06639eb054b27936d5fc492374cdbd57`。
 
 ## 边界

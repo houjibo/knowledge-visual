@@ -14,7 +14,8 @@
 
 [大学立体化学先操作与控件语义](university-stereochemistry-interactive-controls-2026-12-23.md)将三组实验选择和练习答案改为键盘按钮，三个滑杆同步名称、值和画布，并将三组定义折叠；提交 `3c2a6e3` 已公开验收，真实设备与完整读屏仍待核验。
 
-[大学有机反应机理先操作与键盘控件](university-organic-mechanism-interactive-controls-2026-12-23.md)恢复三个实验面板显示，增加短任务、按需说明和可键盘操作的实验与练习控件；全量检查、公开部署、真实设备和完整读屏仍待核验。
+[大学结构化学先操作与键盘控件](university-structure-interactive-controls-2026-12-23.md)修复主题面板不显示，增加任务提示、按需说明、键盘按钮和滑杆单位读数；全量检查、公开部署、真实设备与完整读屏仍待核验。
+[大学有机反应机理先操作与键盘控件](university-organic-mechanism-interactive-controls-2026-12-23.md)恢复三个实验面板显示，增加短任务、按需说明和可键盘操作的实验与练习控件；全量检查、Actions 和公开字节校验通过，真实设备与完整读屏仍待核验。
 
 [高中相互作用滑块与平衡校验](high-interactions-slider-accessible-values-2026-12-23.md)为八个范围控件补齐具名标签和单位播报，修复共点力角度初值并独立校验力的分量平衡；全页读屏器和真实学生试用仍待完成。
 
