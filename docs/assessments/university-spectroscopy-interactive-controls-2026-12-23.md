@@ -20,6 +20,7 @@
 - `openspec validate --all --strict` 通过，519 项均有效。
 - 390px 模式页已实际查看，见[红外振动参数](../plans/interaction-redesign/images/university-spectroscopy-vibration-390-2026-12-23.png)和[核磁自旋参数](../plans/interaction-redesign/images/university-spectroscopy-nmr-slider-390-2026-12-23.png)。
 - 页面 SHA-256 为 `c29cdd506317546f3b2cdff500a90e0e144b2dacc8a10935e543aed5c39be564`。专项测试 SHA-256 为 `ad1a8c29172a003f9ca0cb9bf747e78607a6b971498a1189a62c2722de8063ba`。
+- 提交 `edf1478b96b7f34185ff6034502de1c67a7a6da0` 的 GitHub Actions 工作流 [#929](https://github.com/houjibo/knowledge-visual/actions/runs/51280705803) 已成功。公开 release manifest 指向该 revision，公开页面 SHA 与本地页面完全一致。
 
 ## 边界
 
