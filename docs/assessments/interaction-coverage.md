@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：396；已登记部分交互证据：296；尚未登记：100。
+主题总数：396；已登记部分交互证据：297；尚未登记：99。
 
 ## 已登记部分交互证据
 
@@ -92,6 +92,8 @@
   - 根据给定候选的溶解、导电性和酸反应记录推断组成，识别证据不足并核对元素。 [middle-property-inference.spec.js](../../tests/browser/middle-property-inference.spec.js)
 - [金属和金属材料 · 初中化学互动可视化](../../chemistry/middle/13-metals.html)
   - 测验重复计分、四题通关、刷新与写入失败；不代表整页模拟或内容已验收。 [physics-chemistry-quizzes.spec.js](../../tests/browser/physics-chemistry-quizzes.spec.js)
+- [酸碱平衡与沉淀 · 大学化学互动可视化](../../chemistry/uni/06-acid-base.html)
+  - 大学酸碱页主题/理论/答案键盘按钮，六个滑杆标签与单位化数值，原理默认折叠及 pH 粒子实验的短任务，320px 布局，并修复沉淀解释面板切换。 [university-acid-base-interactive-controls.spec.js](../../tests/browser/university-acid-base-interactive-controls.spec.js)
 - [滴定分析 · 大学化学互动可视化](../../chemistry/uni/07-titration.html)
   - 强强、弱酸强碱、强酸弱碱的定量曲线；实际操作曲线、指示剂与有效计算后才可完成；手动与动画滴定、重置、输入纠错、首答计分、保存重试、键盘、320px、文件直开和发布子路径。 [university-titration-reliability.spec.js](../../tests/browser/university-titration-reliability.spec.js)
 - [波谱分析 · 大学化学互动可视化](../../chemistry/uni/09-spectroscopy.html)
@@ -846,7 +848,6 @@
 - [化学与生活 - 互动可视化](../../chemistry/middle/12-chemistry-life.html)
 - [结构化学 · 大学化学互动可视化](../../chemistry/uni/04-structure.html)
 - [晶体结构 · 互动可视化](../../chemistry/uni/05-crystal.html)
-- [酸碱平衡与沉淀 · 大学化学互动可视化](../../chemistry/uni/06-acid-base.html)
 - [有机反应机理 · 大学化学互动可视化](../../chemistry/uni/08-organic-mechanism.html)
 - [配位化学 · 大学化学互动可视化](../../chemistry/uni/10-coordination.html)
 - [高分子化学 · 互动可视化](../../chemistry/uni/polymer.html)
