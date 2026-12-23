@@ -46,4 +46,4 @@
 
 在包含后续页面更新的主线提交 [`99834519`](https://github.com/houjibo/knowledge-visual/commit/998345191a2be7b04b778e0c5acbbe1318a337b0) 上复核时，[Actions #51058010720](https://github.com/houjibo/knowledge-visual/actions/runs/51058010720) 全部成功，公开 revision 匹配，`site_files_modified` 为 `false`。正式页及 3 个杠杆资源与本地文件逐字节一致；公开桌面和移动 Chromium 模拟浏览器在 320px、390px 共通过 14 项断言。另用 Playwright WebKit 27.2 对公开页在 320、390、640 和 1280px 运行 24 项断言，全部通过。
 
-随后仅含文档和回归测试更新的主线提交 [`92ac4dee`](https://github.com/houjibo/knowledge-visual/commit/92ac4dee378f05a094986e4c2329329e6315995e) 由 [Actions #51097191902](https://github.com/houjibo/knowledge-visual/actions/runs/51097191902) 完成桌面、移动全量交互回归，发布构建、部署与公开版本验收均成功，`site_files_modified=false`。该提交相对 `99834519` 未修改任何站点文件。真实手机、原生 Safari、Firefox、屏幕阅读器和真实师生试用仍未进行。
+随后含逐格键盘与失衡反馈断言的主线提交 [`91de8485`](https://github.com/houjibo/knowledge-visual/commit/91de84852e6d0722cf3bc58b83fcc69f35b671da) 由 [Actions #51213175914](https://github.com/houjibo/knowledge-visual/actions/runs/51213175914) 完成桌面、移动全量交互回归，发布构建、部署与公开版本验收均成功，`site_files_modified=false`。该提交相对 `99834519` 未修改任何站点文件。真实手机、原生 Safari、Firefox、屏幕阅读器和真实师生试用仍未进行。
