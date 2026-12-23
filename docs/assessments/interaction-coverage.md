@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：396；已登记部分交互证据：300；尚未登记：96。
+主题总数：396；已登记部分交互证据：301；尚未登记：95。
 
 ## 已登记部分交互证据
 
@@ -762,6 +762,8 @@
   - 截止频率边界、光强与最大动能关系及倍频题；真实光电流和全部材料数据未核验。 [photoelectric-threshold-and-quiz.spec.js](../../tests/browser/photoelectric-threshold-and-quiz.spec.js)、[university-physics-quiz-accessibility.spec.js](../../tests/browser/university-physics-quiz-accessibility.spec.js)
   - 三页动画暂停、继续、减少动态效果偏好及暂停时参数更新；不代表其余页面动画已核验。 [university-physics-animation-controls.spec.js](../../tests/browser/university-physics-animation-controls.spec.js)
   - 在 320px 与 390px 视口检查矢量分析、激光原理和光电效应画布边界及实际参数反馈，并验证模式按钮键盘切换。 [responsive-canvas-layout-round3.spec.js](../../tests/browser/responsive-canvas-layout-round3.spec.js)
+- [量子力学基础 - 大学物理互动可视化](../../physics/uni/quantum.html)
+  - 六个主题键盘按钮与活动面板；十一条滑杆标签和单位值同步；波函数/模型开关按下状态；五个实验先给短任务并折叠解释；测验按钮反馈播报；320px 布局和减少动态偏好。 [university-quantum-interactive-controls.spec.js](../../tests/browser/university-quantum-interactive-controls.spec.js)
 - [RLC 交流电路 · 阻抗与谐振 · 互动可视化](../../physics/uni/rlc-circuit.html)
   - 在 320px 与 390px 视口检查相平衡、胶体和 RLC 画布边界、温度/粒径/频率反馈及练习模式原生按钮切换。 [responsive-canvas-layout-round2.spec.js](../../tests/browser/responsive-canvas-layout-round2.spec.js)
 - [稳恒磁场 · 互动可视化](../../physics/uni/steady-magnetic.html)
@@ -932,7 +934,6 @@
 - [静电场 · 互动可视化](../../physics/uni/electrostatic-field.html)
 - [电磁感应 · 互动可视化](../../physics/uni/em-induction.html)
 - [原子核物理 · 大学物理互动可视化](../../physics/uni/nuclear.html)
-- [量子力学基础 - 大学物理互动可视化](../../physics/uni/quantum.html)
 - [相对论 · 互动可视化](../../physics/uni/relativity.html)
 - [振动与波 · 互动可视化](../../physics/uni/vibration-wave.html)
 - [共享传动轴工坊模拟 · 模拟世界](../../simulation-world/line-shaft-workshop.html)
