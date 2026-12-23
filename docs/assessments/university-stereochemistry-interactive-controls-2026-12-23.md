@@ -15,7 +15,8 @@
 
 - 实现前专项 6 项全部复现控件语义、滑杆标注、长定义首态和任务入口缺失。实现后桌面与移动各 6 项通过，共 12 项。
 - 回归覆盖四个主题按钮、三组模式按钮、三个滑杆可访问名称和值、任务提示与定义展开、练习答案状态播报及 320px 控件边界。
-- `npm run check:static` 通过，浏览器项目收集为桌面/移动各 2,555 项。完整 `npm run check` 通过：5,095 项浏览器回归通过、15 项按配置跳过、430 项页面冒烟通过，发布分组通过 1,666、22、2、4 项。`openspec validate --all --strict` 通过 521 项。
+- `npm run check:static` 通过，浏览器项目收集为桌面/移动各 2,562 项。最近一次完整检查日志显示 5,109 项浏览器回归通过、15 项按配置跳过、430 项页面冒烟通过，发布分组通过 1,673、22、2、4 项。`openspec validate --all --strict` 归档前通过 522 项。
+- 提交 `3c2a6e327f2e5e2fa95e5ce0d2ca268920f766d3` 的 [Actions #933](https://github.com/houjibo/knowledge-visual/actions/runs/51300649833) 检查、发布和部署验证均成功。公开 manifest revision 一致，`site_files_modified` 为 `false`，公开页面 SHA 与本地同为 `7f86688e80c652a7761df567d98b7ce36fe7ff2ad041396ffcb8aa9e082ce3d8`。
 - 390px 三个实验状态已浏览器实看，见[手性中心](../plans/interaction-redesign/images/university-stereochemistry-chiral-390-2026-12-23.png)、[R/S 标记](../plans/interaction-redesign/images/university-stereochemistry-rs-390-2026-12-23.png)和[异构体关系](../plans/interaction-redesign/images/university-stereochemistry-isomer-390-2026-12-23.png)。
 - 页面 SHA-256 为 `7f86688e80c652a7761df567d98b7ce36fe7ff2ad041396ffcb8aa9e082ce3d8`。专项测试 SHA-256 为 `bd181663734069e24b367cfe438f542df1db16b0e37cbbbb70dfab0f0e7ecf5a`。
 
@@ -23,3 +24,5 @@
 ## 边界
 
 模拟视口和自动化键盘回归不替代真实手机、屏幕阅读器及学习者试用。既有绘图和化学教学模型没有重新审订。页面继续保留 B 类。
+
+全量命令的所有测试阶段均产出通过汇总，但外围 zsh 收集命令在结束时因我使用只读特殊变量名 `status` 返回 1。该包装错误不来自项目检查阶段，已在有机机理报告中如实记录。

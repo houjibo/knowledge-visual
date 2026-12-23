@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：396；已登记部分交互证据：298；尚未登记：98。
+主题总数：396；已登记部分交互证据：299；尚未登记：97。
 
 ## 已登记部分交互证据
 
@@ -96,6 +96,8 @@
   - 大学酸碱页主题/理论/答案键盘按钮，六个滑杆标签与单位化数值，原理默认折叠及 pH 粒子实验的短任务，320px 布局，并修复沉淀解释面板切换。 [university-acid-base-interactive-controls.spec.js](../../tests/browser/university-acid-base-interactive-controls.spec.js)
 - [滴定分析 · 大学化学互动可视化](../../chemistry/uni/07-titration.html)
   - 强强、弱酸强碱、强酸弱碱的定量曲线；实际操作曲线、指示剂与有效计算后才可完成；手动与动画滴定、重置、输入纠错、首答计分、保存重试、键盘、320px、文件直开和发布子路径。 [university-titration-reliability.spec.js](../../tests/browser/university-titration-reliability.spec.js)
+- [有机反应机理 · 大学化学互动可视化](../../chemistry/uni/08-organic-mechanism.html)
+  - 大学有机机理主题切换后面板显示；SN1/SN2/E1/E2、立体化学和合成选择键盘语义及 aria-pressed；播放状态；三个滑杆标签与单位值同步；概念按需展开、首答计分和 320px 控件边界。 [university-organic-mechanism-interactive-controls.spec.js](../../tests/browser/university-organic-mechanism-interactive-controls.spec.js)
 - [波谱分析 · 大学化学互动可视化](../../chemistry/uni/09-spectroscopy.html)
   - 大学波谱页的四个主入口、IR/NMR/MS 模式与样品选择具名并通过 aria-pressed 提供状态；六个参数滑杆与可见标签关联，键盘改变时同步单位读数、可访问值与光谱绘图。补充 320px 触控目标与无溢出检查。 [university-spectroscopy-interactive-controls.spec.js](../../tests/browser/university-spectroscopy-interactive-controls.spec.js)
 - [应用电化学 · 互动可视化](../../chemistry/uni/applied-electrochem.html)
@@ -850,7 +852,6 @@
 - [化学与生活 - 互动可视化](../../chemistry/middle/12-chemistry-life.html)
 - [结构化学 · 大学化学互动可视化](../../chemistry/uni/04-structure.html)
 - [晶体结构 · 互动可视化](../../chemistry/uni/05-crystal.html)
-- [有机反应机理 · 大学化学互动可视化](../../chemistry/uni/08-organic-mechanism.html)
 - [配位化学 · 大学化学互动可视化](../../chemistry/uni/10-coordination.html)
 - [高分子化学 · 互动可视化](../../chemistry/uni/polymer.html)
 - [化学热力学 · 大学化学互动可视化](../../chemistry/uni/thermodynamics.html)
