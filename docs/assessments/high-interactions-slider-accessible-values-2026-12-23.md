@@ -22,6 +22,7 @@
 - `openspec validate --all --strict` 通过，518 项均有效。
 - 320px 下三个参数模式均无横向溢出，八个控件均可见且具有关联标签。390px 画面已实际查看。
 - 实现页 SHA-256 为 `780db14f53eb0d8c019c922aca1e61823fc236800713c91beb08dbf7f55a4b32`，专项测试 SHA-256 为 `48b0f29232843226f76f45407bdf07f00a87c5592ae58450b429e6539083af2f`，机器记录另列截图指纹。
+- GitHub Actions 在 `222271bc72c7c7bbb62fe99a56c8e6f5d8bb92b3` 全绿，构建、Pages 部署、`verify-deployment` 与已发布站点浏览器检查通过。
 - 页面仍保留 B 类，因为全页屏幕阅读器组合体验尚未完成审计。
 
 ## 限制

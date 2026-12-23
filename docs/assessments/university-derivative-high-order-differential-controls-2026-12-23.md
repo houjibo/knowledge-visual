@@ -16,7 +16,9 @@
 - 新专项在桌面与移动项目共 6 项通过，覆盖具名函数按钮、曲线状态、连续键盘调参、读数同步、模式状态隔离、定义域外反馈和 320px 布局。
 - 新专项与已有定义、连续探索、极值、定义域和练习回归共 28 项通过，无跳过。
 - `npm run check:static` 通过。浏览器项目覆盖收集核对为桌面 2,538、移动 2,538，总计 5,076。该计数是用例收集结果，不代表全站用例已在本地运行。
-- `openspec validate --all --strict` 通过，519 项均有效。
+- `openspec validate --all --strict` 通过，518 项均有效。
+- GitHub Actions 提交 `222271bc72c7c7bbb62fe99a56c8e6f5d8bb92b3` 全绿，包含完整桌面/移动测试、构建、Pages 部署和已发布站点浏览器核验。公开 `release-version.json` 返回相同 revision 且 `site_files_modified` 为 false。
+- 本地重复执行全资源探测时遇到 TLS 握手超时并中止。完整资源验证由通过的 CI `verify-deployment` job 提供。
 - 390px 高阶导数状态已实际查看。320px 两种模式均无横向溢出。
 - 实现页 SHA-256 为 `18ce3fe9915fb29bc6075ed878384e9f4bef74e4e8f13055475e447e0f9a8606`，专项测试 SHA-256 为 `acc4a8e5822d05b0ef5ebfe51852c64e88f3ee320ef3879e814d897749121cd6`。
 - 页面仍保留 B 类，公式推导和互动练习模式的内部控件仍待复核。

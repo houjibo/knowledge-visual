@@ -9,4 +9,4 @@
 - [x] 2.1 Register the new browser test in the package and release-browser group.
 - [x] 2.2 Update interaction evidence, assessment records, and the priority queue without changing course coverage claims.
 - [x] 2.3 Run the focused browser group, static checks, and full project check.
-- [ ] 2.4 Push the change and verify the published revision and page resources.
+- [x] 2.4 Push the change and verify the published revision and page resources.
