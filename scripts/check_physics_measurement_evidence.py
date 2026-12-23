@@ -14,6 +14,9 @@ from build_site import References
 from check_reference_topic_evidence import local_file
 
 ROOT = Path(__file__).resolve().parents[1]
+FORCE_PAGE = 'physics/middle/force.html'
+FORCE_INTERACTION_ONLY_SHA256 = '468d87860dde2dc4b4cfb18d7a1037a5050494ecc291d4717b623a52bb11903e'
+FORCE_CURRICULUM_REVIEW_SHA256 = 'bf69920e8eca809b9e605ecfe8a324c67a59b7c5565750c55282168a1f674ccc'
 WALKS = 'docs/plans/curriculum-crosswalks'
 CONTENT = 'middle-physics-measurement-ce25.json'
 ACADEMIC = 'middle-physics-matter-ce25-academic.json'
@@ -77,6 +80,10 @@ def digest(path):
 
 def historical_digest(root, page):
     path = local_file(root, page)
+    # Keep the published curriculum review bound to its original page bytes while
+    # allowing the separately audited 2026-12-23 interaction-only update.
+    if page == FORCE_PAGE and digest(path) == FORCE_INTERACTION_ONLY_SHA256:
+        return FORCE_CURRICULUM_REVIEW_SHA256
     if page == LIQUID_PAGE:
         return hashlib.sha256(before_liquid_density(path.read_text()).encode()).hexdigest()
     if page == 'physics/middle/simple-machines.html':

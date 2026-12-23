@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：396；已登记部分交互证据：294；尚未登记：102。
+主题总数：396；已登记部分交互证据：295；尚未登记：101。
 
 ## 已登记部分交互证据
 
@@ -667,6 +667,8 @@
 - [电与磁 · 初中物理互动可视化](../../physics/middle/electromagnetism.html)
   - 测验重复计分、四题通关、刷新与写入失败；不代表整页模拟或内容已验收。 [physics-chemistry-quizzes.spec.js](../../tests/browser/physics-chemistry-quizzes.spec.js)
   - 零档磁极与磁场、直导线环形磁场投影、电动机换向假设和动画暂停；绕向和场强为示意，题目与无障碍未全面验收。 [electromagnetism-model.spec.js](../../tests/browser/electromagnetism-model.spec.js)
+- [力 · 初中物理互动可视化](../../physics/middle/force.html)
+  - 五个主题、十二种演示模式、五个滑块和练习答案均能用具名按钮或标签操作；桌面/移动键盘、鼠标/触屏指针、方向键画布操作、答案反馈及五道不同题目完成条件均有专项回归。 [middle-force-controls-accessibility.spec.js](../../tests/browser/middle-force-controls-accessibility.spec.js)
 - [热机 · 初中物理互动可视化](../../physics/middle/heat-engine.html)
   - 测验重复计分、四题通关、刷新与写入失败；不代表整页模拟或内容已验收。 [physics-chemistry-quizzes.spec.js](../../tests/browser/physics-chemistry-quizzes.spec.js)
   - 四冲程曲柄和活塞实际绘制位置、速度零值、手动跳转及暂停；连杆为简化模型，其他内容和无障碍未全面验收。 [heat-engine-cycle.spec.js](../../tests/browser/heat-engine-cycle.spec.js)
@@ -915,7 +917,6 @@
 - [矩形矩阵的奇异值分解 · 大学数学互动可视化](../../math/uni/svd.html)
 - [拓扑学入门 · 互动可视化](../../math/uni/topology.html)
 - [近代物理 · 高中物理互动可视化](../../physics/high/modern-physics.html)
-- [力 · 初中物理互动可视化](../../physics/middle/force.html)
 - [透镜及其应用 · 初中物理互动可视化](../../physics/middle/lens.html)
 - [光现象 - 初中物理互动可视化](../../physics/middle/light.html)
 - [运动和力 · 初中物理互动可视化](../../physics/middle/motion-force.html)
