@@ -26,6 +26,12 @@ test.describe('初中杠杆新手挑战与旧模式兼容', () => {
     await expect(page.locator('#leverBalanceNext')).toBeDisabled();
     await press(page,'[data-lever-position="20"]','ArrowLeft');
     await expect(page.locator('[data-lever-position="15"]')).toBeFocused();
+    await press(page,'[data-lever-position="15"]','ArrowLeft');
+    await expect(page.locator('[data-lever-position="10"]')).toBeFocused();
+    await expect(page.locator('#leverFeedback')).toContainText('右端下沉');
+    await expect(page.locator('#leverBalanceNext')).toBeDisabled();
+    await press(page,'[data-lever-position="10"]','ArrowRight');
+    await expect(page.locator('[data-lever-position="15"]')).toBeFocused();
     await expect(page.locator('#leverBalanceNext')).toBeEnabled();
     await press(page,'[data-lever-position="15"]','ArrowRight');
     await expect(page.locator('[data-lever-position="20"]')).toBeFocused();
@@ -188,8 +194,9 @@ test.describe('初中杠杆新手挑战与旧模式兼容', () => {
     }
     await expect(page.locator('#leverBalanceNext')).toBeEnabled();
     await expect(page.locator('#leverFeedback')).toContainText('平衡');
-    await page.locator('#leverTicks [data-side=left][data-value="20"]').click();
+    await page.locator('#leverTicks [data-side=left][data-value="10"]').click();
     await expect(page.locator('#leverBalanceNext')).toBeDisabled();
+    await expect(page.locator('#leverFeedback')).toContainText('右端下沉');
     if(testInfo.project.name==='mobile'){
       const weight=await page.locator('#leverLeftWeight').boundingBox();
       const tick=await page.locator('#leverTicks [data-side=left][data-value="15"]').boundingBox();
@@ -198,8 +205,9 @@ test.describe('初中杠杆新手挑战与旧模式兼容', () => {
       await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[start]});
       await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:tick.x+tick.width/2,y:start.y}]});
       await client.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]});
-      await expect(page.locator('#leverLeftReading')).toContainText('2.0 m');
+      await expect(page.locator('#leverLeftReading')).toContainText('1.0 m');
       await expect(page.locator('#leverBalanceNext')).toBeDisabled();
+      await expect(page.locator('#leverFeedback')).toContainText('右端下沉');
       await page.evaluate(()=>scrollTo(0,0));
       await page.waitForTimeout(50);
       const scrollWeight=await page.locator('#leverLeftWeight').boundingBox();
@@ -209,7 +217,7 @@ test.describe('初中杠杆新手挑战与旧模式兼容', () => {
       await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:scrollStart.x,y:scrollStart.y-90}]});
       await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
       await expect.poll(()=>page.evaluate(()=>scrollY)).toBeGreaterThan(scrollBefore);
-      await expect(page.locator('#leverLeftReading')).toContainText('2.0 m');
+      await expect(page.locator('#leverLeftReading')).toContainText('1.0 m');
       await client.detach();
     }
   });
