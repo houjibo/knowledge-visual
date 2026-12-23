@@ -18,9 +18,11 @@
 - 专项与原有大学导数定义、高阶导数和微分回归共 26 项通过，无跳过。
 - `npm run check:static` 通过。`npm run check:browser-projects` 收集桌面 2,542、移动 2,542，共 5,084 项。该数字是收集结果，不表示全部用例已在本地执行。
 - `openspec validate --all --strict` 通过，519 项均有效。
+- GitHub Actions 提交 `1e33f899a68a11956c22bfaaf3941c2ea5bca464` 全绿，完整桌面/移动浏览器测试、构建、Pages 部署、资源核验与已发布页面浏览器检查通过。
+- 公开 `release-version.json` 返回该 revision 且 `site_files_modified` 为 `false`；已发布导数页 SHA-256 与本地源文件一致。
 - 390px 推导和练习页面截图已实际查看，见[推导步骤](../plans/interaction-redesign/images/university-derivative-derive-390-2026-12-23.png)和[互动练习](../plans/interaction-redesign/images/university-derivative-quiz-390-2026-12-23.png)。
 - 页面 SHA-256 为 `782547d73b038555af9fd02c3a6c507027955ec8ae56980be27dec489168f97a`，专项测试 SHA-256 为 `987112bc2e14118c0fc403e8de2249e07ead6052005edcee15633b3f1ba6e16e`。
 
 ## 边界
 
-模拟视口不能替代真实屏幕阅读器、真实手机或学生试用。本片不宣称完整无障碍审计或学习成效，提交、发布和公开 revision 验证仍待当前变更推送后完成。
+模拟视口不能替代真实屏幕阅读器、真实手机或学生试用。本片不宣称完整无障碍审计或学习成效。真实屏幕阅读器、真实手机和学生试用仍未覆盖。
