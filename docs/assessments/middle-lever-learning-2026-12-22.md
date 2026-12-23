@@ -16,7 +16,7 @@
 | 范围 | 结果 |
 |---|---|
 | 数值模型 | 54,756 组离散力臂与力值组合，验证力矩、转向、边界、支点重分配、0.1 m 输入和小数差值。 |
-| 浏览器专项 | 20 项，桌面和移动 Chromium 各运行一遍。覆盖闯关订正、方向键焦点、触摸拖动及取消、竖向滚动、五个连续参数与可达支点边界、集星去重及模式隔离、四个原模式和原练习、拒写存储、本地 `file://` 打开、模型缺失回退、减少动态偏好、桌面缩放等效窄视口和移动端 2 倍页面缩放。 |
+| 浏览器专项 | 22 项，桌面和移动 Chromium 各运行一遍。覆盖闯关订正、方向键焦点、触摸拖动及取消、竖向滚动、五个连续参数与可达支点边界、`15 × 0.7` 对 `10 × 1` 连续两次移动支点后的双臂和图示同步、极值力值与力臂、集星去重及模式隔离、四个原模式和原练习、拒写存储、本地 `file://` 打开、模型缺失回退、减少动态偏好、桌面缩放等效窄视口和移动端 2 倍页面缩放。 |
 | 历史边界 | 还原脚本验证三个新增块各有且仅有一组标记，重建结果与历史页摘要一致。 |
 | 小屏 | 320 × 640 首屏包含三种预测选择，无根页面水平滚动；390 × 844 运行触摸用例。 |
 | 生产登记 | 模型、静态检查、浏览器清单、发布浏览器组和交互证据索引均已登记。 |
@@ -46,4 +46,4 @@
 
 在包含后续页面更新的主线提交 [`99834519`](https://github.com/houjibo/knowledge-visual/commit/998345191a2be7b04b778e0c5acbbe1318a337b0) 上复核时，[Actions #51058010720](https://github.com/houjibo/knowledge-visual/actions/runs/51058010720) 全部成功，公开 revision 匹配，`site_files_modified` 为 `false`。正式页及 3 个杠杆资源与本地文件逐字节一致；公开桌面和移动 Chromium 模拟浏览器在 320px、390px 共通过 14 项断言。另用 Playwright WebKit 27.2 对公开页在 320、390、640 和 1280px 运行 24 项断言，全部通过。
 
-随后仅含文档和回归测试更新的主线提交 [`26e453f2`](https://github.com/houjibo/knowledge-visual/commit/26e453f254f40c8efd287dae38e7228b79222cde) 由 [Actions #51089975247](https://github.com/houjibo/knowledge-visual/actions/runs/51089975247) 完成桌面、移动全量交互回归，发布构建、部署与公开版本验收均成功，`site_files_modified=false`。该提交相对 `99834519` 未修改任何站点文件。真实手机、原生 Safari、Firefox、屏幕阅读器和真实师生试用仍未进行。
+随后仅含文档和回归测试更新的主线提交 [`92ac4dee`](https://github.com/houjibo/knowledge-visual/commit/92ac4dee378f05a094986e4c2329329e6315995e) 由 [Actions #51097191902](https://github.com/houjibo/knowledge-visual/actions/runs/51097191902) 完成桌面、移动全量交互回归，发布构建、部署与公开版本验收均成功，`site_files_modified=false`。该提交相对 `99834519` 未修改任何站点文件。真实手机、原生 Safari、Firefox、屏幕阅读器和真实师生试用仍未进行。

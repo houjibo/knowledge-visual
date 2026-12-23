@@ -24,7 +24,7 @@ def check():
     expected={p:digest((ROOT/p).read_bytes()) for p in ASSETS+[PAGE]}
     assert r['resource_sha256']==expected
     assert r['local_tests']['model_cases']==54756
-    assert r['local_tests']['browser_passed']==20
+    assert r['local_tests']['browser_passed']==22
     assert r['local_tests']['webkit_passed']==24
     assert r['local_tests']['page_scale_factor']==2
     assert r['local_tests']['keyboard']==r['local_tests']['touch']==r['local_tests']['failed_storage']==True
