@@ -140,6 +140,11 @@
   const fmt = (v, d=4) => Number(v).toFixed(d);
   const formatValue = (value, digits=4) => Number.isFinite(value) ? fmt(value, digits) : '未定义';
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  function updateRangeReadout(input, outputId, visibleText, spokenText) {
+    const output = document.getElementById(outputId);
+    if (output) output.textContent = visibleText;
+    if (input) input.setAttribute('aria-valuetext', spokenText);
+  }
 
   /* 视图状态 */
   const V = { xMin: -4, xMax: 4, yMin: -3, yMax: 5 };
@@ -552,7 +557,7 @@
   /* ========== 模式 3: 高阶导数 ========== */
   let higherState = { funcKey: 'sin(x)', showD1: true, showD2: true, showD3: false, x0: 1 };
 
-  function renderHigher() {
+  function renderHigher({updatePanel = true} = {}) {
     clearCV(); drawGrid();
     const fd = funcs[higherState.funcKey];
 
@@ -571,131 +576,201 @@
 
     /* 曲率标注 */
     const kappa = isFinite(d2) && isFinite(d1) ? Math.abs(d2) / Math.pow(1 + d1*d1, 1.5) : 0;
+    const concavity = !isFinite(d2) ? '—' : d2 > 0.01 ? '⬆️ 凹 (f\'\'>0)' : d2 < -0.01 ? '⬇️ 凸 (f\'\'<0)' : '➡️ 拐点附近';
 
     legendEl.innerHTML = '<span class="l-f">f(x)</span><span class="l-d1">f\'(x)</span><span class="l-d2">f\'\'(x)</span><span class="l-d3">f\'\'\'(x)</span>';
 
-    panel.innerHTML = `
-      <h3>📊 高阶导数可视化</h3>
-      <div class="equation">
-        f''(x) = <span class="eq-hl2">(f'(x))'</span> = lim<sub>h→0</sub> [f'(x+h) − f'(x)] / h<br/>
-        <span style="font-size:0.85em; color:#94a3b8">f''(x) 反映 f(x) 的凹凸性（曲率方向）</span>
-      </div>
-      <div class="func-select">
-        ${Object.keys(funcs).map(k => `<div class="func-btn ${higherState.funcKey===k?'active':''}" data-fk="${k}">${k}</div>`).join('')}
-      </div>
-      <div class="slider-row">
-        <label>x₀ =</label>
-        <input type="range" min="-2" max="2" step="0.1" value="${x0}" id="x0Slider2" />
-        <span class="val">${fmt(x0, 1)}</span>
-      </div>
-      <div class="mode-switch">
-        <div class="mode-btn ${higherState.showD1?'active':''}" id="tD1">f'(x)</div>
-        <div class="mode-btn ${higherState.showD2?'active':''}" id="tD2">f''(x)</div>
-        <div class="mode-btn ${higherState.showD3?'active':''}" id="tD3">f'''(x)</div>
-      </div>
-      <div class="info-grid">
-        <div><b>f(${fmt(x0,1)})</b> = ${isFinite(y0) ? fmt(y0,4) : '未定义'}</div>
-        <div><b>f'(${fmt(x0,1)})</b> = ${isFinite(d1) ? fmt(d1,4) : '未定义'}</div>
-        <div><b>f''(${fmt(x0,1)})</b> = ${isFinite(d2) ? fmt(d2,4) : '未定义'}</div>
-        <div><b>f'''(${fmt(x0,1)})</b> = ${isFinite(d3) ? fmt(d3,4) : '未定义'}</div>
-        <div><b>曲率 κ</b> = ${fmt(kappa, 4)}<br/><span style="font-size:11px;color:#64748b">|f''|/(1+f'²)^(3/2)</span></div>
-        <div><b>凹凸性</b><br/>${isFinite(d2) ? (d2 > 0.01 ? '⬆️ 凹 (f\'\'>0)' : d2 < -0.01 ? '⬇️ 凸 (f\'\'<0)' : '➡️ 拐点附近') : '—'}</div>
-      </div>
-      <div class="desc">
-        💡 <b>几何意义：</b><br/>
-        • <b>f'(x)</b> > 0 → 递增，< 0 → 递减<br/>
-        • <b>f''(x)</b> > 0 → 凹（开口朝上），< 0 → 凸<br/>
-        • <b>f''(x₀) = 0</b> 且变号 → 拐点<br/>
-        • <b>f'(x₀) = 0</b> 且 f''(x₀) < 0 → 极大值<br/>
-        • <b>f'(x₀) = 0</b> 且 f''(x₀) > 0 → 极小值
-      </div>
-    `;
+    if (updatePanel) {
+      panel.innerHTML = `
+        <h3>📊 高阶导数可视化</h3>
+        <div class="equation">
+          f''(x) = <span class="eq-hl2">(f'(x))'</span> = lim<sub>h→0</sub> [f'(x+h) − f'(x)] / h<br/>
+          <span style="font-size:0.85em; color:#94a3b8">f''(x) 反映 f(x) 的凹凸性（曲率方向）</span>
+        </div>
+        <div class="func-select" role="group" aria-label="高阶导数函数选择">
+          ${Object.keys(funcs).map(k => `<button type="button" class="func-btn ${higherState.funcKey===k?'active':''}" data-fk="${k}" aria-pressed="${higherState.funcKey===k}">${k}</button>`).join('')}
+        </div>
+        <div class="slider-row">
+          <label for="x0Slider2">x₀</label>
+          <input type="range" min="-2" max="2" step="0.1" value="${x0}" id="x0Slider2" aria-valuetext="x₀ = ${fmt(x0,1)}" />
+          <span class="val" id="higherX0Value">${fmt(x0, 1)}</span>
+        </div>
+        <div class="mode-switch" role="group" aria-label="高阶导数曲线">
+          <button type="button" class="mode-btn ${higherState.showD1?'active':''}" id="tD1" aria-label="一阶导数曲线" aria-pressed="${higherState.showD1}">f'(x)</button>
+          <button type="button" class="mode-btn ${higherState.showD2?'active':''}" id="tD2" aria-label="二阶导数曲线" aria-pressed="${higherState.showD2}">f''(x)</button>
+          <button type="button" class="mode-btn ${higherState.showD3?'active':''}" id="tD3" aria-label="三阶导数曲线" aria-pressed="${higherState.showD3}">f'''(x)</button>
+        </div>
+        <div class="info-grid">
+          <div><b id="higherFxLabel">f(${fmt(x0,1)})</b> = <span id="higherFxValue">${isFinite(y0) ? fmt(y0,4) : '未定义'}</span></div>
+          <div><b id="higherD1Label">f'(${fmt(x0,1)})</b> = <span id="higherD1Value">${isFinite(d1) ? fmt(d1,4) : '未定义'}</span></div>
+          <div><b id="higherD2Label">f''(${fmt(x0,1)})</b> = <span id="higherD2Value">${isFinite(d2) ? fmt(d2,4) : '未定义'}</span></div>
+          <div><b id="higherD3Label">f'''(${fmt(x0,1)})</b> = <span id="higherD3Value">${isFinite(d3) ? fmt(d3,4) : '未定义'}</span></div>
+          <div><b>曲率 κ</b> = <span id="higherCurvature">${fmt(kappa, 4)}</span><br/><span style="font-size:11px;color:#64748b">|f''|/(1+f'²)^(3/2)</span></div>
+          <div><b>凹凸性</b><br/><span id="higherConcavity">${concavity}</span></div>
+        </div>
+        <div class="desc">
+          💡 <b>几何意义：</b><br/>
+          • <b>f'(x)</b> > 0 → 递增，< 0 → 递减<br/>
+          • <b>f''(x)</b> > 0 → 凹（开口朝上），< 0 → 凸<br/>
+          • <b>f''(x₀) = 0</b> 且变号 → 拐点<br/>
+          • <b>f'(x₀) = 0</b> 且 f''(x₀) < 0 → 极大值<br/>
+          • <b>f'(x₀) = 0</b> 且 f''(x₀) > 0 → 极小值
+        </div>
+      `;
 
-    panel.querySelectorAll('.func-btn').forEach(b => b.addEventListener('click', () => { higherState.funcKey = b.dataset.fk; renderHigher(); }));
-    document.getElementById('x0Slider2')?.addEventListener('input', e => { higherState.x0 = parseFloat(e.target.value); renderHigher(); });
-    document.getElementById('tD1')?.addEventListener('click', () => { higherState.showD1 = !higherState.showD1; renderHigher(); });
-    document.getElementById('tD2')?.addEventListener('click', () => { higherState.showD2 = !higherState.showD2; renderHigher(); });
-    document.getElementById('tD3')?.addEventListener('click', () => { higherState.showD3 = !higherState.showD3; renderHigher(); });
+      panel.querySelectorAll('.func-btn').forEach(button => button.addEventListener('click', () => {
+        higherState.funcKey = button.dataset.fk;
+        panel.querySelectorAll('.func-btn').forEach(option => {
+          const selected = option.dataset.fk === higherState.funcKey;
+          option.classList.toggle('active', selected);
+          option.setAttribute('aria-pressed', String(selected));
+        });
+        renderHigher({updatePanel: false});
+      }));
+      document.getElementById('x0Slider2')?.addEventListener('input', event => {
+        higherState.x0 = parseFloat(event.target.value);
+        updateRangeReadout(event.target, 'higherX0Value', fmt(higherState.x0, 1), `x₀ = ${fmt(higherState.x0, 1)}`);
+        renderHigher({updatePanel: false});
+      });
+      [['tD1', 'showD1'], ['tD2', 'showD2'], ['tD3', 'showD3']].forEach(([id, stateKey]) => {
+        document.getElementById(id)?.addEventListener('click', event => {
+          higherState[stateKey] = !higherState[stateKey];
+          event.currentTarget.classList.toggle('active', higherState[stateKey]);
+          event.currentTarget.setAttribute('aria-pressed', String(higherState[stateKey]));
+          renderHigher({updatePanel: false});
+        });
+      });
+    } else {
+      const valueUpdates = [
+        ['higherFxLabel', `f(${fmt(x0,1)})`], ['higherFxValue', isFinite(y0) ? fmt(y0,4) : '未定义'],
+        ['higherD1Label', `f'(${fmt(x0,1)})`], ['higherD1Value', isFinite(d1) ? fmt(d1,4) : '未定义'],
+        ['higherD2Label', `f''(${fmt(x0,1)})`], ['higherD2Value', isFinite(d2) ? fmt(d2,4) : '未定义'],
+        ['higherD3Label', `f'''(${fmt(x0,1)})`], ['higherD3Value', isFinite(d3) ? fmt(d3,4) : '未定义'],
+        ['higherCurvature', fmt(kappa,4)], ['higherConcavity', concavity],
+      ];
+      valueUpdates.forEach(([id, value]) => {
+        const output = document.getElementById(id);
+        if (output) output.textContent = value;
+      });
+      updateRangeReadout(document.getElementById('x0Slider2'), 'higherX0Value', fmt(x0, 1), `x₀ = ${fmt(x0, 1)}`);
+    }
   }
 
   /* ========== 模式 4: 微分 ========== */
   let diffState = { x0: 1, dx: 0.8, funcKey: 'x³' };
 
-  function renderDifferential() {
+  function renderDifferential({updatePanel = true} = {}) {
     clearCV(); drawGrid();
     const fd = funcs[diffState.funcKey];
-    const { x0, f, df } = fd;
+    const { x0 } = diffState;
+    const { f, df } = fd;
     const dx = diffState.dx;
     const y0 = f(x0);
     const dy_exact = f(x0 + dx) - y0;
     const dy_approx = df(x0) * dx;
+    const error = Math.abs(dy_exact - dy_approx);
+    const relativeError = Number.isFinite(dy_exact) && dy_exact !== 0 ? fmt(error / Math.abs(dy_exact) * 100, 2) + '%' : '—';
 
     /* 绘制函数 */
     drawFunc(f, '#3b82f6', 2.5);
 
-    /* 切线 */
+    /* 切线与增量只在函数有定义的区域绘制 */
     const slope = df(x0);
     const ext = 4;
-    drawLine(x0 - ext, y0 - slope*ext, x0 + ext, y0 + slope*ext, '#ef4444', 2);
+    if (Number.isFinite(y0) && Number.isFinite(slope)) {
+      drawLine(x0 - ext, y0 - slope*ext, x0 + ext, y0 + slope*ext, '#ef4444', 2);
+    }
 
     /* Δx 标注 */
-    drawLine(x0, y0, x0 + dx, y0, 'rgba(6,182,212,0.5)', 1.5, [3,3]);
+    if (Number.isFinite(y0)) drawLine(x0, y0, x0 + dx, y0, 'rgba(6,182,212,0.5)', 1.5, [3,3]);
     /* dy (切线上的增量) */
-    drawLine(x0 + dx, y0, x0 + dx, y0 + dy_approx, '#06b6d4', 2.5);
+    if (Number.isFinite(y0) && Number.isFinite(dy_approx)) {
+      drawLine(x0 + dx, y0, x0 + dx, y0 + dy_approx, '#06b6d4', 2.5);
+    }
     /* 实际增量 */
     const yActual = f(x0 + dx);
-    if (isFinite(yActual)) {
+    if (isFinite(yActual) && Number.isFinite(y0) && Number.isFinite(dy_approx)) {
       drawLine(x0 + dx, y0 + dy_approx, x0 + dx, yActual, '#f59e0b', 2);
       drawPoint(x0 + dx, yActual, 4, '#f59e0b');
     }
 
-    drawPoint(x0, y0, 6, '#ef4444', `(${fmt(x0,1)}, ${fmt(y0,2)})`, 'bottom');
+    if (isFinite(y0)) drawPoint(x0, y0, 6, '#ef4444', `(${fmt(x0,1)}, ${fmt(y0,2)})`, 'bottom');
 
     /* 标注 */
-    const [pxDx] = toP(x0 + dx/2, 0);
-    const [, pyDx] = toP(0, y0);
-    ctx.fillStyle = '#06b6d4'; ctx.font = '13px "PingFang SC"'; ctx.textAlign = 'center';
-    ctx.fillText('dx = Δx', toP(x0 + dx/2, y0)[0], pyDx + 18);
+    if (Number.isFinite(y0)) {
+      const [, pyDx] = toP(0, y0);
+      ctx.fillStyle = '#06b6d4'; ctx.font = '13px "PingFang SC"'; ctx.textAlign = 'center';
+      ctx.fillText('dx = Δx', toP(x0 + dx/2, y0)[0], pyDx + 18);
+    }
 
     legendEl.innerHTML = '<span class="l-f">f(x)</span><span class="l-tan">切线</span><span class="l-df">dy = f\'(x₀)·dx</span><span class="l-d2">Δy − dy（误差）</span>';
 
-    panel.innerHTML = `
-      <h3>💧 微分的概念</h3>
-      <div class="equation">
-        <span class="eq-hlb">dy</span> = f'(x₀) · dx<br/>
-        <span style="font-size:0.85em; color:#94a3b8">微分 dy 是增量 Δy 的线性主部</span>
-      </div>
-      <div class="func-select">
-        ${Object.keys(funcs).map(k => `<div class="func-btn ${diffState.funcKey===k?'active':''}" data-fk="${k}">${k}</div>`).join('')}
-      </div>
-      <div class="slider-row">
-        <label>x₀ =</label>
-        <input type="range" min="-2" max="2" step="0.1" value="${x0}" id="x0Slider3" />
-        <span class="val">${fmt(x0, 1)}</span>
-      </div>
-      <div class="slider-row">
-        <label>dx =</label>
-        <input type="range" min="0.01" max="1.5" step="0.01" value="${fmt(dx,2)}" id="dxSlider3" />
-        <span class="val" style="color:var(--diff)">${fmt(dx, 2)}</span>
-      </div>
-      <div class="info-grid">
-        <div><b>Δy</b> = f(x₀+dx) − f(x₀)<br/>= ${fmt(dy_exact, 6)}</div>
-        <div><b>dy</b> = f'(x₀)·dx<br/>= ${fmt(dy_approx, 6)}</div>
-        <div><b>误差</b> = |Δy − dy|<br/>= ${fmt(Math.abs(dy_exact - dy_approx), 6)}</div>
-        <div><b>相对误差</b><br/>= ${dy_exact !== 0 ? fmt(Math.abs(dy_exact - dy_approx)/Math.abs(dy_exact)*100, 2) + '%' : '—'}</div>
-      </div>
-      <div class="desc">
-        💡 <b>微分的本质：</b>用切线（直线）近似代替曲线。当 dx 很小时，dy ≈ Δy，误差是 dx 的高阶无穷小。<br/><br/>
-        <b>应用：</b><br/>
-        • 近似计算：f(x₀+dx) ≈ f(x₀) + f'(x₀)·dx<br/>
-        • 微分形式不变性：dy = f'(u)·du 对复合函数也成立<br/>
-        • 链式法则的基础：dy/dx = (dy/du)·(du/dx)
-      </div>
-    `;
+    if (updatePanel) {
+      panel.innerHTML = `
+        <h3>💧 微分的概念</h3>
+        <div class="equation">
+          <span class="eq-hlb">dy</span> = f'(x₀) · dx<br/>
+          <span style="font-size:0.85em; color:#94a3b8">微分 dy 是增量 Δy 的线性主部</span>
+        </div>
+        <div class="func-select" role="group" aria-label="微分函数选择">
+          ${Object.keys(funcs).map(k => `<button type="button" class="func-btn ${diffState.funcKey===k?'active':''}" data-fk="${k}" aria-pressed="${diffState.funcKey===k}">${k}</button>`).join('')}
+        </div>
+        <div class="slider-row">
+          <label for="x0Slider3">x₀</label>
+          <input type="range" min="-2" max="2" step="0.1" value="${x0}" id="x0Slider3" aria-valuetext="x₀ = ${fmt(x0,1)}" />
+          <span class="val" id="differentialX0Value">${fmt(x0, 1)}</span>
+        </div>
+        <div class="slider-row">
+          <label for="dxSlider3">dx</label>
+          <input type="range" min="0.01" max="1.5" step="0.01" value="${fmt(dx,2)}" id="dxSlider3" aria-valuetext="dx = ${fmt(dx,2)}" />
+          <span class="val" id="dxValue" style="color:var(--diff)">${fmt(dx, 2)}</span>
+        </div>
+        <div class="info-grid">
+          <div><b>Δy</b> = f(x₀+dx) − f(x₀)<br/>= <span id="dyExactValue">${formatValue(dy_exact, 6)}</span></div>
+          <div><b>dy</b> = f'(x₀)·dx<br/>= <span id="dyLinearValue">${formatValue(dy_approx, 6)}</span></div>
+          <div><b>误差</b> = |Δy − dy|<br/>= <span id="dyErrorValue">${formatValue(error, 6)}</span></div>
+          <div><b>相对误差</b><br/>= <span id="dyRelativeErrorValue">${relativeError}</span></div>
+        </div>
+        <div class="desc">
+          💡 <b>微分的本质：</b>用切线（直线）近似代替曲线。当 dx 很小时，dy ≈ Δy，误差是 dx 的高阶无穷小。<br/><br/>
+          <b>应用：</b><br/>
+          • 近似计算：f(x₀+dx) ≈ f(x₀) + f'(x₀)·dx<br/>
+          • 微分形式不变性：dy = f'(u)·du 对复合函数也成立<br/>
+          • 链式法则的基础：dy/dx = (dy/du)·(du/dx)
+        </div>
+      `;
 
-    panel.querySelectorAll('.func-btn').forEach(b => b.addEventListener('click', () => { diffState.funcKey = b.dataset.fk; renderDifferential(); }));
-    document.getElementById('x0Slider3')?.addEventListener('input', e => { diffState.x0 = parseFloat(e.target.value); renderDifferential(); });
-    document.getElementById('dxSlider3')?.addEventListener('input', e => { diffState.dx = parseFloat(e.target.value); renderDifferential(); });
+      panel.querySelectorAll('.func-btn').forEach(button => button.addEventListener('click', () => {
+        diffState.funcKey = button.dataset.fk;
+        panel.querySelectorAll('.func-btn').forEach(option => {
+          const selected = option.dataset.fk === diffState.funcKey;
+          option.classList.toggle('active', selected);
+          option.setAttribute('aria-pressed', String(selected));
+        });
+        renderDifferential({updatePanel: false});
+      }));
+      document.getElementById('x0Slider3')?.addEventListener('input', event => {
+        diffState.x0 = parseFloat(event.target.value);
+        renderDifferential({updatePanel: false});
+      });
+      document.getElementById('dxSlider3')?.addEventListener('input', event => {
+        diffState.dx = parseFloat(event.target.value);
+        renderDifferential({updatePanel: false});
+      });
+    } else {
+      updateRangeReadout(document.getElementById('x0Slider3'), 'differentialX0Value', fmt(x0, 1), `x₀ = ${fmt(x0, 1)}`);
+      updateRangeReadout(document.getElementById('dxSlider3'), 'dxValue', fmt(dx, 2), `dx = ${fmt(dx, 2)}`);
+      const valueUpdates = [
+        ['dyExactValue', formatValue(dy_exact, 6)],
+        ['dyLinearValue', formatValue(dy_approx, 6)],
+        ['dyErrorValue', formatValue(error, 6)],
+        ['dyRelativeErrorValue', relativeError],
+      ];
+      valueUpdates.forEach(([id, value]) => {
+        const output = document.getElementById(id);
+        if (output) output.textContent = value;
+      });
+    }
   }
 
   /* ========== 模式 5: 互动练习 ========== */

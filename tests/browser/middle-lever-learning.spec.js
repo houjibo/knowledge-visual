@@ -120,7 +120,7 @@ test.describe('初中杠杆新手挑战与旧模式兼容', () => {
     await expect(page.locator('.quiz-opt').first()).toHaveAttribute('role','radio');
     await expect(page.locator('.quiz-opt').first()).toHaveAttribute('tabindex','0');
     for(let i=0;i<4;i++) await page.locator('.quiz').nth(i).locator('.quiz-opt[data-correct=true]').click();
-    await expect(page.locator('.quiz-fb').last()).toContainText('已记录完成');
+    await expect(page.locator('.quiz-fb').last()).toContainText('完成记录已保存');
     await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('kv-physics-middle-progress')||'{}')['simple-machines'])).toBeTruthy();
   });
   test('手机触摸或键盘操作无横向溢出', async ({page}) => {
