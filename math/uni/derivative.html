@@ -73,6 +73,10 @@
   .step.active { background: rgba(124,58,237,0.12); border-left-color: var(--deriv); }
   .step .sn { display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: var(--primary); color: white; text-align: center; line-height: 22px; font-size: 11px; margin-right: 8px; font-weight: 700; }
   .step.active .sn { background: var(--deriv); }
+  .derive-step-position { color: #cbd5e1; font-size: 13px; margin: 8px 0; }
+  .derive-step-progress { display: block; width: 100%; height: 8px; accent-color: var(--deriv); }
+  .derive-details { margin: 10px 0; border-top: 1px solid rgba(255,255,255,0.08); }
+  .derive-details summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: #c4b5fd; font-size: 13px; }
 
   .desc { font-size: 13px; color: #94a3b8; line-height: 1.7; margin: 10px 0; padding: 10px; background: rgba(255,255,255,0.03); border-radius: 8px; }
   .definition-explanation { margin-top: 10px; }
@@ -81,15 +85,17 @@
   .quiz { margin-top: 14px; padding: 16px; background: rgba(124,58,237,0.08); border-radius: 12px; border: 1px solid rgba(124,58,237,0.3); }
   .quiz-q { font-size: 14px; margin-bottom: 12px; line-height: 1.6; }
   .quiz-opts { display: grid; gap: 8px; }
-  .quiz-opt { padding: 10px 14px; background: rgba(255,255,255,0.05); border-radius: 8px; cursor: pointer; font-size: 13px; transition: all .2s; border: 1px solid transparent; }
+  .quiz-opt { min-height: 44px; width: 100%; padding: 10px 14px; background: rgba(255,255,255,0.05); border-radius: 8px; cursor: pointer; font-family: inherit; color: inherit; text-align: left; font-size: 13px; transition: all .2s; border: 1px solid transparent; }
   .quiz-opt:hover { background: rgba(255,255,255,0.1); }
+  .quiz-opt:focus-visible { outline: 3px solid #fbbf24; outline-offset: 2px; }
+  .quiz-opt[aria-disabled="true"] { cursor: default; }
   .quiz-opt.correct { background: rgba(16,185,129,0.25); border-color: #10b981; }
   .quiz-opt.wrong { background: rgba(239,68,68,0.25); border-color: #ef4444; }
   .quiz-feedback { margin-top: 10px; font-size: 13px; min-height: 20px; line-height: 1.5; }
   .quiz-nav { display: flex; gap: 8px; margin-top: 12px; }
   .quiz-nav button { padding: 6px 16px; border-radius: 8px; border: none; cursor: pointer; font-size: 13px; background: var(--primary); color: white; }
   .quiz-nav button:hover { opacity: 0.85; }
-  .quiz-nav button:disabled { opacity: 0.4; cursor: default; }
+  .quiz-nav button:disabled, .quiz-nav button[aria-disabled="true"] { opacity: 0.4; cursor: default; }
   .quiz-score { font-size: 13px; color: #94a3b8; margin-top: 8px; }
 
   .formula-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px; }
@@ -499,7 +505,7 @@
   ];
   let derivIdx = 0, derivStep = 0;
 
-  function renderDerive() {
+  function renderDerive({focusSelector = null} = {}) {
     clearCV(); drawGrid();
     const d = derivations[derivIdx];
     drawFunc(d.f, '#3b82f6', 2.5);
@@ -519,22 +525,31 @@
 
     panel.innerHTML = `
       <h3>📝 求导公式推导</h3>
-      <div class="equation" style="font-size:1.3rem; color:#c4b5fd;">${d.title}</div>
-      <div class="func-select">
-        ${derivations.map((dd, i) => `<div class="func-btn ${i===derivIdx?'active':''}" data-di="${i}">${dd.title.split('=')[0].trim()}</div>`).join('')}
+      <div class="equation" id="deriveFormula" style="font-size:1.3rem; color:#c4b5fd;">${d.title}</div>
+      <div class="func-select" role="group" aria-label="导数公式选择">
+        ${derivations.map((dd, i) => `<button type="button" class="func-btn ${i===derivIdx?'active':''}" data-di="${i}" aria-pressed="${i===derivIdx}">${dd.title.split('=')[0].trim()}</button>`).join('')}
       </div>
-      <div class="steps">
-        ${d.steps.map((s, i) => `<div class="step ${i<=derivStep?'active':''}"><span class="sn">${i+1}</span>${s}</div>`).join('')}
-      </div>
+      <div class="derive-step-position" id="deriveStepPosition" aria-live="polite">步骤 ${derivStep + 1} / ${d.steps.length}</div>
+      <progress class="derive-step-progress" value="${derivStep + 1}" max="${d.steps.length}" aria-label="公式推导进度"></progress>
+      <div class="step active derive-current-step" id="deriveCurrentStep" aria-live="polite" aria-atomic="true"><span class="sn">${derivStep + 1}</span>${d.steps[derivStep]}</div>
+      <details class="derive-details" id="deriveAllSteps">
+        <summary>查看完整推导步骤</summary>
+        <div class="steps">
+          ${d.steps.map((s, i) => `<div class="step ${i===derivStep?'active':''}"><span class="sn">${i+1}</span>${s}</div>`).join('')}
+        </div>
+      </details>
       <div class="quiz-nav">
-        <button id="prevS" ${derivStep<=0?'disabled':''} style="padding:6px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;background:var(--primary);color:white;">◀ 上一步</button>
-        <button id="nextS" ${derivStep>=d.steps.length-1?'disabled':''} style="padding:6px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;background:var(--primary);color:white;">下一步 ▶</button>
+        <button type="button" id="prevS" aria-disabled="${derivStep<=0}" style="padding:6px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;background:var(--primary);color:white;">◀ 上一步</button>
+        <button type="button" id="nextS" aria-disabled="${derivStep>=d.steps.length-1}" style="padding:6px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;background:var(--primary);color:white;">下一步 ▶</button>
       </div>
       <div class="desc" style="margin-top:12px;">${d.example}</div>
-      <div class="desc">
-        📋 <b>常用导数公式表：</b>
+      <details class="derive-details" id="deriveFormulaReference">
+        <summary>查看常用导数公式表</summary>
         <table class="formula-table">
+          <thead>
           <tr><th>f(x)</th><th>f'(x)</th></tr>
+          </thead>
+          <tbody>
           <tr><td>xⁿ</td><td>n·xⁿ⁻¹</td></tr>
           <tr><td>sin x</td><td>cos x</td></tr>
           <tr><td>cos x</td><td>−sin x</td></tr>
@@ -545,13 +560,29 @@
           <tr><td>tan x</td><td>sec²x</td></tr>
           <tr><td>arcsin x</td><td>1/√(1−x²)</td></tr>
           <tr><td>arctan x</td><td>1/(1+x²)</td></tr>
+          </tbody>
         </table>
-      </div>
+      </details>
     `;
 
-    panel.querySelectorAll('.func-btn').forEach(b => b.addEventListener('click', () => { derivIdx = parseInt(b.dataset.di); derivStep = 0; renderDerive(); }));
-    document.getElementById('prevS')?.addEventListener('click', () => { if (derivStep > 0) { derivStep--; renderDerive(); }});
-    document.getElementById('nextS')?.addEventListener('click', () => { if (derivStep < d.steps.length - 1) { derivStep++; renderDerive(); }});
+    panel.querySelectorAll('.func-btn').forEach(button => button.addEventListener('click', () => {
+      derivIdx = Number(button.dataset.di);
+      derivStep = 0;
+      renderDerive({focusSelector: `.func-btn[data-di="${derivIdx}"]`});
+    }));
+    document.getElementById('prevS')?.addEventListener('click', () => {
+      if (derivStep > 0) {
+        derivStep--;
+        renderDerive({focusSelector: '#prevS'});
+      }
+    });
+    document.getElementById('nextS')?.addEventListener('click', () => {
+      if (derivStep < d.steps.length - 1) {
+        derivStep++;
+        renderDerive({focusSelector: '#nextS'});
+      }
+    });
+    if (focusSelector) panel.querySelector(focusSelector)?.focus({preventScroll: true});
   }
 
   /* ========== 模式 3: 高阶导数 ========== */
@@ -784,9 +815,10 @@
     { q: 'dy = f\'(x)dx 表示什么？', opts: ['函数的增量', '函数的微分（切线增量）', '导数', '极限'], ans: 1, explain: '微分 dy 是切线上的增量，是 Δy 的线性近似' },
     { q: 'lim(Δx→0) [f(x₀+Δx)−f(x₀)]/Δx 是？', opts: ['Δy', 'dy', 'f\'(x₀)', 'f(x₀)'], ans: 2, explain: '这正是导数 f\'(x₀) 的极限定义' }
   ];
-  let qIdx = 0, qAnswered = false, qScore = 0, qTotal = 0;
+  let qIdx = 0;
+  let quizAnswers = Array(quizBank.length).fill(null);
 
-  function renderQuiz() {
+  function renderQuiz({focusSelector = null} = {}) {
     clearCV();
     V.xMin = -4; V.xMax = 4; V.yMin = -3; V.yMax = 5;
     drawGrid();
@@ -805,51 +837,69 @@
     ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 26px "PingFang SC"'; ctx.textAlign = 'center';
     ctx.fillText(`第 ${qIdx+1} / ${quizBank.length} 题`, W/2, H/2 - 15);
     ctx.font = '16px "PingFang SC"'; ctx.fillStyle = '#94a3b8';
+    const qTotal = quizAnswers.filter(answer => answer !== null).length;
+    const qScore = quizAnswers.reduce((score, answer, index) => score + (answer === quizBank[index].ans ? 1 : 0), 0);
     ctx.fillText(`得分：${qScore} / ${qTotal}`, W/2, H/2 + 15);
 
     legendEl.innerHTML = '';
     const q = quizBank[qIdx];
+    const answer = quizAnswers[qIdx];
+    const feedback = answer === null ? '' : answer === q.ans
+      ? `✅ 正确！${q.explain}`
+      : `❌ 错误。${q.explain}`;
 
     panel.innerHTML = `
       <h3>🏆 导数与微分 — 互动练习</h3>
       <div class="quiz">
-        <div class="quiz-q" style="font-size:15px; font-weight:600;">${q.q}</div>
-        <div class="quiz-opts">
-          ${q.opts.map((o, i) => `<div class="quiz-opt" data-oi="${i}">${String.fromCharCode(65+i)}. ${o}</div>`).join('')}
+        <div class="quiz-q" id="quizQuestion" style="font-size:15px; font-weight:600;">${q.q}</div>
+        <div class="quiz-opts" role="group" aria-labelledby="quizQuestion">
+          ${q.opts.map((o, i) => {
+            const isSelected = answer === i;
+            const isCorrect = answer !== null && i === q.ans;
+            const isWrongChoice = isSelected && answer !== q.ans;
+            return `<button type="button" class="quiz-opt ${isCorrect?'correct':''} ${isWrongChoice?'wrong':''}" data-oi="${i}" aria-pressed="${isSelected}" aria-disabled="${answer !== null}" aria-describedby="qFb">${String.fromCharCode(65+i)}. ${o}</button>`;
+          }).join('')}
         </div>
-        <div class="quiz-feedback" id="qFb"></div>
+        <div class="quiz-feedback" id="qFb" role="status" aria-live="polite" aria-atomic="true">${feedback}</div>
         <div class="quiz-nav">
-          <button id="prevQ" ${qIdx<=0?'disabled':''}>◀ 上一题</button>
-          <button id="nextQ" ${qIdx>=quizBank.length-1?'disabled':''}>下一题 ▶</button>
-          <button id="resetQ">🔄 重置</button>
+          <button type="button" id="prevQ" aria-disabled="${qIdx<=0}">◀ 上一题</button>
+          <button type="button" id="nextQ" aria-disabled="${qIdx>=quizBank.length-1}">下一题 ▶</button>
+          <button type="button" id="resetQ">🔄 重置</button>
         </div>
-        <div class="quiz-score">进度：${qIdx+1}/${quizBank.length} | 正确率：${qTotal > 0 ? Math.round(qScore/qTotal*100) : 0}%${typeof PageProgress !== 'undefined' && PageProgress.isDone('derivative') ? ' · ✅ 已记录完成' : ''}</div>
+        <div class="quiz-score" id="quizScore">进度：${qIdx+1}/${quizBank.length} | 已答 ${qTotal} / ${quizBank.length} | 答对 ${qScore} | 正确率：${qTotal > 0 ? Math.round(qScore/qTotal*100) : 0}%${typeof PageProgress !== 'undefined' && PageProgress.isDone('derivative') ? ' · ✅ 已记录完成' : ''}</div>
       </div>
     `;
 
-    qAnswered = false;
-    panel.querySelectorAll('.quiz-opt').forEach(opt => {
-      opt.addEventListener('click', () => {
-        if (qAnswered) return;
-        qAnswered = true; qTotal++;
-        const oi = parseInt(opt.dataset.oi);
-        const fb = document.getElementById('qFb');
-        if (oi === q.ans) {
-          opt.classList.add('correct'); qScore++;
-          fb.innerHTML = `✅ 正确！${q.explain}`; fb.style.color = '#10b981';
-        } else {
-          opt.classList.add('wrong');
-          panel.querySelectorAll('.quiz-opt')[q.ans].classList.add('correct');
-          fb.innerHTML = `❌ 错误。${q.explain}`; fb.style.color = '#ef4444';
-        }
-        if (typeof PageProgress !== 'undefined' && qScore >= Math.ceil(quizBank.length * 0.6) && !PageProgress.isDone('derivative')) {
+    panel.querySelectorAll('.quiz-opt').forEach(button => {
+      button.addEventListener('click', () => {
+        if (quizAnswers[qIdx] !== null) return;
+        const selectedIndex = Number(button.dataset.oi);
+        quizAnswers[qIdx] = selectedIndex;
+        const nextScore = quizAnswers.reduce((score, selected, index) => score + (selected === quizBank[index].ans ? 1 : 0), 0);
+        if (typeof PageProgress !== 'undefined' && nextScore >= Math.ceil(quizBank.length * 0.6) && !PageProgress.isDone('derivative')) {
           PageProgress.markDone('derivative');
         }
+        renderQuiz({focusSelector: `.quiz-opt[data-oi="${selectedIndex}"]`});
       });
     });
-    document.getElementById('prevQ')?.addEventListener('click', () => { if (qIdx > 0) { qIdx--; renderQuiz(); }});
-    document.getElementById('nextQ')?.addEventListener('click', () => { if (qIdx < quizBank.length - 1) { qIdx++; renderQuiz(); }});
-    document.getElementById('resetQ')?.addEventListener('click', () => { qIdx = 0; qScore = 0; qTotal = 0; renderQuiz(); });
+    document.getElementById('prevQ')?.addEventListener('click', () => {
+      if (qIdx > 0) {
+        qIdx--;
+        renderQuiz({focusSelector: '#prevQ'});
+      }
+    });
+    document.getElementById('nextQ')?.addEventListener('click', () => {
+      if (qIdx < quizBank.length - 1) {
+        qIdx++;
+        renderQuiz({focusSelector: '#nextQ'});
+      }
+    });
+    document.getElementById('resetQ')?.addEventListener('click', () => {
+      qIdx = 0;
+      quizAnswers = Array(quizBank.length).fill(null);
+      renderQuiz({focusSelector: '#resetQ'});
+    });
+    if (focusSelector) panel.querySelector(focusSelector)?.focus({preventScroll: true});
   }
 
   /* ========== 主循环 ========== */

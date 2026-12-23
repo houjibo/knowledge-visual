@@ -4,7 +4,9 @@
 
 [大学图论键盘建图控件](university-graph-keyboard-authoring-controls-2026-12-23.md)为画布建点、连边、删点和移动提供原生表单替代，覆盖桌面与移动回归；真实读屏器和设备试用仍待完成。
 
-[大学导数高阶与微分控件](university-derivative-high-order-differential-controls-2026-12-23.md)为两个模式补具名按钮、关联滑块与稳定键盘焦点，并修复微分初态 NaN；公式推导和练习模式仍待复核。
+[大学导数高阶与微分控件](university-derivative-high-order-differential-controls-2026-12-23.md)为两个模式补具名按钮、关联滑块与稳定键盘焦点，并修复微分初态 NaN。
+
+[大学导数公式推导与互动练习控件](university-derivative-derive-quiz-controls-2026-12-23.md)把公式推导改成逐步探索与按需复习，练习答案可用键盘作答、跨题保留并按不同题目计分；完整读屏体验、真实手机和学生试用仍待核验。
 
 [高中相互作用滑块与平衡校验](high-interactions-slider-accessible-values-2026-12-23.md)为八个范围控件补齐具名标签和单位播报，修复共点力角度初值并独立校验力的分量平衡；全页读屏器和真实学生试用仍待完成。
 
