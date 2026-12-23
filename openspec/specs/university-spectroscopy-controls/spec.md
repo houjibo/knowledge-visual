@@ -1,7 +1,7 @@
 # university-spectroscopy-controls Specification
 
 ## Purpose
-TBD - created by archiving change university-spectroscopy-interactive-controls. Update Purpose after archive.
+规范大学波谱分析页导航、分子选择和光谱参数控件的键盘操作、可访问状态与窄屏行为，确保学习者调节参数时读数和图形保持同步。
 
 ## Requirements
 
