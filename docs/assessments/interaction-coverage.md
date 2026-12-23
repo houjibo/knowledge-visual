@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：396；已登记部分交互证据：297；尚未登记：99。
+主题总数：396；已登记部分交互证据：298；尚未登记：98。
 
 ## 已登记部分交互证据
 
@@ -116,6 +116,8 @@
   - 在 320px 与 390px 视口检查相平衡、胶体和 RLC 画布边界、温度/粒径/频率反馈及练习模式原生按钮切换。 [responsive-canvas-layout-round2.spec.js](../../tests/browser/responsive-canvas-layout-round2.spec.js)
 - [量子化学基础 · 大学化学互动可视化](../../chemistry/uni/quantum-chemistry.html)
   - 在 320px 与 390px 视口检查圆的进阶、量子化学基础和流体力学活动画布边界及实际参数反馈，并验证主题/模式按钮键盘切换。 [responsive-canvas-layout-round4.spec.js](../../tests/browser/responsive-canvas-layout-round4.spec.js)
+- [立体化学 · 手性与对映异构 · 大学化学互动可视化](../../chemistry/uni/stereochemistry.html)
+  - 大学立体化学页四个主题、手性分子/R-S/异构体选择和练习答案按钮语义；三个滑杆标签与单位值同步；三组概念按需展开及 320px 控件边界。 [university-stereochemistry-interactive-controls.spec.js](../../tests/browser/university-stereochemistry-interactive-controls.spec.js)
 - [信息系统对话交互实验室 · 高中计算机](../../computer/high/ai-system-dialogue.html)
   - 桌面与移动验证同一虚构记录下的表单/对话路径、预测门槛、预约冲突和人工核验、未执行续借、损坏/拒写进度恢复、首页搜索与主题计数、320px键盘、文件直开和发布子路径；回复为脚本而非真实生成式 AI，真实系统、学习者迁移和整页屏幕阅读器未验收。 [high-ai-system-dialogue.spec.js](../../tests/browser/high-ai-system-dialogue.spec.js)
 - [算法描述与流程图实验室 · 高中计算机](../../computer/high/algorithm-flowchart.html)
@@ -851,7 +853,6 @@
 - [有机反应机理 · 大学化学互动可视化](../../chemistry/uni/08-organic-mechanism.html)
 - [配位化学 · 大学化学互动可视化](../../chemistry/uni/10-coordination.html)
 - [高分子化学 · 互动可视化](../../chemistry/uni/polymer.html)
-- [立体化学 · 手性与对映异构 · 大学化学互动可视化](../../chemistry/uni/stereochemistry.html)
 - [化学热力学 · 大学化学互动可视化](../../chemistry/uni/thermodynamics.html)
 - [直线与圆 - 高中数学](../../math/high/line-circle.html)
 - [数列 - 高中数学](../../math/high/sequence.html)

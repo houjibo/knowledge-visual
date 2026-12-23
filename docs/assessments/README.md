@@ -12,6 +12,8 @@
 
 [大学酸碱互动与按需解释](university-acid-base-interactive-controls-2026-12-23.md)在 pH 粒子图前提供短实验提示，长理论折叠，补齐模式/答题键盘语义和六个滑杆同步；真实手机与完整读屏仍待核验。
 
+[大学立体化学先操作与控件语义](university-stereochemistry-interactive-controls-2026-12-23.md)将三组实验选择和练习答案改为键盘按钮，三个滑杆同步名称、值和画布，并将三组定义折叠；真实设备与完整读屏仍待核验。
+
 [高中相互作用滑块与平衡校验](high-interactions-slider-accessible-values-2026-12-23.md)为八个范围控件补齐具名标签和单位播报，修复共点力角度初值并独立校验力的分量平衡；全页读屏器和真实学生试用仍待完成。
 
 [初中勾股定理交互可靠性](middle-pythagorean-reliability-2026-12-22.md)记录默认状态不再自动计完成、应用题主动作答、四个面板键盘导航和窄屏修复；保留页面原进度键，已有错误记录不自动清理。
