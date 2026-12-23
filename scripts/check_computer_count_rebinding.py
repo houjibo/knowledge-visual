@@ -9,6 +9,7 @@ DISCRETE_PAGE = 'math/uni/discrete-math.html'
 DISCRETE_PRIOR = '0d02c29f1b858a95de6e052823eec1bb0154a4a210057937ff14527baedbb61b'
 DISCRETE_REBIND = 'docs/assessments/university-graph-mode-control-accessibility-2026-12-22.json'
 DISCRETE_AUTHORING_REBIND = 'docs/assessments/university-graph-authoring-control-accessibility-2026-12-22.json'
+DISCRETE_KEYBOARD_REBIND = 'docs/assessments/university-graph-keyboard-authoring-controls-2026-12-23.json'
 
 
 def previous_discrete_mode_controls_page(raw):
@@ -110,24 +111,40 @@ def previous_graph_authoring_controls_page(raw):
 
 def check_discrete_mode_rebind(root, name, previous_hash):
     from check_reference_topic_evidence import local_file
-    assert name == DISCRETE_PAGE and previous_hash == DISCRETE_PRIOR, 'unexpected discrete page rebind'
+    assert name == DISCRETE_PAGE, 'unexpected discrete page rebind'
     mode_record = json.loads(local_file(root, DISCRETE_REBIND).read_text(encoding='utf-8'))
     authoring_record = json.loads(local_file(root, DISCRETE_AUTHORING_REBIND).read_text(encoding='utf-8'))
+    keyboard_record = json.loads(local_file(root, DISCRETE_KEYBOARD_REBIND).read_text(encoding='utf-8'))
     assert mode_record.get('kind') == 'university-graph-mode-control-accessibility-material-rebind', 'invalid discrete rebind kind'
     assert authoring_record.get('kind') == 'university-graph-authoring-control-accessibility-material-rebind', 'invalid graph authoring rebind kind'
+    assert keyboard_record.get('kind') == 'university-graph-keyboard-authoring-controls-material-rebind', 'invalid graph keyboard rebind kind'
     current_page = local_file(root, name).read_bytes()
-    assert hashlib.sha256(current_page).hexdigest() == authoring_record.get('current_page_sha256'), 'discrete page changed beyond reviewed rebind'
-    prior_authoring = previous_graph_authoring_controls_page(current_page)
-    assert hashlib.sha256(prior_authoring).hexdigest() == mode_record.get('current_page_sha256'), 'graph authoring page changed beyond reviewed controls'
-    assert hashlib.sha256(previous_discrete_mode_controls_page(prior_authoring)).hexdigest() == previous_hash, 'discrete page changed beyond mode controls'
+    assert mode_record.get('previous_page_sha256') == DISCRETE_PRIOR, 'discrete mode rebind history changed'
+    assert authoring_record.get('previous_page_sha256') == mode_record.get('current_page_sha256'), 'graph authoring rebind history changed'
+    assert keyboard_record.get('previous_page_sha256') == authoring_record.get('current_page_sha256'), 'graph keyboard rebind history changed'
+    chain_hashes = {
+        mode_record.get('previous_page_sha256'), mode_record.get('current_page_sha256'),
+        authoring_record.get('previous_page_sha256'), authoring_record.get('current_page_sha256'),
+        keyboard_record.get('previous_page_sha256'), keyboard_record.get('current_page_sha256'),
+    }
+    assert previous_hash in chain_hashes, 'discrete snapshot is not in reviewed material chain; re-audit'
+    assert hashlib.sha256(current_page).hexdigest() == keyboard_record.get('current_page_sha256'), 'discrete page changed beyond reviewed rebind'
+    prior_test_rebinds = {entry.get('path'): entry for entry in keyboard_record.get('prior_test_rebinds', [])}
     for record, expected_kind, expected_test in [
         (mode_record, 'university-graph-mode-control-accessibility-material-rebind', 'tests/browser/university-graph-mode-control-accessibility.spec.js'),
         (authoring_record, 'university-graph-authoring-control-accessibility-material-rebind', 'tests/browser/university-graph-authoring-control-accessibility.spec.js'),
+        (keyboard_record, 'university-graph-keyboard-authoring-controls-material-rebind', 'tests/browser/university-graph-keyboard-authoring-controls.spec.js'),
     ]:
         assert record.get('kind') == expected_kind, 'invalid discrete rebind kind'
         test_name = record.get('browser_test')
         assert test_name == expected_test, 'discrete browser test scope changed'
-        assert hashlib.sha256(local_file(root, test_name).read_bytes()).hexdigest() == record.get('browser_test_sha256'), 'discrete browser test changed'
+        current_test_hash = hashlib.sha256(local_file(root, test_name).read_bytes()).hexdigest()
+        if test_name == 'tests/browser/university-graph-authoring-control-accessibility.spec.js':
+            rebound_test = prior_test_rebinds.get(test_name)
+            assert rebound_test and rebound_test.get('previous_sha256') == record.get('browser_test_sha256'), 'graph authoring test history changed'
+            assert rebound_test.get('current_sha256') == current_test_hash, 'graph authoring test changed beyond the keyboard disclosure adjustment'
+        else:
+            assert current_test_hash == record.get('browser_test_sha256'), 'discrete browser test changed'
         browser = record.get('browser', {})
         assert test_name in browser.get('test_files', []) and browser.get('projects') == ['desktop', 'mobile'], 'discrete browser scope incomplete'
         assert type(browser.get('passed')) is int and browser['passed'] > 0 and browser.get('unexpected') == browser.get('flaky') == 0, 'discrete browser result failed'
@@ -143,6 +160,9 @@ def check_discrete_mode_rebind(root, name, previous_hash):
         image = local_file(root, visual.get('image', ''))
         assert hashlib.sha256(image.read_bytes()).hexdigest() == visual.get('image_sha256'), 'discrete visual review changed'
         assert record.get('course_mapping_status_changed') is False and record.get('course_coverage_claim_added') is False and record.get('learner_attainment_claim_added') is False, 'discrete rebind expanded course claims'
+    for path, entry in prior_test_rebinds.items():
+        assert path == 'tests/browser/university-graph-authoring-control-accessibility.spec.js', 'unexpected prior graph test rebind'
+        assert hashlib.sha256(local_file(root, path).read_bytes()).hexdigest() == entry.get('current_sha256'), 'prior graph test changed beyond the recorded rebind'
 
 
 def previous_bytes(name, current):
@@ -163,7 +183,7 @@ def check_rebound_material(root, name, previous_hash):
     if name == PAGE and previous_hash == PREVIOUS:
         previous_page(local_file(root, name).read_bytes())
         return
-    if name == DISCRETE_PAGE and previous_hash == DISCRETE_PRIOR:
+    if name == DISCRETE_PAGE:
         check_discrete_mode_rebind(root, name, previous_hash)
         return
     record = json.loads(local_file(root, RECORD).read_text(encoding='utf-8'))

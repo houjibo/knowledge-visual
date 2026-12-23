@@ -2,6 +2,8 @@
 
 [初中力学控件和练习完成条件复核](middle-force-controls-accessibility-2026-12-23.md)核对主题、模式、滑块、画布输入和重复作答，五道不同题答对后才保存进度；真实手机、读屏器和师生试用仍未验证。
 
+[大学图论键盘建图控件](university-graph-keyboard-authoring-controls-2026-12-23.md)为画布建点、连边、删点和移动提供原生表单替代，覆盖桌面与移动回归；真实读屏器和设备试用仍待完成。
+
 [初中勾股定理交互可靠性](middle-pythagorean-reliability-2026-12-22.md)记录默认状态不再自动计完成、应用题主动作答、四个面板键盘导航和窄屏修复；保留页面原进度键，已有错误记录不自动清理。
 
 [初中二次函数范围内最值](middle-quadratic-range-extrema-2026-12-15.md)补充端点、顶点与并列自变量判断。

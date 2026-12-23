@@ -106,6 +106,7 @@
   .canvas-wrap { background: rgba(15,23,42,0.6); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 14px; backdrop-filter: blur(10px); position: relative; }
   canvas { width: 100%; height: auto; display: block; border-radius: 10px; background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%); cursor: crosshair; }
   .panel { background: rgba(15,23,42,0.6); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 18px; backdrop-filter: blur(10px); max-height: 640px; overflow-y: auto; }
+  .stage[data-keyboard-editor-open="true"] .panel { max-height: none; overflow: visible; }
   .panel h3 { margin: 0 0 10px; font-size: 1.1rem; }
   .equation { font-family: "Times New Roman", serif; font-size: 1.1rem; text-align: center; padding: 12px; background: rgba(255,255,255,0.05); border-radius: 10px; margin: 10px 0; }
   .prop-card { background: rgba(255,255,255,0.04); border-radius: 10px; padding: 12px; margin: 8px 0; font-size: 13px; line-height: 1.6; border-left: 3px solid var(--primary); }
@@ -116,6 +117,16 @@
   .graph-control-group { display: flex; flex-wrap: wrap; gap: 4px; }
   .graph-control-group .mode-btn { min-height: 44px; margin: 0; color: inherit; font-family: inherit; }
   .graph-control-group .mode-btn:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
+  .graph-keyboard-controls { min-width: 0; overflow-wrap: anywhere; }
+  .graph-keyboard-controls summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
+  .graph-keyboard-controls[open] > summary { margin-bottom: 8px; }
+  .graph-keyboard-controls summary:focus-visible, .graph-keyboard-controls :is(button, select):focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
+  .graph-keyboard-controls label { display: block; margin: 10px 0 4px; }
+  .graph-keyboard-controls select { display: block; width: 100%; min-width: 0; max-width: 100%; min-height: 44px; padding: 8px; color: #e2e8f0; background: #1e293b; border: 1px solid #94a3b8; border-radius: 8px; font: inherit; }
+  .graph-keyboard-controls button { min-width: 44px; min-height: 44px; margin: 3px 0; color: #e2e8f0; font: inherit; }
+  .graph-keyboard-controls button:disabled { opacity: .5; cursor: not-allowed; }
+  .graph-keyboard-move-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 8px 0; }
+  .graph-keyboard-move-grid button { min-width: 0; }
   .graph-basics summary { min-height: 44px; padding: 10px 0; cursor: pointer; font-weight: 600; color: #c4b5fd; }
   .graph-basics summary:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
   .graph-basics-content { padding: 8px 0 2px; }
@@ -382,7 +393,105 @@ function drawLabel(text, x, y, color='#94a3b8', size=12, align='center') {
 
 // ============ EXPLORE MODE ============
 let exploreMode = 'add'; // add, link, delete, move
-let graphActionStatus = '选择操作后，在画布中添加、连接、删除或移动顶点。';
+let graphActionStatus = '可在画布或键盘操作区编辑图形。';
+
+function freeGraphNodePosition() {
+  const margin = 28;
+  const spacing = 56;
+  for (let y = margin; y <= H - margin; y += spacing) {
+    for (let x = margin; x <= W - margin; x += spacing) {
+      if (graph.nodes.every(node => Math.hypot(node.x - x, node.y - y) >= 48)) return {x, y};
+    }
+  }
+  return null;
+}
+
+function resetGraphAnalysisAfterStructureEdit() {
+  resetEulerTraversal();
+  resetBFSTraversal(true);
+  invalidateAdjacency();
+  resetHamiltonRoute('图已改变，旧路径已清除。');
+  treeEdges = [];
+}
+
+function removeGraphNode(id) {
+  const target = graph.nodes.find(node => node.id === id);
+  if (!target) return null;
+  graph.edges = graph.edges.filter(edge => edge.a !== id && edge.b !== id);
+  graph.nodes = graph.nodes.filter(node => node.id !== id);
+  const oldToNew = {};
+  graph.nodes.forEach((node, index) => {
+    oldToNew[node.id] = index;
+    node.id = index;
+    node.label = String.fromCharCode(65 + index);
+  });
+  graph.edges = graph.edges.map(edge => ({...edge, a: oldToNew[edge.a], b: oldToNew[edge.b]}));
+  return target.label;
+}
+
+function setGraphActionStatus(message) {
+  graphActionStatus = message;
+  const status = document.getElementById('graphActionStatus');
+  if (status) status.textContent = message;
+}
+
+function syncGraphKeyboardControls(preferred = {}) {
+  const nodeSelect = document.getElementById('graphKeyboardNode');
+  const fromSelect = document.getElementById('graphKeyboardFrom');
+  const toSelect = document.getElementById('graphKeyboardTo');
+  if (!nodeSelect || !fromSelect || !toSelect) return;
+
+  const updateSelect = (select, preferredValue, defaultIndex) => {
+    const previous = preferredValue ?? select.value;
+    const options = graph.nodes.map(node => {
+      const option = document.createElement('option');
+      option.value = String(node.id);
+      option.textContent = `${eulerLabel(node.id)} 顶点`;
+      return option;
+    });
+    select.replaceChildren(...options);
+    if (!graph.nodes.length) return '';
+    const previousStillExists = graph.nodes.some(node => String(node.id) === String(previous));
+    const fallback = graph.nodes[Math.min(defaultIndex, graph.nodes.length - 1)].id;
+    select.value = previousStillExists ? String(previous) : String(fallback);
+    return select.value;
+  };
+  updateSelect(nodeSelect, preferred.nodeId, 0);
+  updateSelect(fromSelect, preferred.fromId, 0);
+  updateSelect(toSelect, preferred.toId, 1);
+
+  const noNodes = graph.nodes.length === 0;
+  const fewerThanTwoNodes = graph.nodes.length < 2;
+  document.getElementById('graphKeyboardDelete').disabled = noNodes;
+  document.getElementById('graphKeyboardConnect').disabled = fewerThanTwoNodes;
+  document.querySelectorAll('.graph-keyboard-move-grid button').forEach(button => { button.disabled = noNodes; });
+  const status = document.getElementById('graphActionStatus');
+  if (status) status.textContent = graphActionStatus;
+}
+
+function completeGraphStructureEdit(message, preferred = {}, focusId = '') {
+  resetGraphAnalysisAfterStructureEdit();
+  setGraphActionStatus(message);
+  draw();
+  syncGraphKeyboardControls(preferred);
+  if (focusId) document.getElementById(focusId)?.focus();
+}
+
+function moveGraphNodeBy(id, dx, dy, focusId = '') {
+  const node = graph.nodes.find(item => item.id === id);
+  if (!node) {
+    setGraphActionStatus('请先选择一个仍存在的顶点。');
+    syncGraphKeyboardControls();
+    if (focusId) document.getElementById(focusId)?.focus();
+    return;
+  }
+  node.x = Math.max(20, Math.min(W - 20, node.x + dx));
+  node.y = Math.max(20, Math.min(H - 20, node.y + dy));
+  setGraphActionStatus(`已移动顶点 ${eulerLabel(id)}。`);
+  draw();
+  syncGraphKeyboardControls({nodeId: String(id)});
+  if (focusId) document.getElementById(focusId)?.focus();
+}
 
 function handleExploreClick(x, y) {
   const hit = graph.nodes.find(n => Math.hypot(n.x - x, n.y - y) < 22);
@@ -391,7 +500,7 @@ function handleExploreClick(x, y) {
     case 'add':
       if (!hit) {
         graph.addNode(x, y);
-        resetEulerTraversal(); resetBFSTraversal(true); invalidateAdjacency(); resetHamiltonRoute('图已改变，旧路径已清除。');
+        resetGraphAnalysisAfterStructureEdit();
         graphActionStatus = '已添加顶点，旧欧拉路线已清除。';
         draw();
         updatePanel();
@@ -406,7 +515,7 @@ function handleExploreClick(x, y) {
           graph.addEdge(linkStart, hit.id);
           linkStart = null;
           if (graph.edges.length !== previous) {
-            resetEulerTraversal(); resetBFSTraversal(true); invalidateAdjacency(); resetHamiltonRoute('图已改变，旧路径已清除。');
+            resetGraphAnalysisAfterStructureEdit();
             graphActionStatus = `已连接 ${eulerLabel(from)}—${hit.label}。`;
           } else graphActionStatus = '未添加：只支持两个不同顶点之间的一条边。';
           draw();
@@ -416,13 +525,8 @@ function handleExploreClick(x, y) {
       break;
     case 'delete':
       if (hit) {
-        graph.edges = graph.edges.filter(e => e.a !== hit.id && e.b !== hit.id);
-        graph.nodes = graph.nodes.filter(n => n.id !== hit.id);
-        // re-index
-        const oldToNew = {};
-        graph.nodes.forEach((n, i) => { oldToNew[n.id] = i; n.id = i; n.label = String.fromCharCode(65 + i); });
-        graph.edges = graph.edges.map(e => ({ ...e, a: oldToNew[e.a], b: oldToNew[e.b] }));
-        resetEulerTraversal(); resetBFSTraversal(true); invalidateAdjacency(); resetHamiltonRoute('图已改变，旧路径已清除。');
+        removeGraphNode(hit.id);
+        resetGraphAnalysisAfterStructureEdit();
         graphActionStatus = '已删除顶点及相关边，旧欧拉路线已清除。';
         draw();
         updatePanel();
@@ -1148,6 +1252,14 @@ function renderQuizQuestion() {
 function updatePanel() {
   const title = document.getElementById('panelTitle');
   const content = document.getElementById('panelContent');
+  const currentKeyboardEditor = content.querySelector('.graph-keyboard-controls');
+  const keyboardEditorWasOpen = Boolean(currentKeyboardEditor?.open);
+  const keyboardSelection = currentKeyboardEditor ? {
+    nodeId: currentKeyboardEditor.querySelector('#graphKeyboardNode')?.value,
+    fromId: currentKeyboardEditor.querySelector('#graphKeyboardFrom')?.value,
+    toId: currentKeyboardEditor.querySelector('#graphKeyboardTo')?.value,
+  } : {};
+  content.closest('.stage').dataset.keyboardEditorOpen = 'false';
   content.closest('.stage').dataset.treeMode = String(currentMode === 'tree');
   content.closest('.stage').dataset.eulerMode = String(currentMode === 'euler');
   content.closest('.stage').dataset.bfsMode = String(currentMode === 'bfs');
@@ -1160,7 +1272,7 @@ function updatePanel() {
       content.innerHTML = `
         <div class="prop-card">
           <div class="prop-title">操作模式</div>
-          选择一种操作，然后在画布上点击/拖拽。
+          选中操作后在画布点选，或展开键盘替代操作。
           <p id="graphActionStatus" role="status" aria-live="polite"></p>
         </div>
         <div class="graph-control-group" role="group" aria-label="建图操作" style="margin:10px 0">
@@ -1180,15 +1292,41 @@ function updatePanel() {
           <button type="button" class="mode-btn" data-preset="tree">树</button>
           <button type="button" class="mode-btn" data-preset="clear">🗑️ 清空</button>
         </div>
-        <details class="prop-card graph-basics">
-          <summary>图论基础（需要时展开）</summary>
-          <div class="graph-basics-content">
-            <b>节点度</b> = 与该节点相连的边数<br>
-            <b>握手定理</b>：所有节点度数之和 = 2×边数<br>
-            <b>完全图 Kₙ</b>：每对节点都有边，共 n(n-1)/2 条边
+        <details class="prop-card graph-keyboard-controls">
+          <summary>键盘操作图形</summary>
+          <p>不用在画布上精确点选顶点。</p>
+          <button type="button" class="mode-btn" id="graphKeyboardAdd">添加顶点</button>
+          <label for="graphKeyboardNode">选择要移动或删除的顶点</label>
+          <select id="graphKeyboardNode"></select>
+          <div class="graph-keyboard-move-grid" role="group" aria-label="移动所选顶点">
+            <button type="button" class="mode-btn" id="graphKeyboardMoveUp" data-graph-dx="0" data-graph-dy="-24">向上移动所选顶点</button>
+            <button type="button" class="mode-btn" id="graphKeyboardMoveDown" data-graph-dx="0" data-graph-dy="24">向下移动所选顶点</button>
+            <button type="button" class="mode-btn" id="graphKeyboardMoveLeft" data-graph-dx="-24" data-graph-dy="0">向左移动所选顶点</button>
+            <button type="button" class="mode-btn" id="graphKeyboardMoveRight" data-graph-dx="24" data-graph-dy="0">向右移动所选顶点</button>
           </div>
+          <button type="button" class="mode-btn" id="graphKeyboardDelete">删除所选顶点</button>
+          <label for="graphKeyboardFrom">连边起点</label>
+          <select id="graphKeyboardFrom"></select>
+          <label for="graphKeyboardTo">连边终点</label>
+          <select id="graphKeyboardTo"></select>
+          <button type="button" class="mode-btn" id="graphKeyboardConnect">连接所选顶点</button>
+          <details class="graph-basics">
+            <summary>图论基础（需要时展开）</summary>
+            <div class="graph-basics-content">
+              <b>节点度</b> = 与该节点相连的边数<br>
+              <b>握手定理</b>：所有节点度数之和 = 2×边数<br>
+              <b>完全图 Kₙ</b>：每对节点都有边，共 n(n-1)/2 条边
+            </div>
+          </details>
         </details>
       `;
+      const keyboardEditor = content.querySelector('.graph-keyboard-controls');
+      if (keyboardEditorWasOpen) keyboardEditor.open = true;
+      content.closest('.stage').dataset.keyboardEditorOpen = String(keyboardEditorWasOpen);
+      keyboardEditor.addEventListener('toggle', () => {
+        content.closest('.stage').dataset.keyboardEditorOpen = String(keyboardEditor.open);
+      });
+      syncGraphKeyboardControls(keyboardSelection);
       document.getElementById('graphActionStatus').textContent = graphActionStatus;
       content.querySelectorAll('[data-em]').forEach(btn => {
         btn.addEventListener('click', event => {
@@ -1217,6 +1355,57 @@ function updatePanel() {
           graphActionStatus = '已替换当前图，旧欧拉路线已清除。';
           updatePanel(); draw();
           if (restoreFocus) document.querySelector(`[data-preset="${preset}"]`)?.focus();
+        });
+      });
+      document.getElementById('graphKeyboardAdd').addEventListener('click', event => {
+        const position = freeGraphNodePosition();
+        if (!position) {
+          setGraphActionStatus('画布上没有足够的空位，请移动顶点或载入较小的图后再添加。');
+          event.currentTarget.focus();
+          return;
+        }
+        const id = graph.addNode(position.x, position.y);
+        completeGraphStructureEdit(`已添加顶点 ${eulerLabel(id)}。`, {nodeId: String(id)}, event.currentTarget.id);
+      });
+      document.getElementById('graphKeyboardConnect').addEventListener('click', event => {
+        const fromId = Number(document.getElementById('graphKeyboardFrom').value);
+        const toId = Number(document.getElementById('graphKeyboardTo').value);
+        if (!Number.isInteger(fromId) || !Number.isInteger(toId)) {
+          setGraphActionStatus('请先选择两个顶点。');
+          event.currentTarget.focus();
+          return;
+        }
+        if (fromId === toId) {
+          setGraphActionStatus('未添加：连边需要两个不同顶点。');
+          event.currentTarget.focus();
+          return;
+        }
+        const edgeCount = graph.edges.length;
+        graph.addEdge(fromId, toId);
+        if (graph.edges.length === edgeCount) {
+          setGraphActionStatus('未添加：这两个顶点之间已经有边。');
+          event.currentTarget.focus();
+          return;
+        }
+        completeGraphStructureEdit(`已连接 ${eulerLabel(fromId)}—${eulerLabel(toId)}。`, {
+          fromId: String(fromId), toId: String(toId),
+        }, event.currentTarget.id);
+      });
+      document.getElementById('graphKeyboardDelete').addEventListener('click', event => {
+        const id = Number(document.getElementById('graphKeyboardNode').value);
+        const label = removeGraphNode(id);
+        if (label === null) {
+          setGraphActionStatus('请先选择一个仍存在的顶点。');
+          syncGraphKeyboardControls();
+          event.currentTarget.focus();
+          return;
+        }
+        completeGraphStructureEdit(`已删除顶点 ${label} 及关联边。`, {}, event.currentTarget.id);
+      });
+      content.querySelectorAll('[data-graph-dx]').forEach(button => {
+        button.addEventListener('click', event => {
+          const id = Number(document.getElementById('graphKeyboardNode').value);
+          moveGraphNodeBy(id, Number(event.currentTarget.dataset.graphDx), Number(event.currentTarget.dataset.graphDy), event.currentTarget.id);
         });
       });
       break;

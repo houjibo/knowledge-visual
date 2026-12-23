@@ -83,11 +83,16 @@ test('authoring operation and preset controls fit narrow viewports', async ({pag
 
 test('supplementary graph theory notes stay collapsed until requested', async ({page}) => {
   await page.goto(topic);
+  const keyboardEditor = page.locator('details.graph-keyboard-controls');
+  const keyboardSummary = keyboardEditor.locator('summary').first();
+  await keyboardSummary.focus();
+  await page.keyboard.press('Space');
+  await expect(keyboardEditor).toHaveJSProperty('open', true);
   const details = page.locator('details.graph-basics');
   await expect(details).toHaveCount(1);
   await expect(details).not.toHaveAttribute('open');
   await expect(details.locator('.graph-basics-content')).toBeHidden();
-  const summary = details.locator('summary');
+  const summary = details.locator('summary').first();
   await expect(summary).toHaveText('图论基础（需要时展开）');
   await summary.focus();
   await page.keyboard.press('Space');

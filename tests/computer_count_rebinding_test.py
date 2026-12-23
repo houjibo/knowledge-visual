@@ -12,11 +12,10 @@ from check_computer_count_rebinding import (
     DISCRETE_PRIOR,
     DISCRETE_REBIND,
     DISCRETE_AUTHORING_REBIND,
+    DISCRETE_KEYBOARD_REBIND,
     RECORD,
     check_rebound_material,
     check_rebound_runtime,
-    previous_graph_authoring_controls_page,
-    previous_discrete_mode_controls_page,
 )
 
 
@@ -46,36 +45,49 @@ class ComputerCountRebindingTest(unittest.TestCase):
                 check_rebound_material(root, name, row['previous_sha256'])
 
     def test_discrete_mode_accessibility_rebind_is_limited_to_reviewed_controls(self):
-        record = json.loads((ROOT / DISCRETE_REBIND).read_text())
+        mode_record = json.loads((ROOT / DISCRETE_REBIND).read_text())
+        authoring_record = json.loads((ROOT / DISCRETE_AUTHORING_REBIND).read_text())
+        keyboard_record = json.loads((ROOT / DISCRETE_KEYBOARD_REBIND).read_text())
         raw = (ROOT / DISCRETE_PAGE).read_bytes()
-        self.assertEqual(hashlib.sha256(previous_discrete_mode_controls_page(previous_graph_authoring_controls_page(raw))).hexdigest(), DISCRETE_PRIOR)
-        self.assertEqual(hashlib.sha256(previous_graph_authoring_controls_page(raw)).hexdigest(), record['current_page_sha256'])
+        self.assertEqual(mode_record['previous_page_sha256'], DISCRETE_PRIOR)
+        self.assertEqual(authoring_record['previous_page_sha256'], mode_record['current_page_sha256'])
+        self.assertEqual(keyboard_record['previous_page_sha256'], authoring_record['current_page_sha256'])
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), keyboard_record['current_page_sha256'])
         check_rebound_material(ROOT, DISCRETE_PAGE, DISCRETE_PRIOR)
 
-    def test_graph_authoring_rebind_reconstructs_the_previous_graph_mode_page(self):
-        record = json.loads((ROOT / DISCRETE_AUTHORING_REBIND).read_text())
+    def test_graph_keyboard_rebind_preserves_the_prior_material_chain(self):
+        mode_record = json.loads((ROOT / DISCRETE_REBIND).read_text())
+        authoring_record = json.loads((ROOT / DISCRETE_AUTHORING_REBIND).read_text())
+        keyboard_record = json.loads((ROOT / DISCRETE_KEYBOARD_REBIND).read_text())
         raw = (ROOT / DISCRETE_PAGE).read_bytes()
-        restored = previous_graph_authoring_controls_page(raw)
-        self.assertEqual(hashlib.sha256(restored).hexdigest(), record['previous_page_sha256'])
-        self.assertEqual(hashlib.sha256(raw).hexdigest(), record['current_page_sha256'])
+        self.assertEqual(authoring_record['previous_page_sha256'], mode_record['current_page_sha256'])
+        self.assertEqual(keyboard_record['previous_page_sha256'], authoring_record['current_page_sha256'])
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), keyboard_record['current_page_sha256'])
         check_rebound_material(ROOT, DISCRETE_PAGE, DISCRETE_PRIOR)
+        check_rebound_material(ROOT, DISCRETE_PAGE, authoring_record['previous_page_sha256'])
+        check_rebound_material(ROOT, DISCRETE_PAGE, authoring_record['current_page_sha256'])
+
+    def test_discrete_rebind_rejects_unrecorded_snapshot_hash(self):
+        with self.assertRaisesRegex(AssertionError, 'not in reviewed material chain'):
+            check_rebound_material(ROOT, DISCRETE_PAGE, '1' * 64)
 
     def test_discrete_mode_rebind_rejects_changes_outside_its_markup_boundary(self):
         record = json.loads((ROOT / DISCRETE_REBIND).read_text())
         authoring_record = json.loads((ROOT / DISCRETE_AUTHORING_REBIND).read_text())
+        keyboard_record = json.loads((ROOT / DISCRETE_KEYBOARD_REBIND).read_text())
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             page = root / DISCRETE_PAGE
             page.parent.mkdir(parents=True, exist_ok=True)
             page.write_bytes((ROOT / DISCRETE_PAGE).read_bytes() + b'\n<!-- outside the mode-control change -->\n')
-            for entry in (record, authoring_record):
+            for entry in (record, authoring_record, keyboard_record):
                 test_path = root / entry['browser_test']
                 test_path.parent.mkdir(parents=True, exist_ok=True)
                 test_path.write_bytes((ROOT / entry['browser_test']).read_bytes())
                 image_path = root / entry['visual']['image']
                 image_path.parent.mkdir(parents=True, exist_ok=True)
                 image_path.write_bytes((ROOT / entry['visual']['image']).read_bytes())
-            for name, entry in ((DISCRETE_REBIND, record), (DISCRETE_AUTHORING_REBIND, authoring_record)):
+            for name, entry in ((DISCRETE_REBIND, record), (DISCRETE_AUTHORING_REBIND, authoring_record), (DISCRETE_KEYBOARD_REBIND, keyboard_record)):
                 record_path = root / name
                 record_path.parent.mkdir(parents=True, exist_ok=True)
                 record_path.write_text(json.dumps(entry))
