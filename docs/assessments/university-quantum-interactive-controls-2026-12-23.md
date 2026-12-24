@@ -23,3 +23,7 @@
 ## 边界
 
 真实手机、完整屏幕阅读器、学习者试用及量子力学内容审订尚未覆盖。页面继续保留 B 类操作复核。
+
+## 公开验收
+
+提交 `64a3bdf70a53bfd6a66579465a22acf8f4a4ed37` 的 [GitHub Actions #51323881896](https://github.com/houjibo/knowledge-visual/actions/runs/51323881896) 检查与部署成功。公开 manifest revision 匹配且 `site_files_modified=false`。量子页面公开 SHA 与本地均为 `a3d8f4983d1b5a53d4d17550ff52ec13add8effb2321d476e8c2b4f221d8a6e9`。

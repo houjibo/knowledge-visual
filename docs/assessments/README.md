@@ -345,3 +345,5 @@
 [大学力学参数与带符号运动图](university-mechanics-motion-display-2026-12-12.md)记录三种运动的同步方程、真实像素、带符号位置、等比例抛体图、可控时刻和文件及子路径验证。
 
 [大学力学练习首次计分与条件说明](university-mechanics-quiz-reliability-2026-12-12.md)记录五题首次与订正状态、三题边界、物理条件、键盘、保存重试和实际原生画面。
+
+[大学极限与连续的任务优先交互](university-limit-interactive-controls-2026-12-23.md)记录四种学习模式、滑杆读数、逐步计算和测验首答的键盘与窄屏专项。

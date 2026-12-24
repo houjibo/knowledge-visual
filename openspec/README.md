@@ -68,4 +68,6 @@
 
 [大学结构化学先操作与键盘控件](changes/archive/2026-12-23-university-structure-interactive-controls/proposal.md)的全量检查、提交 `ba1b2683` Actions 与线上验收通过，公开页面字节与本地一致；真实设备、完整读屏与学习者试用仍待核验。
 
-[大学量子力学先操作与键盘控件](changes/university-quantum-interactive-controls/proposal.md)已完成交互实现和桌面/移动专项，严格 OpenSpec、全量检查、公开验收待完成。
+[大学量子力学先操作与键盘控件](changes/archive/2026-12-23-university-quantum-interactive-controls/proposal.md)已完成交互实现、全量检查、公开验收并归档。
+
+[大学极限与连续的任务优先交互](changes/university-limit-interactive-controls/proposal.md)已完成交互实现、桌面/移动专项与项目完整检查，公开验收与归档待完成。

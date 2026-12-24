@@ -4,7 +4,7 @@
 > 仅扫描仓库内 HTML 的静态 div 标签和内联脚本；以下是调查线索，不能证明存在缺陷或功能已验收。
 > div 可能已有键盘处理；while 可能有确定终止条件。脚本字符串、注释可能产生误报；外部脚本、其他标签及 for 循环未覆盖。
 
-含候选 div 控件的页面：36；含内联 while 的页面：21。同一页面可能出现在两类中。
+含候选 div 控件的页面：35；含内联 while 的页面：21。同一页面可能出现在两类中。
 
 核查时先确认控件是否响应键盘，或循环是否有有限候选与退出条件；复现后再按问题解决工作流建立变更。
 
@@ -23,7 +23,6 @@
 - [math/uni/game-theory.html](../../math/uni/game-theory.html)：79 行（tab）、80 行（tab）、81 行（tab）、82 行（tab）、83 行（tab）
 - [math/uni/group-theory.html](../../math/uni/group-theory.html)：167 行（tab）、168 行（tab）、169 行（tab）、170 行（tab）
 - [math/uni/integral-transform.html](../../math/uni/integral-transform.html)：72 行（tab）、73 行（tab）、74 行（tab）、75 行（tab）、76 行（tab）
-- [math/uni/limit.html](../../math/uni/limit.html)：99 行（tab）、100 行（tab）、101 行（tab）、102 行（tab）
 - [math/uni/linear-systems.html](../../math/uni/linear-systems.html)：120 行（tab）、121 行（tab）、122 行（tab）、123 行（tab）、196 行（mode-btn）、197 行（mode-btn）、198 行（mode-btn）、199 行（mode-btn）、236 行（mode-btn）、237 行（mode-btn）、238 行（mode-btn）、239 行（mode-btn）
 - [math/uni/logic-set.html](../../math/uni/logic-set.html)：84 行（tab）、85 行（tab）、86 行（tab）、87 行（tab）、88 行（tab）
 - [math/uni/matrix.html](../../math/uni/matrix.html)：102 行（tab）、103 行（tab）、104 行（tab）、105 行（tab）
@@ -62,7 +61,7 @@
 - [math/topics/pie-charts/index.html](../../math/topics/pie-charts/index.html)：363 行
 - [math/topics/position-and-direction/index.html](../../math/topics/position-and-direction/index.html)：409 行、487 行、513 行
 - [math/uni/group-theory.html](../../math/uni/group-theory.html)：655 行
-- [math/uni/limit.html](../../math/uni/limit.html)：385 行
+- [math/uni/limit.html](../../math/uni/limit.html)：403 行
 - [math/uni/number-theory.html](../../math/uni/number-theory.html)：213 行、220 行、274 行、506 行、521 行
 - [math/uni/statistics.html](../../math/uni/statistics.html)：379 行、380 行
 - [math/uni/stochastic-process.html](../../math/uni/stochastic-process.html)：543 行
