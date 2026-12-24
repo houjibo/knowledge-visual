@@ -597,6 +597,7 @@
   - 修复导数定义初始切点与有限读数，支持具名模式/函数/动画按钮、稳定参数焦点、画布独立动画和按需说明。 [university-derivative-interaction-first.spec.js](../../tests/browser/university-derivative-interaction-first.spec.js)
   - 高阶导数与微分模式中的函数按钮、导数曲线按钮、x₀ 和 dx 滑块、计算结果同步、键盘焦点和 320px 布局。 [university-derivative-graph-controls.spec.js](../../tests/browser/university-derivative-graph-controls.spec.js)
   - 大学导数公式推导逐步展开与按需复习，练习选项键盘作答、逐题保留、唯一计分、反馈播报和重置。 [university-derivative-derive-quiz-controls.spec.js](../../tests/browser/university-derivative-derive-quiz-controls.spec.js)
+  - 五模式短任务、公式例题和长解释按需展开、range 实际命中高度至少 44px、320px/390px 无溢出与既有练习门槛。 [university-derivative-task-first.spec.js](../../tests/browser/university-derivative-task-first.spec.js)
 - [离散数学 · 图论互动可视化](../../math/uni/discrete-math.html)
   - 桌面/移动覆盖七个外层模式按钮的唯一选择状态，以及自由建图四种操作模式与六个预设入口的原生按钮语义、键盘激活和焦点保持；图论基础说明默认收起并可按需展开；320px/390px 检查可见性和无水平溢出。Canvas 节点定位仍需指针操作，真实手机、整页屏幕阅读器与学习者理解未验证。 [university-graph-mode-control-accessibility.spec.js](../../tests/browser/university-graph-mode-control-accessibility.spec.js)、[university-graph-authoring-control-accessibility.spec.js](../../tests/browser/university-graph-authoring-control-accessibility.spec.js)
   - 自由建图增加原生键盘表单，可添加、连边、删除和移动顶点。核对自连/重复边拒绝、选择项与预设/清空/既有指针编辑同步、依赖旧图的分析状态清理、焦点保持及 320px/390px 桌面和移动布局。真实设备、完整读屏器和学习者试用未覆盖。 [university-graph-keyboard-authoring-controls.spec.js](../../tests/browser/university-graph-keyboard-authoring-controls.spec.js)
