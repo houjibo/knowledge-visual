@@ -32,6 +32,10 @@
 
 - 五张 390px 浏览器截图已查看，分别见[力分类](../plans/interaction-redesign/images/high-interactions-force-types-390-2026-12-25.png)、[力合成](../plans/interaction-redesign/images/high-interactions-force-compose-390-2026-12-25.png)、[力分解](../plans/interaction-redesign/images/high-interactions-force-decompose-390-2026-12-25.png)、[共点力平衡](../plans/interaction-redesign/images/high-interactions-force-equilibrium-390-2026-12-25.png)和[互动练习](../plans/interaction-redesign/images/high-interactions-force-quiz-390-2026-12-25.png)。
 
-## 剩余检查
+## 验收结果
 
-静态检查、严格 OpenSpec 529 项与 Markdown 链接 3,275/4,271 项通过。完整项目检查通过，桌面 2,628/2,630、移动 2,617/2,630 项通过，15 项按配置跳过；430 项全页冒烟和发布分组 1,741、22、2、4 项通过。严格 OpenSpec 529 项、3,275 个 Markdown 文件和 4,271 条本地链接通过。公开 Actions 与线上页面字节核验仍待完成。真实手机、完整屏幕阅读器和学习者试用尚未开展。课程映射与题目答案未改。
+本地完整项目检查通过，桌面 2,628/2,630、移动 2,617/2,630 项通过，15 项按配置跳过；430 项全页冒烟和发布分组 1,741、22、2、4 项通过。归档前严格 OpenSpec 529 项、3,275 个 Markdown 文件和 4,271 条本地链接通过。归档后再次运行静态检查、严格 OpenSpec 529 项和链接检查，3,276 个 Markdown 文件及 4,271 条本地链接全部通过。
+
+提交 `b1bc58ca` 的 [Actions #51654017950](https://github.com/houjibo/knowledge-visual/actions/runs/51654017950) 桌面、移动、发布和部署复验全部成功。公开 `release-version.json` revision 为 `b1bc58ca38821535394eb98447b9545130f99adc`，`site_files_modified` 为 `false`；公开 `physics/high/interactions.html` SHA-256 为 `8b73397024b072e624d36b1c56842f0d1132e944b79d34b2bdd3643e3e7df165`，与本地文件一致。
+
+真实手机、完整屏幕阅读器和学习者试用尚未开展。课程映射与题目答案未改。

@@ -77,4 +77,4 @@
 
 [大学常微分方程任务优先交互](changes/archive/2026-12-25-university-ode-interactive-controls/proposal.md)已完成实现、桌面/移动 22 项专项、完整项目检查和公开验收。提交 `839e8426` 的 Actions #51636607828 全部成功，公开 revision 和 ODE 页面字节与本地匹配。归档后静态检查、严格 OpenSpec 528 项以及 3,270 个 Markdown 文件和 4,262 条本地链接通过。
 
-[高中相互作用任务优先与测验首答计分](changes/high-interactions-task-first-quiz-integrity/proposal.md)正在实施。改前桌面基线 9 项失败已记录，改后桌面/移动专项 20 项、旧交互回归 40 项通过，项目收集为每端 2,630 项；静态检查、完整项目检查、严格 OpenSpec 529 项和 Markdown 链接 3,275/4,271 项均通过；公开验收待完成。
+[高中相互作用任务优先与测验首答计分](changes/archive/2026-12-25-high-interactions-task-first-quiz-integrity/proposal.md)已完成实现、桌面/移动专项 20 项、旧交互回归 40 项、完整项目检查和公开验收。提交 `b1bc58ca` 的 Actions #51654017950 全部成功，公开 revision 与高中相互作用页面字节匹配，已归档。
