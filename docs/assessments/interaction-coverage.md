@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：396；已登记部分交互证据：302；尚未登记：94。
+主题总数：396；已登记部分交互证据：303；尚未登记：93。
 
 ## 已登记部分交互证据
 
@@ -698,6 +698,8 @@
   - 三个选定页实际标题文字与导航分离；运动三参数模式和浮力四参数模式/六范围控件的完整标签、数值/单位、面板内边界及原生键盘，320/390/500/768/1000/1280视口；浮力连续键盘与液体原生按钮保持焦点/选中状态，并核给定密度浮沉和既有浮力显示。仅局部布局、控件和给定量观察，不证明未知量实测、浮力整页练习可靠性、课程覆盖、全站导航或完整辅助技术。 [middle-physics-measurement-responsive.spec.js](../../tests/browser/middle-physics-measurement-responsive.spec.js)
   - 同一固体的称量、两次液面、差量、密度和气泡解释，旧结果与新轮数据分开，既有计算器独立。桌面与320像素正常操作，以及本地缺画布、绘图指令和固定八样本回归。实体器材和液体测量待核。 [middle-solid-density-measurement.spec.js](../../tests/browser/middle-solid-density-measurement.spec.js)、[middle-mass-density-learning-reliability.spec.js](../../tests/browser/middle-mass-density-learning-reliability.spec.js)
   - 依次读取同一容器空载与装液质量、液体体积，计算密度并判断容器质量造成的误差。实体操作和重复测量待核。 [middle-liquid-density.spec.js](../../tests/browser/middle-liquid-density.spec.js)
+- [运动和力 · 初中物理互动可视化](../../physics/middle/motion-force.html)
+  - 四个主题标签页键盘导航；八个实验模式按钮状态；五个滑杆标签、单位值和画布说明同步；首答反馈与三题完成门槛；任务优先和按需解释；粗糙度边界；减少动态单步；320px 无溢出且触控目标至少 44px。 [middle-motion-force-interactive-controls.spec.js](../../tests/browser/middle-motion-force-interactive-controls.spec.js)
 - [机械运动 · 初中物理互动可视化](../../physics/middle/motion.html)
   - 模式、时钟、调速、三车对比与平均速度的部分场景；测验及教学内容尚未全面核验。 [motion-controls.spec.js](../../tests/browser/motion-controls.spec.js)、[motion-simulation.spec.js](../../tests/browser/motion-simulation.spec.js)、[motion-real-clock.spec.js](../../tests/browser/motion-real-clock.spec.js)、[uniform-comparison.spec.js](../../tests/browser/uniform-comparison.spec.js)、[motion-average-speed.spec.js](../../tests/browser/motion-average-speed.spec.js)、[start-here.spec.js](../../tests/browser/start-here.spec.js)
   - 三个选定页实际标题文字与导航分离；运动三参数模式和浮力四参数模式/六范围控件的完整标签、数值/单位、面板内边界及原生键盘，320/390/500/768/1000/1280视口；浮力连续键盘与液体原生按钮保持焦点/选中状态，并核给定密度浮沉和既有浮力显示。仅局部布局、控件和给定量观察，不证明未知量实测、浮力整页练习可靠性、课程覆盖、全站导航或完整辅助技术。 [middle-physics-measurement-responsive.spec.js](../../tests/browser/middle-physics-measurement-responsive.spec.js)
@@ -930,7 +932,6 @@
 - [近代物理 · 高中物理互动可视化](../../physics/high/modern-physics.html)
 - [透镜及其应用 · 初中物理互动可视化](../../physics/middle/lens.html)
 - [光现象 - 初中物理互动可视化](../../physics/middle/light.html)
-- [运动和力 · 初中物理互动可视化](../../physics/middle/motion-force.html)
 - [玻尔原子模型 - 大学物理互动可视化](../../physics/uni/atom-physics.html)
 - [静电场 · 互动可视化](../../physics/uni/electrostatic-field.html)
 - [电磁感应 · 互动可视化](../../physics/uni/em-induction.html)

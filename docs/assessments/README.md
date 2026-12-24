@@ -347,3 +347,5 @@
 [大学力学练习首次计分与条件说明](university-mechanics-quiz-reliability-2026-12-12.md)记录五题首次与订正状态、三题边界、物理条件、键盘、保存重试和实际原生画面。
 
 [大学极限与连续的任务优先交互](university-limit-interactive-controls-2026-12-23.md)记录四种学习模式、滑杆读数、逐步计算和测验首答的键盘与窄屏专项。
+
+[初中运动和力的任务优先交互](middle-motion-force-interactive-controls-2026-12-24.md)记录主题键盘导航、五个滑杆值播报、粗糙度边界、测验首答、减少动态和窄屏专项。

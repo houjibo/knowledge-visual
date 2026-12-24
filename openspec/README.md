@@ -70,4 +70,6 @@
 
 [大学量子力学先操作与键盘控件](changes/archive/2026-12-23-university-quantum-interactive-controls/proposal.md)已完成交互实现、全量检查、公开验收并归档。
 
-[大学极限与连续的任务优先交互](changes/university-limit-interactive-controls/proposal.md)已完成交互实现、桌面/移动专项与项目完整检查，公开验收与归档待完成。
+[大学极限与连续的任务优先交互](changes/archive/2026-12-24-university-limit-interactive-controls/proposal.md)的实现、完整检查、Actions 部署验收和页面字节核验均通过，已归档。
+
+[初中运动和力的任务优先交互](changes/middle-motion-force-interactive-controls/proposal.md)已完成交互实现和桌面/移动专项，项目完整检查、公开验收与归档待完成。

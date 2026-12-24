@@ -24,3 +24,7 @@
 ## 边界
 
 课程映射、模型和题目未改。真实手机、完整屏幕阅读器、学生试用及数学教学内容审订未覆盖，页面仍保留 B 类操作复核。
+
+## 公开验收
+
+提交 `918a6f75120568bfe9d1191d46c89b4a8663d90e` 的 [Actions #937](https://github.com/houjibo/knowledge-visual/actions/runs/51606144059) 检查和部署验证成功。公开 manifest revision 与本地提交一致，公开 `math/uni/limit.html` 和本地文件 SHA-256 均为 `353fae33cfc9773cfe4fb23f46671ec36fa3e6e2b7840efe5fec627d42786d0b`。

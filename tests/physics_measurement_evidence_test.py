@@ -1,13 +1,17 @@
 """Keep prerequisites, visible measurements and learner attainment distinguishable."""
 import copy
+import hashlib
 import json
 from pathlib import Path
 import sys
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from check_physics_measurement_evidence import (ACADEMIC, ACTIVITIES, ATOM_UPDATE, CONTENT, LEDGER, REVIEW, UPDATE, WALKS,
+                                                MOTION_FORCE_INTERACTION_ONLY_SHA256, MOTION_FORCE_PAGE,
+                                                MOTION_FORCE_CURRICULUM_REVIEW_SHA256, historical_digest,
                                                 check_activity, check_map, check_material_parent,
                                                 check_measurement_evidence, record_path)
 from sink_float_history import before_sink_float_task
@@ -46,6 +50,25 @@ class PhysicsMeasurementEvidenceTest(unittest.TestCase):
         self.assertEqual([len(d['unreviewed_locators']) for d in self.maps], [83, 16])
         self.assertEqual(len(self.ledger['stage_quality_context']), 4)
         self.assertTrue(all(row['coverage_status'] is None for row in self.ledger['content_nodes']))
+
+    def test_motion_force_review_retains_read_receipt_and_rebinds_current_bytes(self):
+        page = MOTION_FORCE_PAGE
+        record = self.review['static_topic_review'][page]
+        current = hashlib.sha256((ROOT / page).read_bytes()).hexdigest()
+        self.assertEqual(record['read_in_preparation'], MOTION_FORCE_CURRICULUM_REVIEW_SHA256)
+        self.assertEqual(current, MOTION_FORCE_INTERACTION_ONLY_SHA256)
+        self.assertEqual(historical_digest(ROOT, page), MOTION_FORCE_CURRICULUM_REVIEW_SHA256)
+
+    def test_motion_force_historical_guard_rejects_any_other_page_bytes(self):
+        page = MOTION_FORCE_PAGE
+        changed_bytes = (ROOT / page).read_bytes() + b'\n<!-- unreviewed change -->\n'
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / page
+            path.parent.mkdir(parents=True)
+            path.write_bytes(changed_bytes)
+            normalized = historical_digest(Path(temporary), page)
+        self.assertEqual(normalized, hashlib.sha256(changed_bytes).hexdigest())
+        self.assertNotEqual(normalized, MOTION_FORCE_CURRICULUM_REVIEW_SHA256)
 
     def test_own_locator_and_full_component_set(self):
         self.reject_map(False, lambda d: d['requirements'][0].update(id='CE25-PHY-MEAS-1-2-3'))

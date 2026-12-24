@@ -17,6 +17,9 @@ ROOT = Path(__file__).resolve().parents[1]
 FORCE_PAGE = 'physics/middle/force.html'
 FORCE_INTERACTION_ONLY_SHA256 = '468d87860dde2dc4b4cfb18d7a1037a5050494ecc291d4717b623a52bb11903e'
 FORCE_CURRICULUM_REVIEW_SHA256 = 'bf69920e8eca809b9e605ecfe8a324c67a59b7c5565750c55282168a1f674ccc'
+MOTION_FORCE_PAGE = 'physics/middle/motion-force.html'
+MOTION_FORCE_INTERACTION_ONLY_SHA256 = 'f52d5f960c0fe4023f27da5f03a491e9d92a873f515e922dfa24e426e2aa7005'
+MOTION_FORCE_CURRICULUM_REVIEW_SHA256 = '3eb8e9f86dd25c2b896585d37f198aafdedc619290b9ddf98d8a8fae4ec3945d'
 WALKS = 'docs/plans/curriculum-crosswalks'
 CONTENT = 'middle-physics-measurement-ce25.json'
 ACADEMIC = 'middle-physics-matter-ce25-academic.json'
@@ -81,7 +84,9 @@ def digest(path):
 def historical_digest(root, page):
     path = local_file(root, page)
     # Keep the published curriculum review bound to its original page bytes while
-    # allowing the separately audited 2026-12-23 interaction-only update.
+    # allowing only separately recorded, exact interaction-only page versions.
+    if page == MOTION_FORCE_PAGE and digest(path) == MOTION_FORCE_INTERACTION_ONLY_SHA256:
+        return MOTION_FORCE_CURRICULUM_REVIEW_SHA256
     if page == FORCE_PAGE and digest(path) == FORCE_INTERACTION_ONLY_SHA256:
         return FORCE_CURRICULUM_REVIEW_SHA256
     if page == LIQUID_PAGE:
