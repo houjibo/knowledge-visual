@@ -75,4 +75,4 @@
 [初中运动和力的任务优先交互](changes/archive/2026-12-25-middle-motion-force-interactive-controls/proposal.md)的全量检查、提交 `29e44364` Actions 与部署验收均通过，公开 revision 与页面字节一致，已归档。
 [大学相对论任务优先交互](changes/archive/2026-12-25-university-relativity-interactive-controls/proposal.md)的页面改造、桌面/移动 26 项专项、完整项目检查、Actions #51626388124 和公开页面 SHA 核验均已通过，归档后静态检查通过，严格 OpenSpec 528 项通过，3,269 个 Markdown 文件和 4,262 条本地链接通过。
 
-[大学常微分方程任务优先交互](changes/university-ode-interactive-controls/proposal.md)已完成实现、桌面/移动 22 项专项和完整项目检查；浏览器 5,225 项通过、15 项跳过，430 项页面冒烟通过，发布分组 1,731、22、2、4 项通过。推送和公开验收待完成。
+[大学常微分方程任务优先交互](changes/archive/2026-12-25-university-ode-interactive-controls/proposal.md)已完成实现、桌面/移动 22 项专项、完整项目检查和公开验收。提交 `839e8426` 的 Actions #51636607828 全部成功，公开 revision 和 ODE 页面字节与本地匹配。归档后静态检查、严格 OpenSpec 528 项以及 3,270 个 Markdown 文件和 4,262 条本地链接通过。
