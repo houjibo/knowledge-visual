@@ -20,8 +20,8 @@
 - 课程材料审计 JSON 保持原始字节。静态守卫仅将当前精确交互 SHA 映射回已审阅的阅读摘要，其他页面字节仍需单独审阅。
 - 四个 390px 状态已实际查看，分别见[牛顿第一定律](../plans/interaction-redesign/images/motion-force-newton-390-2026-12-24.png)、[惯性现象](../plans/interaction-redesign/images/motion-force-inertia-390-2026-12-24.png)、[二力平衡](../plans/interaction-redesign/images/motion-force-balance-390-2026-12-24.png)和[知识闯关](../plans/interaction-redesign/images/motion-force-quiz-390-2026-12-24.png)。
 
-静态检查、浏览器项目收集、严格 OpenSpec 526 项和 Markdown 本地链接检查均通过。完整 `npm run check` 以退出码 0 结束，桌面/移动主回归合计 5,177 项通过、15 项按配置跳过（桌面 2 项、移动 13 项）；430 项页面冒烟及 1,707、22、2、4 项发布分组全部通过。公开验收与 OpenSpec 归档待完成。
+静态检查、浏览器项目收集、严格 OpenSpec 526 项和 Markdown 本地链接检查均通过。完整 `npm run check` 以退出码 0 结束，桌面/移动主回归合计 5,177 项通过、15 项按配置跳过（桌面 2 项、移动 13 项）；430 项页面冒烟及 1,707、22、2、4 项发布分组全部通过。提交 `29e443642c8166abf5092a6c878f27206ba2eb9a` 的 [Actions #938](https://github.com/houjibo/knowledge-visual/actions/runs/51616218989) 全部成功。部署清单 revision 匹配，部署后核验的 144 项公开资源通过；运动与力页面公开/本地 SHA-256 均为 `f52d5f960c0fe4023f27da5f03a491e9d92a873f515e922dfa24e426e2aa7005`。OpenSpec 已归档。归档后严格 OpenSpec 527 项、3,263 篇 Markdown 和 4,253 条本地链接复核通过，静态检查通过。
 
 ## 边界
 
-课程映射、题目内容和学科完成阈值未改。真实设备、完整屏幕阅读器、学习者试用及物理教学内容审订未覆盖，页面仍保留 B 类操作复核。完整项目检查、公开验收与归档待完成。
+课程映射、题目内容和学科完成阈值未改。真实设备、完整屏幕阅读器、学习者试用及物理教学内容审订未覆盖，页面仍保留 B 类操作复核。完整项目检查、公开验收和归档已完成。

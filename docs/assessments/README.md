@@ -349,3 +349,4 @@
 [大学极限与连续的任务优先交互](university-limit-interactive-controls-2026-12-23.md)记录四种学习模式、滑杆读数、逐步计算和测验首答的键盘与窄屏专项。
 
 [初中运动和力的任务优先交互](middle-motion-force-interactive-controls-2026-12-24.md)记录主题键盘导航、五个滑杆值播报、粗糙度边界、测验首答、减少动态和窄屏专项。
+[大学相对论交互控制](university-relativity-interactive-controls-2026-12-24.md)记录六主题键盘导航、八个参数选择、任务优先、首答计分、减少动态、返航图一致性与窄屏专项。

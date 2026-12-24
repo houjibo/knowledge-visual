@@ -4,7 +4,7 @@
 > 仅扫描仓库内 HTML 的静态 div 标签和内联脚本；以下是调查线索，不能证明存在缺陷或功能已验收。
 > div 可能已有键盘处理；while 可能有确定终止条件。脚本字符串、注释可能产生误报；外部脚本、其他标签及 for 循环未覆盖。
 
-含候选 div 控件的页面：34；含内联 while 的页面：21。同一页面可能出现在两类中。
+含候选 div 控件的页面：33；含内联 while 的页面：21。同一页面可能出现在两类中。
 
 核查时先确认控件是否响应键盘，或循环是否有有限候选与退出条件；复现后再按问题解决工作流建立变更。
 
@@ -42,7 +42,6 @@
 - [physics/uni/electrostatic-field.html](../../physics/uni/electrostatic-field.html)：234 行（tab）、235 行（tab）、236 行（tab）、237 行（tab）、238 行（tab）
 - [physics/uni/em-induction.html](../../physics/uni/em-induction.html)：151 行（tab）、152 行（tab）、153 行（tab）、154 行（tab）
 - [physics/uni/nuclear.html](../../physics/uni/nuclear.html)：134 行（tab）、135 行（tab）、136 行（tab）
-- [physics/uni/relativity.html](../../physics/uni/relativity.html)：163 行（tab）、164 行（tab）、165 行（tab）、166 行（tab）、167 行（tab）、168 行（tab）
 - [physics/uni/vibration-wave.html](../../physics/uni/vibration-wave.html)：238 行（tab）、239 行（tab）、240 行（tab）、241 行（tab）、242 行（tab）
 
 ## 内联 while 循环

@@ -72,4 +72,5 @@
 
 [大学极限与连续的任务优先交互](changes/archive/2026-12-24-university-limit-interactive-controls/proposal.md)的实现、完整检查、Actions 部署验收和页面字节核验均通过，已归档。
 
-[初中运动和力的任务优先交互](changes/middle-motion-force-interactive-controls/proposal.md)已完成交互实现和桌面/移动专项，项目完整检查、公开验收与归档待完成。
+[初中运动和力的任务优先交互](changes/archive/2026-12-25-middle-motion-force-interactive-controls/proposal.md)的全量检查、提交 `29e44364` Actions 与部署验收均通过，公开 revision 与页面字节一致，已归档。
+[大学相对论任务优先交互](changes/university-relativity-interactive-controls/proposal.md)已完成页面改造和桌面/移动 26 项专项，完整检查、公开验收与归档待完成。
