@@ -24,6 +24,8 @@
 
 [大学导数五模式任务优先与按需说明](university-derivative-task-first-exploration-2026-12-25.md)为五种模式增加短任务，折叠长说明并扩大滑杆和练习导航触控区；全量项目检查通过，公开部署验收待完成。
 
+[大学波谱模式任务优先与鉴定练习首答](university-spectroscopy-task-first-quiz-integrity-2026-12-25.md)为九种光谱状态增加短任务和按需说明，修复键盘答题、首答复做计分与同题谱图稳定性；真实设备和完整读屏仍待核验。
+
 [初中勾股定理交互可靠性](middle-pythagorean-reliability-2026-12-22.md)记录默认状态不再自动计完成、应用题主动作答、四个面板键盘导航和窄屏修复；保留页面原进度键，已有错误记录不自动清理。
 
 [初中二次函数范围内最值](middle-quadratic-range-extrema-2026-12-15.md)补充端点、顶点与并列自变量判断。
