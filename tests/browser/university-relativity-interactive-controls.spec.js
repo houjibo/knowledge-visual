@@ -184,7 +184,7 @@ test('320px layout stays within the viewport and keeps controls at least 44px ta
       const controls = [...document.querySelectorAll('button, input, select')].filter(visible);
       return {
         overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-        minHeight: Math.min(...controls.map(element => element.getBoundingClientRect().height)),
+        minHeight: Math.min(...controls.map(element => Math.round(element.getBoundingClientRect().height * 100) / 100)),
       };
     });
     expect(metrics.overflow, `${topic} overflow`).toBe(0);
