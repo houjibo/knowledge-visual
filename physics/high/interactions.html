@@ -34,13 +34,23 @@
   .eq { font-family: "Times New Roman", serif; font-size: 1.15rem; text-align: center; padding: 10px; background: rgba(255,255,255,0.05); border-radius: 10px; margin: 8px 0; }
   .slider-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; font-size: 13px; }
   .slider-row label { flex: 0 0 100px; color: #cbd5e1; }
-  .slider-row input[type=range] { flex: 1; accent-color: var(--primary); }
+  .slider-row input[type=range] { flex: 1; min-width: 0; min-height: 44px; height: 44px; margin: 0; padding: 0 4px; border: 0; border-radius: 0; background: transparent; -webkit-appearance: none; appearance: none; accent-color: var(--primary); cursor: pointer; touch-action: pan-y; }
+  .slider-row input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: linear-gradient(90deg, #6366f1, #22c1c3); }
+  .slider-row input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -7px; border: 2px solid #f8fafc; border-radius: 50%; background: #4ecdc4; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+  .slider-row input[type=range]::-moz-range-track { height: 6px; border-radius: 999px; background: linear-gradient(90deg, #6366f1, #22c1c3); }
+  .slider-row input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border: 2px solid #f8fafc; border-radius: 50%; background: #4ecdc4; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+  .slider-row input[type=range]:focus-visible { outline: 3px solid #fbbf24; outline-offset: 1px; border-radius: 4px; }
   .slider-row .val { flex: 0 0 65px; text-align: right; font-family: monospace; color: var(--primary); font-weight: 600; }
   .card { background: rgba(255,255,255,0.04); border-radius: 10px; padding: 12px; margin: 8px 0; font-size: 13px; line-height: 1.7; border-left: 3px solid var(--primary); }
   .card .ct { font-weight: 600; color: #a5b4fc; margin-bottom: 4px; }
   .mode-switch { display: flex; gap: 6px; margin: 8px 0; flex-wrap: wrap; }
   .mode-btn { min-height: 44px; padding: 5px 12px; border-radius: 8px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); cursor: pointer; font: inherit; font-size: 12px; color: #e2e8f0; transition: all .2s; }
   .mode-btn.active { background: var(--primary); border-color: var(--primary); }
+  .task-prompt { display: flex; align-items: center; min-height: 44px; margin: 0 0 10px; padding: 9px 11px; border-left: 4px solid #f59e0b; border-radius: 8px; background: rgba(245,158,11,.1); line-height: 1.5; font-weight: 700; }
+  .concept-details { margin: 8px 0; }
+  .concept-details > summary { display: flex; align-items: center; min-height: 44px; padding: 7px 11px; width: fit-content; max-width: 100%; border: 1px solid rgba(255,255,255,.18); border-radius: 8px; background: rgba(255,255,255,.06); cursor: pointer; color: #c4b5fd; font-weight: 700; }
+  .concept-details > summary:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
+  .concept-details .card { margin-top: 8px; }
   .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; font-size: 12px; }
   .info-grid div { background: rgba(255,255,255,0.04); padding: 6px 8px; border-radius: 8px; }
   .info-grid b { color: #fbbf24; }
@@ -52,6 +62,8 @@
   .quiz-opt.correct { background: rgba(16,185,129,0.25); border-color: #10b981; }
   .quiz-opt.wrong { background: rgba(239,68,68,0.25); border-color: #ef4444; }
   .quiz-fb { margin-top: 6px; font-size: 12px; min-height: 16px; }
+  .quiz-score { margin: 8px 0; color: #c4b5fd; font-weight: 700; }
+  .quiz-progress-status { min-height: 18px; margin: 4px 0; font-size: 12px; color: #a7f3d0; }
   .tab:focus-visible, .mode-btn:focus-visible, .quiz-opt:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
   .legend { display: flex; gap: 12px; justify-content: center; font-size: 11px; color: #cbd5e1; margin-top: 6px; flex-wrap: wrap; }
   .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 3px; vertical-align: middle; }
@@ -95,11 +107,15 @@
 <script>
 // 进度追踪：累计答对 3 题点亮「相互作用」
 let totalCorrect = 0;
+let progressNotice = '';
 function bumpTotalCorrect() {
   totalCorrect++;
   if (totalCorrect >= 3 && typeof PageProgress !== 'undefined' && !PageProgress.isDone('interactions')) {
-    PageProgress.markDone('interactions');
-    if (typeof showToast === 'function') showToast('🎉 「相互作用」知识地图已点亮！');
+    const saved = PageProgress.markDone('interactions');
+    progressNotice = saved ? '🎉 三道不同题首答正确，进度已保存。' : '已答对三道不同题，但浏览器未保存进度。';
+    const status = document.getElementById('quizProgressStatus');
+    if (status) status.textContent = progressNotice;
+    if (typeof showToast === 'function') showToast(saved ? '🎉 「相互作用」知识地图已点亮！' : '已达标，但进度未保存。');
   }
 }
 
@@ -124,6 +140,22 @@ function updateRangeReadout(input, outputId, visibleText, spokenText) {
   const output = document.getElementById(outputId);
   if (output) output.textContent = visibleText;
   input.setAttribute('aria-valuetext', spokenText);
+}
+
+const modeTaskPrompts = {
+  types: '观察箭头方向，猜它表示什么力，再切换类型验证。',
+  compose: '先预测夹角变化，再调滑杆验证合力。',
+  decompose: '先猜角度变化会怎样分力，再调角度验证。',
+  equilibrium: '改变质量或绳角，观察两条拉力如何分担重力。',
+  quiz: '先作答，再看反馈；每题首答只记录一次。'
+};
+
+function addModeTask(content) {
+  const prompt = document.createElement('p');
+  prompt.id = 'modeTask';
+  prompt.className = 'task-prompt';
+  prompt.textContent = modeTaskPrompts[mode];
+  content.prepend(prompt);
 }
 
 document.querySelectorAll('.tab').forEach(tab => {
@@ -217,7 +249,6 @@ function updatePanel() {
     title.textContent = '🔍 力的分类';
     legend.innerHTML = '<span class="l-g">重力</span><span class="l-n">支持力</span><span class="l-f">摩擦力</span><span class="l-t">弹力/拉力</span>';
     content.innerHTML = `
-      <div class="card"><div class="ct">🔹 选择力类型</div></div>
       <div class="mode-switch" role="group" aria-label="选择力的类型">
         <button type="button" class="mode-btn ${subMode==='gravity'?'active':''}" data-ft="gravity" aria-pressed="${subMode==='gravity'}">重力</button>
         <button type="button" class="mode-btn ${subMode==='normal'?'active':''}" data-ft="normal" aria-pressed="${subMode==='normal'}">弹力</button>
@@ -244,8 +275,6 @@ function updatePanel() {
     title.textContent = '📐 力的合成';
     legend.innerHTML = '<span class="l-t">F₁</span><span class="l-g">F₂</span><span class="l-r">合力 F</span>';
     content.innerHTML = `
-      <div class="card"><div class="ct">📐 平行四边形法则</div>
-      两个共点力的合力，以这两个力为邻边作平行四边形，<b>对角线</b>即为合力。</div>
       <div class="slider-row">
         <label for="f1Slider">F₁ 大小:</label>
         <input type="range" id="f1Slider" min="20" max="120" step="5" value="${f1Mag}" aria-valuetext="${f1Mag} 牛顿">
@@ -265,11 +294,16 @@ function updatePanel() {
         <div>合力大小: <b id="resMag">--</b></div>
         <div>合力方向: <b id="resAng">--</b></div>
       </div>
-      <div class="card" style="margin-top:10px"><div class="ct">💡 规律</div>
-      • 夹角增大 → 合力减小<br>
-      • 夹角减小 → 合力增大<br>
-      • 同向(0°)：F = F₁ + F₂<br>
-      • 反向(180°)：F = |F₁ - F₂|</div>
+      <details class="concept-details">
+        <summary>查看合力规律</summary>
+        <div class="card"><div class="ct">📐 平行四边形法则</div>
+        两个共点力的合力，以这两个力为邻边作平行四边形，<b>对角线</b>即为合力。</div>
+        <div class="card"><div class="ct">💡 规律</div>
+        • 夹角增大 → 合力减小<br>
+        • 夹角减小 → 合力增大<br>
+        • 同向(0°)：F = F₁ + F₂<br>
+        • 反向(180°)：F = |F₁ - F₂|</div>
+      </details>
     `;
     ['f1Slider','f2Slider','caSlider'].forEach(id => {
       document.getElementById(id).addEventListener('input', () => {
@@ -286,9 +320,11 @@ function updatePanel() {
     title.textContent = '📏 力的分解';
     legend.innerHTML = '<span class="l-r">合力 F</span><span class="l-t">分力 F₁</span><span class="l-g">分力 F₂</span>';
     content.innerHTML = `
-      <div class="card"><div class="ct">📏 力的分解</div>
-      力的分解是合成的<b>逆运算</b>，同样遵循<b>平行四边形法则</b>。<br>
-      通常按力的<b>实际效果</b>来分解。</div>
+      <details class="concept-details"><summary>查看分解原理</summary>
+        <div class="card"><div class="ct">📏 力的分解</div>
+        力的分解是合成的<b>逆运算</b>，同样遵循<b>平行四边形法则</b>。<br>
+        通常按力的<b>实际效果</b>来分解。</div>
+      </details>
       <div class="mode-switch" role="group" aria-label="力的分解方式">
         <button type="button" class="mode-btn ${decomposeMode==='slope'?'active':''}" data-dt="slope" aria-pressed="${decomposeMode==='slope'}">斜面分解</button>
         <button type="button" class="mode-btn ${decomposeMode==='rope'?'active':''}" data-dt="rope" aria-pressed="${decomposeMode==='rope'}">绳悬挂</button>
@@ -333,10 +369,6 @@ function updatePanel() {
     title.textContent = '⚖️ 共点力平衡';
     legend.innerHTML = '<span class="l-g">重力</span><span class="l-t">拉力 T₁</span><span class="l-n">拉力 T₂</span>';
     content.innerHTML = `
-      <div class="card"><div class="ct">⚖️ 平衡条件</div>
-      物体处于平衡状态时，合外力为零：<br>
-      两绳角度均从竖直方向量起。<br>
-      <div class="eq">ΣF = 0 → ΣFx = 0, ΣFy = 0</div></div>
       <div class="slider-row">
         <label for="eqMass">质量 m:</label>
         <input type="range" id="eqMass" min="1" max="10" step="0.5" value="${eqMass}" aria-valuetext="${eqMass} 千克">
@@ -358,10 +390,15 @@ function updatePanel() {
         <div>T₁ = <b id="eqT1">--</b></div>
         <div>T₂ = <b id="eqT2">--</b></div>
       </div>
-      <div class="card" style="margin-top:10px"><div class="ct">💡 方法</div>
-      <b>水平方向</b>：T₁sinα = T₂sinβ<br>
-      <b>竖直方向</b>：T₁cosα + T₂cosβ = G<br>
-      <b>正交分解法</b>：将所有力分解到 x、y 方向</div>
+      <details class="concept-details"><summary>查看平衡条件和方法</summary>
+        <div class="card"><div class="ct">⚖️ 平衡条件</div>
+        物体处于平衡状态时，合外力为零。两绳角度均从竖直方向量起。<br>
+        <div class="eq">ΣF = 0 → ΣFx = 0, ΣFy = 0</div></div>
+        <div class="card"><div class="ct">💡 方法</div>
+        <b>水平方向</b>：T₁sinα = T₂sinβ<br>
+        <b>竖直方向</b>：T₁cosα + T₂cosβ = G<br>
+        <b>正交分解法</b>：将所有力分解到 x、y 方向</div>
+      </details>
     `;
     document.getElementById('eqMass').addEventListener('input', e => {
       eqMass = +e.target.value;
@@ -383,30 +420,31 @@ function updatePanel() {
     legend.innerHTML = '';
     showQuiz();
   }
+  if (mode !== 'quiz') addModeTask(content);
 }
 
 function updateForceInfo() {
   const el = document.getElementById('forceInfo');
   if (!el) return;
   const infos = {
-    gravity: `<div class="card"><div class="ct">🔴 重力 G</div>
+    gravity: `<details class="concept-details"><summary>查看定义和特点</summary><div class="card"><div class="ct">🔴 重力 G</div>
       由于地球吸引而使物体受到的力。<br>
       <div class="eq">G = mg (g ≈ 9.8 N/kg)</div>
       方向：<b>竖直向下</b><br>
-      重心：重力等效作用点</div>`,
-    normal: `<div class="card"><div class="ct">🟢 弹力 N</div>
+      重心：重力等效作用点</div></details>`,
+    normal: `<details class="concept-details"><summary>查看定义和特点</summary><div class="card"><div class="ct">🟢 弹力 N</div>
       发生弹性形变的物体，对与之接触的物体产生的力。<br>
       方向：<b>垂直于接触面</b>，指向被支持物体<br>
-      <div class="eq">弹簧: F = kx (胡克定律)</div></div>`,
-    friction: `<div class="card"><div class="ct">🟡 摩擦力 f</div>
+      <div class="eq">弹簧: F = kx (胡克定律)</div></div></details>`,
+    friction: `<details class="concept-details"><summary>查看定义和特点</summary><div class="card"><div class="ct">🟡 摩擦力 f</div>
       两个相互接触的物体，发生相对运动（或有趋势）时产生的力。<br>
       方向：<b>沿接触面</b>，与相对运动（趋势）方向相反<br>
       <div class="eq">滑动摩擦: f = μN</div>
-      静摩擦力：0 ≤ f ≤ f_max</div>`,
-    tension: `<div class="card"><div class="ct">🔵 拉力 T</div>
+      静摩擦力：0 ≤ f ≤ f_max</div></details>`,
+    tension: `<details class="concept-details"><summary>查看定义和特点</summary><div class="card"><div class="ct">🔵 拉力 T</div>
       绳、杆等对物体的拉力。<br>
       绳的拉力方向：<b>沿绳指向绳收缩方向</b><br>
-      同一根绳上各处张力相等（轻绳）</div>`
+      同一根绳上各处张力相等（轻绳）</div></details>`
   };
   el.innerHTML = infos[subMode] || '';
 }
@@ -866,11 +904,46 @@ const quizzes = [
   { q: '用平行四边形法则求合力时，如果两个分力大小不变，增大它们之间的夹角，合力将？', opts: ['增大', '减小', '不变', '先增后减'], ans: 1, explain: 'F = √(F₁² + F₂² + 2F₁F₂cosθ)，θ 增大则 cosθ 减小，合力减小。' }
 ];
 let quizIdx = 0;
+const quizAnswers = Array.from({length: quizzes.length}, () => null);
+
+function updateQuizScore() {
+  const score = document.getElementById('quizScore');
+  if (score) score.textContent = `首答正确 ${totalCorrect} / ${quizzes.length}`;
+}
+
+function renderQuizAnswer(q) {
+  const record = quizAnswers[quizIdx];
+  const content = document.getElementById('panelContent');
+  if (!record || !content) return;
+  const options = [...content.querySelectorAll('.quiz-opt')];
+  options.forEach((option, index) => {
+    option.classList.remove('correct', 'wrong');
+    option.setAttribute('aria-pressed', String(index === record.latestAnswer));
+  });
+  options[q.ans]?.classList.add('correct');
+  if (record.latestAnswer !== q.ans) options[record.latestAnswer]?.classList.add('wrong');
+  const feedback = document.getElementById('quizFb');
+  if (feedback) {
+    const firstAnswerCorrect = record.firstAnswer === q.ans;
+    const latestAnswerCorrect = record.latestAnswer === q.ans;
+    if (latestAnswerCorrect) {
+      feedback.textContent = `${firstAnswerCorrect ? '✅ 首答正确！' : '✅ 已订正，首答仍按第一次选择记录。'}${q.explain}`;
+      feedback.style.color = '#10b981';
+    } else {
+      feedback.textContent = `❌ 当前选择错误，可再试一次。首答按第一次选择记录。${q.explain}`;
+      feedback.style.color = '#ef4444';
+    }
+  }
+  updateQuizScore();
+}
 
 function showQuiz() {
   const content = document.getElementById('panelContent');
-  const q = quizzes[quizIdx % quizzes.length];
+  const q = quizzes[quizIdx];
   content.innerHTML = `
+    <p class="task-prompt" id="modeTask">${modeTaskPrompts.quiz}</p>
+    <p class="quiz-score" id="quizScore" role="status" aria-live="polite">首答正确 ${totalCorrect} / ${quizzes.length}</p>
+    <p class="quiz-progress-status" id="quizProgressStatus" role="status" aria-live="polite">${progressNotice}</p>
     <div class="quiz">
       <div class="quiz-q"><b>第 ${quizIdx + 1} 题</b>：${q.q}</div>
       <div class="quiz-opts" role="group" aria-label="第 ${quizIdx + 1} 题答案">
@@ -883,35 +956,29 @@ function showQuiz() {
       <button type="button" class="mode-btn" id="nextQ">下一题 →</button>
     </div>
   `;
+  renderQuizAnswer(q);
   content.querySelectorAll('.quiz-opt').forEach(opt => {
     opt.addEventListener('click', () => {
       const idx = +opt.dataset.idx;
-      content.querySelectorAll('.quiz-opt').forEach(option => {
-        option.classList.remove('correct', 'wrong');
-        option.setAttribute('aria-pressed', String(option === opt));
-      });
-      if (idx === q.ans) {
-        opt.classList.add('correct');
-        bumpTotalCorrect();
-        document.getElementById('quizFb').innerHTML = '✅ 正确！' + q.explain;
-        document.getElementById('quizFb').style.color = '#10b981';
+      const previous = quizAnswers[quizIdx];
+      if (previous) {
+        previous.latestAnswer = idx;
       } else {
-        opt.classList.add('wrong');
-        content.querySelectorAll('.quiz-opt')[q.ans].classList.add('correct');
-        document.getElementById('quizFb').innerHTML = '❌ 错误。' + q.explain;
-        document.getElementById('quizFb').style.color = '#ef4444';
+        quizAnswers[quizIdx] = {firstAnswer: idx, latestAnswer: idx};
+        if (idx === q.ans) bumpTotalCorrect();
       }
+      renderQuizAnswer(q);
     });
   });
   document.getElementById('prevQ').addEventListener('click', event => {
     const restoreFocus = event.currentTarget === document.activeElement;
-    quizIdx = Math.max(0, quizIdx - 1);
+    quizIdx = (quizIdx + quizzes.length - 1) % quizzes.length;
     showQuiz();
     if (restoreFocus) document.getElementById('prevQ')?.focus();
   });
   document.getElementById('nextQ').addEventListener('click', event => {
     const restoreFocus = event.currentTarget === document.activeElement;
-    quizIdx++;
+    quizIdx = (quizIdx + 1) % quizzes.length;
     showQuiz();
     if (restoreFocus) document.getElementById('nextQ')?.focus();
   });
