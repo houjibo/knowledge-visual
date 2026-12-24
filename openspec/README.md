@@ -80,3 +80,5 @@
 [高中相互作用任务优先与测验首答计分](changes/archive/2026-12-25-high-interactions-task-first-quiz-integrity/proposal.md)已完成实现、桌面/移动专项 20 项、旧交互回归 40 项、完整项目检查和公开验收。提交 `b1bc58ca` 的 Actions #51654017950 全部成功，公开 revision 与高中相互作用页面字节匹配，已归档。
 
 [大学导数与微分任务优先探索](changes/archive/2026-12-25-university-derivative-task-first-exploration/proposal.md)已完成页面实现、全量本地检查、公开部署和归档后复核。改前桌面专项 5 项失败已记录，旧交互与新专项桌面/移动合计 38 项通过；全量浏览器 5,257 项通过、15 项按配置跳过，430 项页面冒烟和发布分组 1,747、22、2、4 项通过。提交 `c3989d09` 的 Actions #51669910271 七项作业全部成功；公开 revision 匹配，导数页面 SHA-256 与本地逐字节相同。归档后静态检查、严格 OpenSpec 和 Markdown 链接复核通过。
+
+[大学波谱模式任务优先与鉴定练习首答](changes/archive/2026-12-25-university-spectroscopy-task-first-quiz-integrity/proposal.md)已完成实现、全量检查、公开验收和归档后复核。提交 `d55fdd61` 的 Actions #51684456032 七项作业成功；公开 revision 匹配，波谱页 SHA-256 与本地一致。浏览器 5,269 项通过、15 项按配置跳过，430 项页面冒烟及发布分组 1,753、22、2、4 项通过。归档后静态检查、严格规格 530 项和 3,287 个 Markdown 文件/4,290 条本地链接通过。真实手机与完整屏幕阅读器仍待核验。
