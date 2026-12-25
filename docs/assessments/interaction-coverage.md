@@ -95,7 +95,7 @@
 - [结构化学 · 大学化学互动可视化](../../chemistry/uni/04-structure.html)
   - 结构化学主题面板显示；原子轨道、分子与杂化选择的键盘按钮及同步状态；四个滑杆标签、单位值和模型同步；短任务、说明折叠、按题保留首答及 320px 控件边界。 [university-structure-interactive-controls.spec.js](../../tests/browser/university-structure-interactive-controls.spec.js)
 - [酸碱平衡与沉淀 · 大学化学互动可视化](../../chemistry/uni/06-acid-base.html)
-  - 大学酸碱页主题/理论/答案键盘按钮，六个滑杆标签与单位化数值，原理默认折叠及 pH 粒子实验的短任务，320px 布局，并修复沉淀解释面板切换。 [university-acid-base-interactive-controls.spec.js](../../tests/browser/university-acid-base-interactive-controls.spec.js)
+  - 大学酸碱页的四主题与三理论模式键盘语义，六个滑杆标签/单位值/反馈同步；四主题短任务、长说明折叠、题目往返保留答案与即时反馈、五题唯一作答门槛、320px/390px 控件目标至少44px且无溢出。 [university-acid-base-interactive-controls.spec.js](../../tests/browser/university-acid-base-interactive-controls.spec.js)、[university-acid-base-task-first-quiz-integrity.spec.js](../../tests/browser/university-acid-base-task-first-quiz-integrity.spec.js)
 - [滴定分析 · 大学化学互动可视化](../../chemistry/uni/07-titration.html)
   - 强强、弱酸强碱、强酸弱碱的定量曲线；实际操作曲线、指示剂与有效计算后才可完成；手动与动画滴定、重置、输入纠错、首答计分、保存重试、键盘、320px、文件直开和发布子路径。 [university-titration-reliability.spec.js](../../tests/browser/university-titration-reliability.spec.js)
 - [有机反应机理 · 大学化学互动可视化](../../chemistry/uni/08-organic-mechanism.html)

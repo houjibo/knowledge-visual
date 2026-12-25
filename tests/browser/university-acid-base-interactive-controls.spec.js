@@ -31,7 +31,7 @@ test('acid-base themes, theory modes and quiz answers expose keyboard button sta
   await page.keyboard.press('Space');
   await expect(answer).toBeFocused();
   await expect(answer).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByRole('status')).toContainText('NH₃');
+  await expect(page.locator('#quizFeedback')).toContainText('NH₃');
 });
 
 test('six acid-base sliders have associated names and synchronized values', async ({page}) => {

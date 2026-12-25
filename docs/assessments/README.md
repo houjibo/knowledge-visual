@@ -26,6 +26,8 @@
 
 [大学波谱模式任务优先与鉴定练习首答](university-spectroscopy-task-first-quiz-integrity-2026-12-25.md)为九种光谱状态增加短任务和按需说明，修复键盘答题、首答复做计分与同题谱图稳定性；完整检查、Actions 和公开页面字节核验通过，真实设备和完整读屏仍待核验。
 
+[大学酸碱任务优先与练习完成可靠性](university-acid-base-task-first-quiz-integrity-2026-12-25.md)为缓冲、沉淀和练习增加短任务，按题恢复错答反馈并可订正。完成需访问四主题且五道不同题分别答对，320px/390px 控件目标达到 44px。完整项目和公开验收仍在进行。
+
 [初中勾股定理交互可靠性](middle-pythagorean-reliability-2026-12-22.md)记录默认状态不再自动计完成、应用题主动作答、四个面板键盘导航和窄屏修复；保留页面原进度键，已有错误记录不自动清理。
 
 [初中二次函数范围内最值](middle-quadratic-range-extrema-2026-12-15.md)补充端点、顶点与并列自变量判断。

@@ -50,7 +50,7 @@
 
   .slider-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; margin: 10px 0; font-size: 13px; }
   .slider-row label { color: #cbd5e1; }
-  .slider-row input[type=range] { grid-column: 1 / -1; width: 100%; min-width: 0; accent-color: var(--primary); }
+  .slider-row input[type=range] { grid-column: 1 / -1; width: 100%; min-width: 0; min-height: 44px; accent-color: var(--primary); touch-action: pan-y; }
   .slider-row .val { white-space: nowrap; text-align: right; font-family: monospace; color: var(--accent); font-weight: 600; font-size: 12px; }
 
   .mode-switch { display: flex; gap: 8px; margin: 12px 0; flex-wrap: wrap; }
@@ -66,12 +66,13 @@
 
   .quiz { margin-top: 14px; padding: 16px; background: rgba(139,92,246,0.1); border-radius: 14px; border: 2px solid rgba(139,92,246,0.3); }
   .quiz-q { font-size: 14px; margin-bottom: 12px; line-height: 1.6; font-weight: 500; }
+  .quiz-progress { margin: 8px 0 12px; color: #c4b5fd; font-size: 13px; font-weight: 600; }
   .quiz-opts { display: grid; gap: 8px; }
   .quiz-opt { min-height: 44px; padding: 10px 14px; background: rgba(255,255,255,0.06); border-radius: 10px; cursor: pointer; font: inherit; font-size: 13px; text-align: left; color: inherit; transition: all .2s; border: 2px solid transparent; }
   .quiz-opt:hover { background: rgba(255,255,255,0.12); }
   .quiz-opt.correct { background: rgba(16,185,129,0.3); border-color: #10b981; }
   .quiz-opt.wrong { background: rgba(239,68,68,0.3); border-color: #ef4444; }
-  .tab:focus-visible, .mode-btn:focus-visible, .quiz-opt:focus-visible, .task-prompt input:focus-visible, .concept-details summary:focus-visible { outline: 3px solid #fbbf24; outline-offset: 2px; }
+  .tab:focus-visible, .mode-btn:focus-visible, .quiz-opt:focus-visible, .quiz-nav button:focus-visible, .task-prompt input:focus-visible, .concept-details summary:focus-visible { outline: 3px solid #fbbf24; outline-offset: 2px; }
   .task-prompt { padding: 12px; margin-bottom: 12px; border: 1px solid rgba(245,158,11,0.45); border-radius: 12px; background: rgba(245,158,11,0.1); }
   .task-prompt p { color: #fde68a; font-size: 14px; font-weight: 600; line-height: 1.5; }
   .concept-details { margin: 10px 0; padding: 4px 12px; border-radius: 12px; background: rgba(255,255,255,0.05); }
@@ -158,12 +159,14 @@
       <!-- 练习测试 -->
       <div class="section" id="quiz">
         <div class="quiz">
-          <div class="quiz-q" id="quizQuestion"></div>
+          <p class="task-prompt" id="quizTaskPrompt">逐题作答并可订正。五道题都答对，且访问全部主题后完成。</p>
+          <div class="quiz-progress" id="quizProgress" role="status" aria-label="不同题目答对进度" aria-live="polite">不同题目已答对 0/5</div>
+          <div class="quiz-q" id="quizQuestion" role="heading" aria-level="3" aria-live="polite"></div>
           <div class="quiz-opts" id="quizOptions" role="group" aria-labelledby="quizQuestion"></div>
           <div class="quiz-feedback" id="quizFeedback" role="status" aria-live="polite"></div>
           <div class="quiz-nav">
-            <button id="quizPrev">上一题</button>
-            <button id="quizNext">下一题</button>
+            <button type="button" id="quizPrev">上一题</button>
+            <button type="button" id="quizNext">下一题</button>
           </div>
         </div>
       </div>
@@ -207,6 +210,7 @@
       <!-- 缓冲溶液面板 -->
       <div class="section" id="bufferPanel">
         <h3>🧪 缓冲溶液原理</h3>
+        <p class="task-prompt">改一项浓度，比较加入少量酸或碱后的 pH 变化。</p>
         <details class="concept-details" id="bufferDetails">
           <summary>查看缓冲溶液原理与方程</summary>
           <div class="concept-box">
@@ -245,6 +249,7 @@
       <!-- 沉淀溶解面板 -->
       <div class="section" id="precipPanel">
         <h3>⚗️ 沉淀溶解平衡</h3>
+        <p class="task-prompt">调节离子浓度，比较 Q 与 Ksp，观察是否生成沉淀。</p>
         <details class="concept-details" id="precipitationDetails">
           <summary>查看溶度积原理与 AgCl 方程</summary>
           <div class="concept-box">
@@ -290,12 +295,13 @@
 
 <script src="assets/common.js"></script>
 <script>
-// ===== Progress tracking: visit all 4 tabs → markDone =====
+// ===== Progress tracking: visit all four topics and answer each quiz item correctly =====
 const ALL_TABS = ['theory', 'buffer', 'precipitation', 'quiz'];
 const visitedTabs = new Set(['theory']);
+const quizCorrectQuestions = new Set();
 function tryMarkDone() {
   if (typeof PageProgress === 'undefined') return;
-  if (ALL_TABS.every(t => visitedTabs.has(t))) {
+  if (ALL_TABS.every(t => visitedTabs.has(t)) && quizCorrectQuestions.size === quizData.length) {
     PageProgress.markDone('06-acid-base');
     document.getElementById('done-mark').textContent = '✓ 已完成';
   }
@@ -775,33 +781,48 @@ const quizOptions = document.getElementById('quizOptions');
 const quizFeedback = document.getElementById('quizFeedback');
 const quizPrev = document.getElementById('quizPrev');
 const quizNext = document.getElementById('quizNext');
+const quizProgress = document.getElementById('quizProgress');
+const quizResponses = quizData.map(() => ({selected: null, feedback: '', correct: false}));
+
+function updateQuizProgress() {
+  quizProgress.textContent = `不同题目已答对 ${quizCorrectQuestions.size}/${quizData.length}`;
+}
 
 function showQuiz() {
   const data = quizData[currentQuiz];
+  const response = quizResponses[currentQuiz];
   quizQuestion.textContent = data.q;
   quizOptions.innerHTML = '';
-  quizFeedback.textContent = '';
+  quizFeedback.textContent = response.feedback;
+  quizFeedback.style.color = response.feedback ? (response.correct ? '#10b981' : '#ef4444') : '#c4b5fd';
+  updateQuizProgress();
   
   data.opts.forEach((opt, i) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'quiz-opt';
-    button.setAttribute('aria-pressed', 'false');
+    button.setAttribute('aria-pressed', String(response.selected === i));
     button.textContent = opt;
+    if (response.selected === i && response.feedback) button.classList.add(response.correct ? 'correct' : 'wrong');
     button.addEventListener('click', () => {
+      response.selected = i;
+      response.correct = i === data.ans;
       quizOptions.querySelectorAll('.quiz-opt').forEach(option => {
         option.classList.remove('correct', 'wrong');
         option.setAttribute('aria-pressed', String(option === button));
       });
-      if (i === data.ans) {
+      if (response.correct) {
         button.classList.add('correct');
-        quizFeedback.textContent = '✓ ' + data.explain;
-        quizFeedback.style.color = '#10b981';
+        response.feedback = '✓ ' + data.explain;
+        quizCorrectQuestions.add(currentQuiz);
       } else {
         button.classList.add('wrong');
-        quizFeedback.textContent = '✗ 正确答案是 ' + data.opts[data.ans] + '。' + data.explain;
-        quizFeedback.style.color = '#ef4444';
+        response.feedback = '✗ 正确答案是 ' + data.opts[data.ans] + '。' + data.explain;
       }
+      quizFeedback.textContent = response.feedback;
+      quizFeedback.style.color = response.correct ? '#10b981' : '#ef4444';
+      updateQuizProgress();
+      tryMarkDone();
     });
     quizOptions.appendChild(button);
   });
