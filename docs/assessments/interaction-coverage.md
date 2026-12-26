@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：396；已登记部分交互证据：305；尚未登记：91。
+主题总数：396；已登记部分交互证据：306；尚未登记：90。
 
 ## 已登记部分交互证据
 
@@ -120,6 +120,8 @@
   - 从四组初始速率比较推断级数、常数单位和预测，核对积分规律图、订正、页签切换、窄屏和模型故障。 [university-chemistry-rate-law.spec.js](../../tests/browser/university-chemistry-rate-law.spec.js)
 - [相平衡与相图 · 水的三相图 · 大学化学互动可视化](../../chemistry/uni/phase-equilibrium.html)
   - 在 320px 与 390px 视口检查相平衡、胶体和 RLC 画布边界、温度/粒径/频率反馈及练习模式原生按钮切换。 [responsive-canvas-layout-round2.spec.js](../../tests/browser/responsive-canvas-layout-round2.spec.js)
+- [高分子化学 · 互动可视化](../../chemistry/uni/polymer.html)
+  - 五个学习模式键盘操作与唯一按下状态；加聚预测可重试且不写课程进度；四个实验滑杆具名并同步单位值与画布；解释按需展开；测验答案、保持反馈、八题顺序与5/8完成门槛；320px/390px布局、44px操作区和无横向溢出。真实设备、完整屏幕阅读器和学习者试用未验收。 [university-polymer-task-first-controls.spec.js](../../tests/browser/university-polymer-task-first-controls.spec.js)
 - [量子化学基础 · 大学化学互动可视化](../../chemistry/uni/quantum-chemistry.html)
   - 在 320px 与 390px 视口检查圆的进阶、量子化学基础和流体力学活动画布边界及实际参数反馈，并验证主题/模式按钮键盘切换。 [responsive-canvas-layout-round4.spec.js](../../tests/browser/responsive-canvas-layout-round4.spec.js)
 - [立体化学 · 手性与对映异构 · 大学化学互动可视化](../../chemistry/uni/stereochemistry.html)
@@ -867,7 +869,6 @@
 - [化学与生活 - 互动可视化](../../chemistry/middle/12-chemistry-life.html)
 - [晶体结构 · 互动可视化](../../chemistry/uni/05-crystal.html)
 - [配位化学 · 大学化学互动可视化](../../chemistry/uni/10-coordination.html)
-- [高分子化学 · 互动可视化](../../chemistry/uni/polymer.html)
 - [化学热力学 · 大学化学互动可视化](../../chemistry/uni/thermodynamics.html)
 - [直线与圆 - 高中数学](../../math/high/line-circle.html)
 - [数列 - 高中数学](../../math/high/sequence.html)

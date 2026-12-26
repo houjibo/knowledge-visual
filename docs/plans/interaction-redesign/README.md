@@ -90,3 +90,5 @@
 - 产品与教学人员只需先看样例和[试用方法](design.md#怎么验证是否真的更好玩)。
 - 开发者从[交接单](handoff.md)、[杠杆记录](../../assessments/middle-lever-learning-2026-12-22.md)、[勾股定理记录](../../assessments/middle-pythagorean-reliability-2026-12-22.md)和[大学滴定记录](../../assessments/university-titration-reliability-2026-12-22.md)开始。三页已有自动化验证，真实学生试用、实机验证和跨学科扩展仍待核。
 - 手机上的[初始界面](images/start-320.png)、[调平状态](images/adjust-390.png)和桌面的[自由玩](images/free-1280.png)都来自浏览器实拍。
+
+近期继续完成[大学高分子化学任务优先复核](../../assessments/university-polymer-task-first-controls-2026-12-27.md)。专项覆盖五模式、预测订正、滑杆、八题测验与 320px/390px 窄屏，真实学生试用和完整读屏验证仍待开展。
