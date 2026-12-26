@@ -19,8 +19,10 @@
 | 专项浏览器 | 本轮应用电化学测试桌面/移动各 5 项通过；连同法拉第既有测试共 18 项通过。覆盖键盘方向导航、Home/End、Enter/Space、触屏/指针、四个折叠说明、练习答题、320px 和铜沉积计算。 |
 | 页面截图 | [320px 窄屏与任务优先状态](evidence/university-applied-electrochem-320-2026-12-26.png)。已实际查看。图像 SHA-256 `f3c0eee18a49e32295190b6ba25ffda00fe4c7d8180a10082ba931eaa8464ec6`。 |
 | 项目登记 | 新专项加入 `npm run test:browser`、发布浏览器组和互动证据索引；覆盖报告已重建。 |
-| 全仓验证 | 完整 `npm run check` 退出码为 0，包含全仓静态检查、桌面与移动浏览器矩阵、全页冒烟和发布分组。静态检查中的严格 OpenSpec、互动覆盖登记和页面清单校验均通过。 |
+| 全仓验证 | 完整 `npm run check` 退出码为 0，包含全仓静态检查、桌面与移动浏览器矩阵、全页冒烟和发布分组。归档后 `npm run check:static`、严格 OpenSpec 和 `python3 scripts/check_markdown_links.py` 再次通过，后者核验 3,299 个 Markdown 文件和 4,311 条本地链接。 |
+| GitHub Actions | 提交 `026545f0638cc87f3fd35f2920bd8386d6c2399c` 的 [Actions 第 952 轮](https://github.com/houjibo/knowledge-visual/actions/runs/51970762255) 七项作业全部成功，包含桌面/移动浏览器、构建、Pages 部署和部署后校验。 |
+| 公开页面 | `release-version.json` revision 为 `026545f0638cc87f3fd35f2920bd8386d6c2399c`，`site_files_modified` 为 `false`。应用电化学页 HTTP 200、52,219 字节，SHA-256 `8894a3afb5fd0b7effcda23e13bdbd5862dc86a3f9e3e520b3d47beebd9084b4`，与本地页面逐字节一致。 |
 
 ## 边界
 
-本轮本地全仓检查已通过。提交后的 GitHub Actions 和公开部署核验仍待完成。真实手机、Safari/Firefox、屏幕阅读器人工验收和学生试用未覆盖。测验题卡和各模式化学内容沿用既有模型，本轮没有重新审核课程覆盖或化学事实来源。
+本轮本地和远端全仓检查及公开页面字节核验均已通过。真实手机、Safari/Firefox、屏幕阅读器人工验收和学生试用未覆盖。测验题卡和各模式化学内容沿用既有模型，本轮没有重新审核课程覆盖或化学事实来源。
