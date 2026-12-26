@@ -104,6 +104,7 @@
   - 大学波谱页的四个入口和子模式先给短任务，原理及参考表按需展开；导航、样品、滑杆和综合鉴定选项可键盘操作并同步读数。练习保留逐题首答与正确完成门槛，同题证据图稳定，320px/390px 控件目标至少44px且无横向溢出。 [university-spectroscopy-interactive-controls.spec.js](../../tests/browser/university-spectroscopy-interactive-controls.spec.js)、[university-spectroscopy-task-first-quiz-integrity.spec.js](../../tests/browser/university-spectroscopy-task-first-quiz-integrity.spec.js)
 - [应用电化学 · 互动可视化](../../chemistry/uni/applied-electrochem.html)
   - 依据恒流、时间与给定电流效率预测铜沉积质量，核对电量和理论质量。 [faraday-yield.spec.js](../../tests/browser/faraday-yield.spec.js)
+  - 桌面与移动浏览器验证五个应用电化学主题的页签名称、选中状态与面板关联、单一 Tab 停靠点、左右方向键循环、Home/End、Enter/Space、鼠标/触屏，四个探索主题任务优先与键盘可展开原理、原生按钮测验答题、44px 目标、法拉第铜沉积计算以及 320px 无横向溢出；真实设备和屏幕阅读器尚未专项验收。 [university-applied-electrochem-mode-tabs.spec.js](../../tests/browser/university-applied-electrochem-mode-tabs.spec.js)
 - [胶体与界面化学 · 丁达尔效应 · 大学化学互动可视化](../../chemistry/uni/colloid.html)
   - 在 320px 与 390px 视口检查相平衡、胶体和 RLC 画布边界、温度/粒径/频率反馈及练习模式原生按钮切换。 [responsive-canvas-layout-round2.spec.js](../../tests/browser/responsive-canvas-layout-round2.spec.js)
 - [电化学 · 能斯特方程 · 互动可视化](../../chemistry/uni/electrochem.html)
