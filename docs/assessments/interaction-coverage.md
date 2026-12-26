@@ -78,6 +78,7 @@
   - 桌面与移动浏览器核 A⇌B 三起点份额/速率/曲线、合成氨六类 Q/K 扰动与连续操作、重置、320px 键盘、文件直开及发布子路径；真实气体/动力学与实际设备未核。 [reaction-equilibrium-model.spec.js](../../tests/browser/reaction-equilibrium-model.spec.js)
 - [氧化还原反应 · 互动可视化](../../chemistry/high/redox.html)
   - 根据化合价变化判断试剂和电子转移数。 [high-redox-transfer.spec.js](../../tests/browser/high-redox-transfer.spec.js)
+  - 高中氧化还原页的五个学习模式、电子转移/配平/经典反应选择和测验答案可用键盘操作；概念首动挑战可重试且不写进度，较长说明按需展开；桌面/移动回归检查完成门槛、反馈、320px与390px控件目标和根级溢出。真实设备、学生试用和整页读屏未验收。 [high-redox-task-first-controls.spec.js](../../tests/browser/high-redox-task-first-controls.spec.js)
 - [水与氢气 - 初中化学](../../chemistry/middle/03-water-hydrogen.html)
   - 记录两次模拟水电解读数，结合独立气体鉴别解释组成并区分蒸发与证据不足。 [middle-water-composition.spec.js](../../tests/browser/middle-water-composition.spec.js)
 - [原子与元素 · 初中化学互动可视化](../../chemistry/middle/04-atom-element.html)
