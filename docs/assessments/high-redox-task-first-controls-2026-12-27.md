@@ -44,3 +44,9 @@
 - `openspec validate --all --strict` 通过 532 项。
 
 单次并发整套运行有临时超时，因此不将它记作一次零失败的 `npm run check`。专项、失败集合恢复、页面冒烟和发布分组均已分别完成验证。
+
+## 公开发布核验
+
+- 提交 `749bb82d8e242432f894b5a49727ae8db7cd0203` 已推送至 `main`。
+- [GitHub Actions run #954](https://github.com/houjibo/knowledge-visual/actions/runs/51998515662) 的 7 项作业全部成功，包含 core-checks、桌面/移动浏览器、build-release、deploy 和 verify-deployment。
+- 公开 manifest revision 与提交一致。氧化还原页 HTTP 200，共 44,827 字节，公开 SHA-256 `ccd28755c018b106a2b9599257d120fa950953ac4de3d304fad486eac3245baf` 与本地一致。
