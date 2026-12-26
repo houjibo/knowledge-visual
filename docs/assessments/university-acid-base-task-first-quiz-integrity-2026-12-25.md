@@ -34,10 +34,11 @@
 - 新专项核验缓冲、沉淀和练习任务，错答切题返回后的选择与反馈、订正、访问主题不提前完成、同题重复不累加，以及五题分别答对后完成。
 - 在 320px 和 390px 逐主题核验可见按钮、summary 和滑杆边界，所有目标至少 44px，无横向溢出。
 - 三张 390px 浏览器截图已实看，分别为[缓冲任务](../plans/interaction-redesign/images/university-acid-base-task-first-buffer-390-2026-12-25.png)、[沉淀任务](../plans/interaction-redesign/images/university-acid-base-task-first-precipitation-390-2026-12-25.png)和[练习任务](../plans/interaction-redesign/images/university-acid-base-task-first-quiz-390-2026-12-25.png)。
-- `CI=1 npm run check:static` 通过，OpenSpec 严格校验和交互覆盖索引通过。
-- 首次 `CI=1 npm run check` 的浏览器阶段有 24 项桌面用例失败，5,253 项通过，15 项按配置跳过。`npx playwright test --last-failed` 随后将 24 项全部复跑通过。第二次完整 `CI=1 npm run test:browser` 共 5,277 项通过、15 项跳过、0 项失败，桌面与移动项目各收集 2,646 项。
+- `CI=1 npm run check:static` 通过，OpenSpec 严格校验和交互覆盖索引通过。归档后严格 OpenSpec 530 项通过。
+- 酸碱功能提交阶段，首次 `CI=1 npm run check` 的浏览器阶段有 24 项桌面用例失败，5,253 项通过，15 项按配置跳过。`npx playwright test --last-failed` 随后将 24 项全部复跑通过。第二次完整 `CI=1 npm run test:browser` 共 5,277 项通过、15 项跳过、0 项失败，桌面与移动项目各收集 2,646 项。
 - 全站页面冒烟 430 项通过。发布浏览器分组通过 1,757、22、2、4 项。命令分别执行并通过，首次聚合命令的瞬时失败如实保留，不记为一次完整 `npm run check` 通过。
-- Actions 与公开页面字节核验待完成。
+- 提交 [`11457423`](https://github.com/houjibo/knowledge-visual/commit/114574231e286cba1f7b659869d51783c5313d8f) 的 [Actions #51957170919](https://github.com/houjibo/knowledge-visual/actions/runs/51957170919) 七个作业全部成功。公开 manifest revision 匹配，`site_files_modified=false`。酸碱页 HTTP 200、35,241 字节，SHA-256 `4f6c300cff6476346e2aee64570b364c5bb7b4d6997065d23b10e6b7020ee510` 与本地一致。
+- 滴定窄屏补测后，浏览器收集更新为桌面/移动各 2,647 项，共 5,294 项。首次本地完整运行有 5,275 项通过、4 项移动用例失败、15 项按配置跳过。失败用例单独复跑 4 项全部通过。最终提交 Actions 的完整桌面、移动矩阵和 core-checks 全部成功。
 
 ## 边界
 
