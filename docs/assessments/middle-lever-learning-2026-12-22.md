@@ -47,3 +47,9 @@
 在包含后续页面更新的主线提交 [`99834519`](https://github.com/houjibo/knowledge-visual/commit/998345191a2be7b04b778e0c5acbbe1318a337b0) 上复核时，[Actions #51058010720](https://github.com/houjibo/knowledge-visual/actions/runs/51058010720) 全部成功，公开 revision 匹配，`site_files_modified` 为 `false`。正式页及 3 个杠杆资源与本地文件逐字节一致；公开桌面和移动 Chromium 模拟浏览器在 320px、390px 共通过 14 项断言。另用 Playwright WebKit 27.2 对公开页在 320、390、640 和 1280px 运行 24 项断言，全部通过。
 
 随后含逐格键盘与失衡反馈断言的主线提交 [`91de8485`](https://github.com/houjibo/knowledge-visual/commit/91de84852e6d0722cf3bc58b83fcc69f35b671da) 由 [Actions #51213175914](https://github.com/houjibo/knowledge-visual/actions/runs/51213175914) 完成桌面、移动全量交互回归，发布构建、部署与公开版本验收均成功，`site_files_modified=false`。该提交相对 `99834519` 未修改任何站点文件。真实手机、原生 Safari、Firefox、屏幕阅读器和真实师生试用仍未进行。
+
+## 2026-12-27 当前主线复核
+
+用户提供的 GPT 6 Luna 交接包要求先完成初中简单机械杠杆切片。当前主线已归档该变更，且工作树与 `origin/main` 同在提交 [`8d064be5`](https://github.com/houjibo/knowledge-visual/commit/8d064be55850d31f19dcb96db704abce0da47ddb)。本次再次运行 `node tests/lever-model.test.js`，54,756 组力、力臂和差值检查通过；`tests/browser/middle-lever-learning.spec.js` 桌面/移动共 22 项通过。
+
+[Actions #955](https://github.com/houjibo/knowledge-visual/actions/runs/52001877888) 对当前提交运行的七个 job 全部成功。公开 `release-version.json` revision 为 `8d064be55850d31f19dcb96db704abce0da47ddb`，`site_files_modified` 为 `false`。杠杆正式页面返回 HTTP 200、42,749 字节，SHA-256 `c4d1a372926126c1deb22985739dd8ec952a507443958cca34af19cff11195e1`；模型、控制器、样式三个资源也均返回 HTTP 200，且公开字节与本地完全一致。
