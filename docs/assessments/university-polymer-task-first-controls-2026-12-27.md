@@ -42,5 +42,5 @@
 - `npm run check` 的高并发浏览器阶段有 28 项旧用例首轮失败，合计 5,285 项通过、15 项按配置跳过。随后 `npx playwright test --last-failed --workers=1 --reporter=line` 的 28 项全部通过。该整合命令首轮因此仍记为失败，不记成零失败整合运行。
 - `npm run test:browser:smoke` 的 430 个页面加载用例通过，`npm run test:release` 发布浏览器分组通过。
 - 本轮专项独立运行桌面/移动共 12 项全部通过。
-
-推送、Actions 与公开资源的精确字节核验尚待完成。
+- 首次推送提交 `d7939fd0d99819e53d3ac2df8830f5305397cbf9`。GitHub Actions 全量桌面、移动交互测试，core、发布构建、部署和线上验证均成功。[Actions 运行记录](https://github.com/houjibo/knowledge-visual/actions/runs/52024826329)
+- 公开 `release-version.json` revision 与该提交一致，`site_files_modified` 为 `false`。公开页面 `chemistry/uni/polymer.html` 与本地提交文件逐字节一致，SHA-256 为 `1b68b2a1977143c2fd2a6a3adf6be3a9135511b6eb62b9e0cec14da140cce902`。
