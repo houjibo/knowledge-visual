@@ -173,6 +173,20 @@ test('页签、滴定模式和题目均可键盘操作，窄屏不横向溢出',
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });
 
+test('320px 下曲线初态和全部主题均无根级横向溢出',async({page})=>{
+  const assertNoRootOverflow=async()=>{
+    const width=await page.evaluate(()=>document.documentElement.scrollWidth);
+    expect(width,`根元素横向宽度应不超过 320px，当前为 ${width}px`).toBeLessThanOrEqual(320);
+  };
+  await expect(page.locator('#curveCanvas')).toBeVisible();
+  await assertNoRootOverflow();
+
+  for (const name of ['指示剂选择','计算练习','测试','滴定曲线']) {
+    await page.getByRole('tab',{name}).click();
+    await assertNoRootOverflow();
+  }
+});
+
 test('直接文件和发布子路径均可运行滴定页',async({page})=>{
   test.skip(Boolean(process.env.KV_PUBLISHED_BASE_URL),'公网路径由发布后专项验证');
   const file=pathToFileURL(resolve(__dirname,'../../chemistry/uni/07-titration.html')).href;
