@@ -363,3 +363,4 @@
 
 - [大学常微分方程先操作与控件复核](university-ode-interactive-controls-2026-12-25.md)
 - [大学高分子化学任务优先与交互复核](university-polymer-task-first-controls-2026-12-27.md)
+- [大学博弈论任务优先与模式交互复核](university-game-theory-task-first-controls-2026-12-27.md)

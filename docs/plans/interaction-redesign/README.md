@@ -91,4 +91,6 @@
 - 开发者从[交接单](handoff.md)、[杠杆记录](../../assessments/middle-lever-learning-2026-12-22.md)、[勾股定理记录](../../assessments/middle-pythagorean-reliability-2026-12-22.md)和[大学滴定记录](../../assessments/university-titration-reliability-2026-12-22.md)开始。三页已有自动化验证，真实学生试用、实机验证和跨学科扩展仍待核。
 - 手机上的[初始界面](images/start-320.png)、[调平状态](images/adjust-390.png)和桌面的[自由玩](images/free-1280.png)都来自浏览器实拍。
 
-近期继续完成[大学高分子化学任务优先复核](../../assessments/university-polymer-task-first-controls-2026-12-27.md)。专项覆盖五模式、预测订正、滑杆、八题测验与 320px/390px 窄屏，真实学生试用和完整读屏验证仍待开展。
+第三十九轮已完成[大学高分子化学任务优先复核](../../assessments/university-polymer-task-first-controls-2026-12-27.md)。
+
+第四十轮完成[大学博弈论任务优先与控件复核](../../assessments/university-game-theory-task-first-controls-2026-12-27.md)。14 项桌面/移动专项通过，保留原博弈模型、题库与 6/8 门槛。真实设备、完整读屏和学习者试用仍待开展。

@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：396；已登记部分交互证据：306；尚未登记：90。
+主题总数：396；已登记部分交互证据：307；尚未登记：89。
 
 ## 已登记部分交互证据
 
@@ -615,6 +615,8 @@
   - 对角化面板不同实根、标量重根、缺陷与复根、近重根、零根、输入重置、三段动画端点、键盘及发布路径；不覆盖一般复对角化、矩阵幂、全部习题或真实设备。 [university-eigen-diagonalization-validity.spec.js](../../tests/browser/university-eigen-diagonalization-validity.spec.js)
 - [四个基本子空间 · 大学数学互动可视化](../../math/uni/four-subspaces.html)
   - 桌面与移动视口核验满秩、秩亏、零、矩形与方阵的基和维数、替代基、精确分数乘积、错误输入、学习完成、320px、键盘、文件直开与发布子路径；矩阵限 2–3 行列及 −5 到 5 整数，真实学习者与完整屏幕阅读器待核。 [university-four-subspaces-workbench.spec.js](../../tests/browser/university-four-subspaces-workbench.spec.js)
+- [博弈论入门 · 互动可视化](../../math/uni/game-theory.html)
+  - 五个模式页签键盘导航与活动状态；四种探索模式任务优先和折叠原理；零和与性别之战概率滑杆的名称、读数和关键均衡收益；重复囚徒困境收益及模式切换时计时停止；混合策略对局反馈和重置；八题测验反馈保持、显式导航与6/8完成门槛；320px/390px布局和44px操作区。真实设备、完整屏幕阅读器和学习者试用未验证。 [university-game-theory-task-first-controls.spec.js](../../tests/browser/university-game-theory-task-first-controls.spec.js)
 - [Gram–Schmidt 与 QR · 大学数学互动可视化](../../math/uni/gram-schmidt-qr.html)
   - 桌面与移动视口核验独立、相关、首列零、次列零、零矩阵、分数投影、秩揭示薄 QR、精确乘回、预测与揭示完成条件、无效输入、320px、键盘、文件直开及发布子路径；模型限 3×2 与 −5 到 5 整数，真实学习者及完整屏幕阅读器待核。 [university-gram-schmidt-qr.spec.js](../../tests/browser/university-gram-schmidt-qr.spec.js)
 - [积分 · 概念、方法与应用互动可视化](../../math/uni/integral.html)
@@ -921,7 +923,6 @@
 - [组合数学 · 互动可视化](../../math/uni/combinatorics.html)
 - [复变函数 · 大学数学互动可视化](../../math/uni/complex-analysis.html)
 - [傅里叶级数 · 频谱可视化互动学习](../../math/uni/fourier-analysis.html)
-- [博弈论入门 · 互动可视化](../../math/uni/game-theory.html)
 - [群论入门 · 互动可视化](../../math/uni/group-theory.html)
 - [Haar 基变换与图像系数截断 · 大学数学互动可视化](../../math/uni/haar-basis-compression.html)
 - [积分变换 · 傅里叶与拉普拉斯变换互动可视化](../../math/uni/integral-transform.html)
