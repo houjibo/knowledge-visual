@@ -59,6 +59,12 @@ class PublishedVerifierTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn(self.sha, result.stdout)
 
+    def test_integral_transform_page_is_a_public_release_check(self):
+        self.assertIn(
+            ('math/uni/integral-transform.html', '<title>积分变换 · 傅里叶与拉普拉斯变换互动可视化</title>'),
+            verifier.CHECKS,
+        )
+
     def test_old_or_modified_release_is_rejected(self):
         for change in ({'revision': 'f' * 40}, {'site_files_modified': True}):
             self.manifest_path.write_text(json.dumps({**self.manifest, **change}))
