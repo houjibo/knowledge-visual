@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：396；已登记部分交互证据：308；尚未登记：88。
+主题总数：396；已登记部分交互证据：309；尚未登记：87。
 
 ## 已登记部分交互证据
 
@@ -666,6 +666,8 @@
 - [机械能 - 高中物理互动可视化](../../physics/high/mechanical-energy.html)
   - 桌面与窄屏验证三张主题画布进入/切换/缩放、键盘主题导航、平均功率与正负零功边界、动能定理动画功-能一致、无耗散自由落体能量守恒与拖拽释放，以及三道不同题完成并刷新恢复。未覆盖真实设备、整页屏幕阅读器和其他物理模型的完整依据审查。 [mechanical-energy-learning-reliability.spec.js](../../tests/browser/mechanical-energy-learning-reliability.spec.js)
   - 分析模拟落体距离与时间，比较空气阻力，判断伽利略斜面实验的证据。 [high-free-fall-evidence.spec.js](../../tests/browser/high-free-fall-evidence.spec.js)
+- [近代物理 · 高中物理互动可视化](../../physics/high/modern-physics.html)
+  - 五个主模式的键盘页签与活动面板标签，波粒、核反应选择按钮和状态恢复，六个参数滑杆的关联标签、单位播报和读数同步，四个内容主题的短任务与按需理论，四题练习反馈播报、首答保持和 3/4 完成门槛，320px/390px 无横向溢出并检查 44px 操作目标。真实设备、完整屏幕阅读器和学习者试用未验收。 [modern-physics-task-first-controls.spec.js](../../tests/browser/modern-physics-task-first-controls.spec.js)、[modern-physics-reliability.spec.js](../../tests/browser/modern-physics-reliability.spec.js)
 - [动量 - 高中物理互动可视化](../../physics/high/momentum.html)
   - 桌面与窄屏验证四主题键盘导航、三张画布切换/缩放后的尺寸与绘制、可调冲量时长和动量定理、三种碰撞守恒及有符号动量柱、反冲参数锁定与重置清理，以及三道不同题的首次作答和刷新恢复。真实设备、整页屏幕阅读器和全部物理边界组合尚未全面验收。 [momentum-interaction-reliability.spec.js](../../tests/browser/momentum-interaction-reliability.spec.js)
 - [运动的描述 · 高中物理互动可视化](../../physics/high/motion.html)
@@ -938,7 +940,6 @@
 - [数理统计 · 互动可视化](../../math/uni/statistics.html)
 - [矩形矩阵的奇异值分解 · 大学数学互动可视化](../../math/uni/svd.html)
 - [拓扑学入门 · 互动可视化](../../math/uni/topology.html)
-- [近代物理 · 高中物理互动可视化](../../physics/high/modern-physics.html)
 - [透镜及其应用 · 初中物理互动可视化](../../physics/middle/lens.html)
 - [光现象 - 初中物理互动可视化](../../physics/middle/light.html)
 - [玻尔原子模型 - 大学物理互动可视化](../../physics/uni/atom-physics.html)
