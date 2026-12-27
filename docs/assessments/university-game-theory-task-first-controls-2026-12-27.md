@@ -44,4 +44,6 @@
 - `npm run test:browser:smoke` 的 430 个页面加载测试通过。
 - `npm run test:release` 的四个注册发布浏览器组均通过。第一组执行 1,782 项桌面回归，其余组也按配置完成。
 - 浏览器项目收集检查确认 2,671 个桌面与 2,671 个移动测试条目，共 5,342 个。该数字是收集覆盖数，不表示全部执行过。
-- 推送后的 Actions 与公开页面精确字节核验待补。真实手机、完整读屏组合和学习者试用仍待补。
+- 提交 [`989fa70d`](https://github.com/houjibo/knowledge-visual/commit/989fa70dcb9b6a16055462dcfdceeb251c7f9814) 已推送至 `main`。[GitHub Actions #52035073660](https://github.com/houjibo/knowledge-visual/actions/runs/52035073660) 的 core checks、桌面/移动浏览器矩阵、构建、Pages 部署和部署后核验均成功。
+- 公开 `release-version.json` 返回 revision `989fa70dcb9b6a16055462dcfdceeb251c7f9814` 且 `site_files_modified` 为 `false`。[公开博弈论页](https://houjibo.github.io/knowledge-visual/math/uni/game-theory.html) 返回 HTTP 200、53,580 字节。公开与本地 SHA-256 均为 `f25b7249f3b406388a2495fefeba55db20cccdcc5309607243e01b2c3dd6202a`。
+- 真实手机、完整读屏组合和学习者试用仍待补。
