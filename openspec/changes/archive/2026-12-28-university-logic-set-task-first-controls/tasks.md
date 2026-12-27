@@ -16,5 +16,5 @@
 
 - [x] 3.1 Register the browser suite and update interaction evidence, inventory, risk index, assessment, and queue
 - [x] 3.2 Pass full static checks, browser project coverage, browser matrix, all-page smoke, release browser checks, and strict OpenSpec validation
-- [ ] 3.3 Push and verify GitHub Actions, public revision, and target page SHA-256
-- [ ] 3.4 Archive the change and rerun post-archive checks
+- [x] 3.3 Push and verify GitHub Actions, public revision, and target page SHA-256
+- [x] 3.4 Archive the change and rerun post-archive checks

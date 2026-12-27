@@ -39,4 +39,10 @@
 - 新增运算断言初稿在先修改滑杆后误用了默认参数预期。修正为 A=8、B=3、交集=3 后，桌面/移动专项 16 项和四个发布组全部通过。
 - `python3 scripts/check_markdown_links.py` 检查 3,346 个 Markdown 文件和 4,348 条本地链接，全部通过。
 
-推送、GitHub Actions、公开 revision 与页面 SHA-256 核验尚待完成。完整屏幕阅读器、真实手机、师生试用及课程标准材料核验不在本轮已完成证据之内。
+## 公开发布核验
+
+- 首次动作 [#52145551874](https://github.com/houjibo/knowledge-visual/actions/runs/52145551874) 的核心和桌面作业成功，移动端暴露了数论页中一个等待画布动画帧的旧断言。旧测试在点击下一步后仍期待第一条等式，实际页面已正确进入第二步。测试现先断言 `320 = ...`，再断言 `105 = ...`，重复移动测试 5 次全部通过。
+- 修正后的 [GitHub Actions #52148464560](https://github.com/houjibo/knowledge-visual/actions/runs/52148464560) 核心检查、桌面/移动矩阵、发布构建、部署与部署核验全部成功。
+- 公开 `release-version.json` revision 为 `1c1e0cd8038f569bea6da2e264b2449a62bc255b`，`site_files_modified` 为 `false`。公开集合与逻辑页返回 HTTP 200、40,713 字节，SHA-256 为 `dccb4c539f66d532bd76993f924070bd607be7384143bbad35e6cefbc3e73e8a`，与本地文件逐字节一致。
+
+完整屏幕阅读器、真实手机、师生试用及课程标准材料核验不在本轮已完成证据之内。
