@@ -94,9 +94,9 @@ test('nine sliders expose labels and synchronized values and canvas summaries', 
   await setRange(page, 'gcdA', 320);
   await expect(page.getByRole('slider', {name: '被除数 a'})).toHaveAttribute('aria-valuetext', '被除数 320');
   await expect(page.locator('#gcdAVal')).toHaveText('320');
-  await expect(page.locator('#mainCanvas')).toHaveAttribute('aria-label', /320/);
+  await expect(page.locator('#mainCanvas')).toHaveAttribute('aria-label', /当前等式 320 = .*加/);
   await page.locator('#gcdNext').click();
-  await expect(page.locator('#mainCanvas')).toHaveAttribute('aria-label', /320 = .*加/);
+  await expect(page.locator('#mainCanvas')).toHaveAttribute('aria-label', /当前第 1 步.*当前等式 105 = .*加/);
   await chooseMode(page, '模运算');
   await chooseMode(page, '欧几里得');
   await expect(page.locator('#gcdA')).toHaveValue('320');
