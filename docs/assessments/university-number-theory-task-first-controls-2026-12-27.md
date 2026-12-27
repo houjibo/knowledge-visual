@@ -39,4 +39,4 @@
 
 ## 发布核验
 
-全站静态检查和严格 OpenSpec 538 项通过。浏览器主矩阵 5,385 项、全页冒烟 430 项通过，四个发布浏览器组分别通过 1,811、22、2、4 项。桌面/移动专项各 7 项通过。Actions、公开 release revision 和目标页面 SHA-256 将在推送验收后补入。
+全站静态检查和严格 OpenSpec 538 项通过。浏览器主矩阵 5,385 项、全页冒烟 430 项通过，四个发布浏览器组分别通过 1,811、22、2、4 项。桌面/移动专项各 7 项通过。GitHub Actions [#52133942590](https://github.com/houjibo/knowledge-visual/actions/runs/52133942590) 七项作业全部成功。公开 release revision 为 `6992dde59fef41c14557a85e572d49912692a906`，`site_files_modified` 为 `false`。目标页 HTTP 200、42,616 字节，公开文件与本地 SHA-256 均为 `f87ac2fdab5e2a1b0feb6d242abbe5b7b4f87aacc28e1da96e8fa9c3ebb21351`，`cmp` 字节比较一致。

@@ -13,5 +13,5 @@
 - [x] 2.1 登记专项浏览器测试及发布浏览器组
 - [x] 2.2 更新交互证据、风险索引、页面清单、队列与评估记录
 - [x] 2.3 通过全站静态检查、发布浏览器套件、全页冒烟与严格 OpenSpec
-- [ ] 2.4 推送后核验 GitHub Actions、公开 revision 与目标页 SHA-256
-- [ ] 2.5 归档 OpenSpec 并复核归档后的检查
+- [x] 2.4 推送后核验 GitHub Actions、公开 revision 与目标页 SHA-256
+- [x] 2.5 归档 OpenSpec 并复核归档后的检查
