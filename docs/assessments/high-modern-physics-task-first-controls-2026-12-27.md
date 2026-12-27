@@ -6,7 +6,7 @@
 
 本轮完成页面交互改造和自动化验证。五个模式入口支持键盘页签导航，两个实验选择组使用原生按钮，六个参数范围控件关联标签和单位读数。四个内容主题先显示短任务，理论说明按需展开。测验首次答案在模式切换后保留，防止重复计入原有三题正确门槛。
 
-页面保留 B 类操作复核状态。此次自动化覆盖桌面和移动 Playwright 项目，真实设备、完整屏幕阅读器和学习者试用尚未验证。全站发布与公开页面字节核验将在推送后补入本记录。
+页面保留 B 类操作复核状态。此次自动化覆盖桌面和移动 Playwright 项目，真实设备、完整屏幕阅读器和学习者试用尚未验证。
 
 ## 基线和修复
 
@@ -44,4 +44,8 @@
 
 ## 发布核验
 
-代码提交、全项目检查、GitHub Actions、公开 release revision 和页面 SHA-256 尚待补记。OpenSpec 变更当前处于待归档状态。完成公开验收后将更新此节与交接记录。
+代码提交为 `8bd00d4e94c33f69e5dd351cfd50754f9a6fc1d6`，评估和索引提交为 `4ecfeb3fa3e4f108c80b395acafb09aee02f289b`。GitHub Actions [#52123938665](https://github.com/houjibo/knowledge-visual/actions/runs/52123938665) 的静态检查、浏览器项目收集、全页冒烟、发布分组、桌面/移动回归、发布构建和部署公开校验全部成功。
+
+公开 `release-version.json` 的 revision 为 `4ecfeb3fa3e4f108c80b395acafb09aee02f289b`，`site_files_modified` 为 `false`。近代物理页面公开 SHA-256 为 `015418cbfed72f6a1ce6090421441f8de9f5dae8c72aa53d75c1286e7144de12`，与本地字节一致。
+
+代码提交触发的首轮 Actions #52122121044 因生成式交互风险索引未同步而在静态检查失败。重新生成索引后，后续运行通过。当前环境中的 Python 公开校验器发生 TLS 握手超时，GitHub Actions 公开校验成功，且本地通过 curl 复核了 release revision 和目标页 SHA-256。OpenSpec 已归档，归档后的严格验证和静态检查通过。

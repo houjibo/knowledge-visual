@@ -368,3 +368,5 @@
 - [大学博弈论任务优先与模式交互复核](university-game-theory-task-first-controls-2026-12-27.md)
 
 [高中近代物理任务优先与交互可靠性复核](high-modern-physics-task-first-controls-2026-12-27.md)记录五模式键盘导航、六个滑杆、四题首答持久状态和 320px/390px 窄屏测量。真实设备与完整屏幕阅读器仍待核。
+
+[大学多元函数微分任务优先与控件复核](university-multivariable-task-first-controls-2026-12-27.md)记录五模式键盘导航、函数选择、13 个滑杆、四类画布摘要、八题练习边界和 320px/390px 窄屏专项。真实设备与完整屏幕阅读器仍待核。
