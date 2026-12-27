@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：396；已登记部分交互证据：310；尚未登记：86。
+主题总数：396；已登记部分交互证据：311；尚未登记：85。
 
 ## 已登记部分交互证据
 
@@ -631,6 +631,8 @@
   - 逆与秩面板的离散小行列式、零矩阵、秩一、键盘及发布路径；不覆盖整页、任意浮点矩阵和真实设备。 [university-matrix-small-determinant-correctness.spec.js](../../tests/browser/university-matrix-small-determinant-correctness.spec.js)
 - [多元函数微分 · 大学数学互动可视化](../../math/uni/multivariable.html)
   - 五模式键盘页签和四组函数选择、13 个滑杆及四个画布摘要、任务优先和按需说明、练习首答保持与重置、八题全答且六题正确门槛、320px/390px 控件与溢出。 [university-multivariable-task-first-controls.spec.js](../../tests/browser/university-multivariable-task-first-controls.spec.js)
+- [初等数论 · 互动可视化](../../math/uni/number-theory.html)
+  - 五模式语义页签与键盘导航；素数筛、最大公约数、模运算和RSA短任务与按需说明；九个滑杆标签、单位值和Canvas文本摘要；RSA仅不同素数且明文小于模数；八题首答保持、显式导航与5/8门槛；320px/390px面板优先、44px目标和无横向溢出。真实设备、完整屏幕阅读器和学习者试用未验收。 [university-number-theory-task-first-controls.spec.js](../../tests/browser/university-number-theory-task-first-controls.spec.js)
 - [数值分析 · 大学数学互动可视化](../../math/uni/numerical-methods.html)
   - 二分法连续性、端点根、同号/异号反例及一道保证条件题；桌面/移动、320px文字、原生单步键盘、文件和发布子路径。其他数值算法、其余题库与完整无障碍未验收。 [university-bisection-continuity-conditions.spec.js](../../tests/browser/university-bisection-continuity-conditions.spec.js)
 - [常微分方程 · 概念、求解与应用互动可视化](../../math/uni/ode.html)
@@ -934,7 +936,6 @@
 - [积分变换 · 傅里叶与拉普拉斯变换互动可视化](../../math/uni/integral-transform.html)
 - [集合与逻辑入门 · 互动可视化](../../math/uni/logic-set.html)
 - [大学数学 - 重积分可视化](../../math/uni/multiple-integrals.html)
-- [初等数论 · 互动可视化](../../math/uni/number-theory.html)
 - [消元与 PLU 分解 · 大学数学互动可视化](../../math/uni/plu-elimination.html)
 - [随机变量及其分布 · 互动可视化](../../math/uni/random-variable.html)
 - [级数 · 互动可视化](../../math/uni/series.html)

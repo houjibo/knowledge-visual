@@ -44,4 +44,8 @@
 
 ## 发布核验
 
-代码提交、GitHub Actions、公开 release revision 与页面 SHA-256 将在推送后补入。OpenSpec 变更在公开验收完成后归档。
+交互代码提交为 `2420c15f6c1aa40eecbc452399fef2fbeaaf4f2c`，评估与索引提交为 `8193ee80abd693a5892ce09608857413ec7657d9`。GitHub Actions [#52128519584](https://github.com/houjibo/knowledge-visual/actions/runs/52128519584) 的核心检查、桌面/移动回归、发布构建、部署和公开验收全部成功。
+
+公开 `release-version.json` revision 为 `8193ee80abd693a5892ce09608857413ec7657d9`，`site_files_modified` 为 `false`。公开大学多元函数页面返回 HTTP 200、51,684 字节，SHA-256 `7d712f87c0a1b6d2064e7ec4f98b6982c9a4a1ccdd6919c2ad002bfd4653b416`，与本地页面逐字节一致。
+
+本地 Python 公网校验器曾因 TLS 握手超时退出，远端部署校验成功，本机使用 curl 重新核对了 revision、响应码、字节数和页面 SHA-256。OpenSpec 已归档，归档后的严格规格和静态检查在后续集成中复核。
