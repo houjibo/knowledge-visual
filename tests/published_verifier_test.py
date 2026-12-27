@@ -65,6 +65,9 @@ class PublishedVerifierTest(unittest.TestCase):
             verifier.CHECKS,
         )
 
+    def test_combinatorics_page_is_a_public_release_check(self):
+        self.assertIn(('math/uni/combinatorics.html', '<title>组合数学 · 互动可视化</title>'), verifier.CHECKS)
+
     def test_old_or_modified_release_is_rejected(self):
         for change in ({'revision': 'f' * 40}, {'site_files_modified': True}):
             self.manifest_path.write_text(json.dumps({**self.manifest, **change}))

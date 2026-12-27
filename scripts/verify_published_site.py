@@ -20,6 +20,7 @@ CHECKS = (
     ('chemistry/high/12-experiment.html', 'id="tab-safety"'),
     ('chemistry/high/assets/lab-safety-model.js', 'root.HighChemistryLabSafety'),
     ('math/uni/integral-transform.html', '<title>积分变换 · 傅里叶与拉普拉斯变换互动可视化</title>'),
+    ('math/uni/combinatorics.html', '<title>组合数学 · 互动可视化</title>'),
     ('chemistry/high/nonmetals.html', '<title>非金属及其化合物 · 互动可视化</title>'),
     ('science/sink-float.html', '<title>沉与浮 · 小学科学互动可视化</title>'),
     ('computer/index.html', '<title>计算机 · 知识可视化学习站</title>'),

@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：396；已登记部分交互证据：313；尚未登记：83。
+主题总数：396；已登记部分交互证据：314；尚未登记：82。
 
 ## 已登记部分交互证据
 
@@ -596,6 +596,8 @@
   - 在 320px 与 390px 视口检查立体图形、角的度量和体积活动图形边界及既有交互反馈，并验证页面模式的键盘激活与选中状态。 [responsive-canvas-layout-round8.spec.js](../../tests/browser/responsive-canvas-layout-round8.spec.js)
 - [认识质量单位](../../math/topics/weight-units/index.html)
   - 按测试名称覆盖部分初始化或特定题目边界；不代表主题完整交互。 [primary-initialization.spec.js](../../tests/browser/primary-initialization.spec.js)
+- [组合数学 · 互动可视化](../../math/uni/combinatorics.html)
+  - 五模式语义页签与键盘导航；排列、杨辉三角、鸽巢和容斥短任务与折叠解释；具名滑杆和计算摘要；减少动态偏好下的鸽巢结果单步完成；八题首答保持、显式导航、完整作答及6/8通过门槛；320px/390px无溢出、面板优先和44px操作区、1280px双列布局。真实设备、完整屏幕阅读器和学习者试用未验收。 [university-combinatorics-task-first-controls.spec.js](../../tests/browser/university-combinatorics-task-first-controls.spec.js)
 - [导数与微分 · 大学数学互动可视化](../../math/uni/derivative.html)
   - 初中、高中、大学目录的跨标签徽章、存储异常及同名主题隔离；不代表全部主题的完成条件已核验。 [math-stage-directory-progress.spec.js](../../tests/browser/math-stage-directory-progress.spec.js)、[math-progress.spec.js](../../tests/browser/math-progress.spec.js)
   - 修复导数定义初始切点与有限读数，支持具名模式/函数/动画按钮、稳定参数焦点、画布独立动画和按需说明。 [university-derivative-interaction-first.spec.js](../../tests/browser/university-derivative-interaction-first.spec.js)
@@ -932,7 +934,6 @@
 - [时间计算](../../math/topics/time-calculation/index.html)
 - [三角形的高与分类](../../math/topics/triangle-properties/index.html)
 - [非正交基的坐标与相似变换 · 大学数学互动可视化](../../math/uni/change-of-basis.html)
-- [组合数学 · 互动可视化](../../math/uni/combinatorics.html)
 - [复变函数 · 大学数学互动可视化](../../math/uni/complex-analysis.html)
 - [傅里叶级数 · 频谱可视化互动学习](../../math/uni/fourier-analysis.html)
 - [群论入门 · 互动可视化](../../math/uni/group-theory.html)
