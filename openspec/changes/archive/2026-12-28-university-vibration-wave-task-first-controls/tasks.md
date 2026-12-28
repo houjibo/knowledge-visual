@@ -14,5 +14,5 @@
 
 - [x] 3.1 运行桌面/移动专项测试，查看截图并记录指标和人工验证限制。
 - [x] 3.2 注册测试、更新交互和页面证据，并通过静态检查、浏览器项目检查、严格 OpenSpec 与 Markdown 链接检查。
-- [ ] 3.3 运行完整发布回归，提交推送并核验 Actions、公开 revision 和振动与波页面字节。
-- [ ] 3.4 公开核验通过后归档 OpenSpec 变更，再验证归档链接和静态检查。
+- [x] 3.3 运行完整发布回归，提交推送并核验 Actions、公开 revision 和振动与波页面字节。当前头 `e8f55645` 的 Actions #52309772601 全部成功；公开 manifest revision 匹配，`physics/uni/vibration-wave.html`、`physics/uni/assets/common.js` 和 `physics/uni/assets/nav.js` SHA-256 均与本地一致。
+- [x] 3.4 公开核验通过后归档 OpenSpec 变更，再验证归档链接和静态检查。归档后 Purpose 已核正，完整静态检查与严格 OpenSpec 551 项通过；3,456 个 Markdown 文件和 4,452 条本地链接通过。
