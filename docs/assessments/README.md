@@ -1,6 +1,12 @@
-[大学酸碱平衡画布文字替代复核](university-acid-base-canvas-text-alternatives-2026-12-28.md)为三张 Canvas 增加图像名称和状态摘要，检查理论模式/pH、缓冲参数、离子浓度和 Q/Ksp 变化。桌面/移动酸碱专项 18 项通过；完整读屏听读和真实设备仍待人工核验。
+[高中相互作用画布文字替代复核](high-interactions-canvas-text-alternative-2026-12-28.md)为力图增加随主题与参数变化的说明，覆盖四类力、合成、分解、平衡和练习装饰状态。公开页字节与 `303087e2` 一致；真实读屏听读仍待核验。
 
-[大学立体化学画布文字替代复核](university-stereochemistry-canvas-text-alternatives-2026-12-28.md)为分子 Canvas 增加手性中心、R/S、异构体及测验空白状态摘要。桌面/移动立体化学专项 14 项通过，实际读屏听读和真实设备仍待人工核验。
+[大学导数与微分 Canvas 文字替代复核](university-derivative-canvas-text-alternative-2026-12-28.md)为五种曲线图模式补充动态说明。公开 revision `303087e2` 与导数页字节核验通过；真实数学听读仍待人工核验。
+
+[大学波谱分析 Canvas 文字替代复核](university-spectroscopy-canvas-text-alternatives-2026-12-28.md)为 IR、NMR、MS 和综合题线索补充动态说明。公开 revision `303087e2` 与波谱页字节核验通过；真实读屏听读仍待人工核验。
+
+[大学酸碱平衡画布文字替代复核](university-acid-base-canvas-text-alternatives-2026-12-28.md)为三张 Canvas 增加图像名称和状态摘要，检查理论模式/pH、缓冲参数、离子浓度和 Q/Ksp 变化。Actions #979 与 #981 验收通过，公开页字节与本地一致；真实读屏听读和设备仍待人工核验。
+
+[大学立体化学画布文字替代复核](university-stereochemistry-canvas-text-alternatives-2026-12-28.md)为分子 Canvas 增加手性中心、R/S、异构体及测验空白状态摘要。桌面/移动专项 14 项通过，公开页字节与 `303087e2` 一致；实际读屏听读和真实设备仍待人工核验。
 
 [大学组合数学任务优先与交互复核](university-combinatorics-task-first-controls-2026-12-28.md)记录五模式键盘页签、短任务与按需说明、动态偏好和练习状态。桌面/移动专项 18 项通过；320px 和 390px 五模式均无横溢，四个探索模式首态文字减少约 19% 至 28%。真实设备、完整屏幕阅读器和学习者试用仍待核验。
 
@@ -30,9 +36,9 @@
 [大学结构化学先操作与键盘控件](university-structure-interactive-controls-2026-12-23.md)修复主题面板不显示，增加任务提示、按需说明、键盘按钮和滑杆单位读数；全量检查、Actions 与公开字节校验通过，真实设备与完整读屏仍待核验。
 [大学有机反应机理先操作与键盘控件](university-organic-mechanism-interactive-controls-2026-12-23.md)恢复三个实验面板显示，增加短任务、按需说明和可键盘操作的实验与练习控件；全量检查、Actions 和公开字节校验通过，真实设备与完整读屏仍待核验。
 
-[大学有机反应机理画布文字替代](university-organic-mechanism-canvas-text-alternatives-2026-12-28.md)为机理、立体化学和合成图增加动态文字说明；桌面/移动专项与发布验收待本轮完成，真实读屏听读仍待核验。
+[大学有机反应机理画布文字替代](university-organic-mechanism-canvas-text-alternatives-2026-12-28.md)为机理、立体化学和合成图增加动态文字说明；桌面/移动专项 16 项通过，公开页字节与 `303087e2` 一致，真实读屏听读仍待核验。
 
-[大学结构化学画布文字替代](university-structure-canvas-text-alternatives-2026-12-28.md)为原子轨道、分子轨道与杂化图增加动态文字说明；桌面/移动专项已通过，完整检查和发布验收待完成，真实读屏听读仍待核验。
+[大学结构化学画布文字替代](university-structure-canvas-text-alternatives-2026-12-28.md)为原子轨道、分子轨道与杂化图增加动态文字说明；桌面/移动专项 18 项通过，公开页字节与 `303087e2` 一致，真实读屏听读仍待核验。
 
 [高中相互作用滑块与平衡校验](high-interactions-slider-accessible-values-2026-12-23.md)为八个范围控件补齐具名标签和单位播报，修复共点力角度初值并独立校验力的分量平衡；全页读屏器和真实学生试用仍待完成。
 

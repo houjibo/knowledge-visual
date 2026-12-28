@@ -20,6 +20,7 @@
 - `npx playwright test tests/browser/high-interactions-control-accessibility.spec.js --project=desktop --project=mobile --reporter=line`，8 项通过。
 - 专项测试覆盖具名图像角色、标题关联、类型与主题切换、滑杆键盘更新、平衡结果及练习装饰说明。
 - `git diff --check` 通过。
+- 主线 Actions #981 成功，公开 revision `303087e253dceedec1bc6a79fc8beff6e5934bee` 与本地一致。公开力学页 47,241 字节，SHA-256 `ed056d03a84f4f407bf379a5cd414dd4be590aa5303243cbff70c9f87a0f9038` 与本地一致。
 
 ## 未覆盖范围
 
