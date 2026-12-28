@@ -19,8 +19,15 @@
 - 改动后量子力学桌面/移动专项共 18 项通过，覆盖六张图像语义和操作后的摘要。
 - `npm run check:static` 通过，严格 OpenSpec 546 项通过，Markdown 链接检查 3,406 个文件与 4,419 条链接通过。
 - 浏览器项目收集桌面和移动各 2,744 项，指纹 `720e47b15ccfb58d40fe1fd48973688543a62ce95cc377952694326242bb923c`。暂停状态修复后的最终代码桌面/移动专项 18 项通过；四个完整发布组分别 1,855、22、2、4 项通过，全页加载冒烟 430 项通过。
-- 本地页面 59,380 字节，SHA-256 `c2e2079e266df8813b1ac759a37893418e9ba99ddc19413129b7e5801536fe6d`。远端发布与公开页面字节核验尚未完成，不能据此宣称已上线。
+- 本地页面 59,380 字节，SHA-256 `c2e2079e266df8813b1ac759a37893418e9ba99ddc19413129b7e5801536fe6d`。公开验收结果见下文。
 
 ## 未覆盖范围
 
 自动化检查 DOM 图像名称、说明关联和状态同步，不证明 VoiceOver、NVDA 或 TalkBack 的实际听读体验。真实设备、学习者试用和量子力学内容审订仍待人工完成。
+
+## 公开验收
+
+- 主线提交 `4027ffbee9f40ae366989c7a7878323867a4b042` 的 [GitHub Actions #983](https://github.com/houjibo/knowledge-visual/actions/runs/52227116584) 七个作业全部成功，包含桌面、移动、构建、部署与 `verify-deployment`。
+- 公共 `release-version.json` revision 为 `4027ffbee9f40ae366989c7a7878323867a4b042`。公开量子页 59,380 字节，SHA-256 `c2e2079e266df8813b1ac759a37893418e9ba99ddc19413129b7e5801536fe6d`，与本地逐字节一致。
+- 本机 `scripts/verify_published_site.py` 的 HTTPS 握手连续超时，未得到全站独立脚本结果。GitHub Actions 的部署验证通过，且本机 `curl` 独立确认公开 manifest revision 和量子页字节。
+- OpenSpec 已归档，归档任务全部完成。归档后静态检查通过，严格 OpenSpec 545 项通过，Markdown 检查覆盖 3,406 个文件与 4,420 条本地链接。
