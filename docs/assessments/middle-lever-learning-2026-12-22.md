@@ -60,4 +60,6 @@ GPT 6 Luna ZIP 的 L0–L4 杠杆切片已在主线祖先提交 `02e4e57c` 完�
 
 本轮再次运行 `node tests/lever-model.test.js` 和 `python3 tests/lever_learning_history_test.py`，54,756 组模型组合和历史字节重建检查通过。杠杆专项与初中物理旧模式键盘专项共 28 项桌面/移动测试通过，其中杠杆专项 22 项。专项覆盖连续参数、0.5 N·m 差值、闯关订正、保存拒写、自由玩集星、重置隔离、四个旧模式、离线入口、资源缺失回退、触摸取消和页面竖向滚动。
 
+随后主线提交 [`bbd99425`](https://github.com/houjibo/knowledge-visual/commit/bbd9942523b526335e9ca2d3aa35be34fea6a8c7) 的 [Actions #993](https://github.com/houjibo/knowledge-visual/actions/runs/52272496756) 七个作业成功。公开 revision 为 `bbd9942523b526335e9ca2d3aa35be34fea6a8c7`。杠杆页面与模型、控制器、样式资源均返回 HTTP 200，页面 42,749 字节，四个文件都与当前本地 SHA-256 完全一致。
+
 真实手机、原生 Safari、Firefox、屏幕阅读器人工操作和师生试用仍未进行。推广到其它页面继续等待这些实际使用反馈。

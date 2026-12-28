@@ -1,7 +1,7 @@
 # university-stochastic-process-task-first-learning Specification
 
 ## Purpose
-规范大学随机过程页面以短预测、可操作实验与按需说明组织学习，并确保主题、参数和练习操作可键盘使用。
+规范大学随机过程页面以预测、操作和按需说明组织学习，同时确保主题、参数与测验可访问且维持既有模型、评分和进度规则。
 
 ## ADDED Requirements
 
