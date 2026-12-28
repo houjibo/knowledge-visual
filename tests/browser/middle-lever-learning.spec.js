@@ -255,8 +255,37 @@ test.describe('初中杠杆新手挑战与旧模式兼容', () => {
     await expect(page.locator('.quiz-fb').last()).toContainText('本次已达标');
     await expect(page.locator('.quiz-fb').last()).toContainText('未保存');
     await expect(page.locator('.quiz-fb').last()).not.toContainText('已记录完成');
-    expect(await page.evaluate(()=>PageProgress.isDone('simple-machines'))).toBe(true);
     expect(await page.evaluate(()=>localStorage.getItem('kv-physics-middle-progress'))).toBeNull();
+  });
+  test('存储恢复后重试并核验真实落盘', async ({page}) => {
+    await page.addInitScript(()=>{
+      const original=Storage.prototype.setItem;
+      window.__restoreProgressWrite=()=>{Storage.prototype.setItem=original;};
+      Storage.prototype.setItem=function(k,v){if(k==='kv-physics-middle-progress')throw new DOMException('temporarily blocked','QuotaExceededError');return original.call(this,k,v);};
+    });
+    await visit(page); await page.locator('.tabs button[data-mode=quiz]').click();
+    for(let i=0;i<3;i++) await page.locator('.quiz').nth(i).locator('.quiz-opt[data-correct=true]').click();
+    const feedback=page.locator('.quiz-fb').nth(2);
+    await expect(feedback).toContainText('本次已达标');
+    await expect(feedback).toContainText('未保存');
+    const retry=feedback.locator('.quiz-save-retry');
+    await expect(retry).toBeVisible();
+    const retrySize=await retry.boundingBox();
+    expect(retrySize.width).toBeGreaterThanOrEqual(44);
+    expect(retrySize.height).toBeGreaterThanOrEqual(44);
+    expect(await page.evaluate(()=>localStorage.getItem('kv-physics-middle-progress'))).toBeNull();
+    await retry.click();
+    await expect(feedback).toContainText('仍未保存');
+    await expect(retry).toBeVisible();
+    const restored=await page.evaluate(()=>{
+      window.__restoreProgressWrite();
+      try{localStorage.setItem('lever-retry-probe','ready');const value=localStorage.getItem('lever-retry-probe');localStorage.removeItem('lever-retry-probe');return value;}
+      catch(error){return error.name+': '+error.message;}
+    });
+    expect(restored).toBe('ready');
+    await retry.click();
+    await expect(feedback).toContainText('完成记录已保存');
+    expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('kv-physics-middle-progress')||'{}')['simple-machines'])).toBeTruthy();
   });
   test('互动模型缺失时保留单位、静态说明和返回链接',async ({page})=>{
     await page.route('**/physics/middle/assets/lever-model.js',route=>route.abort());

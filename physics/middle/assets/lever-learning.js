@@ -323,7 +323,7 @@
     if(!event.target.closest('.quiz-save-retry'))return;
     const feedback=event.target.closest('.quiz-fb');
     try{
-      const saved=window.PageProgress?.markDone('simple-machines')&&quizStorageSaved();
+      const saved=typeof PageProgress!=='undefined'&&PageProgress.markDone('simple-machines')&&quizStorageSaved();
       feedback.textContent=saved?'完成记录已保存。':'本次达标，仍未保存。可以稍后重试。';
       feedback.style.color=saved?'#06745d':'#9a4d1b';
       if(!saved){const retry=document.createElement('button');retry.type='button';retry.className='quiz-save-retry';retry.textContent='重试保存';feedback.append(' ',retry);}
