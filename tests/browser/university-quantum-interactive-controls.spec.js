@@ -101,3 +101,61 @@ test('320px layout has no horizontal overflow and keeps visible buttons at least
   expect(metrics.headingTop).toBeLessThan(metrics.navTop);
   expect(metrics.navBottom).toBeLessThan(page.viewportSize().height);
 });
+
+test('quantum diagrams expose a named image and a text description for each canvas', async ({ page }) => {
+  const canvases = ['waveCanvas', 'wellCanvas', 'energyCanvas', 'uncertCanvas', 'uncertCanvas2', 'tunnelCanvas'];
+  for (const id of canvases) {
+    const canvas = page.locator(`#${id}`);
+    await expect(canvas).toHaveAttribute('role', 'img');
+    await expect(canvas).toHaveAttribute('aria-label', /.+/);
+    const descriptionId = await canvas.getAttribute('aria-describedby');
+    expect(descriptionId).toBeTruthy();
+    await expect(page.locator(`#${descriptionId}`)).toContainText(/.+/);
+  }
+});
+
+test('diagram descriptions follow wave, well, energy, uncertainty, and tunnelling controls', async ({ page }) => {
+  const descriptionFor = async (id) => page.locator(`#${await page.locator(`#${id}`).getAttribute('aria-describedby')}`);
+
+  const waveDescription = await descriptionFor('waveCanvas');
+  await page.locator('#playBtn').click();
+  await expect(waveDescription).toContainText('波形已暂停');
+  await page.locator('#kSlider').focus();
+  await page.locator('#kSlider').press('ArrowRight');
+  await expect(waveDescription).toContainText('3.1');
+  await page.locator('#modeBtn').click();
+  await expect(waveDescription).toContainText('平面波');
+
+  await page.locator('.nav-tabs [data-sec="sec2"]').click();
+  const wellDescription = await descriptionFor('wellCanvas');
+  await page.locator('#nSlider').focus();
+  await page.locator('#nSlider').press('ArrowRight');
+  await page.locator('#probabilityBtn').click();
+  await expect(wellDescription).toContainText('n=2');
+  await expect(wellDescription).toContainText('概率密度');
+
+  await page.locator('.nav-tabs [data-sec="sec3"]').click();
+  const energyDescription = await descriptionFor('energyCanvas');
+  await page.getByRole('button', { name: '谐振子' }).click();
+  await expect(energyDescription).toContainText('谐振子');
+  await page.locator('#transitionBtn').click();
+  await expect(energyDescription).toContainText('跃迁动画');
+
+  await page.locator('.nav-tabs [data-sec="sec4"]').click();
+  const positionDescription = await descriptionFor('uncertCanvas');
+  const momentumDescription = await descriptionFor('uncertCanvas2');
+  await page.locator('#dxSlider').focus();
+  await page.locator('#dxSlider').press('ArrowRight');
+  await expect(positionDescription).toContainText('Δx=1.1');
+  await expect(momentumDescription).toContainText('Δp');
+  await page.locator('#measureBtn').click();
+  await expect(positionDescription).toContainText('20');
+
+  await page.locator('.nav-tabs [data-sec="sec5"]').click();
+  const tunnelDescription = await descriptionFor('tunnelCanvas');
+  await page.locator('#aSlider').focus();
+  await page.locator('#aSlider').press('ArrowRight');
+  await expect(tunnelDescription).toContainText('0.6 nm');
+  await page.locator('#emitBtn').click();
+  await expect(tunnelDescription).toContainText('粒子');
+});
