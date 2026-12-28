@@ -33,6 +33,7 @@
 
   .canvas-wrap { background: var(--panel); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 14px; backdrop-filter: blur(12px); }
   canvas { width: 100%; height: auto; display: block; border-radius: 10px; background: radial-gradient(ellipse at center, #1e293b 0%, #0f172a 100%); }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
   .legend { display: flex; gap: 14px; justify-content: center; font-size: 12px; color: #cbd5e1; margin-top: 8px; flex-wrap: wrap; }
   .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
   .legend .l-acid::before { background: var(--acid); }
@@ -123,7 +124,8 @@
             <input type="range" id="phSlider" min="0" max="14" step="0.1" value="7" aria-valuetext="pH = 7.0" />
           </div>
         </div>
-        <canvas id="theoryCanvas" width="600" height="500"></canvas>
+        <canvas id="theoryCanvas" width="600" height="500" role="img" aria-label="酸碱理论图" aria-describedby="theoryCanvasDescription"></canvas>
+        <p class="sr-only" id="theoryCanvasDescription"></p>
         <div class="legend">
           <span class="l-acid">H⁺ 离子</span>
           <span class="l-base">OH⁻ 离子</span>
@@ -138,7 +140,8 @@
 
       <!-- 缓冲溶液 -->
       <div class="section" id="buffer">
-        <canvas id="bufferCanvas" width="600" height="500"></canvas>
+        <canvas id="bufferCanvas" width="600" height="500" role="img" aria-label="缓冲溶液 pH 变化图" aria-describedby="bufferCanvasDescription"></canvas>
+        <p class="sr-only" id="bufferCanvasDescription"></p>
         <div class="legend">
           <span class="l-acid">加入酸</span>
           <span class="l-base">加入碱</span>
@@ -148,7 +151,8 @@
 
       <!-- 沉淀溶解 -->
       <div class="section" id="precipitation">
-        <canvas id="precipCanvas" width="600" height="500"></canvas>
+        <canvas id="precipCanvas" width="600" height="500" role="img" aria-label="沉淀溶解平衡图" aria-describedby="precipCanvasDescription"></canvas>
+        <p class="sr-only" id="precipCanvasDescription"></p>
         <div class="legend">
           <span class="l-precip">沉淀颗粒</span>
           <span class="l-acid">阳离子</span>
@@ -333,6 +337,11 @@ document.querySelectorAll('.tab').forEach(tab => {
 
 // Theory mode switching
 let theoryMode = 'arrhenius';
+function setCanvasDescription(id, text) {
+  const description = document.getElementById(id);
+  if (description && description.textContent !== text) description.textContent = text;
+}
+
 document.querySelectorAll('.mode-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     setExclusivePressed(btn);
@@ -558,6 +567,17 @@ function drawTheory() {
   ctx.font = '14px sans-serif';
   ctx.fillStyle = '#94a3b8';
   ctx.fillText(`pH = ${ph.toFixed(1)}`, w / 2, 80);
+  const modeNames = {
+    arrhenius: '阿伦尼乌斯理论',
+    bronsted: '布朗斯特-劳里理论',
+    lewis: '路易斯理论'
+  };
+  const solutionState = ph < 7 ? '酸性' : ph > 7 ? '碱性' : '中性';
+  const particleDescription = theoryMode === 'arrhenius'
+    ? (ph < 7 ? '粒子示意以 H⁺ 为主' : ph > 7 ? '粒子示意以 OH⁻ 为主' : '粒子示意水分子')
+    : theoryMode === 'bronsted' ? '粒子示意质子给体 HA 与受体 B'
+      : '粒子示意路易斯酸碱及电子对';
+  setCanvasDescription('theoryCanvasDescription', `${modeNames[theoryMode]}。当前 pH = ${ph.toFixed(1)}，溶液呈${solutionState}。${particleDescription}，粒子数量为示意。`);
 }
 
 // Canvas: Buffer
@@ -640,6 +660,10 @@ function drawBuffer() {
   ctx.font = 'bold 12px sans-serif';
   ctx.textAlign = 'left';
   ctx.fillText(`pH = ${bufferPH.toFixed(2)}`, 70, bufferY - 10);
+  const phAfterAcid = pka + Math.log10((a - 0.01) / (ha + 0.01));
+  const phAfterBase = pka + Math.log10((a + 0.01) / (ha - 0.01));
+  const formatPH = value => Number.isFinite(value) ? value.toFixed(2) : '无法计算';
+  setCanvasDescription('bufferCanvasDescription', `缓冲溶液 pH 变化曲线。当前 pH = ${bufferPH.toFixed(2)}，缓冲容量示意值为 ${(ha + a).toFixed(2)} mol/L。按当前简化模型，加入少量酸后 pH = ${formatPH(phAfterAcid)}，加入少量碱后 pH = ${formatPH(phAfterBase)}。`);
 }
 
 // Canvas: Precipitation
@@ -728,6 +752,7 @@ function drawPrecip() {
   ctx.fillStyle = '#94a3b8';
   const stateText = q > ksp * 1.1 ? '过饱和' : q < ksp * 0.9 ? '未饱和' : '饱和';
   ctx.fillText(`Q = ${q.toExponential(2)} | Ksp = 1.8×10⁻¹⁰ | ${stateText}`, w / 2, 490);
+  setCanvasDescription('precipCanvasDescription', `银离子和氯离子沉淀平衡图。银离子浓度 ${ag.toExponential(2)} mol/L，氯离子浓度 ${cl.toExponential(2)} mol/L。离子积 Q = ${q.toExponential(2)}，Ksp = 1.8×10⁻¹⁰，当前状态为${stateText}${q > ksp * 1.1 ? '，画面底部示意生成沉淀' : ''}。`);
 }
 
 // Animation loop

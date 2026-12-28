@@ -114,3 +114,5 @@
 第五十轮复核大学导数与微分页。Canvas 增加五种模式的文字替代，定义、推导、高阶导数、微分与练习图都能读出当前状态和关键值。推导步数、滑杆、函数与导数曲线开关变化会同步更新说明，动画未改变文字时不会重复改写 DOM。VoiceOver、NVDA 与 TalkBack 实际听读仍待人工核验。详见[大学导数与微分画布文字替代复核](../../assessments/university-derivative-canvas-text-alternative-2026-12-28.md)。
 
 第五十一轮复核大学波谱分析页。红外、核磁、质谱和综合练习的四张 Canvas 增加动态文字替代，覆盖样品、峰位、NMR 分裂与磁场、同位素参数和综合题面线索。点击 IR 峰后，识别波数和官能团结果会更新到说明。桌面/移动专项 20 项通过。VoiceOver、NVDA 与 TalkBack 实际听读仍待人工核验。详见[大学波谱分析画布文字替代复核](../../assessments/university-spectroscopy-canvas-text-alternatives-2026-12-28.md)。
+
+第五十二轮为大学酸碱页三张 Canvas 增加图像名称和动态文字替代，覆盖理论模式/pH、缓冲结果及 Ag⁺/Cl⁻ 浓度和沉淀状态。桌面/移动酸碱交互与练习回归 18 项通过。四个完整发布浏览器组分别 1850、22、2、4 项通过，全页加载冒烟 430 项通过。GitHub Actions #978（前一提交 `f5397fd6`）仍在跑桌面/移动作业，当前改动待推送和公开页面字节核验。真实读屏听读和设备使用仍待人工核验。详见[大学酸碱平衡画布文字替代复核](../../assessments/university-acid-base-canvas-text-alternatives-2026-12-28.md)。

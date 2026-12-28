@@ -34,6 +34,47 @@ test('acid-base themes, theory modes and quiz answers expose keyboard button sta
   await expect(page.locator('#quizFeedback')).toContainText('NH₃');
 });
 
+test('acid-base canvases expose concise descriptions that follow the experiment state', async ({page}) => {
+  await page.goto(url);
+  const themes = page.getByRole('group', {name: '酸碱平衡主题'});
+  const theoryCanvas = page.getByRole('img', {name: '酸碱理论图'});
+  await expect(theoryCanvas).toBeVisible();
+  await expect(theoryCanvas).toHaveAttribute('aria-describedby', 'theoryCanvasDescription');
+  await expect(page.locator('#theoryCanvasDescription')).toContainText('阿伦尼乌斯理论');
+  await expect(page.locator('#theoryCanvasDescription')).toContainText('pH = 7.0');
+
+  await page.getByRole('group', {name: '酸碱理论模式'}).getByRole('button', {name: '布朗斯特-劳里'}).click();
+  await expect(page.locator('#theoryCanvasDescription')).toContainText('布朗斯特-劳里理论');
+  const phSlider = page.getByRole('slider', {name: /pH 值/});
+  await phSlider.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('#theoryCanvasDescription')).toContainText('pH = 7.1');
+
+  await themes.getByRole('button', {name: '缓冲溶液'}).click();
+  const bufferCanvas = page.getByRole('img', {name: '缓冲溶液 pH 变化图'});
+  await expect(bufferCanvas).toBeVisible();
+  await expect(bufferCanvas).toHaveAttribute('aria-describedby', 'bufferCanvasDescription');
+  await expect(page.locator('#bufferCanvasDescription')).toContainText('当前 pH');
+  const initialBufferDescription = await page.locator('#bufferCanvasDescription').textContent();
+  const acidSlider = page.getByRole('slider', {name: /弱酸浓度/});
+  await acidSlider.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('#bufferCanvasDescription')).toContainText('加入少量酸后');
+  await expect(page.locator('#bufferCanvasDescription')).not.toHaveText(initialBufferDescription);
+
+  await themes.getByRole('button', {name: '沉淀溶解'}).click();
+  const precipCanvas = page.getByRole('img', {name: '沉淀溶解平衡图'});
+  await expect(precipCanvas).toBeVisible();
+  await expect(precipCanvas).toHaveAttribute('aria-describedby', 'precipCanvasDescription');
+  await expect(page.locator('#precipCanvasDescription')).toContainText('离子积 Q');
+  const initialPrecipDescription = await page.locator('#precipCanvasDescription').textContent();
+  const silverSlider = page.getByRole('slider', {name: /银离子浓度/});
+  await silverSlider.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('#precipCanvasDescription')).toContainText(' mol/L');
+  await expect(page.locator('#precipCanvasDescription')).not.toHaveText(initialPrecipDescription);
+});
+
 test('six acid-base sliders have associated names and synchronized values', async ({page}) => {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));

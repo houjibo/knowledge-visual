@@ -86,3 +86,5 @@
 [大学酸碱任务优先与练习完成可靠性](changes/archive/2026-12-26-university-acid-base-task-first-quiz-integrity/proposal.md)完成短任务、按题恢复反馈、订正与有效完成门槛。提交 `11457423` 的 [Actions #51957170919](https://github.com/houjibo/knowledge-visual/actions/runs/51957170919) 七个作业全部成功，公开 manifest revision 匹配，酸碱页 SHA-256 与本地一致。归档后严格 OpenSpec 和本地链接检查通过。真实手机、完整读屏与学生试用仍待核验。
 
 [大学滴定互动可靠性与窄屏复核](changes/archive/2026-12-26-university-titration-reliability/proposal.md)在已有模型和练习闭环上补齐 320px 初始曲线横向溢出的桌面/移动回归。相同提交 `11457423` 的 Actions、公开 manifest 与页面 SHA-256 验收均通过。完整项目浏览器矩阵有四项首轮移动失败，单独复跑全部通过，Actions 完整桌面/移动作业成功。真实手机、原生 Safari、Firefox、屏幕阅读器和师生试用仍待验证。
+
+[大学酸碱平衡画布文字替代](changes/2026-12-28-university-acid-base-canvas-text-alternatives/proposal.md)为酸碱理论、缓冲和沉淀三张画布增加图像名称与动态文字说明。专项桌面/移动 18 项、完整发布组 1850/22/2/4 项及 430 页冒烟通过；Actions #978 的桌面/移动作业仍在运行，推送与公开字节验收待完成。真实读屏听读仍待人工核验。
