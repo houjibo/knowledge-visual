@@ -125,7 +125,7 @@
 - [量子化学基础 · 大学化学互动可视化](../../chemistry/uni/quantum-chemistry.html)
   - 在 320px 与 390px 视口检查圆的进阶、量子化学基础和流体力学活动画布边界及实际参数反馈，并验证主题/模式按钮键盘切换。 [responsive-canvas-layout-round4.spec.js](../../tests/browser/responsive-canvas-layout-round4.spec.js)
 - [立体化学 · 手性与对映异构 · 大学化学互动可视化](../../chemistry/uni/stereochemistry.html)
-  - 大学立体化学页四个主题、手性分子/R-S/异构体选择和练习答案按钮语义；三个滑杆标签与单位值同步；三组概念按需展开及 320px 控件边界。 [university-stereochemistry-interactive-controls.spec.js](../../tests/browser/university-stereochemistry-interactive-controls.spec.js)
+  - 大学立体化学页四个主题、手性分子/R-S/异构体选择和练习答案按钮语义；三个滑杆标签与单位值同步；三组概念按需展开及 320px 控件边界。 新增核对分子结构 Canvas 的图像名称、手性中心/R-S/异构体状态摘要和测验空白说明。 [university-stereochemistry-interactive-controls.spec.js](../../tests/browser/university-stereochemistry-interactive-controls.spec.js)
 - [信息系统对话交互实验室 · 高中计算机](../../computer/high/ai-system-dialogue.html)
   - 桌面与移动验证同一虚构记录下的表单/对话路径、预测门槛、预约冲突和人工核验、未执行续借、损坏/拒写进度恢复、首页搜索与主题计数、320px键盘、文件直开和发布子路径；回复为脚本而非真实生成式 AI，真实系统、学习者迁移和整页屏幕阅读器未验收。 [high-ai-system-dialogue.spec.js](../../tests/browser/high-ai-system-dialogue.spec.js)
 - [算法描述与流程图实验室 · 高中计算机](../../computer/high/algorithm-flowchart.html)

@@ -34,6 +34,7 @@
 
   .canvas-wrap { background: var(--panel); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 14px; backdrop-filter: blur(12px); }
   canvas { width: 100%; height: auto; display: block; border-radius: 10px; background: radial-gradient(ellipse at center, #1e293b 0%, #0f172a 100%); }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
   .legend { display: flex; gap: 14px; justify-content: center; font-size: 12px; color: #cbd5e1; margin-top: 8px; flex-wrap: wrap; }
   .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
   .legend .l-1::before { background: var(--c1); }
@@ -106,7 +107,8 @@
 
   <div class="stage">
     <div class="canvas-wrap">
-      <canvas id="canvas" width="700" height="600"></canvas>
+      <canvas id="canvas" width="700" height="600" role="img" aria-label="立体化学分子结构图" aria-describedby="stereochemistryCanvasDescription"></canvas>
+      <p class="sr-only" id="stereochemistryCanvasDescription"></p>
       <div class="legend">
         <span class="l-1">基团 1（优先级最高）</span>
         <span class="l-2">基团 2</span>
@@ -309,6 +311,11 @@ function setExclusivePressed(button) {
 const canvas = document.getElementById('canvas');
 const ctx = canvas.getContext('2d');
 
+function setCanvasDescription(text) {
+  const description = document.getElementById('stereochemistryCanvasDescription');
+  if (description && description.textContent !== text) description.textContent = text;
+}
+
 /* ===== Tab 切换 ===== */
 document.querySelectorAll('.tab').forEach(tab => {
   tab.addEventListener('click', () => {
@@ -409,6 +416,40 @@ function draw() {
   if (active === 'chiral') drawChiral();
   else if (active === 'rs') drawRS();
   else if (active === 'isomer') drawIsomer();
+  updateCanvasDescription(active);
+}
+
+function updateCanvasDescription(active) {
+  let text;
+  if (active === 'chiral') {
+    const molecule = molecules[currentMol];
+    const angle = document.getElementById('chiralAngle').value;
+    text = `手性中心模型。${molecule.name}，有 ${molecule.chiral} 个手性碳，${molecule.config} 构型，旋光性 ${molecule.optical}，分子旋转角度 ${angle}°。左侧分子与右侧镜像无法通过旋转重合。`;
+  } else if (active === 'rs') {
+    const angle = document.getElementById('rsAngle').value;
+    if (currentCfg === 'meso') {
+      text = `R/S 标记模型。meso-酒石酸含对称面，没有单一 R 或 S 标记，观察角度 ${angle}°。`;
+    } else {
+      const direction = currentCfg === 'R' ? '顺时针对应 R' : '逆时针对应 S';
+      text = `R/S 构型模型。当前为 ${currentCfg} 构型，观察角度 ${angle}°。最低优先级基团 H 指向后方，1→2→3 ${direction}。`;
+    }
+  } else if (active === 'isomer') {
+    const isomer = isomers[currentIso];
+    const progress = document.getElementById('isoProgress').value;
+    if (currentIso === 'conform') {
+      text = `构象异构模型，使用乙烷纽曼投影。单键旋转进度 ${progress}%，用于观察交叉式和重叠式构象。`;
+    } else {
+      const relationship = {
+        enantio: '左右分子互为镜像，属于对映异构体',
+        diastereo: '左右分子不是镜像，属于非对映异构体',
+        meso2: '分子含对称面，属于内消旋体'
+      }[currentIso];
+      text = `${isomer.type}模型。${relationship}。翻转进度 ${progress}%，熔点 ${isomer.mp}，沸点 ${isomer.bp}，旋光性 ${isomer.opt}。`;
+    }
+  } else if (active === 'quiz') {
+    text = '当前为立体化学测试模式，结构画布留空。题目和作答选项位于右侧面板。';
+  }
+  if (text) setCanvasDescription(text);
 }
 
 function drawTetrahedron(cx, cy, size, angle, labels, colors, showMirror, mirrorX) {

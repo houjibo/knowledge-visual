@@ -87,4 +87,6 @@
 
 [大学滴定互动可靠性与窄屏复核](changes/archive/2026-12-26-university-titration-reliability/proposal.md)在已有模型和练习闭环上补齐 320px 初始曲线横向溢出的桌面/移动回归。相同提交 `11457423` 的 Actions、公开 manifest 与页面 SHA-256 验收均通过。完整项目浏览器矩阵有四项首轮移动失败，单独复跑全部通过，Actions 完整桌面/移动作业成功。真实手机、原生 Safari、Firefox、屏幕阅读器和师生试用仍待验证。
 
-[大学酸碱平衡画布文字替代](changes/2026-12-28-university-acid-base-canvas-text-alternatives/proposal.md)为酸碱理论、缓冲和沉淀三张画布增加图像名称与动态文字说明。专项桌面/移动 18 项、完整发布组 1850/22/2/4 项及 430 页冒烟通过；Actions #978 的桌面/移动作业仍在运行，推送与公开字节验收待完成。真实读屏听读仍待人工核验。
+[大学酸碱平衡画布文字替代](changes/2026-12-28-university-acid-base-canvas-text-alternatives/proposal.md)为酸碱理论、缓冲和沉淀三张画布增加图像名称与动态文字说明。专项桌面/移动 18 项、完整发布组 1850/22/2/4 项及 430 页冒烟通过；Actions #978 核心/桌面/移动检查成功但因提交过期跳过发布，提交 `53a11da4` 的 #979 排队等待运行，公开字节验收待完成。真实读屏听读仍待人工核验。
+
+[大学立体化学画布文字替代](changes/2026-12-28-university-stereochemistry-canvas-text-alternatives/proposal.md)为单张分子结构画布添加图像名称和手性/R/S/异构体状态摘要，测验空白状态会读出题目位置。专项桌面/移动 14 项、完整发布组 1851/22/2/4 项及 430 页冒烟通过。Actions #979 验证前一轮酸碱提交，本轮主线发布与页面字节验收待随后完成。真实读屏听读仍待人工核验。

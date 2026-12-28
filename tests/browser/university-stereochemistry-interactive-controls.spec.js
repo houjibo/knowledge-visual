@@ -70,6 +70,47 @@ test('three stereochemistry sliders have labels and synchronized spoken values',
   expect(errors).toEqual([]);
 });
 
+test('stereochemistry canvas description follows the selected molecule, configuration and isomer relation', async ({page}) => {
+  await page.goto(url);
+  const canvas = page.getByRole('img', {name: '立体化学分子结构图'});
+  await expect(canvas).toBeVisible();
+  await expect(canvas).toHaveAttribute('aria-describedby', 'stereochemistryCanvasDescription');
+  const description = page.locator('#stereochemistryCanvasDescription');
+  await expect(description).toContainText('乳酸');
+  const firstDescription = await description.textContent();
+
+  await page.getByRole('group', {name: '手性分子选择'}).getByRole('button', {name: '丙氨酸'}).click();
+  await expect(description).toContainText('丙氨酸');
+  await expect(description).not.toHaveText(firstDescription);
+  const chiralAngle = page.getByRole('slider', {name: /分子旋转角度/});
+  await chiralAngle.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(description).toContainText('31°');
+
+  const topics = page.getByRole('group', {name: '立体化学主题'});
+  await topics.getByRole('button', {name: 'R/S 标记'}).click();
+  await page.getByRole('group', {name: 'R/S 构型选择'}).getByRole('button', {name: 'S 构型'}).click();
+  await expect(description).toContainText('S 构型');
+  const rsAngle = page.getByRole('slider', {name: /观察角度/});
+  await rsAngle.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(description).toContainText('1°');
+
+  await topics.getByRole('button', {name: '异构体类型'}).click();
+  const relations = page.getByRole('group', {name: '异构体关系选择'});
+  await relations.getByRole('button', {name: '非对映异构'}).click();
+  await expect(description).toContainText('非对映异构体');
+  const progress = page.getByRole('slider', {name: /翻转进度/});
+  await progress.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(description).toContainText('1%');
+  await relations.getByRole('button', {name: '构象异构'}).click();
+  await expect(description).toContainText('纽曼投影');
+  await page.getByRole('group', {name: '立体化学主题'}).getByRole('button', {name: '测试'}).click();
+  await expect(description).toContainText('结构画布留空');
+  await expect(description).toContainText('右侧面板');
+});
+
 test('task prompts lead each experiment and concept explanations open on request', async ({page}) => {
   await page.goto(url);
   await expect(page.getByText(/旋转分子、切换样品，比较手性与旋光/)).toBeVisible();
