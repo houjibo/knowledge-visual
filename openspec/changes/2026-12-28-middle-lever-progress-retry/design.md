@@ -6,7 +6,7 @@
 
 ## 实施方案
 
-在控制器中通过安全的 `typeof PageProgress` 检查引用共享词法绑定。拒写状态仍显示“本次已达标，未保存”，重试时调用原进度接口，并检查 `kv-physics-middle-progress` 中确实存在 `simple-machines`。浏览器用例先模拟一次拒写，再恢复原生 `Storage.prototype.setItem`，点击重试并检查实际 localStorage JSON。
+在控制器中通过安全的 `typeof PageProgress` 检查引用共享词法绑定。拒写状态仍显示“本次已达标，未保存”，使用 live status 播报并滚动到可视区。重试时调用原进度接口，并检查 `kv-physics-middle-progress` 中确实存在 `simple-machines`。浏览器用例先模拟一次拒写，再恢复原生 `Storage.prototype.setItem`，以键盘激活重试并检查实际 localStorage JSON、目标尺寸和视口位置。
 
 不改练习计分、共享进度实现、历史页面区块或其它杠杆交互。
 

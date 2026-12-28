@@ -266,6 +266,7 @@ test.describe('初中杠杆新手挑战与旧模式兼容', () => {
     await visit(page); await page.locator('.tabs button[data-mode=quiz]').click();
     for(let i=0;i<3;i++) await page.locator('.quiz').nth(i).locator('.quiz-opt[data-correct=true]').click();
     const feedback=page.locator('.quiz-fb').nth(2);
+    await expect(feedback).toHaveAttribute('role','status');
     await expect(feedback).toContainText('本次已达标');
     await expect(feedback).toContainText('未保存');
     const retry=feedback.locator('.quiz-save-retry');
@@ -273,8 +274,12 @@ test.describe('初中杠杆新手挑战与旧模式兼容', () => {
     const retrySize=await retry.boundingBox();
     expect(retrySize.width).toBeGreaterThanOrEqual(44);
     expect(retrySize.height).toBeGreaterThanOrEqual(44);
+    expect(retrySize.y).toBeGreaterThanOrEqual(0);
+    expect(retrySize.y+retrySize.height).toBeLessThanOrEqual(await page.evaluate(()=>innerHeight));
     expect(await page.evaluate(()=>localStorage.getItem('kv-physics-middle-progress'))).toBeNull();
-    await retry.click();
+    await retry.focus();
+    await expect(retry).toBeFocused();
+    await page.keyboard.press('Enter');
     await expect(feedback).toContainText('仍未保存');
     await expect(retry).toBeVisible();
     const restored=await page.evaluate(()=>{
@@ -283,7 +288,8 @@ test.describe('初中杠杆新手挑战与旧模式兼容', () => {
       catch(error){return error.name+': '+error.message;}
     });
     expect(restored).toBe('ready');
-    await retry.click();
+    await retry.focus();
+    await page.keyboard.press('Enter');
     await expect(feedback).toContainText('完成记录已保存');
     expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('kv-physics-middle-progress')||'{}')['simple-machines'])).toBeTruthy();
   });

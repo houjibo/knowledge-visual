@@ -6,7 +6,7 @@
 
 ### Requirement: 杠杆练习保存失败后可重试并确认实际写入
 
-初中简单机械页的旧练习 SHALL 在达标记录无法写入时明确显示未保存状态并提供至少 44 × 44 CSS 像素的重试操作。重试 SHALL 调用页面现有进度接口。界面 SHALL 只在 `kv-physics-middle-progress` 实际包含 `simple-machines` 记录后宣称保存成功。
+初中简单机械页的旧练习 SHALL 在达标记录无法写入时通过状态播报明确显示未保存状态，并将至少 44 × 44 CSS 像素的重试操作滚动到可视区。重试 SHALL 支持键盘激活并调用页面现有进度接口。界面 SHALL 只在 `kv-physics-middle-progress` 实际包含 `simple-machines` 记录后宣称保存成功。
 
 #### Scenario: 存储恢复后重试成功
 

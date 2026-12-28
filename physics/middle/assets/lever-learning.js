@@ -281,6 +281,8 @@
       }
       quiz.setAttribute('role','radiogroup');
       if(!quiz.hasAttribute('aria-label'))quiz.setAttribute('aria-label',quiz.querySelector('.quiz-q')?.textContent.trim()||'简单机械练习');
+      const feedback=quiz.querySelector('.quiz-fb');
+      if(feedback){feedback.setAttribute('role','status');feedback.setAttribute('aria-live','polite');feedback.setAttribute('aria-atomic','true');}
     }
   }
   function quizStorageSaved(){
@@ -317,6 +319,7 @@
       const retry=document.createElement('button');
       retry.type='button';retry.className='quiz-save-retry';retry.textContent='重试保存';
       feedback.append(' ',retry);
+      retry.scrollIntoView({block:'nearest'});
     });
   }
   function retryQuizStorage(event){
@@ -326,7 +329,7 @@
       const saved=typeof PageProgress!=='undefined'&&PageProgress.markDone('simple-machines')&&quizStorageSaved();
       feedback.textContent=saved?'完成记录已保存。':'本次达标，仍未保存。可以稍后重试。';
       feedback.style.color=saved?'#06745d':'#9a4d1b';
-      if(!saved){const retry=document.createElement('button');retry.type='button';retry.className='quiz-save-retry';retry.textContent='重试保存';feedback.append(' ',retry);}
+      if(!saved){const retry=document.createElement('button');retry.type='button';retry.className='quiz-save-retry';retry.textContent='重试保存';feedback.append(' ',retry);retry.scrollIntoView({block:'nearest'});}
     }catch{
       feedback.textContent='本次达标，仍未保存。可以稍后重试。';
       const retry=document.createElement('button');retry.type='button';retry.className='quiz-save-retry';retry.textContent='重试保存';feedback.append(' ',retry);

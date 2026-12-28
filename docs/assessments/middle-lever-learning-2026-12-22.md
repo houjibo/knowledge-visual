@@ -26,6 +26,8 @@
 
 ![320 × 640 首屏，三种预测选择均可见](../plans/interaction-redesign/images/site-guided-320x640.png)
 
+![390 × 844 保存暂时失败后，屏内可见状态提示与重试操作](../plans/interaction-redesign/images/site-save-retry-390x844.png)
+
 ![1280 × 900 调平挑战](../plans/interaction-redesign/images/site-balance-1280x900.png)
 
 ![1280 × 900 自由实验](../plans/interaction-redesign/images/site-free-1280x900.png)
@@ -69,6 +71,6 @@ GPT 6 Luna ZIP 的 L0–L4 杠杆切片已在主线祖先提交 `02e4e57c` 完�
 
 交接包第二阶段逐项复核时发现，旧练习拒写提示虽出现“重试保存”按钮，点击后仍一直显示未保存。原因是杠杆控制器通过 `window.PageProgress` 查找公共接口，而 `common.js` 实际以顶层词法绑定声明 `PageProgress`。新增桌面/移动浏览器回归先在修复前复现两端失败，再将重试改为调用页面可访问的公共绑定。
 
-补充测试临时拒绝第一次写入，确认页面明确显示未保存且 localStorage 中无记录，恢复存储后点击重试，再直接检查原进度键实际包含 `simple-machines`。杠杆专项更新为桌面/移动共 24 项。拒写用例不再以 `PageProgress.isDone()` 作为持久化凭据。
+补充测试临时拒绝第一次写入，确认页面明确显示未保存且 localStorage 中无记录，持续拒写时保留重试入口。恢复存储后使用键盘激活重试，再直接检查原进度键实际包含 `simple-machines`。状态使用 live region 播报，提示和重试按钮滚动到视口中。按钮在桌面和移动均至少 44 × 44 像素，并有焦点样式。杠杆专项更新为桌面/移动共 24 项。拒写用例不再以 `PageProgress.isDone()` 作为持久化凭据。
 
 此次只修改杠杆控制器、专项测试与对应证据，不改计分门槛、历史页面基线或学科进度结构。完整发布验证和归档状态以本次主线 Actions 结果为准。真实设备、屏幕阅读器与师生试用仍待人工验证。
