@@ -65,6 +65,7 @@
   .quiz-score { margin: 8px 0; color: #c4b5fd; font-weight: 700; }
   .quiz-progress-status { min-height: 18px; margin: 4px 0; font-size: 12px; color: #a7f3d0; }
   .tab:focus-visible, .mode-btn:focus-visible, .quiz-opt:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
+  .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
   .legend { display: flex; gap: 12px; justify-content: center; font-size: 11px; color: #cbd5e1; margin-top: 6px; flex-wrap: wrap; }
   .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 3px; vertical-align: middle; }
   .legend .l-g::before { background: var(--gravity); }
@@ -92,7 +93,8 @@
 
   <div class="stage">
     <div class="canvas-wrap">
-      <canvas id="cv" width="720" height="560"></canvas>
+      <canvas id="cv" width="720" height="560" role="img" aria-labelledby="panelTitle" aria-describedby="canvasDescription"></canvas>
+      <p class="sr-only" id="canvasDescription"></p>
       <div class="legend" id="legend"></div>
     </div>
     <div class="panel">
@@ -140,6 +142,31 @@ function updateRangeReadout(input, outputId, visibleText, spokenText) {
   const output = document.getElementById(outputId);
   if (output) output.textContent = visibleText;
   input.setAttribute('aria-valuetext', spokenText);
+}
+
+function updateCanvasDescription() {
+  const description = document.getElementById('canvasDescription');
+  if (!description) return;
+  const readout = id => document.getElementById(id)?.textContent?.trim() || '尚未计算';
+  let text;
+  if (mode === 'types') {
+    text = {
+      gravity: '物块受到竖直向下的重力。',
+      normal: '物块放在水平面上，支持力向上，重力向下。',
+      friction: '物块受推力向右、摩擦力向左，支持力向上、重力向下。',
+      tension: '悬球受到沿绳指向悬点的拉力和竖直向下的重力。'
+    }[subMode];
+  } else if (mode === 'compose') {
+    text = `合力图从同一点画出 ${f1Mag} 牛顿和 ${f2Mag} 牛顿的两个力，夹角 ${composeAngle} 度。合力约为 ${readout('resMag')}，方向约为 ${readout('resAng')}。`;
+  } else if (mode === 'decompose') {
+    const arrangement = decomposeMode === 'slope' ? '斜面上的重力分解' : '悬绳方向上的力分解';
+    text = `${arrangement}。输入力 ${decomposeForce} 牛顿，角度 ${angle1} 度，两个分力分别为 ${readout('df1')} 和 ${readout('df2')}。`;
+  } else if (mode === 'equilibrium') {
+    text = `结点受重力 ${readout('eqG')}、左绳拉力 ${readout('eqT1')} 和右绳拉力 ${readout('eqT2')}。左绳角 ${eqAngle1} 度，右绳角 ${eqAngle2} 度，当前计算状态为 ${readout('eqState')}。`;
+  } else {
+    text = '装饰图显示五个方向的力箭头。题目、答案选项和作答反馈位于右侧练习面板。';
+  }
+  if (description.textContent !== text) description.textContent = text;
 }
 
 const modeTaskPrompts = {
@@ -1012,6 +1039,8 @@ function draw() {
     ctx.font = 'bold 18px sans-serif';
     ctx.fillText('ΣF = 0', cx - 30, cy + 6);
   }
+
+  updateCanvasDescription();
 
   t++;
   animId = requestAnimationFrame(draw);

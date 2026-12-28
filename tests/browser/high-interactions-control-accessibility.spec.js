@@ -67,3 +67,44 @@ test('320px 窄屏无横向溢出且可见操作目标至少 44px 高', async ({
     await expect(page.getByRole('button', {name})).toHaveCSS('min-height', '44px');
   }
 });
+
+test('力图画布有随模式和参数更新的文字等价说明', async ({page}) => {
+  await page.goto(url);
+  const canvas = page.getByRole('img', {name: /力的分类/});
+  await expect(canvas).toHaveAttribute('aria-describedby', 'canvasDescription');
+  await expect(page.locator('#canvasDescription')).toHaveText('物块受到竖直向下的重力。');
+
+  const forceTypes = page.getByRole('group', {name: '选择力的类型'});
+  for (const [name, description] of [
+    ['弹力', /支持力向上，重力向下/],
+    ['摩擦力', /推力向右、摩擦力向左/],
+    ['拉力', /沿绳指向悬点的拉力/],
+  ]) {
+    await forceTypes.getByRole('button', {name}).click();
+    await expect(page.locator('#canvasDescription')).toContainText(description);
+  }
+
+  await page.getByRole('group', {name: '相互作用学习模式'}).getByRole('button', {name: /力的合成/}).click();
+  await expect(page.getByRole('img', {name: /力的合成/})).toBeVisible();
+  await expect(page.locator('#canvasDescription')).toContainText('夹角 60 度');
+  const angle = page.getByRole('slider', {name: /^夹角 θ:?$/});
+  await angle.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('#canvasDescription')).toContainText('夹角 65 度');
+  await expect(page.locator('#canvasDescription')).toContainText('合力约为');
+
+  await page.getByRole('group', {name: '相互作用学习模式'}).getByRole('button', {name: /力的分解/}).click();
+  await expect(page.locator('#canvasDescription')).toContainText('斜面上的重力分解');
+  await page.getByRole('slider', {name: /^角度 θ:?$/}).focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('#canvasDescription')).toContainText('角度 31 度');
+  await page.getByRole('group', {name: '力的分解方式'}).getByRole('button', {name: '绳悬挂'}).click();
+  await expect(page.locator('#canvasDescription')).toContainText('悬绳方向上的力分解');
+
+  await page.getByRole('group', {name: '相互作用学习模式'}).getByRole('button', {name: /共点力平衡/}).click();
+  await expect(page.locator('#canvasDescription')).toContainText('左绳角 45 度，右绳角 45 度');
+  await expect(page.locator('#canvasDescription')).toContainText('当前计算状态为 ✅ 平衡');
+
+  await page.getByRole('group', {name: '相互作用学习模式'}).getByRole('button', {name: /互动练习/}).click();
+  await expect(page.locator('#canvasDescription')).toContainText('题目、答案选项和作答反馈位于右侧练习面板');
+});
