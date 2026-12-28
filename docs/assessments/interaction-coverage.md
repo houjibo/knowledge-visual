@@ -640,7 +640,7 @@
 - [初等数论 · 互动可视化](../../math/uni/number-theory.html)
   - 五模式语义页签与键盘导航；素数筛、最大公约数、模运算和RSA短任务与按需说明；九个滑杆标签、单位值和Canvas文本摘要；RSA仅不同素数且明文小于模数；八题首答保持、显式导航与5/8门槛；320px/390px面板优先、44px目标和无横向溢出。真实设备、完整屏幕阅读器和学习者试用未验收。 [university-number-theory-task-first-controls.spec.js](../../tests/browser/university-number-theory-task-first-controls.spec.js)
 - [数值分析 · 大学数学互动可视化](../../math/uni/numerical-methods.html)
-  - 二分法连续性、端点根、同号/异号反例及一道保证条件题；桌面/移动、320px文字、原生单步键盘、文件和发布子路径。其他数值算法、其余题库与完整无障碍未验收。 [university-bisection-continuity-conditions.spec.js](../../tests/browser/university-bisection-continuity-conditions.spec.js)
+  - 二分法连续性、端点根、同号/异号反例；三种算法短预测、即时反馈、语义页签、键盘/触屏滑杆、折叠说明、练习显式导航与5/8进度；桌面/移动、320px与1280px、文件和发布子路径。真实设备、完整屏幕阅读器与学习者试用未验收。 [university-bisection-continuity-conditions.spec.js](../../tests/browser/university-bisection-continuity-conditions.spec.js)、[university-numerical-methods-task-first.spec.js](../../tests/browser/university-numerical-methods-task-first.spec.js)
 - [常微分方程 · 概念、求解与应用互动可视化](../../math/uni/ode.html)
   - 六主题标签页；五组模型选择；六滑杆标签、播报和读数同步；任务优先与按需说明；Canvas 动态摘要；测验首答和两题完成阈值；320px 无溢出、可见控件至少44px。 [university-ode-interactive-controls.spec.js](../../tests/browser/university-ode-interactive-controls.spec.js)
 - [偏微分方程 · 热方程、波动方程与拉普拉斯方程互动可视化](../../math/uni/pde.html)

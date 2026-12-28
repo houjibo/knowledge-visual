@@ -1,9 +1,9 @@
 const {test,expect}=require('@playwright/test');const {resolve}=require('node:path');const {pathToFileURL}=require('node:url');const {startReleaseServer}=require('./release-server');
 const topic=process.env.KV_PUBLISHED_BASE_URL?new URL('math/uni/numerical-methods.html',process.env.KV_PUBLISHED_BASE_URL.replace(/\/?$/,'/')).href:'/math/uni/numerical-methods.html';
-async function open(page,url=topic){await page.clock.install();await page.goto(url);await expect(page.locator('.equation')).toContainText('在闭区间 [a,b] 上连续');}
-async function reachQuestion(page){await page.locator('[data-mode="quiz"]').click();for(const [i,answer]of [1,0,1,1,1,1].entries()){await expect(page.locator('.quiz-q')).toContainText(`Q${i+1}.`);await page.locator('.quiz-opt').nth(answer).click();await page.clock.runFor(1801);}await expect(page.locator('.quiz-q')).toContainText('仍不能保证');}
+async function open(page,url=topic){await page.clock.install();await page.goto(url);await expect(page.locator('.equation')).toContainText('= 0');await expect(page.locator('#bisect-conditions')).toContainText('在闭区间 [a,b] 上连续');}
+async function reachQuestion(page){await page.locator('[data-mode="quiz"]').click();for(const [i,answer]of [1,0,1,1,1,1].entries()){await expect(page.locator('.quiz-q')).toContainText(`Q${i+1}.`);await page.locator('.quiz-opt').nth(answer).click();await page.getByRole('button',{name:'下一题'}).click();}await expect(page.locator('.quiz-q')).toContainText('仍不能保证');}
 test('零点保证有连续性、至少一根和端点根条件及两类反例',async({page})=>{
- await open(page);await expect(page.locator('.equation')).toContainText('至少有一个根，不保证唯一');
+ await open(page);await expect(page.locator('#bisect-conditions')).toContainText('至少有一个根，但不保证唯一');
  await expect(page.locator('#bisect-conditions')).toContainText('端点已经是根');await expect(page.locator('#bisect-conditions')).toContainText('f(x)=1/x');await expect(page.locator('#bisect-conditions')).toContainText('x=0 无定义');await expect(page.locator('#bisect-conditions')).toContainText('同号不等于无根');
 });
 test('保证条件题仅把同号非零判为正确，异号是保证而非反例',async({page})=>{
