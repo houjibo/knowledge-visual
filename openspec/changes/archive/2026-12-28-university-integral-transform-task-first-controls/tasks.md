@@ -14,5 +14,5 @@
 
 - [x] 3.1 Run the focused desktop/mobile suite, legacy page compatibility tests, sample/model checks and inspect final screenshots. Record metrics and remaining manual-test risks.
 - [x] 3.2 Register the browser suite, regenerate interaction/inventory evidence, and pass browser collection, static checks, strict OpenSpec and Markdown links.
-- [ ] 3.3 Run the full project check, commit and push the completed slice, then verify Actions, public revision and changed page bytes.
-- [ ] 3.4 Archive the OpenSpec change after all required local and public checks pass; verify archived links and static checks.
+- [x] 3.3 Run the full project check, commit and push the completed slice, then verify Actions, public revision and changed page bytes.
+- [x] 3.4 Archive the OpenSpec change after all required local and public checks pass; verify archived links and static checks.
