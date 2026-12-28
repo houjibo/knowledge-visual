@@ -94,7 +94,7 @@
 - [金属和金属材料 · 初中化学互动可视化](../../chemistry/middle/13-metals.html)
   - 测验重复计分、四题通关、刷新与写入失败；不代表整页模拟或内容已验收。 [physics-chemistry-quizzes.spec.js](../../tests/browser/physics-chemistry-quizzes.spec.js)
 - [结构化学 · 大学化学互动可视化](../../chemistry/uni/04-structure.html)
-  - 结构化学主题面板显示；原子轨道、分子与杂化选择的键盘按钮及同步状态；四个滑杆标签、单位值和模型同步；短任务、说明折叠、按题保留首答及 320px 控件边界。 [university-structure-interactive-controls.spec.js](../../tests/browser/university-structure-interactive-controls.spec.js)
+  - 结构化学主题面板显示；原子轨道、分子与杂化选择的键盘按钮及同步状态；四个滑杆标签、单位值和模型同步；短任务、说明折叠、按题保留首答及 320px 控件边界。新增检查 Canvas 图像名称与说明关联、轨道密度/速度、分子键长/键级/磁性以及杂化类型/键角变化后的动态文字替代。 [university-structure-interactive-controls.spec.js](../../tests/browser/university-structure-interactive-controls.spec.js)
 - [酸碱平衡与沉淀 · 大学化学互动可视化](../../chemistry/uni/06-acid-base.html)
   - 大学酸碱页的四主题与三理论模式键盘语义，六个滑杆标签/单位值/反馈同步；四主题短任务、长说明折叠、题目往返保留答案与即时反馈、五题唯一作答门槛、320px/390px 控件目标至少44px且无溢出。 新增检查酸碱理论、缓冲和沉淀三张 Canvas 的图像名称、说明关联及模式/pH/浓度变化后的动态文字替代。 [university-acid-base-interactive-controls.spec.js](../../tests/browser/university-acid-base-interactive-controls.spec.js)、[university-acid-base-task-first-quiz-integrity.spec.js](../../tests/browser/university-acid-base-task-first-quiz-integrity.spec.js)
 - [滴定分析 · 大学化学互动可视化](../../chemistry/uni/07-titration.html)

@@ -35,6 +35,7 @@
 
   .canvas-wrap { background: var(--panel); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 14px; backdrop-filter: blur(12px); }
   canvas { width: 100%; height: auto; display: block; border-radius: 10px; background: radial-gradient(ellipse at center, #1e293b 0%, #0f172a 100%); }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
   .legend { display: flex; gap: 14px; justify-content: center; font-size: 12px; color: #cbd5e1; margin-top: 8px; flex-wrap: wrap; }
   .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
   .legend .l-s::before { background: var(--orbital-s); }
@@ -112,7 +113,8 @@
 
   <div class="stage">
     <div class="canvas-wrap">
-      <canvas id="canvas" width="700" height="600"></canvas>
+      <canvas id="canvas" width="700" height="600" role="img" aria-label="结构化学互动模型图" aria-describedby="structureCanvasDescription"></canvas>
+      <p class="sr-only" id="structureCanvasDescription"></p>
       <div class="legend">
         <span class="l-s">s 轨道</span>
         <span class="l-p">p 轨道</span>
@@ -270,6 +272,11 @@ const canvas = document.getElementById('canvas');
 const ctx = canvas.getContext('2d');
 const W = canvas.width, H = canvas.height;
 const cx = W / 2, cy = H / 2;
+
+function setCanvasDescription(text) {
+  const description = document.getElementById('structureCanvasDescription');
+  if (description && description.textContent !== text) description.textContent = text;
+}
 
 let currentSection = 'atomic';
 let currentOrbital = 's';
@@ -460,6 +467,7 @@ document.getElementById('rotation').oninput = (e) => {
   rotation = Number(e.target.value);
   e.target.setAttribute('aria-valuetext', `旋转速度 = ${rotation}%`);
   document.getElementById('rotationVal').textContent = rotation + '%';
+  updateCanvasDescription();
 };
 
 document.getElementById('bondLength').oninput = (e) => {
@@ -806,6 +814,25 @@ function draw() {
   } else if (currentSection === 'hybrid') {
     drawHybridOrbital();
   }
+  updateCanvasDescription();
+}
+
+function updateCanvasDescription() {
+  let text;
+  if (currentSection === 'atomic') {
+    const selected = document.querySelector('#atomic [data-orbital].active');
+    const orbital = selected ? selected.textContent.trim() : currentOrbital;
+    text = `${orbital} 原子轨道电子云模型。电子云密度 ${density}%，旋转速度 ${rotation}%。轨道类型 ${document.getElementById('orbitalType').textContent}，节点数 ${document.getElementById('nodes').textContent}，能量层级 ${document.getElementById('energyLevel').textContent}，${document.getElementById('symmetry').textContent}。`;
+  } else if (currentSection === 'molecular') {
+    const selected = document.querySelector('#molecular [data-molecule].active');
+    const molecule = selected ? selected.textContent.trim() : currentMolecule;
+    text = `${molecule} 分子轨道模型。键长 ${bondLength} pm，键级 ${document.getElementById('bondOrder').textContent}，磁性 ${document.getElementById('magnetism').textContent}，电子构型 ${document.getElementById('electronConfig').textContent}，键能 ${document.getElementById('bondEnergy').textContent}。`;
+  } else if (currentSection === 'hybrid') {
+    const selected = document.querySelector('#hybrid [data-hybrid].active');
+    const hybrid = selected ? selected.textContent.trim() : currentHybrid;
+    text = `${hybrid} 杂化轨道模型。键角 ${bondAngle}°，几何构型 ${document.getElementById('geometry').textContent}，孤对电子 ${document.getElementById('lonePairs').textContent}，实例 ${document.getElementById('example').textContent}。`;
+  }
+  if (text) setCanvasDescription(text);
 }
 
 function animate() {

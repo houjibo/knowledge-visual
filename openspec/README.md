@@ -92,3 +92,5 @@
 [大学立体化学画布文字替代](changes/2026-12-28-university-stereochemistry-canvas-text-alternatives/proposal.md)为单张分子结构画布添加图像名称和手性/R/S/异构体状态摘要，测验空白状态会读出题目位置。专项桌面/移动 14 项、完整发布组 1851/22/2/4 项及 430 页冒烟通过。Actions #979 已完成酸碱前一轮发布；本轮代码尚待后续主线 Actions 与页面字节验收。真实读屏听读仍待人工核验。
 
 [大学有机反应机理画布文字替代](changes/2026-12-28-university-organic-mechanism-canvas-text-alternatives/proposal.md)为单张 Canvas 添加机理、进度/中间体、立体化学表示和合成步骤摘要。桌面/移动专项、严格 OpenSpec、发布矩阵和公开页面字节验收待完成。真实读屏听读仍待人工核验。
+
+[大学结构化学画布文字替代](changes/2026-12-28-university-structure-canvas-text-alternatives/proposal.md)为同一 Canvas 添加原子轨道、分子轨道和杂化几何摘要，说明随主题及参数更新。专项桌面/移动 18 项、静态、严格 OpenSpec 549 项、完整发布组 1853/22/2/4 项和 430 页冒烟通过。主线 `af2d75cd` 的公开部署验收待完成。真实读屏听读仍待人工核验。

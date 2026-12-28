@@ -32,6 +32,8 @@
 
 [大学有机反应机理画布文字替代](university-organic-mechanism-canvas-text-alternatives-2026-12-28.md)为机理、立体化学和合成图增加动态文字说明；桌面/移动专项与发布验收待本轮完成，真实读屏听读仍待核验。
 
+[大学结构化学画布文字替代](university-structure-canvas-text-alternatives-2026-12-28.md)为原子轨道、分子轨道与杂化图增加动态文字说明；桌面/移动专项已通过，完整检查和发布验收待完成，真实读屏听读仍待核验。
+
 [高中相互作用滑块与平衡校验](high-interactions-slider-accessible-values-2026-12-23.md)为八个范围控件补齐具名标签和单位播报，修复共点力角度初值并独立校验力的分量平衡；全页读屏器和真实学生试用仍待完成。
 
 [高中相互作用任务优先与测验首答计分](high-interactions-task-first-quiz-integrity-2026-12-25.md)为五种模式增加短任务和按需说明，修复重复答题计分，并把八个滑杆的操作目标扩至 44px；全量项目检查、公开部署和完整读屏复核仍待完成。

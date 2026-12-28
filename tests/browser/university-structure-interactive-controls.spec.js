@@ -2,6 +2,45 @@ const {test, expect} = require('@playwright/test');
 
 const url = '/chemistry/uni/04-structure.html';
 
+test('structure canvas description follows atomic, molecular and hybrid models', async ({page}) => {
+  await page.goto(url);
+  const canvas = page.getByRole('img', {name: '结构化学互动模型图'});
+  await expect(canvas).toBeVisible();
+  await expect(canvas).toHaveAttribute('aria-describedby', 'structureCanvasDescription');
+  const description = page.locator('#structureCanvasDescription');
+  await expect(description).toContainText('1s');
+  await expect(description).toContainText('电子云密度 50%');
+
+  const density = page.getByRole('slider', {name: /电子云密度/});
+  await density.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(description).toContainText('电子云密度 51%');
+  const rotation = page.getByRole('slider', {name: /旋转速度/});
+  await rotation.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(description).toContainText('旋转速度 31%');
+
+  const topics = page.getByRole('group', {name: '结构化学主题'});
+  await topics.getByRole('button', {name: '分子轨道'}).click();
+  await page.getByRole('group', {name: '分子轨道选择'}).getByRole('button', {name: 'O₂'}).click();
+  const bondLength = page.getByRole('slider', {name: /键长/});
+  await bondLength.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(description).toContainText('O₂ 分子轨道');
+  await expect(description).toContainText('键长 75 pm');
+  await expect(description).toContainText('键级 2');
+  await expect(description).toContainText('顺磁性');
+
+  await topics.getByRole('button', {name: '杂化轨道'}).click();
+  await page.getByRole('group', {name: '杂化轨道选择'}).getByRole('button', {name: 'sp²'}).click();
+  const bondAngle = page.getByRole('slider', {name: /键角/});
+  await bondAngle.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(description).toContainText('sp² 杂化轨道');
+  await expect(description).toContainText('键角 110°');
+  await expect(description).toContainText('平面三角形');
+});
+
 test('structure topics expose keyboard selection and show the current experiment panel', async ({page}) => {
   await page.goto(url);
   const topics = page.getByRole('group', {name: '结构化学主题'});
