@@ -108,3 +108,7 @@
 [大学静电场主题页签键盘与面板关联](changes/archive/2026-12-28-university-electrostatic-field-keyboard-tabs/proposal.md)完成五主题语义页签、键盘导航、面板关联和窄屏触控目标。专项桌面/移动 6 项及既有静电场回归 12 项通过。Actions #989 七个作业成功，公开 revision `61a94b0e`，电场页 44,100 字节 SHA-256 与本地一致。真实手机和完整屏幕阅读器听读仍待复核。
 
 [高中磁场主题页签键盘与面板关联](changes/archive/2026-12-28-high-magnetic-field-keyboard-tabs/proposal.md)已完成桌面/移动专项 6 项和既有磁场画布、动画、测验回归 8 项，完整浏览器 5,485 项通过、15 项按配置跳过，430 项全页冒烟与发布组 1,858/22/2/4 通过。Actions #987 部署验收全部成功，公开 revision `fa3d8968` 与磁场页 41,978 字节 SHA-256 和本地一致。真实屏幕阅读器与手机仍待人工复核。
+
+[初中杠杆旧练习保存失败重试](changes/archive/2026-12-28-middle-lever-progress-retry/proposal.md)修复存储恢复后的重试路径，并确认只有实际写入原进度键才播报保存成功。拒写、恢复与再次重试浏览器断言通过，杠杆模型 54,756 组检查通过。Actions #52292459193 成功，最终公开 revision `c237aef2` 的杠杆页面和三项资源均与本地 SHA-256 一致，`site_files_modified=false`。
+
+[初中杠杆保留测验键盘答题](changes/archive/2026-12-28-middle-lever-quiz-keyboard-answers/proposal.md)为现有 radio 选项补齐 Space、Spacebar 和 Enter 激活，保留方向键订正、首答计分与原完成门槛。桌面/移动杠杆专项共 32 项通过，Actions #52295224204 全部成功，公开 revision `c237aef2` 的页面和杠杆资源与本地一致。归档后完整静态检查、严格 OpenSpec 551 项和 3,454 个 Markdown 文件 / 4,450 条本地链接检查通过。真实设备、完整屏幕阅读器听读和师生试用仍待人工核验。

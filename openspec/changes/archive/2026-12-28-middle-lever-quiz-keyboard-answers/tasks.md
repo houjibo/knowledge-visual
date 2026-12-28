@@ -7,5 +7,5 @@
 ## 2. 交付验证
 
 - [x] 2.1 更新专项证据并通过静态检查、严格 OpenSpec、Markdown 链接和浏览器项目收集。
-- [ ] 2.2 提交推送并核验 Actions、公开 revision 和杠杆资源字节。
-- [ ] 2.3 公开核验通过后归档并复查静态检查。
+- [x] 2.2 提交推送并核验 Actions、公开 revision 和杠杆资源字节。公开 revision 为 c237aef2，release manifest 标记 site_files_modified=false，页面和三项杠杆资源 SHA-256 均与本地一致。
+- [x] 2.3 公开核验通过后归档并复查静态检查。归档后完整静态检查、严格 OpenSpec 551 项和 3,454 个 Markdown 文件 / 4,450 条本地链接检查通过。
