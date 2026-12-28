@@ -46,7 +46,7 @@
 - [math/topics/pie-charts/index.html](../../math/topics/pie-charts/index.html)：363 行
 - [math/topics/position-and-direction/index.html](../../math/topics/position-and-direction/index.html)：409 行、487 行、513 行
 - [math/uni/group-theory.html](../../math/uni/group-theory.html)：655 行
-- [math/uni/limit.html](../../math/uni/limit.html)：403 行
+- [math/uni/limit.html](../../math/uni/limit.html)：411 行
 - [math/uni/number-theory.html](../../math/uni/number-theory.html)：265 行、272 行、327 行、563 行、578 行
 - [math/uni/statistics.html](../../math/uni/statistics.html)：379 行、380 行
 - [math/uni/stochastic-process.html](../../math/uni/stochastic-process.html)：543 行

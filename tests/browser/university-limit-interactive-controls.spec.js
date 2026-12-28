@@ -143,3 +143,45 @@ test('320px layout keeps all visible controls reachable without horizontal overf
     expect(metrics.headingTop).toBeLessThan(metrics.tabsBottom);
   }
 });
+
+test('shared canvas has a named image and a linked non-live description', async ({ page }) => {
+  const canvas = page.getByRole('img', { name: '极限与连续学习图表' });
+  await expect(canvas).toHaveAttribute('aria-describedby', 'canvas-description');
+  await expect(page.locator('#canvas-description')).toContainText('ε-δ');
+  await expect(page.locator('#canvas-description')).toContainText('sin(x)/x');
+  await expect(canvas).not.toHaveAttribute('aria-live');
+});
+
+test('epsilon canvas description follows selected function and parameters', async ({ page }) => {
+  const description = page.locator('#canvas-description');
+  await page.locator('#epsSlider').focus();
+  await page.locator('#epsSlider').press('ArrowRight');
+  await expect(description).toContainText('0.51');
+  await page.locator('#panel button[data-fk="x²"]').click();
+  await expect(description).toContainText('x²');
+  await expect(description).toContainText('x₀=2');
+  await page.locator('#manualBtn').click();
+  await page.locator('#deltaSlider').focus();
+  await page.locator('#deltaSlider').press('ArrowRight');
+  const deltaValue = await page.locator('#deltaVal').textContent();
+  await expect(description).toContainText(`手动 δ=${deltaValue}`);
+});
+
+test('canvas description follows calculation, continuity, and decorative quiz modes', async ({ page }) => {
+  const description = page.locator('#canvas-description');
+  await page.locator('.tabs [data-mode="compute"]').click();
+  await expect(description).toContainText('极限计算');
+  await page.locator('#nextStep').click();
+  await expect(description).toContainText('第 2 步');
+
+  await page.locator('.tabs [data-mode="continuous"]').click();
+  await page.locator('#panel button[data-ck="跳跃间断点"]').click();
+  await expect(description).toContainText('跳跃间断点');
+
+  await page.locator('.tabs [data-mode="quiz"]').click();
+  await expect(description).toContainText('装饰');
+  await page.locator('#panel button.quiz-opt[data-oi="0"]').click();
+  await expect(description).toContainText('已回答 1 题');
+  await page.locator('#nextQ').click();
+  await expect(description).toContainText('第 2 题');
+});

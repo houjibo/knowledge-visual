@@ -628,7 +628,7 @@
 - [投影与最小二乘 · 大学数学互动可视化](../../math/uni/least-squares.html)
   - 桌面与移动视口核验预测与揭示完成条件、精确投影和残差、相关列非唯一系数、零矩阵、零残差、零投影、候选误差、无效输入、320px、键盘、文件直开及发布子路径；模型限 3×2 与 −5 到 5 整数，真实学习者及完整屏幕阅读器待核。 [university-least-squares-projection.spec.js](../../tests/browser/university-least-squares-projection.spec.js)
 - [极限与连续 · 大学数学互动可视化](../../math/uni/limit.html)
-  - 四种模式键盘切换；函数、题目和 δ 模式按钮状态；ε/δ 标签、单位值和焦点保持；任务优先与逐步揭示；按题保存首答并阻止重复计分；320px 下无溢出且按钮至少 44px；减少动态时暂停 Canvas 动画。 [university-limit-interactive-controls.spec.js](../../tests/browser/university-limit-interactive-controls.spec.js)
+  - 四种模式键盘切换；函数、题目和 δ 模式按钮状态；ε/δ 标签、单位值和焦点保持；共享 Canvas 具名图像和状态摘要覆盖 ε-δ 函数/参数、计算步骤、连续性例子和练习装饰；动画不实时播报；任务优先与逐步揭示；按题保存首答并阻止重复计分；320px 下无溢出且按钮至少 44px；减少动态时暂停 Canvas 动画。 [university-limit-interactive-controls.spec.js](../../tests/browser/university-limit-interactive-controls.spec.js)
 - [线性方程组 · 大学数学互动可视化](../../math/uni/linear-systems.html)
   - 高斯消元有符号系数预览、增广矩阵、代回、无效输入重置和键盘及发布路径；不覆盖任意矩阵完整参数解或数值稳定性。 [university-linear-system-signed-input.spec.js](../../tests/browser/university-linear-system-signed-input.spec.js)
 - [集合与逻辑入门 · 互动可视化](../../math/uni/logic-set.html)
