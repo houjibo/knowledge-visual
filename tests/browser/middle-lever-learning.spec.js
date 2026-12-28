@@ -123,6 +123,27 @@ test.describe('初中杠杆新手挑战与旧模式兼容', () => {
     await expect(page.locator('.quiz-fb').last()).toContainText('完成记录已保存');
     await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('kv-physics-middle-progress')||'{}')['simple-machines'])).toBeTruthy();
   });
+  test('原练习选项可用空格和 Enter 键作答', async ({page}) => {
+    await visit(page); await page.locator('.tabs button[data-mode=quiz]').click();
+    await expect(page.locator('#panel')).toBeVisible();
+    const firstOption=page.locator('.quiz').nth(0).locator('.quiz-opt').first();
+    const firstCorrect=page.locator('.quiz').nth(0).locator('.quiz-opt[data-correct=true]');
+    await firstOption.focus(); await page.keyboard.press('Space');
+    await expect(firstOption).toHaveAttribute('aria-checked','true');
+    await expect(page.locator('.quiz-fb').nth(0)).toContainText('再想想');
+    await page.keyboard.press('ArrowRight');
+    await expect(firstCorrect).toHaveAttribute('aria-checked','true');
+    await expect(firstCorrect).toBeFocused();
+    await expect(page.locator('.quiz-fb').nth(0)).toContainText('正确');
+    const secondFirst=page.locator('.quiz').nth(1).locator('.quiz-opt').first();
+    const secondCorrect=page.locator('.quiz').nth(1).locator('.quiz-opt[data-correct=true]');
+    await secondFirst.focus(); await page.keyboard.press('ArrowRight');
+    await expect(secondCorrect).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(secondCorrect).toHaveAttribute('aria-checked','true');
+    await expect(page.locator('.quiz-fb').nth(1)).toContainText('正确');
+    expect(await page.evaluate(()=>localStorage.getItem('kv-physics-middle-progress'))).toBeNull();
+  });
   test('手机触摸或键盘操作无横向溢出', async ({page}) => {
     await page.setViewportSize({width:390,height:844}); await visit(page);
     await page.locator('#leverModeFree').click();

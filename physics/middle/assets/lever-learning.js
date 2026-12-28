@@ -345,6 +345,9 @@
     el('panel').addEventListener('keydown',event=>{
       const option=event.target.closest('.quiz-opt[role=radio]');
       if(!option)return;
+      if([' ','Spacebar','Enter'].includes(event.key)){
+        event.preventDefault();option.click();return;
+      }
       const options=[...option.closest('.quiz').querySelectorAll('.quiz-opt')];
       if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].includes(event.key)){
         event.preventDefault();
