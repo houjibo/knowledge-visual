@@ -53,3 +53,11 @@
 用户提供的 GPT 6 Luna 交接包要求先完成初中简单机械杠杆切片。当前主线已归档该变更，且工作树与 `origin/main` 同在提交 [`8d064be5`](https://github.com/houjibo/knowledge-visual/commit/8d064be55850d31f19dcb96db704abce0da47ddb)。本次再次运行 `node tests/lever-model.test.js`，54,756 组力、力臂和差值检查通过；`tests/browser/middle-lever-learning.spec.js` 桌面/移动共 22 项通过。
 
 [Actions #955](https://github.com/houjibo/knowledge-visual/actions/runs/52001877888) 对当前提交运行的七个 job 全部成功。公开 `release-version.json` revision 为 `8d064be55850d31f19dcb96db704abce0da47ddb`，`site_files_modified` 为 `false`。杠杆正式页面返回 HTTP 200、42,749 字节，SHA-256 `c4d1a372926126c1deb22985739dd8ec952a507443958cca34af19cff11195e1`；模型、控制器、样式三个资源也均返回 HTTP 200，且公开字节与本地完全一致。
+
+## 2026-12-28 交接包复核
+
+GPT 6 Luna ZIP 的 L0–L4 杠杆切片已在主线祖先提交 `02e4e57c` 完成，当前工作树保留正式页面、独立模型与控制器、测试、历史边界守卫和归档 OpenSpec。交接包要求的范围没有移入其它页面。
+
+本轮再次运行 `node tests/lever-model.test.js` 和 `python3 tests/lever_learning_history_test.py`，54,756 组模型组合和历史字节重建检查通过。杠杆专项与初中物理旧模式键盘专项共 28 项桌面/移动测试通过，其中杠杆专项 22 项。专项覆盖连续参数、0.5 N·m 差值、闯关订正、保存拒写、自由玩集星、重置隔离、四个旧模式、离线入口、资源缺失回退、触摸取消和页面竖向滚动。
+
+真实手机、原生 Safari、Firefox、屏幕阅读器人工操作和师生试用仍未进行。推广到其它页面继续等待这些实际使用反馈。
