@@ -79,6 +79,48 @@ test('reaction, stereochemistry and synthesis sliders have labels and unit value
   expect(errors).toEqual([]);
 });
 
+test('organic reaction canvas description follows mechanism, stereochemistry and synthesis states', async ({page}) => {
+  await page.goto(url);
+  const canvas = page.getByRole('img', {name: '有机反应机理结构与能量图'});
+  await expect(canvas).toBeVisible();
+  await expect(canvas).toHaveAttribute('aria-describedby', 'organicCanvasDescription');
+  const description = page.locator('#organicCanvasDescription');
+  await expect(description).toContainText('SN2');
+  const firstDescription = await description.textContent();
+
+  const topics = page.getByRole('group', {name: '有机反应机理主题'});
+  const mechanisms = page.getByRole('group', {name: '反应机理选择'});
+  await mechanisms.getByRole('button', {name: /SN1/}).click();
+  await expect(description).toContainText('SN1');
+  await expect(description).not.toHaveText(firstDescription);
+  const reactionProgress = page.getByRole('slider', {name: /反应进度/});
+  await reactionProgress.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(description).toContainText('1%');
+
+  await topics.getByRole('button', {name: '立体化学'}).click();
+  const stereoModes = page.getByRole('group', {name: '立体化学表示方式'});
+  await stereoModes.getByRole('button', {name: 'S 构型'}).click();
+  const stereoAngle = page.getByRole('slider', {name: /立体化学观察角度/});
+  await stereoAngle.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(description).toContainText('S 构型');
+  await expect(description).toContainText('31°');
+  await stereoModes.getByRole('button', {name: 'Fischer 投影'}).click();
+  await expect(description).toContainText('Fischer 投影');
+  await expect(description).toContainText('横向 OH 和 NH₂ 键朝前');
+
+  await topics.getByRole('button', {name: '合成设计'}).click();
+  const synthesis = page.getByRole('group', {name: '合成反应选择'});
+  await synthesis.getByRole('button', {name: 'Wittig 反应'}).click();
+  const synthStep = page.getByRole('slider', {name: /合成步骤/});
+  await synthStep.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(description).toContainText('Wittig 反应');
+  await expect(description).toContainText('第 2 步');
+  await expect(description).toContainText('烯烃');
+});
+
 test('experiment prompts lead each panel and conceptual explanations open on request', async ({page}) => {
   await page.goto(url);
   await expect(page.getByText(/切换 SN2、SN1、E2 或 E1 并拖动进度/)).toBeVisible();
@@ -86,7 +128,7 @@ test('experiment prompts lead each panel and conceptual explanations open on req
   await expect(mechanismDetails).not.toHaveAttribute('open', '');
   await mechanismDetails.locator('summary').focus();
   await page.keyboard.press('Enter');
-  await expect(page.getByText(/SN2.*一步协同/)).toBeVisible();
+  await expect(mechanismDetails.getByText(/SN2.*一步协同/)).toBeVisible();
 
   const topics = page.getByRole('group', {name: '有机反应机理主题'});
   await topics.getByRole('button', {name: '立体化学'}).click();

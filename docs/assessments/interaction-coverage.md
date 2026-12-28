@@ -100,7 +100,7 @@
 - [滴定分析 · 大学化学互动可视化](../../chemistry/uni/07-titration.html)
   - 强强、弱酸强碱、强酸弱碱的定量曲线；实际操作曲线、指示剂与有效计算后才可完成；手动与动画滴定、重置、输入纠错、首答计分、保存重试、键盘、320px、文件直开和发布子路径。 [university-titration-reliability.spec.js](../../tests/browser/university-titration-reliability.spec.js)
 - [有机反应机理 · 大学化学互动可视化](../../chemistry/uni/08-organic-mechanism.html)
-  - 大学有机机理主题切换后面板显示；SN1/SN2/E1/E2、立体化学和合成选择键盘语义及 aria-pressed；播放状态；三个滑杆标签与单位值同步；概念按需展开、首答计分和 320px 控件边界。 [university-organic-mechanism-interactive-controls.spec.js](../../tests/browser/university-organic-mechanism-interactive-controls.spec.js)
+  - 大学有机机理主题切换后面板显示；SN1/SN2/E1/E2、立体化学和合成选择键盘语义及 aria-pressed；播放状态；三个滑杆标签与单位值同步；概念按需展开、首答计分和 320px 控件边界。新增核对反应 Canvas 的图像名称、机理路径/进度/中间体/能量曲线、立体化学表示和合成步骤摘要。 [university-organic-mechanism-interactive-controls.spec.js](../../tests/browser/university-organic-mechanism-interactive-controls.spec.js)
 - [波谱分析 · 大学化学互动可视化](../../chemistry/uni/09-spectroscopy.html)
   - 大学波谱页的四个入口和子模式先给短任务，原理及参考表按需展开；导航、样品、滑杆和综合鉴定选项可键盘操作并同步读数。练习保留逐题首答与正确完成门槛，同题证据图稳定，320px/390px 控件目标至少44px且无横向溢出。 新增核对红外、核磁、质谱和综合练习四张 Canvas 的图像名称、文字替代、样品/模式/参数更新及 IR 峰点击反馈。 [university-spectroscopy-interactive-controls.spec.js](../../tests/browser/university-spectroscopy-interactive-controls.spec.js)、[university-spectroscopy-task-first-quiz-integrity.spec.js](../../tests/browser/university-spectroscopy-task-first-quiz-integrity.spec.js)
 - [应用电化学 · 互动可视化](../../chemistry/uni/applied-electrochem.html)

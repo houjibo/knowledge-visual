@@ -34,6 +34,7 @@
 
   .canvas-wrap { background: var(--panel); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 14px; backdrop-filter: blur(12px); }
   canvas { width: 100%; height: auto; display: block; border-radius: 10px; background: radial-gradient(ellipse at center, #1e293b 0%, #0f172a 100%); }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
   .legend { display: flex; gap: 14px; justify-content: center; font-size: 12px; color: #cbd5e1; margin-top: 8px; flex-wrap: wrap; }
   .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
   .legend .l-nuc::before { background: var(--nucleophile); }
@@ -120,7 +121,8 @@
 
   <div class="stage">
     <div class="canvas-wrap">
-      <canvas id="canvas" width="700" height="600"></canvas>
+      <canvas id="canvas" width="700" height="600" role="img" aria-label="有机反应机理结构与能量图" aria-describedby="organicCanvasDescription"></canvas>
+      <p class="sr-only" id="organicCanvasDescription"></p>
       <div class="legend">
         <span class="l-nuc">亲核试剂</span>
         <span class="l-elec">亲电中心</span>
@@ -273,6 +275,11 @@ const canvas = document.getElementById('canvas');
 const ctx = canvas.getContext('2d');
 const W = canvas.width, H = canvas.height;
 const cx = W / 2, cy = H / 2;
+
+function setCanvasDescription(text) {
+  const description = document.getElementById('organicCanvasDescription');
+  if (description && description.textContent !== text) description.textContent = text;
+}
 
 let currentSection = 'mechanism';
 let currentMech = 'sn2';
@@ -1283,6 +1290,46 @@ function draw() {
   } else if (currentSection === 'synthesis') {
     drawSynthesis();
   }
+  updateCanvasDescription();
+}
+
+function updateCanvasDescription() {
+  let text;
+  if (currentSection === 'mechanism') {
+    const mechanisms = {
+      sn2: {name: 'SN2', path: '一步协同背面进攻', energy: '单峰能量曲线'},
+      sn1: {name: 'SN1', path: '先形成碳正离子，再由亲核试剂进攻', energy: '双峰能量曲线'},
+      e2: {name: 'E2', path: '一步协同消除，H 与离去基团反式共平面', energy: '单峰能量曲线'},
+      e1: {name: 'E1', path: '先形成碳正离子，再消除形成双键', energy: '双峰能量曲线'}
+    };
+    const mechanism = mechanisms[currentMech];
+    const stage = rxnProgress === 0 ? '反应物起始状态'
+      : rxnProgress === 100 ? '反应进程到达产物端'
+        : `反应进行中，进度 ${rxnProgress}%`;
+    const progress = rxnProgress === 0 ? '进度 0%' : rxnProgress === 100 ? '进度 100%' : '';
+    text = `${mechanism.name} 反应机理图。${mechanism.path}。${stage}${progress ? `，${progress}` : ''}。图中间体为 ${document.getElementById('intermediate').textContent}，下方是${mechanism.energy}。`;
+  } else if (currentSection === 'stereo') {
+    if (currentStereo === 'R' || currentStereo === 'S') {
+      text = `${currentStereo} 构型立体化学图。显示中心碳连接 OH、CH₃、H 和 NH₂ 四个基团，第四基团以虚线表示朝后。观察角度 ${stereoAngle}°，构型箭头标记 ${currentStereo}。`;
+    } else if (currentStereo === 'wedge') {
+      text = '楔形式立体化学图。实楔形 OH 键朝前，虚线 H 键朝后，平面键连接 CH₃ 和 NH₂。';
+    } else {
+      text = 'Fischer 投影图。中心碳位于交叉点，横向 OH 和 NH₂ 键朝前，纵向 CHO 和 CH₃ 键朝后。';
+    }
+  } else if (currentSection === 'synthesis') {
+    const name = document.getElementById('synthName').textContent;
+    const product = document.getElementById('synthProduct').textContent;
+    const reagent = document.getElementById('synthReagent').textContent;
+    const stepText = `第 ${synthStep} 步`;
+    const stageDescriptions = {
+      grignard: synthStep === 1 ? '当前图示由 R-X 与 Mg 制备 R-MgX' : '当前图示亲核加成、水解及醇产物',
+      wittig: synthStep === 1 ? '当前图示制备磷叶立德试剂' : '当前图示烯烃化并形成 C=C 产物',
+      aldol: synthStep <= 2 ? '当前图示羟醛缩合过程' : '当前图示 β-羟基醛或酮产物',
+      diels: synthStep === 1 ? '当前图示共轭双烯与亲双烯体' : '当前图示环己烯衍生物产物'
+    };
+    text = `${name}合成路线图，${stepText}。关键试剂为 ${reagent}，产物类型为 ${product}。${stageDescriptions[currentSynth]}。`;
+  }
+  if (text) setCanvasDescription(text);
 }
 
 // 初始化
