@@ -1,3 +1,5 @@
+[大学静电场主题页签键盘与面板关联复核](university-electrostatic-field-keyboard-tabs-2026-12-28.md)为五个主题入口补齐语义页签、键盘导航和面板关系。Actions #989 全部成功，公开 revision `61a94b0e` 与 44,100 字节页面 SHA-256 和本地一致；真实屏幕阅读器与手机仍待人工复核。
+
 [高中相互作用画布文字替代复核](high-interactions-canvas-text-alternative-2026-12-28.md)为力图增加随主题与参数变化的说明，覆盖四类力、合成、分解、平衡和练习装饰状态。公开页字节与 `303087e2` 一致；真实读屏听读仍待核验。
 
 [大学导数与微分 Canvas 文字替代复核](university-derivative-canvas-text-alternative-2026-12-28.md)为五种曲线图模式补充动态说明。公开 revision `303087e2` 与导数页字节核验通过；真实数学听读仍待人工核验。

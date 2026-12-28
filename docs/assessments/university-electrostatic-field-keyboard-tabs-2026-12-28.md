@@ -21,6 +21,7 @@
 
 - `npm run check` 执行通过。浏览器项目收集桌面、移动各 2,753 项；全量浏览器 5,491 项通过、15 项按配置跳过；全页冒烟 430 项通过；发布组 1,858、22、2、4 项通过。
 - Round 58 归档并基于主线重放后，`npm run check:static` 再次通过，严格 OpenSpec 545 项通过。文档复核覆盖 3,420 个 Markdown 文件和 4,426 条本地链接，页面清单与交互索引保持最新。
+- 提交 `61a94b0e` 的 [Actions #989](https://github.com/houjibo/knowledge-visual/actions/runs/52250288654) 七个作业全部成功。公开 manifest revision 为 `61a94b0eeddd4153573d0d854077661fd7d9a279`，页面为 44,100 字节，SHA-256 为 `d9d3c9c6d04db0cb16cac277ff857dd8b4d556621d0f95458b2ee67d3ec4cb38`，与本地逐字节一致。
 
 ## 未覆盖范围
 
