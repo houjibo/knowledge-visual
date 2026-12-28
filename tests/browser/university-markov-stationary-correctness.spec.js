@@ -34,7 +34,8 @@ test('练习反馈说明不变性不保证收敛', async ({page}) => {
   await page.goto(topic);
   await page.locator('[data-tab="quiz"]').click();
   await page.locator('.quiz-opt').nth(1).click();
-  await expect(page.locator('.quiz-q')).toContainText('概率分布 π', {timeout: 5000});
+  await page.locator('#btnNext').click();
+  await expect(page.locator('.quiz-q')).toContainText('概率分布 π');
   await page.locator('.quiz-opt').nth(2).click();
   await expect(page.locator('#fb')).toContainText('仅有不变性并不保证');
   await expect(page.locator('#fb')).toContainText('两状态交替链');

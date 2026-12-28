@@ -653,6 +653,7 @@
   - 校验固定转移矩阵的平稳向量、单轨迹频率距离与重置、周期反例及练习反馈；不覆盖全部随机过程内容、真实设备和整页无障碍。 [university-markov-stationary-correctness.spec.js](../../tests/browser/university-markov-stationary-correctness.spec.js)
   - 二维布朗模拟的受控正态增量、尺度相关理论径向均值、参数重置、零随机数和有限样本说明；不涵盖泊松过程、整页无障碍或真实设备。 [university-brownian-distance-correctness.spec.js](../../tests/browser/university-brownian-distance-correctness.spec.js)
   - 泊松过程固定强度与受控事件间隔、零样本、强度更改清样本、异常密集轨迹上限和说明；不覆盖全部题库、真实设备及整页无障碍。 [university-poisson-simulation-consistency.spec.js](../../tests/browser/university-poisson-simulation-consistency.spec.js)
+  - 四主题键盘语义页签，马尔可夫链/泊松过程/布朗运动短预测和即时反馈，模型说明按需展开，四个范围输入具名并播报读数，练习原生选项与主动下一题，保留原模型和 5/8 首答完成规则，320px/390px 无横向溢出和操作目标至少 44px。真实设备、完整屏幕阅读器和学习者试用未验收。 [university-stochastic-process-task-first.spec.js](../../tests/browser/university-stochastic-process-task-first.spec.js)、[university-markov-stationary-correctness.spec.js](../../tests/browser/university-markov-stationary-correctness.spec.js)、[university-poisson-simulation-consistency.spec.js](../../tests/browser/university-poisson-simulation-consistency.spec.js)、[university-brownian-distance-correctness.spec.js](../../tests/browser/university-brownian-distance-correctness.spec.js)
 - [实对称矩阵的谱分解 · 大学数学互动可视化](../../math/uni/symmetric-spectral.html)
   - 桌面与移动视口核验不同实根、有理与无理特征值、标量重根、零矩阵、零向量、精确正交投影与谱重构、预测完成条件、无效输入、320px、键盘、文件直开及发布子路径；模型限 2×2 与 −5 到 5 对称整数矩阵，真实学习者及完整屏幕阅读器待核。 [university-symmetric-spectral-decomposition.spec.js](../../tests/browser/university-symmetric-spectral-decomposition.spec.js)
 - [矢量分析 · 梯度 散度 旋度 · 互动可视化](../../math/uni/vector-calculus.html)

@@ -4,7 +4,7 @@
 > 仅扫描仓库内 HTML 的静态 div 标签和内联脚本；以下是调查线索，不能证明存在缺陷或功能已验收。
 > div 可能已有键盘处理；while 可能有确定终止条件。脚本字符串、注释可能产生误报；外部脚本、其他标签及 for 循环未覆盖。
 
-含候选 div 控件的页面：18；含内联 while 的页面：21。同一页面可能出现在两类中。
+含候选 div 控件的页面：17；含内联 while 的页面：21。同一页面可能出现在两类中。
 
 核查时先确认控件是否响应键盘，或循环是否有有限候选与退出条件；复现后再按问题解决工作流建立变更。
 
@@ -23,7 +23,6 @@
 - [math/uni/random-variable.html](../../math/uni/random-variable.html)：252 行（tab）、253 行（tab）、254 行（tab）、255 行（tab）
 - [math/uni/series.html](../../math/uni/series.html)：188 行（tab）、189 行（tab）、190 行（tab）、191 行（tab）
 - [math/uni/statistics.html](../../math/uni/statistics.html)：195 行（tab）、196 行（tab）、197 行（tab）、198 行（tab）
-- [math/uni/stochastic-process.html](../../math/uni/stochastic-process.html)：191 行（tab）、192 行（tab）、193 行（tab）、194 行（tab）
 - [math/uni/topology.html](../../math/uni/topology.html)：90 行（tab）、91 行（tab）、92 行（tab）、93 行（tab）
 - [physics/middle/lens.html](../../physics/middle/lens.html)：90 行（tab）、91 行（tab）、92 行（tab）、93 行（tab）
 - [physics/uni/em-induction.html](../../physics/uni/em-induction.html)：151 行（tab）、152 行（tab）、153 行（tab）、154 行（tab）
@@ -47,7 +46,7 @@
 - [math/uni/limit.html](../../math/uni/limit.html)：411 行
 - [math/uni/number-theory.html](../../math/uni/number-theory.html)：265 行、272 行、327 行、563 行、578 行
 - [math/uni/statistics.html](../../math/uni/statistics.html)：379 行、380 行
-- [math/uni/stochastic-process.html](../../math/uni/stochastic-process.html)：543 行
+- [math/uni/stochastic-process.html](../../math/uni/stochastic-process.html)：653 行
 - [physics/high/constant-current.html](../../physics/high/constant-current.html)：553 行
 - [physics/high/gravitation.html](../../physics/high/gravitation.html)：758 行
 - [physics/uni/phase-transitions.html](../../physics/uni/phase-transitions.html)：295 行、302 行
