@@ -134,3 +134,60 @@ test('spectroscopy controls fit 320px without horizontal overflow', async ({page
       .toBeLessThanOrEqual(await page.evaluate(() => document.documentElement.clientWidth));
   }
 });
+
+test('four spectrum canvases have descriptions that follow spectra and controls', async ({page}) => {
+  await page.goto(url);
+  const ir = page.getByRole('img', {name: '红外光谱图'});
+  await expect(ir).toHaveAttribute('aria-describedby', 'irCanvasDescription');
+  const irDescription = page.locator('#irCanvasDescription');
+  await expect(irDescription).toContainText('乙醇');
+  await expect(irDescription).toContainText('O-H 伸缩');
+
+  await page.getByRole('group', {name: 'IR 分子选择'}).getByRole('button', {name: '丙酮'}).click();
+  await expect(irDescription).toContainText('C=O 伸缩');
+  await page.getByRole('group', {name: '红外光谱模式'}).getByRole('button', {name: '振动模式'}).click();
+  const force = page.getByRole('slider', {name: /力常数 k/});
+  await force.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(irDescription).toContainText('力常数 k = 9 N/cm');
+  await page.getByRole('group', {name: '红外光谱模式'}).getByRole('button', {name: '官能团识别'}).click();
+  await expect(irDescription).toContainText('点击谱图上的吸收峰进行识别');
+  const irBounds = await page.locator('#irCanvas').evaluate(canvas => {
+    const rect = canvas.getBoundingClientRect();
+    const peakRatio = (60 + ((4000 - 1715) / 3500) * (700 - 60 - 30)) / 700;
+    return {x: rect.x + rect.width * peakRatio, y: rect.y + rect.height / 2};
+  });
+  await page.mouse.click(irBounds.x, irBounds.y);
+  await expect(irDescription).toContainText(/波数 17\d{2} cm⁻¹/);
+  await expect(irDescription).toContainText('C=O 伸缩');
+
+  await page.getByRole('group', {name: '波谱分析模式'}).getByRole('button', {name: '核磁共振 NMR'}).click();
+  const nmr = page.getByRole('img', {name: '核磁共振谱图'});
+  await expect(nmr).toHaveAttribute('aria-describedby', 'nmrCanvasDescription');
+  const nmrDescription = page.locator('#nmrCanvasDescription');
+  await expect(nmrDescription).toContainText('乙醇');
+  await page.getByRole('group', {name: '核磁共振模式'}).getByRole('button', {name: '自旋状态'}).click();
+  await expect(nmrDescription).toContainText('B₀ = 5 T');
+  await page.getByRole('group', {name: '核磁共振模式'}).getByRole('button', {name: '耦合裂分'}).click();
+  await expect(nmrDescription).toContainText('裂分数 = 3');
+  const neighbors = page.getByRole('slider', {name: /相邻质子数 n/});
+  await neighbors.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(nmrDescription).toContainText('裂分数 = 4');
+
+  await page.getByRole('group', {name: '波谱分析模式'}).getByRole('button', {name: '质谱 MS'}).click();
+  const ms = page.getByRole('img', {name: '质谱图'});
+  await expect(ms).toHaveAttribute('aria-describedby', 'msCanvasDescription');
+  const msDescription = page.locator('#msCanvasDescription');
+  await expect(msDescription).toContainText('乙醇');
+  await page.getByRole('group', {name: '质谱模式'}).getByRole('button', {name: '同位素峰'}).click();
+  await expect(msDescription).toContainText('氯原子数 1');
+  await page.getByRole('slider', {name: /Cl 原子数/}).focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(msDescription).toContainText('氯原子数 2');
+
+  await page.getByRole('group', {name: '波谱分析模式'}).getByRole('button', {name: '结构鉴定练习'}).click();
+  await expect(page.getByRole('img', {name: '综合光谱线索图'})).toHaveAttribute('aria-describedby', 'practiceCanvasDescription');
+  await expect(page.locator('#practiceCanvasDescription')).toContainText('未知物 A');
+  await expect(page.locator('#practiceCanvasDescription')).toContainText('题目和选项位于右侧练习面板');
+});

@@ -112,3 +112,5 @@
 第四十九轮为高中相互作用 Canvas 力图补充按模式与参数更新的文字替代说明，包含四种力类型、合成、分解、平衡和练习装饰图。画布通过 `aria-labelledby` 与活动面板标题关联，并用 `aria-describedby` 关联隐藏文字摘要，未增加可见阅读量。桌面和移动专项回归覆盖文字说明及读数更新。当前浏览器用具名角色和关联关系验证无障碍树，VoiceOver、NVDA 与 TalkBack 的实际听读仍待人工核验。详见[高中相互作用画布文字替代复核](../../assessments/high-interactions-canvas-text-alternative-2026-12-28.md)。
 
 第五十轮复核大学导数与微分页。Canvas 增加五种模式的文字替代，定义、推导、高阶导数、微分与练习图都能读出当前状态和关键值。推导步数、滑杆、函数与导数曲线开关变化会同步更新说明，动画未改变文字时不会重复改写 DOM。VoiceOver、NVDA 与 TalkBack 实际听读仍待人工核验。详见[大学导数与微分画布文字替代复核](../../assessments/university-derivative-canvas-text-alternative-2026-12-28.md)。
+
+第五十一轮复核大学波谱分析页。红外、核磁、质谱和综合练习的四张 Canvas 增加动态文字替代，覆盖样品、峰位、NMR 分裂与磁场、同位素参数和综合题面线索。点击 IR 峰后，识别波数和官能团结果会更新到说明。桌面/移动专项 20 项通过。VoiceOver、NVDA 与 TalkBack 实际听读仍待人工核验。详见[大学波谱分析画布文字替代复核](../../assessments/university-spectroscopy-canvas-text-alternatives-2026-12-28.md)。
