@@ -102,3 +102,5 @@
 [大学结构化学画布文字替代](changes/archive/2026-12-28-university-structure-canvas-text-alternatives/proposal.md)为同一 Canvas 添加原子轨道、分子轨道和杂化几何摘要，说明随主题及参数更新。专项桌面/移动 18 项、静态、严格 OpenSpec 549 项、完整发布组 1853/22/2/4 项和 430 页冒烟通过。Actions #981 发布 `303087e2`；结构化学页 SHA-256 与本地一致。真实读屏听读仍待人工核验。
 
 [大学量子力学 Canvas 文字替代](changes/archive/2026-12-28-university-quantum-canvas-text-alternatives/proposal.md)为五个实验的六张图增加随交互状态更新的文字说明，桌面/移动专项 18 项和最终发布组 1855/22/2/4 项通过。Actions #983 发布 revision `4027ffbe`，部署检查、公开 manifest 和量子页 SHA-256 核验通过。本机 Python 全站核验遇 TLS 握手超时，curl 核对页面字节成功。归档后静态、严格 OpenSpec 545 项及 Markdown 3,406 文件/4,420 链接复核通过。实际读屏听读仍待人工核验。
+
+[大学极限与连续 Canvas 文字替代](changes/archive/2026-12-28-university-limit-canvas-text-alternatives/proposal.md)为共享 Canvas 添加四模式图像名称和状态说明。桌面/移动专项 26 项、发布组 1858/22/2/4、全页冒烟 430 项通过。Actions #985 发布 `f4f2523e`，部署验证、公开 manifest 和极限页 SHA-256 核验通过。本机 Python 全站脚本停在 TLS 握手，直接 curl 确认页面 46,126 字节与本地一致。归档后静态检查、严格 OpenSpec 545 项和 Markdown 3,411 个文件/4,423 条链接通过。实际读屏听读仍待人工核验。

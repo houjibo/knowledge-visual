@@ -42,6 +42,8 @@
 
 [大学量子力学 Canvas 文字替代](university-quantum-canvas-text-alternatives-2026-12-28.md)为五个实验的六张图增加动态文字说明，包含波函数、势阱、能级跃迁、测不准双图和隧穿；最终桌面/移动专项 18 项、发布组 1855/22/2/4 项和 430 项页面冒烟通过。Actions #983 部署及公开 revision/页面 SHA 核验通过；本机 Python 全站核验因 TLS 握手超时未完成，真实读屏听读仍待人工核验。
 
+[大学极限与连续 Canvas 文字替代复核](university-limit-canvas-text-alternatives-2026-12-28.md)为四种模式补充共享图表名称和动态说明。全项目 5,479 项浏览器测试通过、15 项按配置跳过，发布组 1,858/22/2/4 和 430 页冒烟通过。Actions #985 七个作业、公开 revision 与页面 SHA 核验通过，OpenSpec 已归档且归档后复核通过；本机 Python 全站核验停在 TLS 握手。
+
 [高中相互作用滑块与平衡校验](high-interactions-slider-accessible-values-2026-12-23.md)为八个范围控件补齐具名标签和单位播报，修复共点力角度初值并独立校验力的分量平衡；全页读屏器和真实学生试用仍待完成。
 
 [高中相互作用任务优先与测验首答计分](high-interactions-task-first-quiz-integrity-2026-12-25.md)为五种模式增加短任务和按需说明，修复重复答题计分，并把八个滑杆的操作目标扩至 44px；全量项目检查、公开部署和完整读屏复核仍待完成。
