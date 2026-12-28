@@ -56,8 +56,10 @@
     flex-wrap: wrap;
     justify-content: center;
   }
+  .tab-scroll-hint { display: none; }
   .tab {
-    padding: 12px 24px;
+    min-height: 44px;
+    padding: 10px 18px;
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 30px;
@@ -70,6 +72,11 @@
     background: linear-gradient(135deg, var(--primary), var(--wave));
     border-color: transparent;
     font-weight: 600;
+  }
+  .tab:focus-visible, .btn:focus-visible, summary:focus-visible,
+  input[type="range"]:focus-visible, .canvas-wrap:focus-visible {
+    outline: 3px solid #fbbf24;
+    outline-offset: 3px;
   }
   
   /* Sections */
@@ -115,10 +122,15 @@
     margin: 20px 0;
     display: flex;
     justify-content: center;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
   }
   canvas {
     border-radius: 10px;
-    max-width: 100%;
+    display: block;
+    width: min(100%, 800px);
+    height: auto;
+    flex: 0 0 auto;
   }
   
   /* Controls */
@@ -146,6 +158,7 @@
   }
   input[type="range"] {
     width: 140px;
+    min-height: 44px;
     cursor: pointer;
     accent-color: var(--primary);
   }
@@ -157,6 +170,7 @@
   
   /* Buttons */
   .btn {
+    min-height: 44px;
     padding: 10px 20px;
     background: linear-gradient(135deg, var(--primary), var(--wave));
     border: none;
@@ -178,6 +192,39 @@
   }
   .info .hl { color: #fbbf24; font-weight: 600; }
   .info .warn { color: #ef4444; font-weight: 600; }
+  .task-hint {
+    border-inline-start: 4px solid #fbbf24;
+    background: rgba(251,191,36,0.1);
+    border-radius: 10px;
+    padding: 12px 15px;
+    margin: 12px 0 16px;
+    line-height: 1.55;
+  }
+  .task-hint strong { color: #fbbf24; margin-right: 6px; }
+  .explanation {
+    margin: 12px 0 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(0,0,0,0.15);
+  }
+  .explanation summary {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding: 10px 14px;
+    cursor: pointer;
+    color: #c4b5fd;
+    font-weight: 600;
+  }
+  .explanation > .explanation-content { padding: 0 14px 12px; }
+  .visual-summary {
+    margin: 12px 0;
+    padding: 10px 13px;
+    border-radius: 10px;
+    background: rgba(0,0,0,0.24);
+    line-height: 1.5;
+    color: #e2e8f0;
+  }
   
   /* Phase cards */
   .phase-cards {
@@ -221,9 +268,17 @@
   @media (max-width: 768px) {
     header h1 { font-size: 1.8em; }
     .section { padding: 20px; }
-    .controls { gap: 15px; }
-    .control-group { min-width: 100px; }
-    input[type="range"] { width: 100px; }
+    .tabs { justify-content: flex-start; gap: 8px; flex-wrap: nowrap; overflow-x: auto; padding: 3px 2px 8px; scroll-snap-type: x proximity; }
+    .tab { padding-inline: 14px; flex: 0 0 auto; white-space: nowrap; scroll-snap-align: start; }
+    .tab-scroll-hint { display: block; margin: -4px 5px 10px; text-align: right; font-size: 0.76em; opacity: 0.72; }
+    .controls { gap: 12px; padding: 14px; }
+    .control-group { min-width: 118px; }
+    input[type="range"] { width: 118px; }
+    .canvas-wrap { justify-content: flex-start; }
+    .canvas-wrap canvas { width: 520px; max-width: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   }
 </style>
 </head>
@@ -234,49 +289,52 @@
     <div class="subtitle">大学物理 · 互动可视化 <span id="done-mark" style="margin-left:8px;color:#10b981;font-weight:600;"></span></div>
   </header>
 
-  <div class="tabs">
-    <div class="tab active" onclick="switchTab(0)">📐 简谐振动</div>
-    <div class="tab" onclick="switchTab(1)">🔄 阻尼与受迫</div>
-    <div class="tab" onclick="switchTab(2)">📊 相位关系</div>
-    <div class="tab" onclick="switchTab(3)">⚠️ 共振现象</div>
-    <div class="tab" onclick="switchTab(4)">🌊 波动传播</div>
+  <div class="tabs" role="tablist" aria-label="振动与波学习主题">
+    <button class="tab active" id="tab-shm" type="button" role="tab" aria-selected="true" aria-controls="sec-0" tabindex="0">📐 简谐振动</button>
+    <button class="tab" id="tab-damped" type="button" role="tab" aria-selected="false" aria-controls="sec-1" tabindex="-1">🔄 阻尼与受迫</button>
+    <button class="tab" id="tab-phase" type="button" role="tab" aria-selected="false" aria-controls="sec-2" tabindex="-1">📊 相位关系</button>
+    <button class="tab" id="tab-resonance" type="button" role="tab" aria-selected="false" aria-controls="sec-3" tabindex="-1">⚠️ 共振现象</button>
+    <button class="tab" id="tab-wave" type="button" role="tab" aria-selected="false" aria-controls="sec-4" tabindex="-1">🌊 波动传播</button>
   </div>
+  <div class="tab-scroll-hint" aria-hidden="true">左右滑动查看更多主题 →</div>
 
   <!-- 简谐振动 -->
-  <div class="section active" id="sec-0">
+  <div class="section active" id="sec-0" role="tabpanel" aria-labelledby="tab-shm" aria-hidden="false" tabindex="0">
     <h2>📐 简谐振动 (SHM)</h2>
-    <div class="formula">
-      <span class="var">x</span>(<span class="var">t</span>) <span class="op">=</span> <span class="var">A</span> · cos(<span class="var">ω</span><span class="var">t</span> + <span class="var">φ</span>)
-    </div>
-    <div class="info">
-      <p>简谐振动是最基本的振动形式。物体在<span class="hl">线性回复力</span> F = -kx 作用下做周期性运动。</p>
-      <p>三个基本参数：<span class="hl">振幅 A</span>（最大位移）、<span class="hl">角频率 ω</span>（振动快慢）、<span class="hl">初相 φ</span>（起始相位）</p>
-    </div>
+    <p class="task-hint"><strong>先试一试</strong>拖动初相，找出位移与加速度同时为零的位置。</p>
+    <details class="explanation">
+      <summary>原理说明</summary>
+      <div class="explanation-content">
+        <div class="formula"><span class="var">x</span>(<span class="var">t</span>) <span class="op">=</span> <span class="var">A</span> · cos(<span class="var">ω</span><span class="var">t</span> + <span class="var">φ</span>)</div>
+        <div class="info"><p>物体在<span class="hl">线性回复力</span> F = -kx 作用下做周期性运动。振幅 A 表示最大位移，角频率 ω 表示振动快慢，初相 φ 决定起始状态。</p></div>
+      </div>
+    </details>
     
     <div class="controls">
       <div class="control-group">
-        <label>振幅 A</label>
-        <input type="range" id="shm-amp" min="20" max="100" value="60">
+        <label for="shm-amp">振幅 A</label>
+        <input type="range" id="shm-amp" min="20" max="100" value="60" aria-valuetext="振幅 A 60">
         <span class="value" id="shm-amp-v">60</span>
       </div>
       <div class="control-group">
-        <label>角频率 ω</label>
-        <input type="range" id="shm-omega" min="1" max="8" value="3" step="0.5">
+        <label for="shm-omega">角频率 ω</label>
+        <input type="range" id="shm-omega" min="1" max="8" value="3" step="0.5" aria-valuetext="角频率 ω 3.0">
         <span class="value" id="shm-omega-v">3.0</span>
       </div>
       <div class="control-group">
-        <label>初相 φ</label>
-        <input type="range" id="shm-phi" min="0" max="360" value="0">
+        <label for="shm-phi">初相 φ</label>
+        <input type="range" id="shm-phi" min="0" max="360" value="0" aria-valuetext="初相 φ 0°">
         <span class="value" id="shm-phi-v">0°</span>
       </div>
     </div>
     
     <div class="btn-group">
-      <button class="btn" onclick="shm.reset()">🔄 重置</button>
-      <button class="btn" onclick="shm.togglePause()">⏸️ 暂停/继续</button>
+      <button class="btn" id="shm-reset" type="button">🔄 重置</button>
+      <button class="btn" id="shm-pause" type="button" aria-pressed="false">⏸️ 暂停动画</button>
     </div>
 
-    <div class="canvas-wrap"><canvas id="shm-canvas" width="800" height="380"></canvas></div>
+    <p class="visual-summary" id="shm-summary" role="note"></p>
+    <div class="canvas-wrap" role="region" aria-label="简谐振动图，可左右滚动查看" tabindex="0"><canvas id="shm-canvas" width="800" height="380" role="img" aria-label="简谐振动的位移、速度和加速度图"></canvas></div>
     
     <div class="legend">
       <div class="legend-item"><div class="legend-dot" style="background:#3b82f6"></div>位移 x</div>
@@ -286,166 +344,200 @@
   </div>
 
   <!-- 阻尼与受迫 -->
-  <div class="section" id="sec-1">
+  <div class="section" id="sec-1" role="tabpanel" aria-labelledby="tab-damped" aria-hidden="true" tabindex="0">
     <h2>🔄 阻尼振动与受迫振动</h2>
-    <div class="formula">
-      阻尼: <span class="var">x</span> = <span class="var">A₀</span>·e<sup>-βt</sup>·cos(<span class="var">ω'</span>t)<br>
-      受迫: m·<span class="var">x''</span> + c·<span class="var">x'</span> + k·<span class="var">x</span> = <span class="var">F₀</span>·cos(<span class="var">ωt</span>)
-    </div>
-    <div class="info">
-      <p><span class="hl">阻尼振动</span>：由于阻力存在，振幅随时间指数衰减。阻尼越大，衰减越快。</p>
-      <p><span class="hl">受迫振动</span>：在周期性外力驱动下的振动，稳态时以驱动力频率振动。</p>
-    </div>
+    <p class="task-hint"><strong>调阻尼</strong>看振幅如何衰减，再切换到受迫振动。</p>
+    <details class="explanation">
+      <summary>原理说明</summary>
+      <div class="explanation-content">
+        <div class="formula">阻尼: <span class="var">x</span> = <span class="var">A₀</span>·e<sup>-βt</sup>·cos(<span class="var">ω'</span>t)<br>受迫: m·<span class="var">x''</span> + c·<span class="var">x'</span> + k·<span class="var">x</span> = <span class="var">F₀</span>·cos(<span class="var">ωt</span>)</div>
+        <div class="info"><p>阻尼使振幅随时间衰减。受迫振动由周期外力驱动，稳态时以驱动力频率振动。</p></div>
+      </div>
+    </details>
     
     <div class="controls">
       <div class="control-group">
-        <label>阻尼系数 β</label>
-        <input type="range" id="damp-beta" min="0" max="0.5" value="0.08" step="0.01">
+        <label for="damp-beta">阻尼系数 β</label>
+        <input type="range" id="damp-beta" min="0" max="0.5" value="0.08" step="0.01" aria-valuetext="阻尼系数 β 0.08">
         <span class="value" id="damp-beta-v">0.08</span>
       </div>
       <div class="control-group">
-        <label>驱动频率 ω</label>
-        <input type="range" id="drive-omega" min="0.5" max="6" value="2" step="0.1">
+        <label for="drive-omega">驱动频率 ω</label>
+        <input type="range" id="drive-omega" min="0.5" max="6" value="2" step="0.1" aria-valuetext="驱动频率 ω 2.0">
         <span class="value" id="drive-omega-v">2.0</span>
       </div>
       <div class="control-group">
-        <label>固有频率 ω₀</label>
-        <input type="range" id="natural-omega" min="1" max="5" value="3" step="0.1">
+        <label for="natural-omega">固有频率 ω₀</label>
+        <input type="range" id="natural-omega" min="1" max="5" value="3" step="0.1" aria-valuetext="固有频率 ω₀ 3.0">
         <span class="value" id="natural-omega-v">3.0</span>
       </div>
     </div>
     
     <div class="btn-group">
-      <button class="btn" onclick="damped.mode='damped';damped.reset()">📉 阻尼振动</button>
-      <button class="btn" onclick="damped.mode='forced';damped.reset()">🔄 受迫振动</button>
-      <button class="btn" onclick="damped.reset()">🔄 重置</button>
+      <button class="btn" id="damped-mode" type="button" aria-pressed="true">📉 阻尼振动</button>
+      <button class="btn" id="forced-mode" type="button" aria-pressed="false">🔄 受迫振动</button>
+      <button class="btn" id="damped-reset" type="button">🔄 重置</button>
     </div>
 
-    <div class="canvas-wrap"><canvas id="damped-canvas" width="800" height="350"></canvas></div>
+    <p class="visual-summary" id="damped-summary" role="note"></p>
+    <div class="canvas-wrap" role="region" aria-label="阻尼与受迫振动图，可左右滚动查看" tabindex="0"><canvas id="damped-canvas" width="800" height="350" role="img" aria-label="阻尼振动波形"></canvas></div>
   </div>
 
   <!-- 相位关系 -->
-  <div class="section" id="sec-2">
+  <div class="section" id="sec-2" role="tabpanel" aria-labelledby="tab-phase" aria-hidden="true" tabindex="0">
     <h2>📊 相位关系可视化</h2>
-    <div class="formula">
-      <span class="var">x</span> = A·cos(<span class="var">ωt</span>) &nbsp;&nbsp;
-      <span class="var">v</span> = -Aω·sin(<span class="var">ωt</span>) = Aω·cos(<span class="var">ωt</span> + π/2)<br>
-      <span class="var">a</span> = -Aω²·cos(<span class="var">ωt</span>) = Aω²·cos(<span class="var">ωt</span> + π)
-    </div>
-    <div class="info">
-      <p>在简谐振动中，<span class="hl">速度超前位移 π/2</span>，<span class="hl">加速度与位移反相</span>（相差 π）。</p>
-      <p>这意味着：位移最大时速度为零，平衡位置时速度最大。</p>
-    </div>
-    
-    <div class="phase-cards">
-      <div class="phase-card">
-        <div class="icon">📍</div>
-        <div class="name">位移 x</div>
-        <div class="phase">相位 = 0</div>
+    <p class="task-hint"><strong>拖动相位</strong>找一找三条曲线的峰值关系。</p>
+    <details class="explanation">
+      <summary>原理说明</summary>
+      <div class="explanation-content">
+        <div class="formula"><span class="var">x</span> = A·cos(<span class="var">ωt</span>) &nbsp;&nbsp; <span class="var">v</span> = -Aω·sin(<span class="var">ωt</span>)<br><span class="var">a</span> = -Aω²·cos(<span class="var">ωt</span>)</div>
+        <div class="info"><p>速度相位超前位移 π/2，加速度与位移反相。位移最大时速度为零，经过平衡位置时速度最大。</p></div>
+        <div class="phase-cards">
+          <div class="phase-card"><div class="icon">📍</div><div class="name">位移 x</div><div class="phase">基准相位</div></div>
+          <div class="phase-card"><div class="icon">🏃</div><div class="name">速度 v</div><div class="phase">超前 π/2</div></div>
+          <div class="phase-card"><div class="icon">⚡</div><div class="name">加速度 a</div><div class="phase">超前 π</div></div>
+        </div>
       </div>
-      <div class="phase-card">
-        <div class="icon">🏃</div>
-        <div class="name">速度 v</div>
-        <div class="phase">超前 π/2</div>
-      </div>
-      <div class="phase-card">
-        <div class="icon">⚡</div>
-        <div class="name">加速度 a</div>
-        <div class="phase">超前 π (反相)</div>
-      </div>
-    </div>
+    </details>
     
     <div class="controls">
       <div class="control-group">
-        <label>角频率 ω</label>
-        <input type="range" id="phase-omega" min="1" max="5" value="2" step="0.5">
+        <label for="phase-omega">角频率 ω</label>
+        <input type="range" id="phase-omega" min="1" max="5" value="2" step="0.5" aria-valuetext="角频率 ω 2.0">
         <span class="value" id="phase-omega-v">2.0</span>
+      </div>
+      <div class="control-group">
+        <label for="phase-angle">相位角 ωt</label>
+        <input type="range" id="phase-angle" min="0" max="360" value="0" aria-valuetext="相位角 ωt 0°">
+        <span class="value" id="phase-angle-v">0°</span>
       </div>
     </div>
 
-    <div class="canvas-wrap"><canvas id="phase-canvas" width="800" height="420"></canvas></div>
+    <p class="visual-summary" id="phase-summary" role="note"></p>
+    <div class="canvas-wrap" role="region" aria-label="位移速度加速度的相位图，可左右滚动查看" tabindex="0"><canvas id="phase-canvas" width="800" height="420" role="img" aria-label="位移、速度和加速度的相位图"></canvas></div>
   </div>
 
   <!-- 共振现象 -->
-  <div class="section" id="sec-3">
+  <div class="section" id="sec-3" role="tabpanel" aria-labelledby="tab-resonance" aria-hidden="true" tabindex="0">
     <h2>⚠️ 共振现象演示</h2>
-    <div class="formula">
-      共振条件: <span class="var">ω</span> = <span class="var">ω₀</span><br>
-      共振振幅: <span class="var">A<sub>max</sub></span> = <span class="var">F₀</span> / (2mβω₀)
-    </div>
-    <div class="info">
-      <p>当<span class="hl">驱动力频率等于系统固有频率</span>时，振幅达到最大值，即发生<span class="hl">共振</span>。</p>
-      <p class="warn">⚠️ 共振可导致结构破坏！军队过桥要便步，避免整齐步伐引发共振。</p>
-    </div>
+    <p class="task-hint"><strong>找峰值</strong>调到频率比 1，再增加阻尼。</p>
+    <details class="explanation">
+      <summary>原理与安全提示</summary>
+      <div class="explanation-content">
+        <div class="formula">共振附近：<span class="var">ω</span> ≈ <span class="var">ω₀</span><br>阻尼会限制共振峰值</div>
+        <div class="info"><p>驱动力频率接近系统固有频率时，稳态振幅增大。现实结构设计需要考虑共振风险。</p></div>
+      </div>
+    </details>
     
     <div class="controls">
       <div class="control-group">
-        <label>频率比 ω/ω₀</label>
-        <input type="range" id="res-ratio" min="0.2" max="3" value="1" step="0.05">
+        <label for="res-ratio">频率比 ω/ω₀</label>
+        <input type="range" id="res-ratio" min="0.2" max="3" value="1" step="0.05" aria-valuetext="频率比 ω/ω₀ 1.00">
         <span class="value" id="res-ratio-v">1.00</span>
       </div>
       <div class="control-group">
-        <label>阻尼 β</label>
-        <input type="range" id="res-damp" min="0.02" max="0.3" value="0.05" step="0.01">
+        <label for="res-damp">阻尼 β</label>
+        <input type="range" id="res-damp" min="0.02" max="0.3" value="0.05" step="0.01" aria-valuetext="阻尼 β 0.05">
         <span class="value" id="res-damp-v">0.05</span>
       </div>
     </div>
     
     <div class="btn-group">
-      <button class="btn" onclick="resonance.setRatio(0.5)">ω/ω₀=0.5</button>
-      <button class="btn" onclick="resonance.setRatio(1.0)">ω/ω₀=1.0 ⚠️</button>
-      <button class="btn" onclick="resonance.setRatio(2.0)">ω/ω₀=2.0</button>
+      <button class="btn" id="res-half" type="button" aria-pressed="false">ω/ω₀=0.5</button>
+      <button class="btn" id="res-match" type="button" aria-pressed="true">ω/ω₀=1.0 ⚠️</button>
+      <button class="btn" id="res-double" type="button" aria-pressed="false">ω/ω₀=2.0</button>
     </div>
 
-    <div class="canvas-wrap"><canvas id="resonance-canvas" width="800" height="400"></canvas></div>
+    <p class="visual-summary" id="res-summary" role="note"></p>
+    <div class="canvas-wrap" role="region" aria-label="共振响应曲线，可左右滚动查看" tabindex="0"><canvas id="resonance-canvas" width="800" height="400" role="img" aria-label="共振频率响应曲线"></canvas></div>
   </div>
 
   <!-- 波动传播 -->
-  <div class="section" id="sec-4">
+  <div class="section" id="sec-4" role="tabpanel" aria-labelledby="tab-wave" aria-hidden="true" tabindex="0">
     <h2>🌊 波动传播</h2>
-    <div class="formula">
-      <span class="var">y</span>(<span class="var">x</span>, <span class="var">t</span>) <span class="op">=</span> <span class="var">A</span> · cos(<span class="var">kx</span> - <span class="var">ωt</span>)<br>
-      <span class="var">v</span> = <span class="var">λ</span> · <span class="var">f</span> = <span class="var">ω</span> / <span class="var">k</span>
-    </div>
-    <div class="info">
-      <p>波动是振动在介质中的传播。<span class="hl">横波</span>质点振动方向垂直于波传播方向，<span class="hl">纵波</span>质点振动方向平行于波传播方向。</p>
-      <p>关键参数：<span class="hl">波长 λ</span>（一个完整波形的长度）、<span class="hl">波速 v</span>、<span class="hl">频率 f</span></p>
-    </div>
+    <p class="task-hint"><strong>切换波型</strong>比较质点振动方向。</p>
+    <details class="explanation">
+      <summary>原理说明</summary>
+      <div class="explanation-content">
+        <div class="formula"><span class="var">y</span>(<span class="var">x</span>, <span class="var">t</span>) = <span class="var">A</span> · cos(<span class="var">kx</span> - <span class="var">ωt</span>)<br><span class="var">v</span> = <span class="var">λ</span> · <span class="var">f</span></div>
+        <div class="info"><p>横波的质点振动方向垂直于传播方向，纵波的质点振动方向平行于传播方向。</p></div>
+      </div>
+    </details>
     
     <div class="controls">
       <div class="control-group">
-        <label>振幅 A</label>
-        <input type="range" id="wave-amp" min="20" max="80" value="50">
+        <label for="wave-amp">振幅 A</label>
+        <input type="range" id="wave-amp" min="20" max="80" value="50" aria-valuetext="振幅 A 50">
         <span class="value" id="wave-amp-v">50</span>
       </div>
       <div class="control-group">
-        <label>波长 λ</label>
-        <input type="range" id="wave-lambda" min="50" max="200" value="100">
+        <label for="wave-lambda">波长 λ</label>
+        <input type="range" id="wave-lambda" min="50" max="200" value="100" aria-valuetext="波长 λ 100">
         <span class="value" id="wave-lambda-v">100</span>
       </div>
       <div class="control-group">
-        <label>波速 v</label>
-        <input type="range" id="wave-speed" min="1" max="5" value="2" step="0.5">
+        <label for="wave-speed">波速 v</label>
+        <input type="range" id="wave-speed" min="1" max="5" value="2" step="0.5" aria-valuetext="波速 v 2.0">
         <span class="value" id="wave-speed-v">2.0</span>
       </div>
     </div>
     
     <div class="btn-group">
-      <button class="btn" onclick="wave.type='transverse'">🌊 横波</button>
-      <button class="btn" onclick="wave.type='longitudinal'">〰️ 纵波</button>
-      <button class="btn" onclick="wave.togglePause()">⏸️ 暂停</button>
+      <button class="btn" id="wave-transverse" type="button" aria-pressed="true">🌊 横波</button>
+      <button class="btn" id="wave-longitudinal" type="button" aria-pressed="false">〰️ 纵波</button>
+      <button class="btn" id="wave-pause" type="button" aria-pressed="false">⏸️ 暂停动画</button>
     </div>
 
-    <div class="canvas-wrap"><canvas id="wave-canvas" width="800" height="350"></canvas></div>
+    <p class="visual-summary" id="wave-summary" role="note"></p>
+    <div class="canvas-wrap" role="region" aria-label="波动传播图，可左右滚动查看" tabindex="0"><canvas id="wave-canvas" width="800" height="350" role="img" aria-label="波的形状与传播方向"></canvas></div>
   </div>
 </div>
 
 <script src="assets/common.js"></script>
 <script>
 // Tab switching
-function switchTab(i) {
-  document.querySelectorAll('.tab').forEach((t, idx) => t.classList.toggle('active', idx === i));
-  document.querySelectorAll('.section').forEach((s, idx) => s.classList.toggle('active', idx === i));
+const __visitedTabs = new Set([0]);
+const topicTabIds = ['tab-shm', 'tab-damped', 'tab-phase', 'tab-resonance', 'tab-wave'];
+function switchTab(i, moveFocus = false) {
+  const index = Math.max(0, Math.min(4, Number(i) || 0));
+  document.querySelectorAll('.tab').forEach((tab, tabIndex) => {
+    const active = tabIndex === index;
+    tab.classList.toggle('active', active);
+    tab.setAttribute('aria-selected', String(active));
+    tab.tabIndex = active ? 0 : -1;
+  });
+  document.querySelectorAll('.section').forEach((section, tabIndex) => {
+    const active = tabIndex === index;
+    section.classList.toggle('active', active);
+    section.setAttribute('aria-hidden', String(!active));
+  });
+  const activeTab = document.getElementById(topicTabIds[index]);
+  if (moveFocus) activeTab.focus();
+  activeTab.scrollIntoView({block: 'nearest', inline: 'nearest'});
+  __visitedTabs.add(index);
+  if (__visitedTabs.size >= 5 && typeof PageProgress !== 'undefined' && !PageProgress.isDone('vibration-wave')) {
+    PageProgress.markDone('vibration-wave');
+    const doneMark = document.getElementById('done-mark');
+    if (doneMark) doneMark.textContent = '✓ 已完成';
+  }
+  if (typeof vibrationAnimators !== 'undefined') vibrationAnimators[index].animate();
+}
+
+function scheduleNextFrame(animator, index) {
+  if (document.visibilityState !== 'hidden' &&
+      !animator.paused &&
+      document.querySelectorAll('.tab')[index]?.getAttribute('aria-selected') === 'true' &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    requestAnimationFrame(() => animator.animate());
+  }
+}
+
+function syncRangeAccessibility() {
+  document.querySelectorAll('input[type="range"]').forEach(input => {
+    const label = input.labels && input.labels[0] ? input.labels[0].textContent.trim() : input.id;
+    const output = document.getElementById(input.id + '-v');
+    input.setAttribute('aria-valuetext', label + ' ' + (output ? output.textContent : input.value));
+  });
 }
 
 // Helper
@@ -474,6 +566,9 @@ const shm = {
     const x = A * Math.cos(ω * this.t + φ);
     const v = -A * ω * Math.sin(ω * this.t + φ);
     const a = -A * ω * ω * Math.cos(ω * this.t + φ);
+    const summary = `位移 x=${x.toFixed(1)} · 速度 v=${v.toFixed(1)} · 加速度 a=${a.toFixed(1)}`;
+    setText('shm-summary', summary);
+    this.canvas.setAttribute('aria-label', summary);
     
     // Clear
     ctx.fillStyle = '#0f172a';
@@ -598,7 +693,8 @@ const shm = {
     ctx.fillStyle = '#ef4444';
     ctx.fillText(`a = ${(a).toFixed(1)}`, waveStartX + 230, 45);
     
-    requestAnimationFrame(() => this.animate());
+    syncRangeAccessibility();
+    scheduleNextFrame(this, 0);
   }
 };
 
@@ -630,6 +726,11 @@ const damped = {
       const phase = Math.atan2(2*β*ω0*ωd, ω0*ω0 - ωd*ωd);
       x = amp * Math.cos(ωd * this.t - phase);
     }
+    const summary = this.mode === 'damped'
+      ? `阻尼振动 · β=${β.toFixed(2)} · x=${x.toFixed(1)}`
+      : `受迫振动 · ω=${ωd.toFixed(1)} · ω₀=${ω0.toFixed(1)} · x=${x.toFixed(1)}`;
+    setText('damped-summary', summary);
+    this.canvas.setAttribute('aria-label', summary);
     
     this.trail.push({ t: this.t, x: x });
     if (this.trail.length > 400) this.trail.shift();
@@ -699,7 +800,8 @@ const damped = {
       ctx.fillText('包络线: A₀·e^(-βt)', W - 180, 30);
     }
     
-    requestAnimationFrame(() => this.animate());
+    syncRangeAccessibility();
+    scheduleNextFrame(this, 1);
   }
 };
 
@@ -713,15 +815,20 @@ const phase = {
     this.animate();
   },
   animate() {
-    this.t += 0.03;
     const ctx = this.ctx, W = 800, H = 420;
     const ω = getVal('phase-omega');
+    const phaseAngle = getVal('phase-angle') * Math.PI / 180;
+    this.t = phaseAngle / ω;
     setText('phase-omega-v', ω.toFixed(1));
+    setText('phase-angle-v', Math.round(phaseAngle * 180 / Math.PI) + '°');
     
     const A = 50;
     const x = A * Math.cos(ω * this.t);
     const v = -A * ω * Math.sin(ω * this.t);
     const a = -A * ω * ω * Math.cos(ω * this.t);
+    const summary = `ωt=${Math.round(phaseAngle * 180 / Math.PI)}° · x=${x.toFixed(1)} · v=${v.toFixed(1)} · a=${a.toFixed(1)}`;
+    setText('phase-summary', summary);
+    this.canvas.setAttribute('aria-label', summary);
     
     // Clear
     ctx.fillStyle = '#0f172a';
@@ -851,7 +958,7 @@ const phase = {
     ctx.fillText(`ωt = ${(angle % (2 * Math.PI)).toFixed(2)} rad`, 600, 380);
     ctx.fillText(`相位差: v 超前 x π/2`, 600, 400);
     
-    requestAnimationFrame(() => this.animate());
+    syncRangeAccessibility();
   }
 };
 
@@ -865,7 +972,9 @@ const resonance = {
     this.animate();
   },
   setRatio(r) {
-    document.getElementById('res-ratio').value = r;
+    const slider = document.getElementById('res-ratio');
+    slider.value = r;
+    slider.dispatchEvent(new Event('input', {bubbles: true}));
   },
   animate() {
     this.t += 0.03;
@@ -878,6 +987,9 @@ const resonance = {
     const den = Math.sqrt((ω0*ω0 - ω*ω)**2 + (2*β*ω0*ω)**2);
     const targetAmp = F0 / Math.max(den, 0.1);
     this.amplitude += (targetAmp - this.amplitude) * 0.05;
+    const summary = `ω/ω₀=${ratio.toFixed(2)} · β=${β.toFixed(2)} · 响应振幅=${this.amplitude.toFixed(1)}`;
+    setText('res-summary', summary);
+    this.canvas.setAttribute('aria-label', summary);
     
     // Clear
     ctx.fillStyle = '#0f172a';
@@ -986,7 +1098,8 @@ const resonance = {
     ctx.font = '12px sans-serif';
     ctx.fillText('共振峰', curveX + curveW / 2 - 20, curveY + 30);
     
-    requestAnimationFrame(() => this.animate());
+    syncRangeAccessibility();
+    scheduleNextFrame(this, 3);
   }
 };
 
@@ -1010,6 +1123,10 @@ const wave = {
     
     const k = 2 * Math.PI / λ;
     const ω = k * v;
+    const frequency = ω / (2 * Math.PI);
+    const summary = `${this.type === 'transverse' ? '横波' : '纵波'} · A=${A} · λ=${λ} · v=${v.toFixed(1)} · f=${frequency.toFixed(2)} Hz`;
+    setText('wave-summary', summary);
+    this.canvas.setAttribute('aria-label', summary);
     
     // Clear
     ctx.fillStyle = '#0f172a';
@@ -1110,30 +1227,104 @@ const wave = {
     ctx.fillText(`波速 v = ${v.toFixed(1)}`, 20, 55);
     ctx.fillText(`频率 f = ${(ω / (2 * Math.PI)).toFixed(2)} Hz`, 20, 80);
     
-    requestAnimationFrame(() => this.animate());
+    syncRangeAccessibility();
+    scheduleNextFrame(this, 4);
   }
 };
 
-// Initialize all
+const vibrationAnimators = [shm, damped, phase, resonance, wave];
+
+document.querySelectorAll('.tab').forEach((tab, index) => {
+  tab.addEventListener('click', () => switchTab(index));
+  tab.addEventListener('keydown', event => {
+    let nextIndex = index;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') nextIndex = (index + 1) % 5;
+    else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') nextIndex = (index + 4) % 5;
+    else if (event.key === 'Home') nextIndex = 0;
+    else if (event.key === 'End') nextIndex = 4;
+    else return;
+    event.preventDefault();
+    switchTab(nextIndex, true);
+  });
+});
+
+document.querySelectorAll('input[type="range"]').forEach(input => {
+  input.addEventListener('input', () => {
+    const section = input.closest('.section');
+    const index = [...document.querySelectorAll('.section')].indexOf(section);
+    vibrationAnimators[index].animate();
+    if (index === 3) {
+      const selected = Number(getVal('res-ratio'));
+      document.getElementById('res-half').setAttribute('aria-pressed', String(selected === 0.5));
+      document.getElementById('res-match').setAttribute('aria-pressed', String(selected === 1));
+      document.getElementById('res-double').setAttribute('aria-pressed', String(selected === 2));
+    }
+  });
+});
+
+document.getElementById('shm-reset').addEventListener('click', () => { shm.reset(); shm.animate(); });
+document.getElementById('shm-pause').addEventListener('click', event => {
+  shm.togglePause();
+  event.currentTarget.setAttribute('aria-pressed', String(shm.paused));
+  event.currentTarget.textContent = shm.paused ? '▶️ 继续动画' : '⏸️ 暂停动画';
+  if (!shm.paused) shm.animate();
+});
+document.getElementById('damped-mode').addEventListener('click', event => {
+  damped.mode = 'damped'; damped.reset();
+  event.currentTarget.setAttribute('aria-pressed', 'true');
+  document.getElementById('forced-mode').setAttribute('aria-pressed', 'false');
+  damped.animate();
+});
+document.getElementById('forced-mode').addEventListener('click', event => {
+  damped.mode = 'forced'; damped.reset();
+  event.currentTarget.setAttribute('aria-pressed', 'true');
+  document.getElementById('damped-mode').setAttribute('aria-pressed', 'false');
+  damped.animate();
+});
+document.getElementById('damped-reset').addEventListener('click', () => { damped.reset(); damped.animate(); });
+document.getElementById('res-half').addEventListener('click', () => resonance.setRatio(0.5));
+document.getElementById('res-match').addEventListener('click', () => resonance.setRatio(1));
+document.getElementById('res-double').addEventListener('click', () => resonance.setRatio(2));
+document.getElementById('wave-transverse').addEventListener('click', event => {
+  wave.type = 'transverse';
+  event.currentTarget.setAttribute('aria-pressed', 'true');
+  document.getElementById('wave-longitudinal').setAttribute('aria-pressed', 'false');
+  wave.animate();
+});
+document.getElementById('wave-longitudinal').addEventListener('click', event => {
+  wave.type = 'longitudinal';
+  event.currentTarget.setAttribute('aria-pressed', 'true');
+  document.getElementById('wave-transverse').setAttribute('aria-pressed', 'false');
+  wave.animate();
+});
+document.getElementById('wave-pause').addEventListener('click', event => {
+  wave.togglePause();
+  event.currentTarget.setAttribute('aria-pressed', String(wave.paused));
+  event.currentTarget.textContent = wave.paused ? '▶️ 继续动画' : '⏸️ 暂停动画';
+  if (!wave.paused) wave.animate();
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'hidden') {
+    const activeIndex = [...document.querySelectorAll('.tab')].findIndex(tab => tab.getAttribute('aria-selected') === 'true');
+    if (activeIndex >= 0) vibrationAnimators[activeIndex].animate();
+  }
+});
+const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+reducedMotionQuery.addEventListener('change', event => {
+  if (!event.matches) {
+    const activeIndex = [...document.querySelectorAll('.tab')].findIndex(tab => tab.getAttribute('aria-selected') === 'true');
+    if (activeIndex >= 0) vibrationAnimators[activeIndex].animate();
+  }
+});
+
+// Initialize all themes, scheduling continuous work only for the active theme.
 shm.init();
 damped.init();
 phase.init();
 resonance.init();
 wave.init();
-
-// ========== Progress tracking (r123) ==========
-// 页面无 quiz，点亮条件：浏览全部 5 个 tab
-const __visitedTabs = new Set([0]);
-const __origSwitchTab = switchTab;
-switchTab = function(i) {
-  __origSwitchTab(i);
-  __visitedTabs.add(i);
-  if (__visitedTabs.size >= 5 && typeof PageProgress !== 'undefined' && !PageProgress.isDone('vibration-wave')) {
-    PageProgress.markDone('vibration-wave');
-    const dm = document.getElementById('done-mark');
-    if (dm) dm.textContent = '✓ 已完成';
-  }
-};
+syncRangeAccessibility();
 if (typeof PageProgress !== 'undefined' && PageProgress.isDone('vibration-wave')) {
   const dm = document.getElementById('done-mark');
   if (dm) dm.textContent = '✓ 已完成';

@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：396；已登记部分交互证据：314；尚未登记：82。
+主题总数：396；已登记部分交互证据：315；尚未登记：81。
 
 ## 已登记部分交互证据
 
@@ -799,6 +799,8 @@
   - 在 320px 与 390px 视口检查熵、圆柱和圆锥、稳恒磁场的图形边界与参数反馈，并验证外层页签和磁场源模式的键盘切换状态。 [responsive-canvas-layout-round5.spec.js](../../tests/browser/responsive-canvas-layout-round5.spec.js)
 - [热学基础 · 互动可视化](../../physics/uni/thermodynamics.html)
   - 在 320px 与 390px 视口检查热学基础、积分和概率论画布边界及现有参数反馈，并验证外层模式和热学过程类型键盘切换。 [responsive-canvas-layout-round6.spec.js](../../tests/browser/responsive-canvas-layout-round6.spec.js)
+- [振动与波 · 互动可视化](../../physics/uni/vibration-wave.html)
+  - 五主题语义页签、键盘导航和原进度门槛；简谐、阻尼/受迫、相位、共振、波动均以短任务开始并按需展开说明；12 个滑杆关联标签和值播报；动态摘要与状态按钮；仅活动动画运行、相位手动观察、减少动态效果时静态重绘；320px/390px 内部画布滚动、44px 控件和无页面横溢。真实设备、完整屏幕阅读器和学习者试用未验收。 [university-vibration-wave-task-first-controls.spec.js](../../tests/browser/university-vibration-wave-task-first-controls.spec.js)
 - [动物分类 · 小学科学互动可视化](../../science/animals.html)
   - 测验重复计分、四题通关、刷新目录与写入失败；未覆盖整页探究和计算。 [science-quiz-topics.spec.js](../../tests/browser/science-quiz-topics.spec.js)
   - 六个类群选择、分类示例例外、练习和测验导航；不代表动物分类学内容已全面核验。 [animal-classification-exceptions.spec.js](../../tests/browser/animal-classification-exceptions.spec.js)、[science-quiz-topics.spec.js](../../tests/browser/science-quiz-topics.spec.js)
@@ -951,5 +953,4 @@
 - [静电场 · 互动可视化](../../physics/uni/electrostatic-field.html)
 - [电磁感应 · 互动可视化](../../physics/uni/em-induction.html)
 - [原子核物理 · 大学物理互动可视化](../../physics/uni/nuclear.html)
-- [振动与波 · 互动可视化](../../physics/uni/vibration-wave.html)
 - [共享传动轴工坊模拟 · 模拟世界](../../simulation-world/line-shaft-workshop.html)
