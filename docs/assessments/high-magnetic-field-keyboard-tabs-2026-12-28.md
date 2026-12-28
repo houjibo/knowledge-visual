@@ -25,3 +25,11 @@
 ## 未覆盖范围
 
 全部物理关系与公式未在本轮重新校验。VoiceOver、NVDA、TalkBack、真实手机和学习者试用仍待人工复核。
+
+## 公开验收
+
+提交 `fa3d8968d77d932c39379d570103a46bf44e8850` 的 [GitHub Actions #987](https://github.com/houjibo/knowledge-visual/actions/runs/52245607031) 七个作业全部成功，包含构建、部署和 `verify-deployment`。公开 `release-version.json` revision 与提交一致。公开高中磁场页为 41,978 字节，SHA-256 `8e026d6205d7a0d8549847becc654ec00012b64b1b513657c7c06d8d3a23bedd`，与本地页面逐字节相同。
+
+## 归档后复核
+
+OpenSpec 归档后严格校验 545 项通过，Markdown 检查覆盖 3,416 个文件与 4,426 条本地链接。交互覆盖、风险索引和静态页面清单均为最新。

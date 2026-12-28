@@ -13,6 +13,6 @@
 
 ## 3. 集成与发布
 
-- [x] 3.1 运行完整项目检查、窄屏和发布浏览器组。全量回归与发布组通过，报告见 [复核记录](../../../docs/assessments/high-magnetic-field-keyboard-tabs-2026-12-28.md)。
-- [ ] 3.2 更新评估、队列与交互索引，提交推送并验收 Actions 和公开页面。
-- [ ] 3.3 公开验收后归档 OpenSpec，复核严格规格与链接。
+- [x] 3.1 运行完整项目检查、窄屏和发布浏览器组。全量回归与发布组通过，报告见 [复核记录](../../../../docs/assessments/high-magnetic-field-keyboard-tabs-2026-12-28.md)。
+- [x] 3.2 更新评估、队列与交互索引并推送。Actions #987 全部成功，公开 revision 和页面 SHA-256 与本地一致。
+- [x] 3.3 公开验收后归档 OpenSpec，复核严格规格与链接。
