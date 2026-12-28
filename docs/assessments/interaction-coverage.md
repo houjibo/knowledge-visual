@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：396；已登记部分交互证据：316；尚未登记：80。
+主题总数：396；已登记部分交互证据：317；尚未登记：79。
 
 ## 已登记部分交互证据
 
@@ -615,12 +615,15 @@
 - [特征值与特征向量 · 大学数学互动可视化](../../math/uni/eigenvalues.html)
   - 几何面板正负零特征值的最终反馈、反射动画过零点与画布零像、320px、键盘及发布路径；不覆盖重根、缺陷矩阵、对角化、全部习题或真实设备。 [university-eigenvector-sign-direction.spec.js](../../tests/browser/university-eigenvector-sign-direction.spec.js)
   - 对角化面板不同实根、标量重根、缺陷与复根、近重根、零根、输入重置、三段动画端点、键盘及发布路径；不覆盖一般复对角化、矩阵幂、全部习题或真实设备。 [university-eigen-diagonalization-validity.spec.js](../../tests/browser/university-eigen-diagonalization-validity.spec.js)
+  - 四主题具名页签、方向键/Home/End和关联面板；键盘答题、错题订正、反馈保留与主动下一题；六题完成和重练；320px/390px触控尺寸及根级溢出。真实设备、完整屏幕阅读器听读与学习者试用未核验。 [university-eigenvalues-interactive-controls.spec.js](../../tests/browser/university-eigenvalues-interactive-controls.spec.js)
 - [四个基本子空间 · 大学数学互动可视化](../../math/uni/four-subspaces.html)
   - 桌面与移动视口核验满秩、秩亏、零、矩形与方阵的基和维数、替代基、精确分数乘积、错误输入、学习完成、320px、键盘、文件直开与发布子路径；矩阵限 2–3 行列及 −5 到 5 整数，真实学习者与完整屏幕阅读器待核。 [university-four-subspaces-workbench.spec.js](../../tests/browser/university-four-subspaces-workbench.spec.js)
 - [博弈论入门 · 互动可视化](../../math/uni/game-theory.html)
   - 五个模式页签键盘导航与活动状态；四种探索模式任务优先和折叠原理；零和与性别之战概率滑杆的名称、读数和关键均衡收益；重复囚徒困境收益及模式切换时计时停止；混合策略对局反馈和重置；八题测验反馈保持、显式导航与6/8完成门槛；320px/390px布局和44px操作区。真实设备、完整屏幕阅读器和学习者试用未验证。 [university-game-theory-task-first-controls.spec.js](../../tests/browser/university-game-theory-task-first-controls.spec.js)
 - [Gram–Schmidt 与 QR · 大学数学互动可视化](../../math/uni/gram-schmidt-qr.html)
   - 桌面与移动视口核验独立、相关、首列零、次列零、零矩阵、分数投影、秩揭示薄 QR、精确乘回、预测与揭示完成条件、无效输入、320px、键盘、文件直开及发布子路径；模型限 3×2 与 −5 到 5 整数，真实学习者及完整屏幕阅读器待核。 [university-gram-schmidt-qr.spec.js](../../tests/browser/university-gram-schmidt-qr.spec.js)
+- [群论入门 · 互动可视化](../../math/uni/group-theory.html)
+  - 四个主题页签关系和键盘循环；对称、凯莱图、循环子群三个短任务及原理展开；随机五题原生按钮、反馈防重、两题不完成/三题完成门槛、换题重置与进度保留；320px/390px按钮高度和根级溢出。真实设备、完整读屏和学习者试用未核验。 [university-group-theory-task-first-controls.spec.js](../../tests/browser/university-group-theory-task-first-controls.spec.js)
 - [积分变换 · 傅里叶与拉普拉斯变换互动可视化](../../math/uni/integral-transform.html)
   - 五种学习模式的键盘语义页签、面板关系和减少动态偏好；四个探索模式的短任务、折叠说明和具名参数；傅里叶/旋转矢量独立状态与负系数；频谱频率/幅度/相位、逐项展开和六分量绘图；固定 Re(s)>-1 拉普拉斯收敛域；六题首答保持、主动导航与6/6完成门槛；320px/390px无溢出和44px操作区、1280px双列布局。真实设备、完整屏幕阅读器和学习者试用未验收。 [university-integral-transform-task-first-controls.spec.js](../../tests/browser/university-integral-transform-task-first-controls.spec.js)
 - [积分 · 概念、方法与应用互动可视化](../../math/uni/integral.html)
@@ -942,7 +945,6 @@
 - [非正交基的坐标与相似变换 · 大学数学互动可视化](../../math/uni/change-of-basis.html)
 - [复变函数 · 大学数学互动可视化](../../math/uni/complex-analysis.html)
 - [傅里叶级数 · 频谱可视化互动学习](../../math/uni/fourier-analysis.html)
-- [群论入门 · 互动可视化](../../math/uni/group-theory.html)
 - [Haar 基变换与图像系数截断 · 大学数学互动可视化](../../math/uni/haar-basis-compression.html)
 - [大学数学 - 重积分可视化](../../math/uni/multiple-integrals.html)
 - [消元与 PLU 分解 · 大学数学互动可视化](../../math/uni/plu-elimination.html)
