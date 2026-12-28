@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：396；已登记部分交互证据：315；尚未登记：81。
+主题总数：396；已登记部分交互证据：316；尚未登记：80。
 
 ## 已登记部分交互证据
 
@@ -757,6 +757,8 @@
   - 一维声源和观察者方向、亚声速频率、声速边界与练习；波前不按频率比例绘制，宇宙学内容未全面核验。 [doppler-direction-and-sonic-boundary.spec.js](../../tests/browser/doppler-direction-and-sonic-boundary.spec.js)、[university-physics-quiz-accessibility.spec.js](../../tests/browser/university-physics-quiz-accessibility.spec.js)
   - 三页动画暂停、继续、减少动态效果偏好及暂停时参数更新；不代表其余页面动画已核验。 [university-physics-animation-controls.spec.js](../../tests/browser/university-physics-animation-controls.spec.js)
   - 在 320px 与 390px 视口检查波动光学、多普勒和大学电化学画布/面板边界及实际参数反馈；验证波动光学方向键页签和电化学模式按钮。 [responsive-canvas-layout.spec.js](../../tests/browser/responsive-canvas-layout.spec.js)
+- [静电场 · 互动可视化](../../physics/uni/electrostatic-field.html)
+  - 大学静电场五主题具名语义页签，检查选中状态、五个面板关联、左右方向键循环、Home/End、Enter/Space、唯一 Tab 停靠点，以及 320px 下无横向溢出和 44px 触控高度。未重新校验全部物理模型、真实设备或完整屏幕阅读器听读。 [university-electrostatic-field-keyboard-tabs.spec.js](../../tests/browser/university-electrostatic-field-keyboard-tabs.spec.js)
 - [热力学第二定律与熵 · 互动可视化](../../physics/uni/entropy.html)
   - 在 320px 与 390px 视口检查熵、圆柱和圆锥、稳恒磁场的图形边界与参数反馈，并验证外层页签和磁场源模式的键盘切换状态。 [responsive-canvas-layout-round5.spec.js](../../tests/browser/responsive-canvas-layout-round5.spec.js)
 - [流体力学 · 伯努利方程 · 互动可视化](../../physics/uni/fluid-mechanics.html)
@@ -951,7 +953,6 @@
 - [透镜及其应用 · 初中物理互动可视化](../../physics/middle/lens.html)
 - [光现象 - 初中物理互动可视化](../../physics/middle/light.html)
 - [玻尔原子模型 - 大学物理互动可视化](../../physics/uni/atom-physics.html)
-- [静电场 · 互动可视化](../../physics/uni/electrostatic-field.html)
 - [电磁感应 · 互动可视化](../../physics/uni/em-induction.html)
 - [原子核物理 · 大学物理互动可视化](../../physics/uni/nuclear.html)
 - [共享传动轴工坊模拟 · 模拟世界](../../simulation-world/line-shaft-workshop.html)
