@@ -36,6 +36,7 @@
 
   .canvas-wrap { background: var(--panel); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 16px; backdrop-filter: blur(12px); }
   canvas { width: 100%; height: auto; display: block; border-radius: 10px; background: radial-gradient(ellipse at center, #1e293b 0%, #0f172a 100%); }
+  .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
   .legend { display: flex; gap: 14px; justify-content: center; font-size: 12px; color: #cbd5e1; margin-top: 10px; flex-wrap: wrap; }
   .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
   .legend .l-f::before { background: var(--curve); }
@@ -128,7 +129,8 @@
 
   <div class="stage">
     <div class="canvas-wrap">
-      <canvas id="cv" width="780" height="620"></canvas>
+      <canvas id="cv" width="780" height="620" role="img" aria-label="导数与微分图表" aria-describedby="derivativeCanvasDescription"></canvas>
+      <p class="sr-only" id="derivativeCanvasDescription"></p>
       <div class="legend" id="legend"></div>
     </div>
     <div class="panel" id="panel"></div>
@@ -155,6 +157,39 @@
     const output = document.getElementById(outputId);
     if (output) output.textContent = visibleText;
     if (input) input.setAttribute('aria-valuetext', spokenText);
+  }
+
+  function updateCanvasDescription() {
+    const description = document.getElementById('derivativeCanvasDescription');
+    if (!description) return;
+    let text;
+    if (mode === 'definition') {
+      const fd = funcs[defState.funcKey];
+      const y0 = fd.f(defState.x0);
+      const y1 = fd.f(defState.x0 + defState.dx);
+      const slope = fd.df(defState.x0);
+      const secant = (y1 - y0) / defState.dx;
+      text = `图中蓝线是 ${fd.label}，红线为 x₀=${fmt(defState.x0, 1)} 处斜率 ${formatValue(slope, 4)} 的切线，黄色虚线是相隔 Δx = ${fmt(defState.dx, 2)} 的割线。割线斜率 ${formatValue(secant, 4)}，用于观察它如何接近导数值。`;
+    } else if (mode === 'derive') {
+      const item = derivations[derivIdx];
+      text = `图中绘制函数与导函数曲线，并在 x=1 处标出切线。当前公式 ${item.title}，推导当前第 ${derivStep + 1}/${item.steps.length} 步。`;
+    } else if (mode === 'higher') {
+      const fd = funcs[higherState.funcKey];
+      const curves = ['f(x)'];
+      if (higherState.showD1) curves.push('f\'(x)');
+      if (higherState.showD2) curves.push('f\'\'(x)');
+      if (higherState.showD3) curves.push('f\'\'\'(x)');
+      text = `图中显示 ${fd.label} 的 ${curves.join('、')} 曲线。在 x₀=${fmt(higherState.x0, 1)} 处，f\'=${formatValue(fd.df(higherState.x0), 4)}，f\'\'=${formatValue(fd.d2f(higherState.x0), 4)}，f\'\'\'=${formatValue(fd.d3f(higherState.x0), 4)}。`;
+    } else if (mode === 'differential') {
+      const fd = funcs[diffState.funcKey];
+      const y0 = fd.f(diffState.x0);
+      const actual = fd.f(diffState.x0 + diffState.dx) - y0;
+      const linear = fd.df(diffState.x0) * diffState.dx;
+      text = `图中蓝线是 ${fd.label}，红线为 x₀=${fmt(diffState.x0, 1)} 处切线。dx=${fmt(diffState.dx, 2)} 时，实际增量 Δy=${formatValue(actual, 6)}，切线近似 dy=${formatValue(linear, 6)}。`;
+    } else {
+      text = `装饰图显示第 ${qIdx + 1}/${quizBank.length} 题及得分。题目和答案选项位于右侧练习面板。`;
+    }
+    if (description.textContent !== text) description.textContent = text;
   }
 
   /* 视图状态 */
@@ -348,6 +383,7 @@
       document.getElementById('slopeValue')?.replaceChildren(document.createTextNode(formatValue(slope, 4)));
       document.getElementById('secantValue')?.replaceChildren(document.createTextNode(formatValue(secSlope, 4)));
       document.getElementById('errorValue')?.replaceChildren(document.createTextNode(formatValue(Math.abs(secSlope - slope), 6)));
+      updateCanvasDescription();
       return;
     }
 
@@ -422,6 +458,7 @@
       updateDefinitionAnimationButtons();
       renderDefinition({updatePanel: false});
     });
+    updateCanvasDescription();
   }
 
   function updateDefinitionAnimationButtons() {
@@ -593,6 +630,7 @@
       }
     });
     if (focusSelector) panel.querySelector(focusSelector)?.focus({preventScroll: true});
+    updateCanvasDescription();
   }
 
   /* ========== 模式 3: 高阶导数 ========== */
@@ -699,6 +737,7 @@
       });
       updateRangeReadout(document.getElementById('x0Slider2'), 'higherX0Value', fmt(x0, 1), `x₀ = ${fmt(x0, 1)}`);
     }
+    updateCanvasDescription();
   }
 
   /* ========== 模式 4: 微分 ========== */
@@ -820,6 +859,7 @@
         if (output) output.textContent = value;
       });
     }
+    updateCanvasDescription();
   }
 
   /* ========== 模式 5: 互动练习 ========== */
@@ -919,6 +959,7 @@
       renderQuiz({focusSelector: '#resetQ'});
     });
     if (focusSelector) panel.querySelector(focusSelector)?.focus({preventScroll: true});
+    updateCanvasDescription();
   }
 
   /* ========== 主循环 ========== */

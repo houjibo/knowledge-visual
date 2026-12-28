@@ -29,6 +29,39 @@ test('五种外层模式以有名称的按钮显示当前选择并支持键盘�
   await expect(page.locator('#panel h3')).toContainText('微分');
 });
 
+test('导数图表 Canvas 为五种模式提供并更新文字替代说明', async ({page}) => {
+  await page.goto(url);
+  const canvas = page.getByRole('img', {name: '导数与微分图表'});
+  await expect(canvas).toHaveAttribute('aria-describedby', 'derivativeCanvasDescription');
+  const description = page.locator('#derivativeCanvasDescription');
+  await expect(description).toContainText('f(x) = x³');
+  await expect(description).toContainText('割线斜率');
+
+  const dx = page.getByRole('slider', {name: 'Δx'});
+  await dx.focus();
+  await page.keyboard.press('ArrowLeft');
+  await expect(description).toContainText('Δx = 1.49');
+
+  await page.getByRole('group', {name: '导数与微分学习模式'}).getByRole('button', {name: /公式推导/}).click();
+  await expect(description).toContainText('(xⁿ)\' = n·xⁿ⁻¹');
+  await expect(description).toContainText('当前第 1/5 步');
+  await page.getByRole('button', {name: '下一步 ▶'}).click();
+  await expect(description).toContainText('当前第 2/5 步');
+
+  await page.getByRole('group', {name: '导数与微分学习模式'}).getByRole('button', {name: /高阶导数/}).click();
+  await expect(description).toContainText('sin(x)');
+  await expect(description).toContainText('f\'(x)、f\'\'(x) 曲线');
+  await page.getByRole('button', {name: '三阶导数曲线'}).click();
+  await expect(description).toContainText('f\'\'\'(x) 曲线');
+
+  await page.getByRole('group', {name: '导数与微分学习模式'}).getByRole('button', {name: '💧 微分', exact: true}).click();
+  await expect(description).toContainText('Δy');
+  await expect(description).toContainText('dy');
+
+  await page.getByRole('group', {name: '导数与微分学习模式'}).getByRole('button', {name: /互动练习/}).click();
+  await expect(description).toContainText('题目和答案选项位于右侧练习面板');
+});
+
 test('函数选择使用原生按钮并在重绘后保留焦点和当前样本', async ({page}) => {
   await page.goto(url);
   const group = page.getByRole('group', {name: '选择函数'});
