@@ -49,4 +49,4 @@
 
 ## 公开交付
 
-当前主线 revision `e8f55645b45dfde4f34e3e728211f1df1c882de3` 的 Actions [#52309772601](https://github.com/houjibo/knowledge-visual/actions/runs/52309772601) 全部作业成功。公开 manifest 与当前 revision 一致，`site_files_modified=false`；振动与波页 SHA-256 为 `2d6bbd3c1c36cc9b57c5b0c1551871dc9a2de09171a97fec1c299a834595f71b`，共享 `common.js` 为 `0a901081d12eebe792248fdf918f4cc016051d8ea24723a720fdacbecf6c95496`，`nav.js` 为 `124874240a0f9c811de5a7cc4e6d66edd5147040f1bf62775e08f5d934758cfb`，均与本地相同。真实手机、完整屏幕阅读器人工测试和学习者试用仍待核验。
+实现提交 `e8f55645b45dfde4f34e3e728211f1df1c882de3` 的 Actions [#52309772601](https://github.com/houjibo/knowledge-visual/actions/runs/52309772601) 全部作业成功。公开 manifest 与当前 revision 一致，`site_files_modified=false`；振动与波页 SHA-256 为 `2d6bbd3c1c36cc9b57c5b0c1551871dc9a2de09171a97fec1c299a834595f71b`，共享 `common.js` 为 `0a901081d12eebe792248fdf918f4cc016051d8ea24723a720fdacbecf6c95496`，`nav.js` 为 `124874240a0f9c811de5a7cc4e6d66edd5147040f1bf62775e08f5d934758cfb`，均与本地相同。真实手机、完整屏幕阅读器人工测试和学习者试用仍待核验。

@@ -14,5 +14,5 @@
 
 - [x] 3.1 运行定向桌面/移动测试并检查截图，记录指标和人工测试风险。
 - [x] 3.2 登记浏览器测试、重生成互动证据与清单，并通过静态检查、浏览器收集、严格 OpenSpec 和 Markdown 链接。
-- [x] 3.3 完成项目检查、提交推送并核验 Actions、公开 revision 与该页字节。当前头 `e8f55645` 的 Actions #52309772601 全部成功；公开 manifest revision 匹配，`math/uni/combinatorics.html` 与 `math/uni/assets/common.js` SHA-256 均与本地一致。
+- [x] 3.3 完成项目检查、提交推送并核验 Actions、公开 revision 与该页字节。实现提交 `e8f55645` 的 Actions #52309772601 全部成功；公开 manifest revision 匹配，`math/uni/combinatorics.html` 与 `math/uni/assets/common.js` SHA-256 均与本地一致。
 - [x] 3.4 公开核验通过后归档 OpenSpec 变更，再检查归档链接和静态验证。归档后 Purpose 已核正，完整静态检查与严格 OpenSpec 551 项通过；3,456 个 Markdown 文件和 4,452 条本地链接通过。

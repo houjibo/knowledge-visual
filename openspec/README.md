@@ -113,6 +113,8 @@
 
 [初中杠杆保留测验键盘答题](changes/archive/2026-12-28-middle-lever-quiz-keyboard-answers/proposal.md)为现有 radio 选项补齐 Space、Spacebar 和 Enter 激活，保留方向键订正、首答计分与原完成门槛。桌面/移动杠杆专项共 32 项通过，Actions #52295224204 全部成功，公开 revision `c237aef2` 的页面和杠杆资源与本地一致。归档后完整静态检查、严格 OpenSpec 551 项和 3,454 个 Markdown 文件 / 4,450 条本地链接检查通过。真实设备、完整屏幕阅读器听读和师生试用仍待人工核验。
 
-[大学组合数学任务优先交互](changes/archive/2026-12-28-university-combinatorics-task-first-controls/proposal.md)完成五模式语义页签、任务优先、按需说明和主动控制测验。当前主线 revision `e8f55645` 的 Actions #52309772601 全部成功，公开页面及共享脚本 SHA-256 与本地一致；归档后完整静态检查、严格 OpenSpec 551 项，以及 3,456 个 Markdown 文件 / 4,452 条本地链接检查通过。真实设备、完整读屏和学习者试用继续待验。
+[大学组合数学任务优先交互](changes/archive/2026-12-28-university-combinatorics-task-first-controls/proposal.md)完成五模式语义页签、任务优先、按需说明和主动控制测验。实现提交 `e8f55645` 的 Actions #52309772601 全部成功，公开页面及共享脚本 SHA-256 与本地一致；归档后完整静态检查、严格 OpenSpec 551 项，以及 3,456 个 Markdown 文件 / 4,452 条本地链接检查通过。真实设备、完整读屏和学习者试用继续待验。
 
-[大学振动与波任务优先交互](changes/archive/2026-12-28-university-vibration-wave-task-first-controls/proposal.md)完成五主题键盘页签、具名控件、动态调度、静态观察与按需说明。当前主线 revision `e8f55645` 的 Actions #52309772601 全部成功，公开页面及两个共享脚本 SHA-256 与本地一致；归档后完整静态检查、严格 OpenSpec 551 项，以及 3,456 个 Markdown 文件 / 4,452 条本地链接检查通过。真实设备、完整读屏和学习者试用继续待验。
+[大学振动与波任务优先交互](changes/archive/2026-12-28-university-vibration-wave-task-first-controls/proposal.md)完成五主题键盘页签、具名控件、动态调度、静态观察与按需说明。实现提交 `e8f55645` 的 Actions #52309772601 全部成功，公开页面及两个共享脚本 SHA-256 与本地一致；归档后完整静态检查、严格 OpenSpec 551 项，以及 3,456 个 Markdown 文件 / 4,452 条本地链接检查通过。真实设备、完整读屏和学习者试用继续待验。
+
+[初中二次函数描点与对称轴](changes/archive/2026-12-28-middle-quadratic-plot/proposal.md)公开页面与三项描点资源逐字节匹配，桌面/移动公开浏览器专项 10 项通过。Actions #52317492861 全部作业成功，公开 manifest revision `dbaf2889` 且 `site_files_modified=false`。归档后完整静态检查、严格 OpenSpec 551 项和 3,457 个 Markdown 文件 / 4,454 条链接检查通过。固定三个表达式和五个横坐标的练习不推断一般系数能力，真实设备与学习者试用仍待核。

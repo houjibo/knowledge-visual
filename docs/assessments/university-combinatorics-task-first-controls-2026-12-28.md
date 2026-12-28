@@ -59,4 +59,4 @@
 
 ## 公开交付
 
-当前主线 revision `e8f55645b45dfde4f34e3e728211f1df1c882de3` 的 Actions [#52309772601](https://github.com/houjibo/knowledge-visual/actions/runs/52309772601) 全部作业成功。公开 manifest 与当前 revision 一致，`site_files_modified=false`；组合数学页 SHA-256 为 `44bc9f2593aa7a909cb89df5a239f4b102db97ab2dacf85012b1f946427270fa`，共享 `common.js` 为 `167141fea42957484402291cbb8e1bc597050bf4c5b1da27549f10115bcbd11c`，均与本地相同。真实手机、完整屏幕阅读器人工测试和学习者试用仍待核验。
+实现提交 `e8f55645b45dfde4f34e3e728211f1df1c882de3` 的 Actions [#52309772601](https://github.com/houjibo/knowledge-visual/actions/runs/52309772601) 全部作业成功。公开 manifest 与当前 revision 一致，`site_files_modified=false`；组合数学页 SHA-256 为 `44bc9f2593aa7a909cb89df5a239f4b102db97ab2dacf85012b1f946427270fa`，共享 `common.js` 为 `167141fea42957484402291cbb8e1bc597050bf4c5b1da27549f10115bcbd11c`，均与本地相同。真实手机、完整屏幕阅读器人工测试和学习者试用仍待核验。

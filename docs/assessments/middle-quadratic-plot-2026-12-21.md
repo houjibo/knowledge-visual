@@ -14,4 +14,4 @@
 
 模型测试核对函数值、对称轴和开口。十项浏览器专项覆盖订正、重做、窄屏键盘与脚本失败。已查看[桌面](evidence/quadratic-plot-1280.png)和[窄屏](evidence/quadratic-plot-320.png)截图。[结构化记录](middle-quadratic-plot-2026-12-21.json)保存来源与资源指纹。
 
-全量检查通过，4,809 项浏览器测试通过，15 项按配置跳过，开发与发布包各 430 页，OpenSpec 严格检查 496 项通过。公开验收待核。
+全量检查通过，4,809 项浏览器测试通过，15 项按配置跳过，开发与发布包各 430 页，OpenSpec 严格检查 496 项通过。公开 revision `dbaf2889daf003b07b084b7b49b50593970cf963` 的 Actions [#52317492861](https://github.com/houjibo/knowledge-visual/actions/runs/52317492861) 全部作业成功，release manifest 标记 `site_files_modified=false`。公开页与三项描点资源的 SHA-256 均与本地一致，Playwright 桌面和移动公开页专项 10 项通过。真实手机、完整读屏和学习者试用仍待核验。
