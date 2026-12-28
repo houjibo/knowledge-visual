@@ -41,14 +41,17 @@ body {
 }
 .tab {
   padding: 8px 16px;
+  min-height: 44px;
   border-radius: 20px;
   border: 1px solid rgba(255,255,255,0.1);
   background: transparent;
   color: var(--text-dim);
   cursor: pointer;
+  font-family: inherit;
   font-size: 0.85em;
   transition: all 0.3s;
 }
+.tab:focus-visible { outline: 3px solid var(--particle); outline-offset: 2px; }
 .tab.active {
   background: var(--primary);
   color: white;
@@ -198,16 +201,16 @@ canvas {
   <p>高中物理 · 互动可视化 · 磁感线 / 安培力 / 洛伦兹力 / 带电粒子运动</p>
 </div>
 
-<div class="tabs">
-  <div class="tab active" onclick="switchTab(0)">磁感线</div>
-  <div class="tab" onclick="switchTab(1)">安培力</div>
-  <div class="tab" onclick="switchTab(2)">洛伦兹力</div>
-  <div class="tab" onclick="switchTab(3)">带电粒子</div>
-  <div class="tab" onclick="switchTab(4)">练习</div>
+<div class="tabs" role="tablist" aria-label="磁场学习模式">
+  <button class="tab active" type="button" role="tab" id="magnetic-tab-0" aria-selected="true" aria-controls="sec0" tabindex="0" onclick="switchTab(0)">磁感线</button>
+  <button class="tab" type="button" role="tab" id="magnetic-tab-1" aria-selected="false" aria-controls="sec1" tabindex="-1" onclick="switchTab(1)">安培力</button>
+  <button class="tab" type="button" role="tab" id="magnetic-tab-2" aria-selected="false" aria-controls="sec2" tabindex="-1" onclick="switchTab(2)">洛伦兹力</button>
+  <button class="tab" type="button" role="tab" id="magnetic-tab-3" aria-selected="false" aria-controls="sec3" tabindex="-1" onclick="switchTab(3)">带电粒子</button>
+  <button class="tab" type="button" role="tab" id="magnetic-tab-4" aria-selected="false" aria-controls="sec4" tabindex="-1" onclick="switchTab(4)">练习</button>
 </div>
 
 <!-- ==================== 1. 磁感线可视化 ==================== -->
-<div class="section active" id="sec0">
+<div class="section active" id="sec0" role="tabpanel" aria-labelledby="magnetic-tab-0" tabindex="0">
   <div class="section-title">🧲 磁感线可视化</div>
   <div class="card">
     <p style="font-size:0.85em;color:var(--text-dim);margin-bottom:12px;">选择磁体类型，观察磁感线分布。拖动小磁针放到任意位置，观察该点的磁场方向。</p>
@@ -229,7 +232,7 @@ canvas {
 </div>
 
 <!-- ==================== 2. 安培力 ==================== -->
-<div class="section" id="sec1">
+<div class="section" id="sec1" role="tabpanel" aria-labelledby="magnetic-tab-1" tabindex="0" hidden>
   <div class="section-title">⚡ 安培力演示</div>
   <div class="card">
     <p style="font-size:0.85em;color:var(--text-dim);margin-bottom:12px;">调整电流方向和磁场方向，观察导线受力方向（左手定则）。F = BIL sinθ</p>
@@ -262,7 +265,7 @@ canvas {
 </div>
 
 <!-- ==================== 3. 洛伦兹力 ==================== -->
-<div class="section" id="sec2">
+<div class="section" id="sec2" role="tabpanel" aria-labelledby="magnetic-tab-2" tabindex="0" hidden>
   <div class="section-title">🌀 洛伦兹力动画</div>
   <div class="card">
     <p style="font-size:0.85em;color:var(--text-dim);margin-bottom:12px;">带电粒子在磁场中运动受洛伦兹力 f = qvB。观察正/负电荷的偏转方向差异。</p>
@@ -292,7 +295,7 @@ canvas {
 </div>
 
 <!-- ==================== 4. 带电粒子在磁场中运动 ==================== -->
-<div class="section" id="sec3">
+<div class="section" id="sec3" role="tabpanel" aria-labelledby="magnetic-tab-3" tabindex="0" hidden>
   <div class="section-title">🔄 带电粒子在匀强磁场中的圆周运动</div>
   <div class="card">
     <p style="font-size:0.85em;color:var(--text-dim);margin-bottom:12px;">垂直射入匀强磁场的带电粒子做匀速圆周运动。调整参数观察轨道变化。</p>
@@ -324,7 +327,7 @@ canvas {
 </div>
 
 <!-- ==================== 5. 互动练习 ==================== -->
-<div class="section" id="sec4">
+<div class="section" id="sec4" role="tabpanel" aria-labelledby="magnetic-tab-4" tabindex="0" hidden>
   <div class="section-title">📝 互动练习</div>
 
   <div class="card" id="q0">
@@ -418,11 +421,34 @@ function switchTab(idx) {
   const nextIndex = Math.max(0, Math.min(4, idx));
   if (activeSectionIndex === 2 && nextIndex !== 2) pauseLorentzAnimation();
   if (activeSectionIndex === 3 && nextIndex !== 3) pauseOrbitAnimation();
-  document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', i===nextIndex));
-  document.querySelectorAll('.section').forEach((s,i) => s.classList.toggle('active', i===nextIndex));
+  document.querySelectorAll('.tab').forEach((tab, i) => {
+    const selected = i === nextIndex;
+    tab.classList.toggle('active', selected);
+    tab.setAttribute('aria-selected', String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+  });
+  document.querySelectorAll('.section').forEach((section, i) => {
+    const selected = i === nextIndex;
+    section.classList.toggle('active', selected);
+    section.hidden = !selected;
+  });
   activeSectionIndex = nextIndex;
   renderActiveSection(activeSectionIndex);
 }
+
+document.querySelectorAll('.tab').forEach((tab, index, tabs) => {
+  tab.addEventListener('keydown', event => {
+    let nextIndex = null;
+    if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+    else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+    else if (event.key === 'Home') nextIndex = 0;
+    else if (event.key === 'End') nextIndex = tabs.length - 1;
+    if (nextIndex === null) return;
+    event.preventDefault();
+    switchTab(nextIndex);
+    tabs[nextIndex].focus();
+  });
+});
 
 // ========== 1. Magnetic Field Lines ==========
 const fieldC = document.getElementById('fieldCanvas');
