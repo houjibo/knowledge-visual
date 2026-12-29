@@ -2,7 +2,7 @@
 
 **先玩一局，再看原理。** 学生打开一个主题，先看到能动的对象和一个问题。点一下就看到结果，改一个条件就能再试，想知道原因时再展开公式。
 
-[打开跷跷板挑战](demo/lever.htm)　·　[交给 GPT 6 Luna](handoff.md)　·　[详细设计](design.md)　·　[证据与复现](audit.md)　·　[396 页优先级清单](queue.csv)　·　[2026-12-30 第七十轮扫描](checks/scan-results-2026-12-30-round70.json)　·　[第七十轮队列](checks/queue-2026-12-30-round70.csv)
+[打开跷跷板挑战](demo/lever.htm)　·　[交给 GPT 6 Luna](handoff.md)　·　[详细设计](design.md)　·　[证据与复现](audit.md)　·　[396 页优先级清单](queue.csv)　·　[2026-12-30 第七十轮扫描](checks/scan-results-2026-12-30-round70.json)　·　[第七十轮队列](checks/queue-2026-12-30-round70.csv)　·　[第七十三轮扫描](checks/scan-results-2026-12-30-round73.json)　·　[第七十三轮队列](checks/queue-2026-12-30-round73.csv)
 
 ![跷跷板挑战，先从三幅图中选一幅预测](images/start-1280.png)
 
@@ -168,3 +168,8 @@
 ## 2026-12-30 第七十二轮数理统计先猜后看复核
 
 数理统计页四个模式入口改为语义页签，增加方向键循环与 Home/End；点估计先问样本量四倍后标准误怎样变化，详情按需展开。答题区保留六题首答门槛，换 n 时清空旧样本组以避免分布混淆。专项桌面/移动共 14 项通过。320px 可见字符 279→288，最长段落 27→21，页面高度 1,317px→1,433px。未标记自制控件由 41 降至 37，队列 B10/C56/D63/E267，本页由 B 转入 E 类抽查。完整范围见[评估记录](../../assessments/university-statistics-task-first-accessibility-2026-12-30.md)。 Actions #52632143075 七个作业成功，公开 manifest revision `263278f1`，统计页字节与功能提交一致。
+
+
+## 2026-12-30 第七十三轮化学热力学先预测后验证
+
+大学化学热力学页补定容升温压强预测和按需说明，四主题提供语义键盘页签。等容图现固定体积并正确呈现压强变化，测验允许错后练习且保留首答门槛。专项桌面/移动 16 项通过。320px 加载初态可见字符 271→154，最长段 18→31，页面高度 1,403→1,182px。全站重扫 396 个主题后无根级横溢，未标记控件 37→33，队列 B9/C56/D63/E268，本页由 B 转入 E。完整范围见[评估记录](../../assessments/university-chemistry-thermodynamics-task-first-controls-2026-12-30.md)。
