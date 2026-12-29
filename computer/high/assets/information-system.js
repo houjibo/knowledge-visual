@@ -29,6 +29,9 @@
 
   function renderChallenges() {
     const done = key => key === 'elements' ? elementsCorrect : key === 'risk' ? riskCorrect : scenarios.has(key);
+    const completed = challengeLabels.reduce((total, [key]) => total + Number(done(key)), 0);
+    get('challenge-progress').value = completed;
+    get('challenge-count').textContent = `${completed}/7`;
     const list = get('challenge-list'); list.replaceChildren();
     for (const [key, label] of challengeLabels) {
       const item = document.createElement('li');
