@@ -22,7 +22,9 @@
 - `node tests/online-collaboration-model.test.js`：5 项通过。同步模型和状态边界未改。
 - `npx playwright test --project=desktop --project=mobile tests/browser/middle-online-collaboration.spec.js`：16 项通过，覆盖原有三种路线、错误订正、完成门槛和保存失败重试，并新增 320px/390px 可见文字、标题布局及折叠说明回归。
 - `npm run check:static`、`npm run check:browser-projects` 和 `git diff --check` 已通过。覆盖率收集为桌面 2,777、移动 2,777，共 5,554 项。严格 OpenSpec 验证 542 项通过，Markdown 链接检查通过。
-- `middle-online-collaboration.spec.js` 已加入发布浏览器组，完整 `npm run test:release` 正在执行。公开流程与页面字节验收待本次提交 Actions 完成。
+- `npm run test:release` 四组全部通过。目标页本地桌面/移动专项 16 项通过。
+- 提交 `d444daa445bacd1eae0455af0fe89e989b079668` 已推送。Actions [#52536433292](https://github.com/houjibo/knowledge-visual/actions/runs/52536433292) 的核心、桌面、移动、构建、部署和 `verify-deployment` 全部成功。公开版浏览器回归 10 项通过、6 项因公网环境跳过。
+- 公开 `release-version.json` revision 与提交匹配。页面 HTML 和其四个 CSS/JS 依赖均以 SHA-256 与本地逐字节一致。GitHub 上的全站发布校验成功。本机再跑全站 Python 发布校验时遇到三次 TLS 握手超时后停止重试，直接资源哈希与公开浏览器回归已成功。
 
 ## 边界
 
