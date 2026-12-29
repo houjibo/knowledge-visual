@@ -19,6 +19,7 @@
 | 完整检查 | `npm run check` 成功退出。静态门禁、桌面/移动浏览器套件、全页冒烟与四组发布浏览器回归均完成。 |
 | 主线发布 | 提交 [`cfbc4f98`](https://github.com/houjibo/knowledge-visual/commit/cfbc4f98c440379bccded0d4d40615bb09d4447c) 的 [Actions #52591291498](https://github.com/houjibo/knowledge-visual/actions/runs/52591291498) 七个作业全部成功，含桌面、移动、核心、汇总、构建、部署和部署后验证。 |
 | 公开资源 | `release-version.json` revision 为 `cfbc4f98c440379bccded0d4d40615bb09d4447c`，`site_files_modified=false`。公开配位页 46,825 字节，SHA-256 `63462c2992061872fbf53d7167dbc81be98c0367820452f3e099192be73ea8dd`，与本地一致。 |
+| 归档发布 | 归档提交 [`cd04b5f4`](https://github.com/houjibo/knowledge-visual/commit/cd04b5f4e38647573aa31eac101f4391de9fe4ab) 的 [Actions #52596335860](https://github.com/houjibo/knowledge-visual/actions/runs/52596335860) 七个作业全部成功。公开 manifest 已推进到归档提交且 `site_files_modified=false`，配位页 SHA-256 仍与本地一致。 |
 | 归档后检查 | OpenSpec 已归档到[变更记录](../../openspec/changes/archive/2026-12-30-university-coordination-keyboard-controls/proposal.md)。归档后 `npm run check:static` 通过，544 项严格 OpenSpec 验证通过，3,484 份 Markdown 与 4,490 个本地链接通过。 |
 | 全站扫描 | 396 个主题、0 个横向溢出页。未标注自制控件由 45 降至 41，未标注页面由 12 降至 11。目标页由 4 个未标注控件降为 0。 |
 | 首态测量 | 目标页 320px 可见字符 293、最长段 17、页面高度 1,241px，数值与改前一致。此轮优先处理操作语义，没有宣称减少阅读量。 |

@@ -148,7 +148,7 @@
 - [测量数据采集与报告 · 高中计算机](../../computer/high/measurement-collection.html)
   - 制定水量采集方案，整理匿名读数的单位、缺失和重复，查看图表与均值并形成带改进建议的本地报告。实际采集和学习达成仍需教师核验。 [high-measurement-collection.spec.js](../../tests/browser/high-measurement-collection.spec.js)
 - [小型网络组装与带宽实验室 · 高中计算机](../../computer/high/network-assembly.html)
-  - 桌面与移动验证链路组装/断线、设备路径、错误与正确瓶颈预测、同参数 Wi-Fi/有线吞吐和传输时间、速率变更使旧结论失效、本机完成与损坏存储重试、目录搜索、320px 键盘、文件直开和发布子路径；模型参数非实测值，真实网络配置、设备课堂和整页屏幕阅读器仍待核。 [high-network-assembly.spec.js](../../tests/browser/high-network-assembly.spec.js)
+  - 桌面与移动验证五步渐进挑战、进度与面板收起/展开、错误与正确瓶颈预测、Wi-Fi/有线吞吐和路径边瓶颈高亮、速率变化清除旧结果、说明详情可键盘展开；既有回归覆盖完成门槛、损坏与拒写重试、搜索、320px 键盘、文件直开和发布子路径。320px 首态可见字符由1748降至878、页面高度由6867降至4516。模型参数非实测值，真实网络配置、设备课堂和整页屏幕阅读器仍待核。 [high-network-assembly.spec.js](../../tests/browser/high-network-assembly.spec.js)、[high-network-assembly-task-first-challenge.spec.js](../../tests/browser/high-network-assembly-task-first-challenge.spec.js)
 - [负责任发布与传播实验室 · 高中计算机](../../computer/high/responsible-publishing.html)
   - 桌面与移动验证虚构节水成果发布任务下的平台按需求选用、发布前来源/隐私/授权/权限四项检查与问题稿拦截、撤回原件与已转发副本的传播边界、无真实发布与外部请求、损坏/拒写进度恢复、首页搜索与主题计数、320px键盘、文件直开和发布子路径；平台与稿件为本地脚本而非真实平台，受控真实平台、真实传播后果、学习者迁移和整页屏幕阅读器未验收。 [high-responsible-publishing.spec.js](../../tests/browser/high-responsible-publishing.spec.js)
 - [查找策略对照实验室 · 高中计算机](../../computer/high/search-strategies.html)

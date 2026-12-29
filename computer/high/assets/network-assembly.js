@@ -4,7 +4,7 @@
   const byId = id => document.getElementById(id);
   const LINK_IDS = Model.LINK_IDS;
   const progressKey = 'computer/high/network-assembly';
-  const stepNames = {network: '组好网络并核验连通', prediction: '正确预测 Wi-Fi 瓶颈', wifi: '运行 Wi-Fi 接入实验', wired: '运行有线接入实验', compare: '正确比较两种接入方式'};
+  const stepNames = {network: '组网', prediction: '预测', wifi: 'Wi-Fi', wired: '有线', compare: '比较'};
   const done = {network: false, prediction: false, wifi: false, wired: false, compare: false};
   let wifiResult = null;
   let wiredResult = null;
@@ -58,6 +58,7 @@
     byId('wired-bottleneck').textContent = '—';
     byId('wifi-active-flows').textContent = '尚无模拟结果';
     byId('wired-active-flows').textContent = '尚无模拟结果';
+    document.querySelectorAll('[data-link-view].bottleneck').forEach(el => el.classList.remove('bottleneck'));
     showFeedback('prediction-status', message);
     showFeedback('experiment-status', '先预测并核对 Wi-Fi 笔记本的瓶颈，再运行第一组。');
     showFeedback('comparison-status', '完成 Wi-Fi 与有线两次模拟后再比较。');
@@ -65,10 +66,21 @@
   }
 
   function renderSteps() {
+    const completed = Object.values(done).filter(Boolean).length;
+    let currentAssigned = false;
     for (const [id, name] of Object.entries(stepNames)) {
       const el = document.querySelector(`[data-step="${id}"]`);
-      el.textContent = `${done[id] ? '✓ 已完成' : '○ 待完成'} · ${name}`;
+      el.textContent = done[id] ? `✓ ${name} 已完成` : `○ ${name} 待完成`;
+      el.classList.toggle('complete', done[id]);
+      if (!done[id] && !currentAssigned) {
+        el.setAttribute('aria-current', 'step');
+        currentAssigned = true;
+      } else el.removeAttribute('aria-current');
     }
+    byId('challenge-count').textContent = `${completed}/5`;
+    byId('prediction-panel').hidden = !done.network;
+    byId('experiment-panel').hidden = !done.prediction;
+    byId('comparison-panel').hidden = !(done.wifi && done.wired);
     byId('check-prediction').disabled = !done.network || done.prediction || byId('laptop-access').value !== 'wifi';
     byId('run-wifi').disabled = !done.prediction || done.wifi || byId('laptop-access').value !== 'wifi';
     byId('run-wired').disabled = !done.wifi || done.wired || byId('laptop-access').value !== 'wired';
@@ -112,6 +124,12 @@
     return state.bottlenecks.map(id => Model.LINKS[id].label).join('、');
   }
 
+  function highlightBottlenecks(ids) {
+    document.querySelectorAll('[data-link-view]').forEach(el => {
+      el.classList.toggle('bottleneck', ids.includes(el.dataset.linkView));
+    });
+  }
+
   function runExperiment(access) {
     if (!done.prediction) return;
     const config = readConfig();
@@ -128,6 +146,7 @@
     if (access === 'wifi') {
       wifiResult = result;
       done.wifi = true;
+      highlightBottlenecks(result.clients.laptop.bottlenecks);
       renderResultCell('desktop-wifi-result', result.clients.desktop);
       renderResultCell('laptop-wifi-result', result.clients.laptop);
       byId('wifi-bottleneck').textContent = bottleneckNames(result.clients.laptop);
@@ -136,6 +155,7 @@
     } else {
       wiredResult = result;
       done.wired = true;
+      highlightBottlenecks(result.clients.laptop.bottlenecks);
       renderResultCell('desktop-wired-result', result.clients.desktop);
       renderResultCell('laptop-wired-result', result.clients.laptop);
       byId('wired-bottleneck').textContent = bottleneckNames(result.clients.laptop);
