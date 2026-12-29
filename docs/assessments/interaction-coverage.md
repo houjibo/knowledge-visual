@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：396；已登记部分交互证据：318；尚未登记：78。
+主题总数：396；已登记部分交互证据：319；尚未登记：77。
 
 ## 已登记部分交互证据
 
@@ -103,6 +103,8 @@
   - 大学有机机理主题切换后面板显示；SN1/SN2/E1/E2、立体化学和合成选择键盘语义及 aria-pressed；播放状态；三个滑杆标签与单位值同步；概念按需展开、首答计分和 320px 控件边界。新增核对反应 Canvas 的图像名称、机理路径/进度/中间体/能量曲线、立体化学表示和合成步骤摘要。 [university-organic-mechanism-interactive-controls.spec.js](../../tests/browser/university-organic-mechanism-interactive-controls.spec.js)
 - [波谱分析 · 大学化学互动可视化](../../chemistry/uni/09-spectroscopy.html)
   - 大学波谱页的四个入口和子模式先给短任务，原理及参考表按需展开；导航、样品、滑杆和综合鉴定选项可键盘操作并同步读数。练习保留逐题首答与正确完成门槛，同题证据图稳定，320px/390px 控件目标至少44px且无横向溢出。 新增核对红外、核磁、质谱和综合练习四张 Canvas 的图像名称、文字替代、样品/模式/参数更新及 IR 峰点击反馈。 [university-spectroscopy-interactive-controls.spec.js](../../tests/browser/university-spectroscopy-interactive-controls.spec.js)、[university-spectroscopy-task-first-quiz-integrity.spec.js](../../tests/browser/university-spectroscopy-task-first-quiz-integrity.spec.js)
+- [配位化学 · 大学化学互动可视化](../../chemistry/uni/10-coordination.html)
+  - 四主题语义页签与键盘导航；六个配合物按钮、平衡和应用子模式、五个平衡滑杆和八题测验均可键盘操作；标签、单位值、状态播报、焦点保持和减少动态偏好；320px/390px/1280px布局与原进度门槛。真实设备、完整屏幕阅读器和学习者试用未验收。 [university-coordination-keyboard-controls.spec.js](../../tests/browser/university-coordination-keyboard-controls.spec.js)
 - [应用电化学 · 互动可视化](../../chemistry/uni/applied-electrochem.html)
   - 依据恒流、时间与给定电流效率预测铜沉积质量，核对电量和理论质量。 [faraday-yield.spec.js](../../tests/browser/faraday-yield.spec.js)
   - 桌面与移动浏览器验证五个应用电化学主题的页签名称、选中状态与面板关联、单一 Tab 停靠点、左右方向键循环、Home/End、Enter/Space、鼠标/触屏，四个探索主题任务优先与键盘可展开原理、原生按钮测验答题、44px 目标、法拉第铜沉积计算以及 320px 无横向溢出；真实设备和屏幕阅读器尚未专项验收。 [university-applied-electrochem-mode-tabs.spec.js](../../tests/browser/university-applied-electrochem-mode-tabs.spec.js)
@@ -895,7 +897,6 @@
 - [盐和化肥 - 互动可视化](../../chemistry/middle/11-salt-fertilizer.html)
 - [化学与生活 - 互动可视化](../../chemistry/middle/12-chemistry-life.html)
 - [晶体结构 · 互动可视化](../../chemistry/uni/05-crystal.html)
-- [配位化学 · 大学化学互动可视化](../../chemistry/uni/10-coordination.html)
 - [化学热力学 · 大学化学互动可视化](../../chemistry/uni/thermodynamics.html)
 - [直线与圆 - 高中数学](../../math/high/line-circle.html)
 - [数列 - 高中数学](../../math/high/sequence.html)
