@@ -11,6 +11,7 @@ async function openLab(page, url = topic) {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(url);
+  await page.locator('#log-change-details summary').click();
   await expect(page.locator('#log-change-prompt')).toContainText('log_4(8)');
   expect(errors).toEqual([]);
 }
@@ -84,12 +85,14 @@ test('无效底数、非正真数和缺项不显示旧结果', async ({page}) =>
 
 test('静态对数法则显示合法条件且旧图像和反函数页签仍可用', async ({page}) => {
   await openLab(page);
+  await page.locator('#exp-rules-details summary').click();
+  await page.locator('#special-log-details summary').click();
   await expect(page.locator('.rules-grid')).toContainText('logₐ(MN) = logₐ M + logₐ N');
   await expect(page.locator('.rules-grid')).toContainText('M、N>0');
   await expect(page.locator('#concept .info-box .property-list')).toContainText('logₐ(1) = 0（a>0 且 a≠1）');
-  await page.getByRole('button', {name: '函数图像'}).click();
+  await page.getByRole('tab', {name: '函数图像'}).click();
   await expect(page.locator('#logBaseStatus')).toContainText('a=2.0');
-  await page.getByRole('button', {name: '反函数', exact: true}).click();
+  await page.getByRole('tab', {name: '反函数', exact: true}).click();
   await expect(page.locator('#inverse')).toBeVisible();
 });
 

@@ -9,7 +9,7 @@ const topic = process.env.KV_PUBLISHED_BASE_URL
 
 async function openGraph(page, url = topic) {
   await page.goto(url);
-  await page.getByRole('button', {name: '函数图像'}).click();
+  await page.getByRole('tab', {name: '函数图像'}).click();
   await expect(page.locator('#expBaseStatus')).toContainText('a=2.0');
   await expect(page.locator('#logBaseStatus')).toContainText('a=2.0');
 }

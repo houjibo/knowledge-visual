@@ -89,4 +89,8 @@
 
 ## 2026-12-30 第六十八轮任务式阅读复核
 
-扫描结果见[轮次快照](checks/scan-results-2026-12-30-round68.json)，建议队列见[队列快照](checks/queue-2026-12-30-round68.csv)。高中网络组装页由 320px 首态 1,748 字符、6,867px 高降为 878 字符、4,516px 高，说明与进度改为按需和任务推进，瓶颈在图中即时标出。新专项桌面/移动 8 项通过，与既有网络组装专项共 20 项通过。全站队列为 B11、C58、D63、E264，本页仍在 C 类。Actions #52603206177 七个作业成功，公开 manifest 对应提交 `a79be12f`，页面与模型、控制器、进度脚本和 CSS 资源均与本地字节一致。页面记录见[评估文件](../../assessments/high-network-assembly-task-first-2026-12-30.md)。
+扫描结果见[轮次快照](checks/scan-results-2026-12-30-round68.json)，建议队列见[队列快照](checks/queue-2026-12-30-round68.csv)。高中网络组装页由 320px 首态 1,748 字符、6,867px 高降为 878 字符、4,516px 高，说明与进度改为按需和任务推进，瓶颈在图中即时标出。新专项桌面/移动 8 项通过，与既有网络组装专项共 20 项通过。全站队列为 B11、C58、D63、E264，本页仍在 C 类。Actions #52603206177 七个作业成功。归档提交 [`df8ae4ce`](https://github.com/houjibo/knowledge-visual/commit/df8ae4ceff0a52a3b96ab687d2ab8918689a9e4b) 的 [Actions #52608875475](https://github.com/houjibo/knowledge-visual/actions/runs/52608875475) 也全部成功。公开 manifest revision 为 `df8ae4ce`，`site_files_modified=false`，页面与模型、控制器、进度脚本和 CSS 资源均与 `a79be12f` 提交字节一致。页面记录见[评估文件](../../assessments/high-network-assembly-task-first-2026-12-30.md)。
+
+## 2026-12-30 第六十九轮短任务与页签导航复核
+
+结果见[扫描快照](checks/scan-results-2026-12-30-round69.json)与[队列快照](checks/queue-2026-12-30-round69.csv)。高中指数与对数页的倍率/差额任务移至概念首段，次级规律和实验按需展开，主模式采用键盘页签导航。320px 首态字符 1,637→649，页面高度 7,946px→3,384px，最长段落 103→69。相关桌面/移动浏览器专项 72 项通过。全站 396 个主题零横向溢出，队列 B11/C57/D63/E265，目标页由 C 类转入 E 类。项目级检查与发布核验状态见[评估记录](../../assessments/high-exp-log-short-missions-2026-12-30.md)。

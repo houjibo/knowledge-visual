@@ -43,7 +43,7 @@ test('三份数据先辨认倍率或差额，再建立模型并预测', async ({
     await expect(page.locator('#rate-feedback')).toContainText('模型与预测正确');
   }
   await expect(page.locator('#rate-feedback')).toContainText('比值依次为');
-  await page.getByRole('button', {name: '函数图像'}).click();
+  await page.getByRole('tab', {name: '函数图像'}).click();
   await expect(page.locator('#self-plot-count')).toHaveText('尚未描点');
 });
 

@@ -11,6 +11,7 @@ async function openLab(page, url = topic) {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(url);
+  await page.locator('#exp-power-details summary').click();
   await expect(page.locator('#exp-power-real-prompt')).toContainText('1<√2<2');
   expect(errors).toEqual([]);
 }

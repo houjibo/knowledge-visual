@@ -23,6 +23,6 @@
 | 公开资源 | `release-version.json` revision 为 `a79be12f26dbb7f8a8c90cd819fe738bc577a572`，`site_files_modified=false`。公开 HTML 18,606 字节，SHA-256 `046971a5912cddad50a8394cf63f00fcf4c10cb9a3f6ac836ebff3120107fa53`；脚本 `network-assembly.js` 12,365 字节，SHA-256 `8286eab0340383582ad24466e193eb8cd3cbadad98d51f2c9232969d7955019e`。模型、进度脚本和学科 CSS 也逐字节匹配本地。 |
 | 未覆盖范围 | 参数为教学示例。真实设备组网、完整屏幕阅读器听读、学习者试用与真实网络速度均未验证。 |
 
-OpenSpec 已归档至 [`2026-12-30-high-network-assembly-task-first-challenge`](../../openspec/changes/archive/2026-12-30-high-network-assembly-task-first-challenge/)。归档后 `npm run check:static` 通过，`openspec validate --all --strict` 为 545 项通过，Markdown 检查核验 3,490 个文件和 4,497 个本地链接，`git diff --check` 无问题。
+OpenSpec 已归档至 [`2026-12-30-high-network-assembly-task-first-challenge`](../../openspec/changes/archive/2026-12-30-high-network-assembly-task-first-challenge/)。归档提交 [`df8ae4ce`](https://github.com/houjibo/knowledge-visual/commit/df8ae4ceff0a52a3b96ab687d2ab8918689a9e4b) 的 [Actions #52608875475](https://github.com/houjibo/knowledge-visual/actions/runs/52608875475) 七个作业全部成功。公开 manifest revision 已推进到 `df8ae4ceff0a52a3b96ab687d2ab8918689a9e4b`，`site_files_modified=false`。归档后 `npm run check:static` 通过，`openspec validate --all --strict` 为 545 项通过，Markdown 检查核验 3,490 个文件和 4,497 个本地链接，`git diff --check` 无问题。公开 HTML、模型、控制器、进度脚本和学科 CSS 与 `a79be12f` 对应提交字节一致。
 
 当前 C 类队列首项已变为[高中指数与对数页](../plans/interaction-redesign/checks/queue-2026-12-30-round68.csv)，其 320px 首态可见字符为 1,637，最长段落或列表项为 103 字符。最终页面数据保存在轮次扫描；实现样式微调前的首轮扫描保留为 `scan-results-2026-12-30-round68-pre-layout.json`。

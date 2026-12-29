@@ -11,7 +11,7 @@ async function openLab(page, url = topic) {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(url);
-  await page.getByRole('button', {name: '函数图像'}).click();
+  await page.getByRole('tab', {name: '函数图像'}).click();
   await expect(page.locator('#self-plot-points circle')).toHaveCount(0);
   await expect(page.locator('#self-plot-window')).toContainText('当前线性坐标窗口');
   expect(errors).toEqual([]);

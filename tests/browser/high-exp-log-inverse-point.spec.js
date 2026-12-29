@@ -3,7 +3,7 @@ const {resolve}=require('node:path');
 const {pathToFileURL}=require('node:url');
 const {startReleaseServer}=require('./release-server');
 const topic=process.env.KV_PUBLISHED_BASE_URL ? new URL('math/high/exponential-log.html',process.env.KV_PUBLISHED_BASE_URL.replace(/\/?$/,'/')).href : '/math/high/exponential-log.html';
-async function open(page,url=topic) {await page.goto(url);await page.getByRole('button',{name:'函数图像',exact:true}).click();}
+async function open(page,url=topic) {await page.goto(url);await page.getByRole('tab',{name:'函数图像',exact:true}).click();}
 async function source(page,family,base,x,y) {
   await page.locator('#self-plot-family').selectOption(family);
   await page.locator('#self-plot-base').selectOption('custom');
