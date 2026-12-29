@@ -129,3 +129,4 @@
 
 [互动改版窄屏第 7 至第 10 轮](changes/archive/2026-12-29-responsive-canvas-layout-round7/proposal.md)至[第 10 轮](changes/archive/2026-12-29-responsive-canvas-layout-round10/proposal.md)完成导数、化学平衡、面积与周长、立体图形、角度、体积、轴对称、圆锥曲线、周长和位置与顺序共 10 页的窄屏与键盘模式验收。本地关联回归 48 项、公开桌面和窄屏流程 20 项通过，公开页面与 11 个外部资源字节匹配。真实设备、完整屏幕阅读器和师生试用仍待人工核验。
 [初中资料共享首态短任务与传播规则按需展开](changes/archive/2026-12-29-middle-online-collaboration-task-first/proposal.md)将页面引导压缩为版本预测挑战，并用原生折叠区保留传播规则。320px 首态可见字符从 954 降至 799，页面高度减少 261px。桌面/移动相关回归 16 项、本地发布浏览器组、公开回归 10 项与完整 Action #52536433292 均通过，6 项公网限制用例按条件跳过；公开 revision 匹配，页面和四项依赖 SHA-256 与本地一致。真实多人协作、学习迁移、实机与完整读屏仍待核验。
+[大学矩阵页签键盘与面板关联](changes/archive/2026-12-29-university-matrix-keyboard-tabs/proposal.md)完成四模式语义页签、键盘循环、当前面板关系和窄屏触控目标。专项桌面/移动 8 项通过，完整 Actions #1007 七项任务成功；公开 revision `ab8a7672`，矩阵页与两个依赖的 SHA-256 与本地一致。真实设备和完整读屏仍待人工核验。

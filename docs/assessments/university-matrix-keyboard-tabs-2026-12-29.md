@@ -18,6 +18,8 @@
 
 代表性路径脚本在 1280px 和 320px Chromium 视口均运行完成，未出现页面异常。为适应首页搜索同时返回主题页与任务深链接、以及杠杆页现有交互结构，路径探针同步更新了唯一结果选择和控件定位。探针同时核对了勾股题反馈、杠杆自由实验、答题状态和窄屏宽度。
 
+本地 `npm run check:static`、`npm run check:browser-projects`、严格 OpenSpec、Markdown 链接和 `git diff --check` 通过。浏览器项目收集为桌面与移动各 2,778 项。提交 `ab8a7672` 的 [Actions #1007](https://github.com/houjibo/knowledge-visual/actions/runs/52550425719) 七个任务全部成功，桌面 2,776 项通过并按配置跳过 2 项，移动 2,765 项通过并按配置跳过 13 项。公网定向 Playwright 6 项通过，2 项本地文件路径测试按条件跳过。公开 manifest revision 为完整提交 `ab8a767233e78ad7f88216d8f867323ca1b07666`，矩阵页及 `common.js`、`nav.js` 的 SHA-256 与本地一致。
+
 ## 未验证项
 
 自动化结果不代表完整屏幕阅读器听读、实体手机触控或学习成效已验收。本轮没有人工设备和学习者试用，也没有重审整页教学内容。上述项目仍需人工复核。
