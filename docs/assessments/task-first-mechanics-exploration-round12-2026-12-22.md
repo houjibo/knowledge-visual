@@ -31,3 +31,10 @@
 ## 部署版本
 
 GitHub Actions [#51017100202](https://github.com/houjibo/knowledge-visual/actions/runs/51017100202) 已成功运行静态、桌面、移动、发布构建和公开版本核验。核验的公开修订为 `7a6c93e46bfcda71b4c43640d49df563a03fd0b9`。
+
+## 当前公开版本复核
+
+- 主线 Actions [#52323045332](https://github.com/houjibo/knowledge-visual/actions/runs/52323045332) 七项作业全部成功。公开 manifest revision `d9025fa34d115c17a69cad413cdec380a917d2c1` 且 `site_files_modified=false`。
+- 大学力学页及全部站内脚本、样式通过公开 SHA-256 核对。公开 Chromium 320 × 760 复测覆盖反向挑战、首页任务入口、进度边界与旧实验片段展开。
+- 本地重新运行函数和力学任务优先桌面/移动专项共 20 项通过。公网力学专项本次未运行直接文件和发布子路径用例，这两类由本地专项覆盖。
+- 真实手机、原生 Safari/Firefox、完整屏幕阅读器听读和学习者试用仍待人工核验。

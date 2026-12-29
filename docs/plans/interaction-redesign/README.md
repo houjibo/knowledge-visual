@@ -16,6 +16,8 @@
 
 本轮还完成了科学沉浮、AI 回答核验与共享传动轴工坊的公开验收。公开修订 `d9025fa3` 的页面与相关脚本 SHA-256 同本地一致，桌面、移动和 320px 定向检查通过。细节见[跨学科入口复核](../../assessments/cross-subject-interactive-entry-2026-12-22.md)和[模拟世界工坊复核](../../assessments/simulation-world-optional-challenge-2026-12-22.md)。
 
+高中函数对应挑战与大学力学运动反向挑战也完成公开核验。公开 Chromium 320px 路径与本地桌面/移动专项通过，公开修订 `d9025fa3` 的页面和关联资源字节匹配。课程范围和未测边界见[函数对应挑战复核](../../assessments/task-first-function-exploration-round11-2026-12-22.md)与[力学反向挑战复核](../../assessments/task-first-mechanics-exploration-round12-2026-12-22.md)。
+
 ## 这次重审改变了哪些优先级
 
 | 观察 | 产品决定 |

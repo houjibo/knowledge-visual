@@ -15,4 +15,4 @@
 - [x] 3.1 Add the motion-reversal task to the home task index and regenerate the search catalog
 - [x] 3.2 Update interaction evidence and university physics course evidence while keeping the selected course lessons partial
 - [x] 3.3 Run strict OpenSpec, complete static and browser release checks, update the assessment, queue and handoff log
-- [x] 3.4 Commit and push the round, then verify Actions and the exact public revision
+- [x] 3.4 Commit and push the round, then verify Actions and the exact public revision. Current-main Actions #52323045332 passed all seven jobs. The public manifest is revision `d9025fa3` with `site_files_modified=false`, and the mechanics page plus linked local resources match SHA-256. Public Chromium 320px challenge, task entry and legacy anchor checks passed.

@@ -24,7 +24,8 @@
 - `npm run check:static` 通过，共 512 项。`openspec validate --all --strict` 通过，共 512 项。
 - 桌面/移动浏览器项目收集清单分别为 2,498 项，共 4,996 项。Markdown 链接检查通过，覆盖 3,152 个文件和 4,157 个本地链接。
 - `npm run test:release` 四组全部通过，分别为 1,605、22、2、4 项，共 1,633 项。桌面/移动关联浏览器用例无失败。
-- 本轮代码尚待推送后核对 GitHub Actions 与精确公开 revision。
+- Actions [#52323045332](https://github.com/houjibo/knowledge-visual/actions/runs/52323045332) 当前主线七项作业全部成功。公开 manifest revision `d9025fa34d115c17a69cad413cdec380a917d2c1` 且 `site_files_modified=false`。函数页、首页任务目录与搜索脚本和页面引用资源 SHA-256 与本地一致。
+- 本地重新运行函数与力学任务优先桌面/移动专项共 20 项通过。公开 Chromium 320 × 760 路径复核挑战反馈、首页任务直达、无进度写入和旧片段展开。
 
 ## 边界
 

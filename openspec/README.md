@@ -122,3 +122,7 @@
 [科学沉浮与 AI 回答核验任务入口](changes/archive/2026-12-29-cross-subject-interactive-entry/proposal.md)把首页搜索接到两项可操作任务并收起长说明。公开 Chromium 桌面/窄屏路径和进度边界通过。Actions #52323045332 七个作业成功，公开 manifest 为 `d9025fa3` 且 `site_files_modified=false`，首页、页面和相关脚本 SHA-256 与本地一致。真实设备、完整读屏和学习者试用仍待核验。
 
 [模拟世界共享传动轴工坊可选挑战](changes/archive/2026-12-29-simulation-world-optional-challenge/proposal.md)保留自由探索并添加可选预测目标。桌面/移动公开专项 16 项、本地专项 18 项通过。Actions #52323045332 七个作业成功，公开工坊页及模型、交互脚本 SHA-256 与本地一致。真实设备、完整读屏和学习者试用仍待核验。
+
+[高中函数页首屏对应挑战](changes/archive/2026-12-29-task-first-function-exploration-round11/proposal.md)将预测、反例反馈和首页任务直达置于首步，并保留完整定义及概念练习。关联桌面/移动回归 100 项、本地任务专项 6 项通过。Actions #52323045332 全部成功，公开函数页和任务目录资源 SHA-256 匹配。
+
+[大学力学运动反向挑战与按需实验](changes/archive/2026-12-29-task-first-mechanics-exploration-round12/proposal.md)在首屏提供调参目标，并保留运动学、接触力、势能、滑轮、阻力和做功实验。关联回归 84 项、本地任务专项 14 项通过。Actions #52323045332 全部成功，公开力学页和引用资源 SHA-256 匹配。课程覆盖仍保持有限的 `partial` 结论。
