@@ -32,8 +32,9 @@
 - `npm run test:browser:smoke`：430 页桌面加载冒烟通过。
 - `npm run test:release`：四组发布浏览器回归均执行完成。发布组 1 含 1,895 项，最后一组 4 项全部通过，其他组也正常结束。
 - `file://` 直接打开在 320px 与 1280px 的 Chromium 视口均加载两项新资源、完成语义页签和透镜模式切换，无脚本异常。
-- 公开部署和公开页面/资源字节核验：推送后待执行。
+- [Actions #1010](https://github.com/houjibo/knowledge-visual/actions/runs/52574398717)：桌面、移动、核心检查、发布检查、构建、部署及 `verify-deployment` 全部成功。
+- 公开 manifest revision 为 `b73ea2dd94da0be28c8bf057494484318cb7fe78`。公开页面和新增 CSS/JS 均与本地字节一致。桌面 1280px 和 320px 公开浏览器各验证四个语义页签、凸/凹透镜切换和无脚本异常。
 
 ## 边界
 
-没有更改物理模型、六道题内容、原有 `lens` 进度键或四题通关门槛。浏览器自动化覆盖桌面和模拟移动视口，不等同真实手机操作。完整屏幕阅读器听读、学习者试用和内容来源复核仍待人工进行。
+没有更改物理模型、六道题内容、原有 `lens` 进度键或四题通关门槛。浏览器自动化覆盖桌面和模拟移动视口，不等同真实手机操作。完整屏幕阅读器听读、学习者试用和内容来源复核仍待人工进行。OpenSpec change 已归档为 [`2026-12-30-middle-lens-interactive-controls`](../../openspec/changes/archive/2026-12-30-middle-lens-interactive-controls/proposal.md)，四条行为要求同步到正式规格。归档后再次运行 `npm run check:static` 通过，严格 OpenSpec 543 项通过，Markdown 检查为 3,478 个文件、4,482 条本地链接通过。
