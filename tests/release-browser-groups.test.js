@@ -9,6 +9,7 @@ assert.equal(groups[0].project, 'desktop');
 assert.equal(groups[0].workers, 2);
 assert.ok(groups[0].files.includes('tests/browser/university-search-average-disclosure.spec.js'));
 assert.ok(groups[0].files.includes('tests/browser/cross-subject-interactive-entry.spec.js'));
+assert.ok(groups[0].files.includes('tests/browser/middle-online-collaboration.spec.js'));
 assert.ok(groups[0].files.includes('tests/browser/simulation-world-line-shaft-workshop.spec.js'));
 assert.ok(groups[0].files.includes('tests/browser/responsive-canvas-layout.spec.js'));
 assert.ok(groups[0].files.includes('tests/browser/responsive-canvas-layout-round2.spec.js'));

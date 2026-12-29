@@ -173,7 +173,7 @@
 - [数据包路径实验室 · 初中计算机](../../computer/middle/network-paths.html)
   - 桌面与移动视口核对最少跳数与最小指定代价、断线改道和不可达、预测门槛、逐跳图文同步、四项完成与本机保存、拒绝/损坏存储、搜索与初中进度、320px键盘、file直开及发布子路径；真实设备、完整屏幕阅读器和学习效果仍待核查。 [middle-computer-network-paths.spec.js](../../tests/browser/middle-computer-network-paths.spec.js)
 - [资料共享与同步实验室 · 初中计算机](../../computer/middle/online-collaboration.html)
-  - 桌面与移动验证独立副本、共享同步、断线重连的逐步预测和版本状态、错误重做、结论门槛、保存失败重试、搜索目录、320px 键盘、直接文件与发布子路径；真实多人协作、学习迁移、实机及整页屏幕阅读器仍待核。 [middle-online-collaboration.spec.js](../../tests/browser/middle-online-collaboration.spec.js)
+  - 桌面与移动验证独立副本、共享同步、断线重连的逐步预测和版本状态、错误重做、结论门槛、保存失败重试、搜索目录、320px 键盘、直接文件与发布子路径；本轮缩短任务提示并将传播规则折叠，首态可见文字从 954 降至 799 字符，相关回归 16 项通过。真实多人协作、学习迁移、实机及整页屏幕阅读器仍待核。 [middle-online-collaboration.spec.js](../../tests/browser/middle-online-collaboration.spec.js)
 - [交流方式选择实验室 · 初中计算机](../../computer/middle/online-learning-modes.html)
   - 桌面与移动验证四种任务条件、时间线与可行性、错误与修正、条件化结论、保存失败重试、目录搜索、加载就绪、320px 键盘、直接文件及发布子路径；真实在线活动、学习迁移、实机和整页屏幕阅读器仍待核。 [middle-online-learning-modes.spec.js](../../tests/browser/middle-online-learning-modes.spec.js)
 - [网页编辑与发布实验室 · 初中计算机](../../computer/middle/webpage-publishing.html)

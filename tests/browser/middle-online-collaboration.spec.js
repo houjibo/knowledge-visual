@@ -43,7 +43,7 @@ async function completeAll(page) {
   await completeOffline(page);
   await completeOnline(page);
   await completeDisconnected(page);
-  await page.getByRole('radio', {name: /共享让已连接的人取得同一更新/}).check();
+  await page.getByRole('radio', {name: /共享让已连接者取得同一更新/}).check();
   await page.locator('#check-conclusion').click();
 }
 
@@ -98,11 +98,11 @@ test('wrong prediction needs a fresh correct run; wrong conclusion cannot save',
   await completeOffline(page);
   await completeOnline(page);
   await completeDisconnected(page);
-  await page.getByRole('radio', {name: /一旦联网/}).check();
+  await page.getByRole('radio', {name: /联网者总能立刻看到更新/}).check();
   await page.locator('#check-conclusion').click();
   await expect(page.locator('#conclusion-feedback')).toContainText('不保证');
   expect(await page.evaluate(key => localStorage.getItem(key), progressKey)).toBeNull();
-  await page.getByRole('radio', {name: /共享让已连接的人取得同一更新/}).check();
+  await page.getByRole('radio', {name: /共享让已连接者取得同一更新/}).check();
   await page.locator('#check-conclusion').click();
   await expect(page.locator('#progress-status')).toContainText('本机已记录完成');
   await page.reload();
@@ -159,6 +159,25 @@ test('controls stay disabled until the lesson script loads', async ({page}) => {
   await page.waitForLoadState('domcontentloaded');
   await expect(page.locator('#scenario')).toBeEnabled();
   await expect(page.locator('#edit-button')).toBeEnabled();
+});
+
+test('concise task prompt keeps detailed propagation rules available on demand', async ({page}) => {
+  for (const width of [320, 390]) {
+    await page.setViewportSize({width, height: 760});
+    await page.goto(topic);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    expect(await page.locator('body').innerText()).toContain('谁先看到新版？');
+    const headingHeight = await page.locator('h1').evaluate(element => element.getBoundingClientRect().height);
+    expect(headingHeight).toBeLessThanOrEqual(width === 320 ? 36 : 60);
+    expect(await page.locator('#sharing-rule-explanation').evaluate(element => element.open)).toBe(false);
+    const visibleText = await page.locator('body').innerText();
+    expect(visibleText).not.toContain('独立副本每次只手动递送给所选一人');
+    expect(visibleText.length).toBeLessThanOrEqual(810);
+    await page.locator('#sharing-rule-explanation summary').click();
+    await expect(page.locator('#sharing-rule-explanation')).toContainText('独立副本每次只手动递送给所选一人');
+    await expect(page.locator('#sharing-rule-explanation')).toContainText('C 重连本身不会立即取得新版');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
 });
 
 test('320px keyboard, file opening and release subpath preserve the activity', async ({page}) => {
