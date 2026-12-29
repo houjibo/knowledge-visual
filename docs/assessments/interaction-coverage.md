@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：396；已登记部分交互证据：317；尚未登记：79。
+主题总数：396；已登记部分交互证据：318；尚未登记：78。
 
 ## 已登记部分交互证据
 
@@ -721,6 +721,8 @@
 - [内能 · 初中物理互动可视化](../../physics/middle/internal-energy.html)
   - 测验重复计分、四题通关、刷新与写入失败；不代表整页模拟或内容已验收。 [physics-chemistry-quizzes.spec.js](../../tests/browser/physics-chemistry-quizzes.spec.js)
   - 温升与温度计绘制、零时火焰、理想气体速度比例、暂停与测验回归；真实扩散及全部内容未全面验收。 [internal-energy-model.spec.js](../../tests/browser/internal-energy-model.spec.js)
+- [透镜及其应用 · 初中物理互动可视化](../../physics/middle/lens.html)
+  - 四个学习模式的键盘页签、操作按钮与折叠解释；物距/像高/焦距滑杆标签和焦点保留、Canvas说明；三类应用预测挑战；六题首答保持、跨模式不重置和四题独立答对门槛；退出闯关停止动画并遵循减少动态偏好；320px窄屏和触控目标。真实设备、完整屏幕阅读器和学习者试用未验收。 [middle-lens-interactive-controls.spec.js](../../tests/browser/middle-lens-interactive-controls.spec.js)
 - [质量与密度 · 初中物理互动可视化](../../physics/middle/mass-density.html)
   - 桌面与移动视口检查原生章节和练习键盘操作、320px、密度参考差值与高值、质量刻度、立方体体积比例；另检查天平归零、调平、放物、有限砝码与八个可解目标、误读恢复、两任务任意顺序和本机存储重试，覆盖画布不可用、file直开及发布子路径；真实设备、整页屏幕阅读器与材料鉴定未验收。 [middle-mass-density-learning-reliability.spec.js](../../tests/browser/middle-mass-density-learning-reliability.spec.js)
   - 三个选定页实际标题文字与导航分离；运动三参数模式和浮力四参数模式/六范围控件的完整标签、数值/单位、面板内边界及原生键盘，320/390/500/768/1000/1280视口；浮力连续键盘与液体原生按钮保持焦点/选中状态，并核给定密度浮沉和既有浮力显示。仅局部布局、控件和给定量观察，不证明未知量实测、浮力整页练习可靠性、课程覆盖、全站导航或完整辅助技术。 [middle-physics-measurement-responsive.spec.js](../../tests/browser/middle-physics-measurement-responsive.spec.js)
@@ -953,7 +955,6 @@
 - [数理统计 · 互动可视化](../../math/uni/statistics.html)
 - [矩形矩阵的奇异值分解 · 大学数学互动可视化](../../math/uni/svd.html)
 - [拓扑学入门 · 互动可视化](../../math/uni/topology.html)
-- [透镜及其应用 · 初中物理互动可视化](../../physics/middle/lens.html)
 - [光现象 - 初中物理互动可视化](../../physics/middle/light.html)
 - [玻尔原子模型 - 大学物理互动可视化](../../physics/uni/atom-physics.html)
 - [电磁感应 · 互动可视化](../../physics/uni/em-induction.html)

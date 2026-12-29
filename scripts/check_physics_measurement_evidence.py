@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from liquid_density_history import PAGE as LIQUID_PAGE, ASSETS as LIQUID_ASSETS, before_liquid_density
+from lens_interaction_history import PAGE as LENS_PAGE, before_lens_interaction
 from lever_learning_history import before_lever_learning as before_lever
 from sink_float_history import before_sink_float_task
 from volume_responsive_history import before_volume_responsive_layout
@@ -91,6 +92,8 @@ def historical_digest(root, page):
         return FORCE_CURRICULUM_REVIEW_SHA256
     if page == LIQUID_PAGE:
         return hashlib.sha256(before_liquid_density(path.read_text()).encode()).hexdigest()
+    if page == LENS_PAGE:
+        return hashlib.sha256(before_lens_interaction(path.read_text()).encode()).hexdigest()
     if page == 'physics/middle/simple-machines.html':
         return hashlib.sha256(before_lever(path.read_text()).encode()).hexdigest()
     if page == 'science/sink-float.html':

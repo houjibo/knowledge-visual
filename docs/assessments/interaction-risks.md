@@ -20,7 +20,7 @@
 - [math/uni/series.html](../../math/uni/series.html)：188 行（tab）、189 行（tab）、190 行（tab）、191 行（tab）
 - [math/uni/statistics.html](../../math/uni/statistics.html)：195 行（tab）、196 行（tab）、197 行（tab）、198 行（tab）
 - [math/uni/topology.html](../../math/uni/topology.html)：90 行（tab）、91 行（tab）、92 行（tab）、93 行（tab）
-- [physics/middle/lens.html](../../physics/middle/lens.html)：90 行（tab）、91 行（tab）、92 行（tab）、93 行（tab）
+- [physics/middle/lens.html](../../physics/middle/lens.html)：93 行（tab）、94 行（tab）、95 行（tab）、96 行（tab）
 - [physics/uni/em-induction.html](../../physics/uni/em-induction.html)：151 行（tab）、152 行（tab）、153 行（tab）、154 行（tab）
 - [physics/uni/nuclear.html](../../physics/uni/nuclear.html)：134 行（tab）、135 行（tab）、136 行（tab）
 

@@ -15,6 +15,7 @@ from check_physics_measurement_evidence import (ACADEMIC, ACTIVITIES, ATOM_UPDAT
                                                 check_activity, check_map, check_material_parent,
                                                 check_measurement_evidence, record_path)
 from sink_float_history import before_sink_float_task
+from lens_interaction_history import PAGE as LENS_PAGE, before_lens_interaction
 
 
 def read(path):
@@ -69,6 +70,26 @@ class PhysicsMeasurementEvidenceTest(unittest.TestCase):
             normalized = historical_digest(Path(temporary), page)
         self.assertEqual(normalized, hashlib.sha256(changed_bytes).hexdigest())
         self.assertNotEqual(normalized, MOTION_FORCE_CURRICULUM_REVIEW_SHA256)
+
+    def test_lens_interaction_markers_reconstruct_the_original_reviewed_page(self):
+        record = self.review['static_topic_review'][LENS_PAGE]
+        source = (ROOT / LENS_PAGE).read_text(encoding='utf-8')
+        restored = before_lens_interaction(source)
+        self.assertEqual(hashlib.sha256(restored.encode()).hexdigest(), record['read_in_preparation'])
+        self.assertEqual(historical_digest(ROOT, LENS_PAGE), record['rebound_sha256'])
+
+    def test_lens_historical_guard_rejects_unmarked_edits_and_broken_markers(self):
+        page = ROOT / LENS_PAGE
+        original = page.read_text(encoding='utf-8')
+        changed = original + '\n<!-- unreviewed lens content -->\n'
+        with tempfile.TemporaryDirectory() as temporary:
+            copy = Path(temporary) / LENS_PAGE
+            copy.parent.mkdir(parents=True)
+            copy.write_text(changed, encoding='utf-8')
+            self.assertNotEqual(historical_digest(Path(temporary), LENS_PAGE),
+                                self.review['static_topic_review'][LENS_PAGE]['read_in_preparation'])
+        with self.assertRaises(AssertionError):
+            before_lens_interaction(original.replace('lens-interaction:script:end', 'lens-interaction:script:removed'))
 
     def test_own_locator_and_full_component_set(self):
         self.reject_map(False, lambda d: d['requirements'][0].update(id='CE25-PHY-MEAS-1-2-3'))
