@@ -25,3 +25,10 @@ AI 页面保留证据卡与固定模拟回答，因为它们是判断任务本�
 - `npm run check:static`、`npm run check:browser-projects` 和 `npm run test:release` 通过。项目覆盖桌面/移动各 2445 项，发布套件四组共 1580 项。
 - 历史沉浮页面守卫能精确还原任务入口、任务片段、标题和解释折叠，再按原历史摘要核对旧页面；修改变更标记内容时会拒绝。
 - 未观察真实学生，也未核对真实手机设备。首页任务登记仅覆盖抽查目标，不能推断全站覆盖或学习提升。
+
+## 公开发布复核
+
+- Actions [#52323045332](https://github.com/houjibo/knowledge-visual/actions/runs/52323045332) 对主线修订 `d9025fa34d115c17a69cad413cdec380a917d2c1` 的七个作业全部成功。公开 `release-version.json` 为同一 revision，`site_files_modified=false`。
+- 首页、任务目录与搜索脚本、沉浮页及 `common.js`、AI 回答核验页及其共用脚本和样式都通过本地与公开 SHA-256 核对。
+- 本次本地跨学科专项桌面/移动 8 项通过。公开 Chromium 实测 1280 × 800 与 320 × 760，首页搜索直达、任务片段、键盘折叠、未代答、进度边界和窄屏无横向溢出均通过。
+- 真实手机、原生 Safari/Firefox、完整屏幕阅读器听读和学习者试用仍待人工核验。

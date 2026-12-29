@@ -118,3 +118,7 @@
 [大学振动与波任务优先交互](changes/archive/2026-12-28-university-vibration-wave-task-first-controls/proposal.md)完成五主题键盘页签、具名控件、动态调度、静态观察与按需说明。实现提交 `e8f55645` 的 Actions #52309772601 全部成功，公开页面及两个共享脚本 SHA-256 与本地一致；归档后完整静态检查、严格 OpenSpec 551 项，以及 3,456 个 Markdown 文件 / 4,452 条本地链接检查通过。真实设备、完整读屏和学习者试用继续待验。
 
 [初中二次函数描点与对称轴](changes/archive/2026-12-28-middle-quadratic-plot/proposal.md)公开页面与三项描点资源逐字节匹配，桌面/移动公开浏览器专项 10 项通过。Actions #52317492861 全部作业成功，公开 manifest revision `dbaf2889` 且 `site_files_modified=false`。归档后完整静态检查、严格 OpenSpec 551 项和 3,457 个 Markdown 文件 / 4,454 条链接检查通过。固定三个表达式和五个横坐标的练习不推断一般系数能力，真实设备与学习者试用仍待核。
+
+[科学沉浮与 AI 回答核验任务入口](changes/archive/2026-12-29-cross-subject-interactive-entry/proposal.md)把首页搜索接到两项可操作任务并收起长说明。公开 Chromium 桌面/窄屏路径和进度边界通过。Actions #52323045332 七个作业成功，公开 manifest 为 `d9025fa3` 且 `site_files_modified=false`，首页、页面和相关脚本 SHA-256 与本地一致。真实设备、完整读屏和学习者试用仍待核验。
+
+[模拟世界共享传动轴工坊可选挑战](changes/archive/2026-12-29-simulation-world-optional-challenge/proposal.md)保留自由探索并添加可选预测目标。桌面/移动公开专项 16 项、本地专项 18 项通过。Actions #52323045332 七个作业成功，公开工坊页及模型、交互脚本 SHA-256 与本地一致。真实设备、完整读屏和学习者试用仍待核验。

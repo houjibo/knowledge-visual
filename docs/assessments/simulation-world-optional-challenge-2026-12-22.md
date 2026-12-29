@@ -22,3 +22,10 @@
 - 新挑战回归确认成功条件、未揭晓提示、错误条件下一步提示、条件变化清除旧反馈和键盘展开。
 - `npm run check:static`、`npm run check:browser-projects` 和 `npm run test:release` 通过。项目覆盖桌面/移动各 2445 项，发布套件四组共 1580 项。
 - 未进行真实学生试用，也未测试真实手机。挑战完成只说明这组理想条件与预测相符，不代表普遍理解或工业设备操作能力。
+
+## 公开发布复核
+
+- Actions [#52323045332](https://github.com/houjibo/knowledge-visual/actions/runs/52323045332) 的七个作业全部成功。公开 `release-version.json` 为 revision `d9025fa34d115c17a69cad413cdec380a917d2c1`，`site_files_modified=false`。
+- 公开共享传动轴工坊页面、模型脚本和交互脚本均与本地 SHA-256 一致。
+- 公开 Chromium 桌面/移动专项通过 16 项。公网基址下有 2 项本地文件和发布子路径用例按配置跳过，这两项已在本地完整回归中通过。本地跨学科入口与工坊合并专项桌面/移动共 26 项全部通过。
+- 真实手机、原生 Safari/Firefox、完整屏幕阅读器听读和学习者试用仍待人工核验。
