@@ -19,4 +19,4 @@
 | 全站扫描 | 396 个主题，零根级横向溢出。未标记自制控件 41→37，未标记页面 11→10。本页四个模式入口的未标记状态归零。队列 B10/C56/D63/E267，本页从 B 操作复核转入 E 轮换抽查。 |
 | 边界 | 浏览器覆盖桌面和窄屏。真实设备、完整屏幕阅读器听读和目标学习者试用尚未进行。 |
 
-全量静态检查通过，严格 OpenSpec 校验 549 项通过，3,512 个 Markdown 文件和 4,522 条本地链接通过。扫描数据见[第七十二轮扫描](../plans/interaction-redesign/checks/scan-results-2026-12-30-round72.json)与[第七十二轮队列](../plans/interaction-redesign/checks/queue-2026-12-30-round72.csv)。Actions 与公开字节核验待推送后补录。
+全量静态检查通过，严格 OpenSpec 校验 549 项通过，3,512 个 Markdown 文件和 4,522 条本地链接通过。扫描数据见[第七十二轮扫描](../plans/interaction-redesign/checks/scan-results-2026-12-30-round72.json)与[第七十二轮队列](../plans/interaction-redesign/checks/queue-2026-12-30-round72.csv)。提交 `7c1777ad` 对应的主线检查已在归档提交 `263278f1` 上完成，Actions [#52632143075](https://github.com/houjibo/knowledge-visual/actions/runs/52632143075) 七个作业全部成功。公开 manifest revision 为 `263278f1101ba918f6c681ea5e0667da78e0d8c8`，`site_files_modified=false`；公开统计页 43,174 字节，SHA-256 `db1ddefc12c2bd99b79027517b987385a19f2498263bfc37cf9ecf4bdeeda588`，与功能提交内容一致。

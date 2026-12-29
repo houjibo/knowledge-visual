@@ -1,5 +1,7 @@
 # OpenSpec
 
+[大学数理统计先猜后看与键盘交互](changes/archive/2026-12-30-university-statistics-task-first-accessibility/proposal.md) 已完成桌面/移动 14 项、全站扫描和公开发布核验，Actions #52632143075 七个作业成功，统计页线上字节与 `7c1777ad` 一致。
+
 使用 OpenSpec CLI（初始化时为 1.10.0）管理可验证增量，`config.yaml` 使用 `spec-driven` schema 和中文内容。CLI 安装与用法见 [官方文档](https://github.com/Fission-AI/OpenSpec)。
 
 - `openspec new change <name>` 创建变更；`openspec status --change <name>` 查看工件状态。
