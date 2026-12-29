@@ -126,3 +126,5 @@
 [高中函数页首屏对应挑战](changes/archive/2026-12-29-task-first-function-exploration-round11/proposal.md)将预测、反例反馈和首页任务直达置于首步，并保留完整定义及概念练习。关联桌面/移动回归 100 项、本地任务专项 6 项通过。Actions #52323045332 全部成功，公开函数页和任务目录资源 SHA-256 匹配。
 
 [大学力学运动反向挑战与按需实验](changes/archive/2026-12-29-task-first-mechanics-exploration-round12/proposal.md)在首屏提供调参目标，并保留运动学、接触力、势能、滑轮、阻力和做功实验。关联回归 84 项、本地任务专项 14 项通过。Actions #52323045332 全部成功，公开力学页和引用资源 SHA-256 匹配。课程覆盖仍保持有限的 `partial` 结论。
+
+[互动改版窄屏第 7 至第 10 轮](changes/archive/2026-12-29-responsive-canvas-layout-round7/proposal.md)至[第 10 轮](changes/archive/2026-12-29-responsive-canvas-layout-round10/proposal.md)完成导数、化学平衡、面积与周长、立体图形、角度、体积、轴对称、圆锥曲线、周长和位置与顺序共 10 页的窄屏与键盘模式验收。本地关联回归 48 项、公开桌面和窄屏流程 20 项通过，公开页面与 11 个外部资源字节匹配。真实设备、完整屏幕阅读器和师生试用仍待人工核验。
