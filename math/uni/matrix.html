@@ -25,7 +25,8 @@
   header p { color: #94a3b8; font-size: 0.95rem; margin-top: 4px; }
 
   .tabs { display: flex; gap: 10px; justify-content: center; margin-bottom: 20px; flex-wrap: wrap; }
-  .tab { padding: 10px 22px; border-radius: 999px; background: rgba(255,255,255,0.06); cursor: pointer; transition: all .25s; border: 1px solid rgba(255,255,255,0.1); font-size: 15px; user-select: none; }
+  .tab { min-height: 44px; padding: 10px 22px; border-radius: 999px; background: rgba(255,255,255,0.06); color: var(--light); cursor: pointer; transition: all .25s; border: 1px solid rgba(255,255,255,0.1); font: inherit; font-size: 15px; user-select: none; }
+  .tab:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
   .tab.active { background: var(--primary); border-color: var(--primary); box-shadow: 0 4px 24px rgba(124,58,237,.4); }
   .tab:hover:not(.active) { background: rgba(255,255,255,0.12); }
 
@@ -98,14 +99,14 @@
     <p>大学数学 · 线性代数核心 — 行列式几何意义 · 矩阵变换 · 逆矩阵 · 秩</p>
   </header>
 
-  <div class="tabs">
-    <div class="tab active" data-tab="det">行列式几何意义</div>
-    <div class="tab" data-tab="transform">矩阵变换</div>
-    <div class="tab" data-tab="inverse">逆矩阵与秩</div>
-    <div class="tab" data-tab="practice">互动练习</div>
+  <div class="tabs" role="tablist" aria-label="矩阵学习模式">
+    <button class="tab active" type="button" role="tab" id="matrix-tab-det" aria-controls="matrix-panel" aria-selected="true" tabindex="0" data-tab="det">行列式几何意义</button>
+    <button class="tab" type="button" role="tab" id="matrix-tab-transform" aria-controls="matrix-panel" aria-selected="false" tabindex="-1" data-tab="transform">矩阵变换</button>
+    <button class="tab" type="button" role="tab" id="matrix-tab-inverse" aria-controls="matrix-panel" aria-selected="false" tabindex="-1" data-tab="inverse">逆矩阵与秩</button>
+    <button class="tab" type="button" role="tab" id="matrix-tab-practice" aria-controls="matrix-panel" aria-selected="false" tabindex="-1" data-tab="practice">互动练习</button>
   </div>
 
-  <div class="stage">
+  <div class="stage" id="matrix-panel" role="tabpanel" aria-labelledby="matrix-tab-det" tabindex="0">
     <div class="canvas-wrap">
       <canvas id="cv" width="640" height="520"></canvas>
       <div class="legend" id="legend"></div>
@@ -123,12 +124,35 @@ const legendEl = document.getElementById('legend');
 
 /* ── Tab switching ── */
 let currentTab = 'det';
-document.querySelectorAll('.tab').forEach(t => {
+const modeTabs = Array.from(document.querySelectorAll('.tabs [role="tab"]'));
+const modePanel = document.getElementById('matrix-panel');
+function activateModeTab(tab) {
+  currentTab = tab.dataset.tab;
+  modeTabs.forEach(item => {
+    const selected = item === tab;
+    item.classList.toggle('active', selected);
+    item.setAttribute('aria-selected', String(selected));
+    item.tabIndex = selected ? 0 : -1;
+  });
+  modePanel.setAttribute('aria-labelledby', tab.id);
+  init();
+}
+modeTabs.forEach(t => {
   t.addEventListener('click', () => {
-    document.querySelector('.tab.active').classList.remove('active');
-    t.classList.add('active');
-    currentTab = t.dataset.tab;
-    init();
+    activateModeTab(t);
+  });
+  t.addEventListener('keydown', event => {
+    const index = modeTabs.indexOf(t);
+    let nextIndex;
+    if (event.key === 'ArrowRight') nextIndex = (index + 1) % modeTabs.length;
+    else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + modeTabs.length) % modeTabs.length;
+    else if (event.key === 'Home') nextIndex = 0;
+    else if (event.key === 'End') nextIndex = modeTabs.length - 1;
+    if (nextIndex === undefined) return;
+    event.preventDefault();
+    const nextTab = modeTabs[nextIndex];
+    activateModeTab(nextTab);
+    nextTab.focus();
   });
 });
 

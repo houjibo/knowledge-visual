@@ -33,7 +33,16 @@ async function observe(browser, baseURL, width) {
   async function open(term, target) {
     await p.goto('/');
     await search(term);
-    await press(`#site-results a[href="${target}"], #site-results a[href^="${target}#"]`);
+    const exact = `#site-results a[href="${target}"]`;
+    const deepLink = `#site-results a[href^="${target}#"]`;
+    const exactCount = await p.locator(exact).count();
+    if (exactCount === 1) {
+      await press(exact);
+    } else if (exactCount === 0 && await p.locator(deepLink).count() === 1) {
+      await press(deepLink);
+    } else {
+      throw new Error(`Expected one exact topic result or one deep link for ${target}, found ${exactCount} exact results`);
+    }
     await p.waitForURL(url => url.pathname === '/' + target);
     return p.evaluate(() => ({ path: location.pathname + location.hash,
       scrollWidth: document.documentElement.scrollWidth }));
@@ -132,8 +141,10 @@ async function observe(browser, baseURL, width) {
     pyth.initial = await mathProgress();
     await press('[data-panel="apply"]');
     pyth.openApplication = await mathProgress();
-    await press('#appProblems button:has-text("显示答案")');
-    pyth.revealOnly = await mathProgress();
+    await p.fill('#appAnswerInput', '4');
+    await press('#appCheck');
+    pyth.answerOnly = await mathProgress();
+    pyth.answerOnly.feedback = await p.innerText('#appFeedback');
     await p.reload();
     pyth.afterReload = await mathProgress();
 
@@ -146,31 +157,36 @@ async function observe(browser, baseURL, width) {
       };
     });
     const lever = report.lever = await open('简单机械', 'physics/middle/simple-machines.html');
+    await press('#leverModeFree');
     const leverState = () => p.evaluate(() => {
-      const value = id => Number(document.getElementById(id).value);
+      const value = selector => Number(document.querySelector(selector).value);
       return {
         focus: document.activeElement.id || document.activeElement.tagName,
-        pivot: value('pivotX'), f1: value('f1'), f2: value('f2'), l1: value('l1'), l2: value('l2'),
-        differenceNm: value('f1') * value('l1') - value('f2') * value('l2'),
-        displayed: document.querySelector('.info-grid').innerText
+        pivot: value('#leverFreePivot'),
+        f1: value('#leverFreeForceLeft'), f2: value('#leverFreeForceRight'),
+        l1: value('#leverFreeArmLeft'), l2: value('#leverFreeArmRight'),
+        differenceNm: Number(document.querySelector('#leverFreeMomentLeft').textContent) -
+          Number(document.querySelector('#leverFreeMomentRight').textContent),
+        displayed: document.querySelector('#leverFreeFeedback').innerText
       };
     });
-    for (const id of ['pivotX', 'f1']) {
-      await p.focus('#' + id);
-      lever[id] = [await leverState()];
-      for (let i = 0; i < 2; i++) {
-        await p.keyboard.press('ArrowRight');
-        lever[id].push(await leverState());
-      }
+    await p.focus('#leverFreePivot');
+    lever.pivotAdjustments = [await leverState()];
+    for (let i = 0; i < 2; i++) {
+      await p.keyboard.press('ArrowRight');
+      lever.pivotAdjustments.push(await leverState());
     }
-    for (const [id, value] of Object.entries({ f1: 15, f2: 10, l1: 0.7, l2: 1 })) {
-      await p.fill('#' + id, String(value));
+    for (const [selector, value] of Object.entries({
+      '#leverFreeForceLeft': 15, '#leverFreeForceRight': 10,
+      '#leverFreeArmLeft': 0.7, '#leverFreeArmRight': 1
+    })) {
+      await p.fill(selector, String(value));
     }
     lever.nearBalance = await leverState();
-    await press('[data-mode="quiz"]');
+    await press('.tabs button[data-mode="quiz"]');
     lever.negativeTabIndices = await p.locator('.quiz-opt').evaluateAll(ns => ns.filter(n => n.tabIndex < 0).length);
-    for (const [i, choice] of [1, 2, 3, 2].entries()) {
-      await press(`.quiz >> nth=${i} >> .quiz-opt:nth-child(${choice})`);
+    for (let i = 0; i < 4; i++) {
+      await p.locator('.quiz').nth(i).locator('.quiz-opt[data-correct="true"]').click();
     }
     lever.deniedFeedback = await p.locator('.quiz-fb').allTextContents();
     const physicsProgress = () => p.evaluate(() => ({

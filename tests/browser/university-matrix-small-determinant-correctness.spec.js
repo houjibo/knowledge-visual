@@ -37,6 +37,37 @@ test('键盘连续调节保留焦点和结果',async({page})=>{
   await expect(page.locator('#panel')).toContainText('0.0075');await expect(page.locator('#panel')).toContainText('✅ 可逆');
 });
 
+test('四个模式页签支持键盘导航并标明当前面板',async({page})=>{
+  await page.setViewportSize({width:320,height:700});
+  await page.goto(topic);
+  const tablist=page.getByRole('tablist',{name:'矩阵学习模式'});
+  const tabs=tablist.getByRole('tab');
+  const panel=page.getByRole('tabpanel');
+  await expect(tabs).toHaveCount(4);
+  await expect(tabs.nth(0)).toHaveAttribute('aria-selected','true');
+  await expect(tabs.nth(0)).toHaveAttribute('tabindex','0');
+  await expect(tabs.nth(1)).toHaveAttribute('tabindex','-1');
+  await expect(panel).toHaveAttribute('aria-labelledby',await tabs.nth(0).getAttribute('id'));
+  await tabs.nth(0).focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(tabs.nth(1)).toBeFocused();
+  await expect(tabs.nth(1)).toHaveAttribute('aria-selected','true');
+  await expect(panel).toHaveAttribute('aria-labelledby',await tabs.nth(1).getAttribute('id'));
+  await page.keyboard.press('End');
+  await expect(tabs.nth(3)).toBeFocused();
+  await page.keyboard.press('Home');
+  await expect(tabs.nth(0)).toBeFocused();
+  await page.keyboard.press('ArrowLeft');
+  await expect(tabs.nth(3)).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect(tabs.nth(0)).toBeFocused();
+  await tabs.nth(2).click();
+  await expect(tabs.nth(2)).toHaveAttribute('aria-selected','true');
+  await expect(panel).toHaveAttribute('aria-labelledby',await tabs.nth(2).getAttribute('id'));
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  expect(await tabs.evaluateAll(nodes=>nodes.filter(node=>node.getBoundingClientRect().height<44).length)).toBe(0);
+});
+
 test('320px、文件直开与发布子路径',async({page})=>{
   test.skip(!!process.env.KV_PUBLISHED_BASE_URL,'本地文件与构建路径检查');
   await page.setViewportSize({width:320,height:700});await open(page,pathToFileURL(resolve('math/uni/matrix.html')).href);

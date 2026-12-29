@@ -4,7 +4,7 @@
 > 仅扫描仓库内 HTML 的静态 div 标签和内联脚本；以下是调查线索，不能证明存在缺陷或功能已验收。
 > div 可能已有键盘处理；while 可能有确定终止条件。脚本字符串、注释可能产生误报；外部脚本、其他标签及 for 循环未覆盖。
 
-含候选 div 控件的页面：14；含内联 while 的页面：21。同一页面可能出现在两类中。
+含候选 div 控件的页面：13；含内联 while 的页面：21。同一页面可能出现在两类中。
 
 核查时先确认控件是否响应键盘，或循环是否有有限候选与退出条件；复现后再按问题解决工作流建立变更。
 
@@ -16,7 +16,6 @@
 - [math/uni/complex-analysis.html](../../math/uni/complex-analysis.html)：107 行（tab）、108 行（tab）、109 行（tab）
 - [math/uni/fourier-analysis.html](../../math/uni/fourier-analysis.html)：110 行（tab）、111 行（tab）、112 行（tab）
 - [math/uni/linear-systems.html](../../math/uni/linear-systems.html)：120 行（tab）、121 行（tab）、122 行（tab）、123 行（tab）、196 行（mode-btn）、197 行（mode-btn）、198 行（mode-btn）、199 行（mode-btn）、236 行（mode-btn）、237 行（mode-btn）、238 行（mode-btn）、239 行（mode-btn）
-- [math/uni/matrix.html](../../math/uni/matrix.html)：102 行（tab）、103 行（tab）、104 行（tab）、105 行（tab）
 - [math/uni/random-variable.html](../../math/uni/random-variable.html)：252 行（tab）、253 行（tab）、254 行（tab）、255 行（tab）
 - [math/uni/series.html](../../math/uni/series.html)：188 行（tab）、189 行（tab）、190 行（tab）、191 行（tab）
 - [math/uni/statistics.html](../../math/uni/statistics.html)：195 行（tab）、196 行（tab）、197 行（tab）、198 行（tab）

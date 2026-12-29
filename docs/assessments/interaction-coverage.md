@@ -637,7 +637,7 @@
 - [集合与逻辑入门 · 互动可视化](../../math/uni/logic-set.html)
   - 五种模式的语义页签与键盘导航；集合、命题、映射和条件任务优先并可展开说明；集合滑杆标签、交集边界、运算与画布摘要；四类探索状态与测验首答跨模式保留；八题全答和6/8完成门槛；320px/390px 控件顺序、44px 目标和无横向溢出。真实设备、完整屏幕阅读器和学习者试用未验收。 [university-logic-set-task-first-controls.spec.js](../../tests/browser/university-logic-set-task-first-controls.spec.js)
 - [行列式与矩阵 · 大学数学互动可视化](../../math/uni/matrix.html)
-  - 逆与秩面板的离散小行列式、零矩阵、秩一、键盘及发布路径；不覆盖整页、任意浮点矩阵和真实设备。 [university-matrix-small-determinant-correctness.spec.js](../../tests/browser/university-matrix-small-determinant-correctness.spec.js)
+  - 逆与秩面板的离散小行列式、零矩阵、秩一、语义页签、方向键/Home/End、唯一 Tab 停靠点、面板关系、320px 触控及发布路径；不覆盖整页、任意浮点矩阵、完整读屏和真实设备。 [university-matrix-small-determinant-correctness.spec.js](../../tests/browser/university-matrix-small-determinant-correctness.spec.js)
 - [多元函数微分 · 大学数学互动可视化](../../math/uni/multivariable.html)
   - 五模式键盘页签和四组函数选择、13 个滑杆及四个画布摘要、任务优先和按需说明、练习首答保持与重置、八题全答且六题正确门槛、320px/390px 控件与溢出。 [university-multivariable-task-first-controls.spec.js](../../tests/browser/university-multivariable-task-first-controls.spec.js)
 - [初等数论 · 互动可视化](../../math/uni/number-theory.html)
