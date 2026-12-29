@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：396；已登记部分交互证据：319；尚未登记：77。
+主题总数：396；已登记部分交互证据：320；尚未登记：76。
 
 ## 已登记部分交互证据
 
@@ -654,6 +654,8 @@
   - 桌面与移动视口核验六类二次型符号、对称与非对称矩阵、首个顺序主子式与行列式反例、非零符号及零方向见证、预测完成条件、无效输入、320px、键盘、文件直开及发布子路径；模型限 2×2 与 −5 到 5 整数，真实学习者及完整屏幕阅读器待核。 [university-positive-definite-quadratic-forms.spec.js](../../tests/browser/university-positive-definite-quadratic-forms.spec.js)
 - [概率论基础 · 互动可视化](../../math/uni/probability.html)
   - 在 320px 与 390px 视口检查热学基础、积分和概率论画布边界及现有参数反馈，并验证外层模式和热学过程类型键盘切换。 [responsive-canvas-layout-round6.spec.js](../../tests/browser/responsive-canvas-layout-round6.spec.js)
+- [数理统计 · 互动可视化](../../math/uni/statistics.html)
+  - 四个模式语义页签及方向键/Home/End、样本量标准误预测错后订正、改 n 清空旧样本组、估计量评价按需展开、六题选项原生按钮与状态播报；检查四模式和六题首次全部正确的完成条件、首次错答不完成、320px 无横向溢出。真实设备、完整屏幕阅读器和学习者试用未验收。 [university-statistics-task-first-accessibility.spec.js](../../tests/browser/university-statistics-task-first-accessibility.spec.js)
 - [随机过程入门 · 马尔可夫链 / 泊松过程 / 布朗运动](../../math/uni/stochastic-process.html)
   - 校验固定转移矩阵的平稳向量、单轨迹频率距离与重置、周期反例及练习反馈；不覆盖全部随机过程内容、真实设备和整页无障碍。 [university-markov-stationary-correctness.spec.js](../../tests/browser/university-markov-stationary-correctness.spec.js)
   - 二维布朗模拟的受控正态增量、尺度相关理论径向均值、参数重置、零随机数和有限样本说明；不涵盖泊松过程、整页无障碍或真实设备。 [university-brownian-distance-correctness.spec.js](../../tests/browser/university-brownian-distance-correctness.spec.js)
@@ -953,7 +955,6 @@
 - [消元与 PLU 分解 · 大学数学互动可视化](../../math/uni/plu-elimination.html)
 - [随机变量及其分布 · 互动可视化](../../math/uni/random-variable.html)
 - [级数 · 互动可视化](../../math/uni/series.html)
-- [数理统计 · 互动可视化](../../math/uni/statistics.html)
 - [矩形矩阵的奇异值分解 · 大学数学互动可视化](../../math/uni/svd.html)
 - [拓扑学入门 · 互动可视化](../../math/uni/topology.html)
 - [光现象 - 初中物理互动可视化](../../physics/middle/light.html)

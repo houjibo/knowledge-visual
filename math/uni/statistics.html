@@ -40,11 +40,12 @@
     margin-bottom: 20px; flex-wrap: wrap;
   }
   .tab {
-    padding: 10px 18px; border-radius: 999px;
+    min-height: 44px; padding: 10px 18px; border-radius: 999px;
     background: rgba(255,255,255,0.06);
     cursor: pointer; transition: all .25s;
     border: 1px solid var(--border);
     font-size: 14px; user-select: none;
+    font-family: inherit; color: var(--text);
   }
   .tab.active {
     background: var(--primary);
@@ -158,6 +159,7 @@
   .quiz-card h4 { color: var(--accent); margin-bottom: 10px; }
   .quiz-options { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
   .quiz-opt {
+    width: 100%; text-align: left; color: var(--text); font-family: inherit;
     padding: 12px 16px; border-radius: 10px;
     background: rgba(255,255,255,0.04);
     border: 1px solid var(--border);
@@ -173,6 +175,25 @@
     border-radius: 8px; font-size: 13px;
     color: var(--muted); display: none;
   }
+
+  .estimation-prediction {
+    margin: 14px 0 0; padding: 12px; border: 1px solid var(--border);
+    border-radius: 10px; background: rgba(6,182,212,0.06); min-width: 0;
+  }
+  .estimation-prediction legend { padding: 0 4px; color: var(--text); font-weight: 700; }
+  .prediction-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+  .prediction-choices button {
+    min-height: 44px; padding: 9px 14px; border: 1px solid rgba(6,182,212,0.45);
+    border-radius: 8px; background: rgba(6,182,212,0.12); color: var(--text);
+    font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .prediction-choices button:hover:not(:disabled) { background: rgba(6,182,212,0.24); }
+  .prediction-choices button:disabled { opacity: .78; border-color: var(--success); }
+  #estimation-prediction-feedback { min-height: 24px; margin-top: 8px; color: var(--muted); }
+  .sample-reset-note { flex-basis: 100%; color: var(--muted); }
+  .estimator-details { margin-top: 16px; }
+  .estimator-details summary { min-height: 44px; padding: 8px 2px; color: var(--accent); cursor: pointer; font-weight: 700; }
+  @media (prefers-reduced-motion: reduce) { .tab, .quiz-opt { transition: none; } }
 
   .badge {
     display: inline-block; padding: 2px 8px;
@@ -191,24 +212,34 @@
   </header>
   <script src="assets/common.js"></script>
 
-  <div class="tabs">
-    <div class="tab active" data-sec="estimation">点估计</div>
-    <div class="tab" data-sec="confidence">置信区间</div>
-    <div class="tab" data-sec="hypothesis">假设检验</div>
-    <div class="tab" data-sec="quiz">综合练习</div>
+  <div class="tabs" role="tablist" aria-label="统计学习模式">
+    <button class="tab active" id="tab-estimation" type="button" role="tab" aria-selected="true" aria-controls="sec-estimation" tabindex="0" data-sec="estimation">点估计</button>
+    <button class="tab" id="tab-confidence" type="button" role="tab" aria-selected="false" aria-controls="sec-confidence" tabindex="-1" data-sec="confidence">置信区间</button>
+    <button class="tab" id="tab-hypothesis" type="button" role="tab" aria-selected="false" aria-controls="sec-hypothesis" tabindex="-1" data-sec="hypothesis">假设检验</button>
+    <button class="tab" id="tab-quiz" type="button" role="tab" aria-selected="false" aria-controls="sec-quiz" tabindex="-1" data-sec="quiz">综合练习</button>
   </div>
 
   <!-- ============ 1. 点估计 ============ -->
-  <div class="section active" id="sec-estimation">
+  <div class="section active" id="sec-estimation" role="tabpanel" aria-labelledby="tab-estimation" tabindex="0">
+    <fieldset class="estimation-prediction" aria-describedby="estimation-prediction-feedback">
+      <legend>先猜：n 从 10 增到 40，均值标准误大约？</legend>
+      <div class="prediction-choices">
+        <button type="button" data-estimation-prediction="half">减半</button>
+        <button type="button" data-estimation-prediction="quarter">缩至四分之一</button>
+        <button type="button" data-estimation-prediction="same">保持不变</button>
+      </div>
+      <p id="estimation-prediction-feedback" role="status" aria-live="polite">选一项，再用抽样图观察均值分布。</p>
+    </fieldset>
     <div class="stage">
       <div class="canvas-wrap">
         <canvas id="cvEstimation" width="600" height="420"></canvas>
         <div class="controls">
-          <label>样本量 n:</label>
+          <label for="estN">样本量 n:</label>
           <input type="range" id="estN" min="3" max="100" value="10" />
-          <span id="estNVal">10</span>
+          <output id="estNVal" for="estN">10</output>
           <button id="btnResample">重新抽样</button>
           <button id="btnAddSample" class="secondary">追加10次</button>
+          <small class="sample-reset-note">调整 n 会开始新的样本组。</small>
         </div>
       </div>
       <div class="panel">
@@ -223,12 +254,14 @@
           <div class="stat-box"><div class="val" id="estVar">—</div><div class="lbl">样本方差 S²</div></div>
           <div class="stat-box"><div class="val" id="estTrue">μ=50, σ²=100</div><div class="lbl">总体参数</div></div>
         </div>
-        <h3 style="margin-top:16px">估计量评价</h3>
-        <ul>
-          <li><strong>无偏性</strong>：E(X̄) = μ，样本均值是总体均值的无偏估计</li>
-          <li><strong>有效性</strong>：在所有无偏估计中，X̄ 方差最小</li>
-          <li><strong>一致性</strong>：n→∞ 时，X̄ → μ（依概率收敛）</li>
-        </ul>
+        <details class="estimator-details" id="estimator-details">
+          <summary>估计量评价（按需查看）</summary>
+          <ul>
+            <li><strong>无偏性</strong>：E(X̄) = μ，样本均值是总体均值的无偏估计</li>
+            <li><strong>有效性</strong>：在所有无偏估计中，X̄ 方差最小</li>
+            <li><strong>一致性</strong>：n→∞ 时，X̄ → μ（依概率收敛）</li>
+          </ul>
+        </details>
         <div class="result-box" id="estBiasBox">
           <strong>📊 模拟统计</strong>（点击"追加10次"观察）<br/>
           <span id="estBiasInfo">多次抽样的均值将趋近总体均值 μ=50</span>
@@ -238,7 +271,7 @@
   </div>
 
   <!-- ============ 2. 置信区间 ============ -->
-  <div class="section" id="sec-confidence">
+  <div class="section" id="sec-confidence" role="tabpanel" aria-labelledby="tab-confidence" tabindex="0">
     <div class="stage">
       <div class="canvas-wrap">
         <canvas id="cvConfidence" width="600" height="420"></canvas>
@@ -280,7 +313,7 @@
   </div>
 
   <!-- ============ 3. 假设检验 ============ -->
-  <div class="section" id="sec-hypothesis">
+  <div class="section" id="sec-hypothesis" role="tabpanel" aria-labelledby="tab-hypothesis" tabindex="0">
     <div class="stage">
       <div class="canvas-wrap">
         <canvas id="cvHypothesis" width="600" height="420"></canvas>
@@ -327,13 +360,13 @@
   </div>
 
   <!-- ============ 4. 综合练习 ============ -->
-  <div class="section" id="sec-quiz">
+  <div class="section" id="sec-quiz" role="tabpanel" aria-labelledby="tab-quiz" tabindex="0">
     <div id="quizContainer"></div>
     <div style="text-align:center;margin-top:16px">
       <button id="btnResetQuiz" class="controls" style="padding:10px 24px;border-radius:10px;background:var(--primary);border:none;color:#fff;cursor:pointer;font-size:14px">
         🔄 重新开始
       </button>
-      <span id="quizScore" style="margin-left:16px;font-size:15px;color:var(--accent)"></span>
+      <span id="quizScore" role="status" aria-live="polite" style="margin-left:16px;font-size:15px;color:var(--accent)"></span>
     </div>
   </div>
 </div>
@@ -362,14 +395,44 @@ if (typeof PageProgress !== 'undefined' && PageProgress.isDone(SLUG)) {
 }
 
 // ========== Tab switching ==========
-document.querySelectorAll('.tab').forEach(tab => {
-  tab.addEventListener('click', () => {
-    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-    tab.classList.add('active');
-    document.getElementById('sec-' + tab.dataset.sec).classList.add('active');
-    visitedTabs.add(tab.dataset.sec);
-    maybeMarkDone();
+const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+function activateTab(tab, moveFocus = false) {
+  tabs.forEach(item => {
+    const selected = item === tab;
+    item.classList.toggle('active', selected);
+    item.setAttribute('aria-selected', String(selected));
+    item.tabIndex = selected ? 0 : -1;
+  });
+  document.querySelectorAll('.section').forEach(panel => panel.classList.remove('active'));
+  document.getElementById('sec-' + tab.dataset.sec).classList.add('active');
+  visitedTabs.add(tab.dataset.sec);
+  if (moveFocus) tab.focus();
+  maybeMarkDone();
+}
+tabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => activateTab(tab));
+  tab.addEventListener('keydown', event => {
+    let next = null;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = tabs[(index + 1) % tabs.length];
+    else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = tabs[(index - 1 + tabs.length) % tabs.length];
+    else if (event.key === 'Home') next = tabs[0];
+    else if (event.key === 'End') next = tabs[tabs.length - 1];
+    if (next) {
+      event.preventDefault();
+      activateTab(next, true);
+    }
+  });
+});
+
+document.querySelectorAll('[data-estimation-prediction]').forEach(button => {
+  button.addEventListener('click', () => {
+    const feedback = document.getElementById('estimation-prediction-feedback');
+    if (button.dataset.estimationPrediction === 'half') {
+      feedback.textContent = '答对了。标准误 σ/√n，样本量变为 4 倍时约减半。调整 n 后可追加新组样本。';
+      document.querySelectorAll('[data-estimation-prediction]').forEach(option => { option.disabled = true; });
+    } else {
+      feedback.textContent = '再试一次。想想 √n 从 10 到 40 改变了多少。';
+    }
   });
 });
 
@@ -406,7 +469,18 @@ const ctxEst = cvEst.getContext('2d');
 let estSamples = []; // array of {data, mean}
 const estNSlider = document.getElementById('estN');
 const estNVal = document.getElementById('estNVal');
-estNSlider.addEventListener('input', () => { estNVal.textContent = estNSlider.value; });
+let currentEstN = Number(estNSlider.value);
+estNSlider.addEventListener('input', () => {
+  const nextN = Number(estNSlider.value);
+  estNVal.textContent = estNSlider.value;
+  if (nextN === currentEstN) return;
+  currentEstN = nextN;
+  estSamples = [];
+  document.getElementById('estMean').textContent = '—';
+  document.getElementById('estVar').textContent = '—';
+  document.getElementById('estBiasInfo').textContent = `n=${nextN}，请重新抽样开始新组。`;
+  drawEstimation();
+});
 
 function drawEstimation() {
   const W = cvEst.width, H = cvEst.height;
@@ -548,6 +622,8 @@ function drawEstimation() {
     // Update bias info
     const biasInfo = document.getElementById('estBiasInfo');
     biasInfo.textContent = `${estSamples.length}次抽样：X̄的均值=${grandMean.toFixed(2)}，偏差=${(grandMean-TRUE_MU).toFixed(2)}。n越大，X̄越接近μ。`;
+  } else if (estSamples.length === 1) {
+    document.getElementById('estBiasInfo').textContent = `当前 n=${estSamples[0].data.length}，可追加10次观察这一组的样本均值分布。`;
   }
 }
 
@@ -1010,9 +1086,9 @@ function renderQuiz() {
     card.innerHTML = `
       <h4>第${qi+1}题</h4>
       <p style="color:var(--text);font-size:15px">${q.q}</p>
-      <div class="quiz-options">
+      <div class="quiz-options" role="group" aria-label="第${qi+1}题选项">
         ${q.opts.map((o, oi) => `
-          <div class="quiz-opt" data-qi="${qi}" data-oi="${oi}">${String.fromCharCode(65+oi)}. ${o}</div>
+          <button type="button" class="quiz-opt" data-qi="${qi}" data-oi="${oi}" aria-controls="qe-${qi}">${String.fromCharCode(65+oi)}. ${o}</button>
         `).join('')}
       </div>
       <div class="quiz-explain" id="qe-${qi}">${q.explain}</div>
@@ -1033,8 +1109,12 @@ function renderQuiz() {
       opts.forEach((o, idx) => {
         if (idx === quizData[qi].ans) o.classList.add('correct');
         else if (idx === oi && oi !== quizData[qi].ans) o.classList.add('wrong');
+        o.disabled = true;
       });
-      document.getElementById('qe-' + qi).style.display = 'block';
+      const explanation = document.getElementById('qe-' + qi);
+      explanation.style.display = 'block';
+      explanation.tabIndex = -1;
+      explanation.focus();
 
       const correct = Object.entries(quizAnswered).filter(([k,v]) => v === quizData[k].ans).length;
       const total = Object.keys(quizAnswered).length;
