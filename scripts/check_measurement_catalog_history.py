@@ -90,6 +90,13 @@ def previous_count(name,raw):
 '''
         assert text.count(current)==1, 'published UTF-8 stage assertion changed'
         text=text.replace(current,previous)
+        current = '''  for (const [id, value] of [['input', 'request'], ['rule', 'policy'], ['data', 'inventory'], ['output', 'decision']])
+    await page.locator(`#element-${id}`).selectOption(value);
+  await page.locator('#check-elements').click();
+  await expect(page.locator('#elements-status')).toContainText('四项要素判断正确');
+'''
+        assert text.count(current)==1, 'published information-system stage setup changed'
+        text=text.replace(current,'')
     if name=='tests/browser/high-data-workbench.spec.js' and "#data-cleanup-stage" in text:
         current="  await page.locator('#data-cleanup-stage').evaluate(element => { element.open = true; });\n"
         assert text.count(current)==2, 'data workbench disclosure test adapter changed'
