@@ -2,7 +2,7 @@
 
 **先玩一局，再看原理。** 学生打开一个主题，先看到能动的对象和一个问题。点一下就看到结果，改一个条件就能再试，想知道原因时再展开公式。
 
-[打开跷跷板挑战](demo/lever.htm)　·　[交给 GPT 6 Luna](handoff.md)　·　[详细设计](design.md)　·　[证据与复现](audit.md)　·　[396 页优先级清单](queue.csv)　·　[2026-12-30 第七十轮扫描](checks/scan-results-2026-12-30-round70.json)　·　[第七十轮队列](checks/queue-2026-12-30-round70.csv)　·　[第七十四轮扫描](checks/scan-results-2026-12-30-round74.json)　·　[第七十四轮队列](checks/queue-2026-12-30-round74.csv)　·　[第七十五轮扫描](checks/scan-results-2026-12-30-round75.json)　·　[第七十五轮队列](checks/queue-2026-12-30-round75.csv)
+[打开跷跷板挑战](demo/lever.htm)　·　[交给 GPT 6 Luna](handoff.md)　·　[详细设计](design.md)　·　[证据与复现](audit.md)　·　[396 页优先级清单](queue.csv)　·　[2026-12-30 第七十轮扫描](checks/scan-results-2026-12-30-round70.json)　·　[第七十轮队列](checks/queue-2026-12-30-round70.csv)　·　[第七十四轮扫描](checks/scan-results-2026-12-30-round74.json)　·　[第七十四轮队列](checks/queue-2026-12-30-round74.csv)　·　[第七十五轮扫描](checks/scan-results-2026-12-30-round75.json)　·　[第七十五轮队列](checks/queue-2026-12-30-round75.csv)　·　[第七十六轮扫描](checks/scan-results-2026-12-30-round76.json)　·　[第七十六轮队列](checks/queue-2026-12-30-round76.csv)
 
 ![跷跷板挑战，先从三幅图中选一幅预测](images/start-1280.png)
 
@@ -182,3 +182,7 @@
 ## 2026-12-30 第七十五轮大学随机变量先预测后观察
 
 常见分布、大数定律和中心极限定理各先给一项短预测，公式和背景说明按需展开。四主题支持语义键盘导航，练习首答锁定并保留 5/8 门槛；概率或样本条件变化会清空不兼容的旧模拟数据。专项桌面/移动共 14 项通过，改前 14 项失败。320px 首态字符 263→253，任务卡排在画布前并在 740px 视口内；全站队列 B7/C56/D63/E270。Actions [#52657062946](https://github.com/houjibo/knowledge-visual/actions/runs/52657062946) 七项作业成功，公开页面字节与本地一致。具体范围和验收边界见[评估记录](../../assessments/university-random-variable-task-first-controls-2026-12-30.md)。
+
+## 2026-12-30 第七十六轮大学线性方程组任务优先
+
+四主题页签和模式选择可键盘操作。高斯消元按实际主元列区分唯一解、无穷解和矛盾行，增加先预测后验证和错误重试；几何与解空间各有短观察任务，长解释折叠。测验首答锁定，5/5 时沿用原完成键。新增专项桌面/移动 10 项通过，既有有符号输入回归 6 项通过。320px 首态卡片底部约 504px，根宽 320px，页头避开固定导航；扫描记录本页 265 字符、最长段 27、页面高 1,518px。全站 396 主题零根级溢出，未标记控件 25→21，建议队列 B6/C56/D63/E271，本页从 B 移入 E。全站检查和发布状态见[评估记录](../../assessments/university-linear-systems-task-first-controls-2026-12-30.md)。

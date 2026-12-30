@@ -638,6 +638,7 @@
   - 四种模式键盘切换；函数、题目和 δ 模式按钮状态；ε/δ 标签、单位值和焦点保持；共享 Canvas 具名图像和状态摘要覆盖 ε-δ 函数/参数、计算步骤、连续性例子和练习装饰；动画不实时播报；任务优先与逐步揭示；按题保存首答并阻止重复计分；320px 下无溢出且按钮至少 44px；减少动态时暂停 Canvas 动画。 [university-limit-interactive-controls.spec.js](../../tests/browser/university-limit-interactive-controls.spec.js)
 - [线性方程组 · 大学数学互动可视化](../../math/uni/linear-systems.html)
   - 高斯消元有符号系数预览、增广矩阵、代回、无效输入重置和键盘及发布路径；不覆盖任意矩阵完整参数解或数值稳定性。 [university-linear-system-signed-input.spec.js](../../tests/browser/university-linear-system-signed-input.spec.js)
+  - 四主题页签键盘导航、三类高斯解集预测与自由变量/矛盾行分类、几何与解空间不变量任务、Canvas 和滑杆状态名称、五题首答锁定/5题全对/重开挑战、320px 顺序与无溢出；已有有符号输入回归一并通过。真实设备、完整屏幕阅读器和学习者试用未验收。 [university-linear-systems-task-first-controls.spec.js](../../tests/browser/university-linear-systems-task-first-controls.spec.js)、[university-linear-system-signed-input.spec.js](../../tests/browser/university-linear-system-signed-input.spec.js)
 - [集合与逻辑入门 · 互动可视化](../../math/uni/logic-set.html)
   - 五种模式的语义页签与键盘导航；集合、命题、映射和条件任务优先并可展开说明；集合滑杆标签、交集边界、运算与画布摘要；四类探索状态与测验首答跨模式保留；八题全答和6/8完成门槛；320px/390px 控件顺序、44px 目标和无横向溢出。真实设备、完整屏幕阅读器和学习者试用未验收。 [university-logic-set-task-first-controls.spec.js](../../tests/browser/university-logic-set-task-first-controls.spec.js)
 - [行列式与矩阵 · 大学数学互动可视化](../../math/uni/matrix.html)
