@@ -15,4 +15,4 @@
 
 - [x] 3.1 Register browser tests and refresh inventory, interaction evidence and assessment. Final scan and queue are generated after the feature commit.
 - [x] 3.2 Run `npm run check:static` (strict OpenSpec 557 items; 3,557 Markdown files and 4,612 local links), focused desktop/mobile Playwright 14/14, browser project collection 5,730 entries with fingerprint `b365a35b9ef8ce4947b0f84dcfc0cd8357c15ecee04b4cf21facf05a3656b715`, and final 396-topic scan with zero root overflow.
-- [ ] 3.3 Push after the preceding deployment is verified, confirm Actions and public bytes, archive the change and rerun checks.
+- [x] 3.3 Actions #52678161503 published the Fourier implementation and #52688317478 published the DOM reading-order fix. Final release #52692051455 passed all jobs. Public manifest revision is `e764258307098ed2ebf64fda0b95544a51605c9b`; the Fourier page is 36,612 bytes and matches the commit SHA-256. The change is archived. Post-archive static checks, strict OpenSpec 559 items and Markdown checks for 3,570 files / 4,635 links passed.

@@ -15,4 +15,4 @@
 
 - [x] 3.1 Register browser tests and refresh scan, queue, inventory, interaction evidence and assessment. The post-feature scan is pinned to `4ece4d36` with `site_files_modified=false`.
 - [x] 3.2 `npm run check:static` passed. Strict OpenSpec passed 558 items; 3,562 Markdown files and 4,622 local links passed. Focused desktop/mobile Playwright passed 12/12 and browser collection passed with 5,742 entries.
-- [ ] 3.3 Push after the preceding release is verified, confirm Actions and public bytes, archive the change and rerun checks.
+- [x] 3.3 Actions #52684428342 published the complex-analysis page and #52688317478 published the DOM reading-order fix. Final release #52692051455 passed all jobs. Public manifest revision is `e764258307098ed2ebf64fda0b95544a51605c9b`; the page is 41,925 bytes and matches the commit SHA-256. The change is archived. Post-archive static checks, strict OpenSpec 559 items and Markdown checks for 3,570 files / 4,635 links passed.

@@ -140,3 +140,9 @@
 [大学矩阵页签键盘与面板关联](changes/archive/2026-12-29-university-matrix-keyboard-tabs/proposal.md)完成四模式语义页签、键盘循环、当前面板关系和窄屏触控目标。专项桌面/移动 8 项通过，完整 Actions #1007 七项任务成功；公开 revision `ab8a7672`，矩阵页与两个依赖的 SHA-256 与本地一致。真实设备和完整读屏仍待人工核验。
 
 [初中平方与立方开方概念提示按需展开](changes/archive/2026-12-30-middle-square-cube-roots-concept-hints/proposal.md)将长概念说明收进原生折叠区，保留模型、六类挑战和进度逻辑。桌面/移动专项与页面回归共 16 项通过，Actions #52627075794 全部成功，公开 manifest revision `39a16777`，根号页 SHA-256 与提交内容一致。归档后严格 OpenSpec 549 项、全量静态检查和 3,513 个 Markdown 文件 / 4,523 条本地链接通过。真实设备、完整读屏与学习者试用仍待核验。
+
+[大学傅里叶级数先预测后观察](changes/archive/2026-12-30-university-fourier-task-first-controls/proposal.md)完成桌面/移动 14 项及 DOM 读序复核。最终 Actions #52692051455 七个作业通过，公开 revision `e7642583`，傅里叶页 36,612 字节且 SHA-256 与提交一致。
+
+[大学复变函数先预测后观察](changes/archive/2026-12-30-university-complex-analysis-task-first-controls/proposal.md)完成桌面/移动 12 项和 DOM 读序复核，修正映射练习状态判定。Actions #52692051455 七个作业通过，公开 revision `e7642583`，复变函数页 41,925 字节且 SHA-256 与提交一致。
+
+[大学原子核物理先预测后操作](changes/archive/2026-12-30-university-nuclear-task-first-controls/proposal.md)完成桌面/移动 14 项，先前首发检查发现的风险索引过期已在 `e7642583` 修复。Actions #52692051455 七个作业通过，公开 revision `e7642583`，核物理页 40,813 字节且 SHA-256 与提交一致。

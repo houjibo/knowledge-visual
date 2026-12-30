@@ -15,4 +15,4 @@
 
 - [x] 3.1 Register browser tests and refresh scan, queue, inventory, interaction evidence and assessment.
 - [x] 3.2 Run full static checks, strict OpenSpec, Markdown link checks and focused browser regression.
-- [ ] 3.3 Push after the preceding release is verified, confirm Actions and public bytes, archive the change and rerun checks.
+- [x] 3.3 The first release check found a stale interaction-risk index. Commit `e7642583` refreshed the index and evidence. Actions #52692051455 passed all jobs and deployed revision `e764258307098ed2ebf64fda0b95544a51605c9b`. The nuclear page is 40,813 bytes and matches the commit SHA-256. The change is archived. Post-archive static checks, strict OpenSpec 559 items and Markdown checks for 3,570 files / 4,635 links passed.

@@ -23,7 +23,7 @@
 | 全站扫描 | 396 个主题，根级横向溢出为 0。未标记控件 6→3，相关页 2→1。队列 B2/C56/D63/E275 调整为 B1/C56/D63/E276，本页由 B 类操作复核转入 E 类轮换抽查。 |
 | 浏览器项目收集 | 桌面/移动各 2,871 项，总计 5,742 项，指纹 `0877fe499dd42c04bcf1cb2a05aadfe0d5f77e74acf6ea99e45b3c5a74e0c4bd`。该检查验证收集清单，不表示所有用例均已执行。 |
 | 本地静态门禁 | `npm run check:static` 通过。严格 OpenSpec 558 项、3,562 个 Markdown 文件和 4,622 条本地链接通过。数学复数运算模型和浏览器专项 12/12 通过。 |
-| 发布验收 | 等待傅里叶发布完成后推送本轮，再核对 Actions、manifest 和线上页面字节。 |
+| 发布验收 | Actions [#52684428342](https://github.com/houjibo/knowledge-visual/actions/runs/52684428342) 发布复变函数页，[#52688317478](https://github.com/houjibo/knowledge-visual/actions/runs/52688317478) 发布 DOM 读序修复。最终累积发布 [#52692051455](https://github.com/houjibo/knowledge-visual/actions/runs/52692051455) 全部作业成功，manifest revision `e764258307098ed2ebf64fda0b95544a51605c9b`，`site_files_modified=false`。公开页面 41,925 字节、SHA-256 `084a5ef7968308b9082f6b81e0b390606ce9656cd688e882eaa34c984b085c98`，与该提交逐字节一致。 |
 | DOM 读序补充 | 后续检查发现纯 CSS 前移不能保证虚拟浏览顺序。控制面板现已重排到 DOM 中对应 Canvas 之前，独立断言纳入三页共用专项，40 项通过；完整屏幕阅读器听读仍未验收。 |
 | 验收边界 | 已核对本地 Chromium 桌面与 320px 截图。真实手机、完整屏幕阅读器听读和学习者试用尚未验收。 |
 

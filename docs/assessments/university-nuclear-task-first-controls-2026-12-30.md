@@ -25,6 +25,6 @@
 | 读序跟进 | 傅里叶、复变函数和原子核三个主题的控制面板均已在 DOM 中排到对应 Canvas 前。三页共享专项桌面/移动 40 项通过。 |
 | 本地静态门禁 | `npm run check:static` 通过。严格 OpenSpec 559 项通过，3,567 个 Markdown 文件和 4,632 条本地链接通过。浏览器项目收集桌面/移动各 2,878 项，指纹 `3f60853f028e53831806f670cf13cc92c3d2fb5f6efa22e58784336d6a15a9cf`；收集覆盖检查不代表所有用例均已执行。 |
 | 专项与读序回归 | 原子核专项 14/14 通过。傅里叶、复变函数、原子核专项合计桌面/移动 40/40 通过，均断言控制面板在 DOM 中先于 Canvas。初中杠杆专项和物理模式键盘回归桌面/移动共 32/32 通过。 |
-| 发布验收 | 等待前置傅里叶和复变函数更改发布并验证后，再按顺序推送原子核轮次。 |
+| 发布验收 | 首次提交检查 [#52691595505](https://github.com/houjibo/knowledge-visual/actions/runs/52691595505) 因交互风险索引未更新而在静态门禁失败，后续核物理桌面/移动矩阵均成功。提交 `e7642583` 刷新风险索引、页面目录和交互证据后，[#52692051455](https://github.com/houjibo/knowledge-visual/actions/runs/52692051455) 的全部作业成功。公开 manifest revision 为 `e764258307098ed2ebf64fda0b95544a51605c9b`，`site_files_modified=false`。核物理页 40,813 字节、SHA-256 `e92514faf058c26738d801ea946d793f2bf10517685cdc72cb76b791e363c9cd`，与该提交逐字节一致。真实设备、完整屏幕阅读器听读和学习者试用尚未验收。 |
 
 截图见[320px 学习页](../plans/interaction-redesign/images/university-nuclear-320-2026-12-30.png)、[320px 练习页](../plans/interaction-redesign/images/university-nuclear-practice-320-2026-12-30.png)和[1280px](../plans/interaction-redesign/images/university-nuclear-1280-2026-12-30.png)。专项用例见[浏览器测试](../../tests/browser/university-nuclear-task-first-controls.spec.js)。全站观察见[第八十二轮扫描](../plans/interaction-redesign/checks/scan-results-2026-12-30-round82.json)和[队列快照](../plans/interaction-redesign/checks/queue-2026-12-30-round82.csv)。
