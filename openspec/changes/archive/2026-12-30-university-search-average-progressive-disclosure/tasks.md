@@ -12,4 +12,4 @@
 
 - [x] 3.1 Re-run the full 396-topic scan and regenerate the same-round queue. Record target metrics and remaining risk.
 - [x] 3.2 Run focused browser tests, static checks, strict OpenSpec and relevant Markdown checks. Focused tests passed 49 with 1 local-file skip. `npm run check`, strict OpenSpec, browser-project coverage and Markdown links passed.
-- [ ] 3.3 Update the assessment, queue index and interaction audit, then commit and push after verification.
+- [x] 3.3 Update the assessment, queue index and interaction audit. Commit `4e8acea2` was pushed and passed all Actions jobs, public revision and 9 target-resource byte checks, and public desktop/mobile tests.

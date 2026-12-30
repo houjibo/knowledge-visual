@@ -1,5 +1,7 @@
 # OpenSpec
 
+[大学平均查找成本实验室分段交互](changes/archive/2026-12-30-university-search-average-progressive-disclosure/proposal.md)把五个预置情境移至第一步，并将贡献、一般规模与本机练习按需展开。320px 首态字符减少 50.6%，相关本地及公开浏览器检查通过；Actions [#52719999970](https://github.com/houjibo/knowledge-visual/actions/runs/52719999970) 七项成功，公开 revision 和九项目标资源逐字节匹配。真实设备、完整读屏与学习者试用仍待核验。
+
 [大学随机变量先预测后观察与控件复核](changes/archive/2026-12-30-university-random-variable-task-first-controls/proposal.md)已完成桌面/移动 14 项、全站检查和公开 320px Chromium 核验。Actions #52657062946 七个作业成功，公开页与本地 SHA-256 一致；OpenSpec 已归档。
 
 [大学拓扑学先预测后观察与控件复核](changes/archive/2026-12-30-topology-task-first-controls/proposal.md)已完成桌面/移动专项 18 项及公开 320px 关键路径。Actions #52652951206 七个作业成功，公开 revision `06051213`，拓扑页与本地 SHA-256 完全一致；OpenSpec 已归档。
