@@ -85,7 +85,11 @@ test('公网发布版本、万有引力及计算机和人工智能交互可用',
   await page.waitForLoadState('domcontentloaded');
   await expect(page).toHaveURL(/computer\/primary\/adjacent-swap-sort\.html/);
   await page.locator('#prediction-select').selectOption('3');
-  for (let step = 0; step < 10; step++) await page.locator('#step-button').click();
+  await expect(page.locator('#prediction-select')).toHaveValue('3');
+  for (let step = 1; step <= 10; step++) {
+    await page.locator('#step-button').click();
+    await expect(page.locator('#comparison-count')).toHaveText(String(step));
+  }
   await expect(page.locator('#prediction-status')).toContainText('预测正确');
   await expect(page.locator('#comparison-count')).toHaveText('10');
   await page.locator('#preset-select').selectOption('sorted');
@@ -120,10 +124,14 @@ test('公网发布版本、万有引力及计算机和人工智能交互可用',
   await page.locator('#order-select').selectOption('shuffled');
   await expect(page.locator('#binary-next')).toContainText('不能直接使用');
   await page.goto(new URL('computer/high/data-workbench.html', base).href, {waitUntil: 'domcontentloaded'});
-  await page.locator('#symbol-select').selectOption('han');
-  await page.locator('#byte-prediction').selectOption('3');
-  await page.locator('#check-encoding').click();
-  await expect(page.locator('#byte-list')).toContainText('E4₁₆');
+  for (const [symbol, bytes] of [['A', '1'], ['han', '3'], ['seedling', '4']]) {
+    await page.locator('#symbol-select').selectOption(symbol);
+    await page.locator('#byte-prediction').selectOption(bytes);
+    await page.locator('#check-encoding').click();
+    if (symbol === 'han') await expect(page.locator('#byte-list')).toContainText('E4₁₆');
+  }
+  await expect(page.locator('#data-cleanup-stage')).toHaveAttribute('open', '');
+  await expect(page.locator('#encoding-tally')).toContainText('3/3');
   await page.locator('#unit-decision').selectOption('divide-1000');
   await page.locator('#missing-decision').selectOption('exclude');
   await page.locator('#duplicate-decision').selectOption('single');
