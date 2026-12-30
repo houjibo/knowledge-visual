@@ -2,7 +2,7 @@
 
 **先玩一局，再看原理。** 学生打开一个主题，先看到能动的对象和一个问题。点一下就看到结果，改一个条件就能再试，想知道原因时再展开公式。
 
-[打开跷跷板挑战](demo/lever.htm)　·　[交给 GPT 6 Luna](handoff.md)　·　[详细设计](design.md)　·　[证据与复现](audit.md)　·　[396 页优先级清单](queue.csv)　·　[2026-12-30 第七十轮扫描](checks/scan-results-2026-12-30-round70.json)　·　[第七十轮队列](checks/queue-2026-12-30-round70.csv)　·　[第七十四轮扫描](checks/scan-results-2026-12-30-round74.json)　·　[第七十四轮队列](checks/queue-2026-12-30-round74.csv)
+[打开跷跷板挑战](demo/lever.htm)　·　[交给 GPT 6 Luna](handoff.md)　·　[详细设计](design.md)　·　[证据与复现](audit.md)　·　[396 页优先级清单](queue.csv)　·　[2026-12-30 第七十轮扫描](checks/scan-results-2026-12-30-round70.json)　·　[第七十轮队列](checks/queue-2026-12-30-round70.csv)　·　[第七十四轮扫描](checks/scan-results-2026-12-30-round74.json)　·　[第七十四轮队列](checks/queue-2026-12-30-round74.csv)　·　[第七十五轮扫描](checks/scan-results-2026-12-30-round75.json)　·　[第七十五轮队列](checks/queue-2026-12-30-round75.csv)
 
 ![跷跷板挑战，先从三幅图中选一幅预测](images/start-1280.png)
 
@@ -178,3 +178,7 @@
 ## 2026-12-30 第七十四轮大学拓扑学任务优先复核
 
 四主题改为键盘页签，欧拉示性数加入正四面体/正方体预测和数值反馈，三组较长说明按需展开。莫比乌斯滑块、模型计数和曲面分类更新可读状态；八题选项改为原生按钮并保持 5/8 首答门槛。桌面/移动专项 18 项通过，修改前桌面基线为 6 失败/2 通过。320px 初态字符 269→183，最长段 22 不变，页面高度 1,292→1,254px。全站 396 个主题无根级溢出，队列 B8/C56/D63/E269，目标页由 B 转 E。详见[评估记录](../../assessments/university-topology-task-first-controls-2026-12-30.md)。
+
+## 2026-12-30 第七十五轮大学随机变量先预测后观察
+
+常见分布、大数定律和中心极限定理各先给一项短预测，公式和背景说明按需展开。四主题支持语义键盘导航，练习首答锁定并保留 5/8 门槛；概率或样本条件变化会清空不兼容的旧模拟数据。专项桌面/移动共 14 项通过，改前 14 项失败。320px 首态字符 263→253，任务卡排在画布前并在 740px 视口内；全站队列 B7/C56/D63/E270。具体范围和当前未验边界见[评估记录](../../assessments/university-random-variable-task-first-controls-2026-12-30.md)。

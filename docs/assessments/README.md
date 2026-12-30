@@ -1,3 +1,4 @@
+[大学随机变量先预测后观察与控件复核](university-random-variable-task-first-controls-2026-12-30.md)记录三类预测、主题页签、模拟样本重置、练习首答和 320px 初态。桌面/移动专项 14 项通过；完整 Actions、公开字节与归档核验待完成。
 [大学拓扑学先预测后观察与控件复核](university-topology-task-first-controls-2026-12-30.md)记录欧拉示性数预测、按需展开、主题页签和测验按钮，以及桌面/移动 18 项专项、320px 初态和全站扫描。真实设备、完整屏幕阅读器与学习者试用未验收。
 [大学化学热力学先预测后验证与交互可靠性复核](university-chemistry-thermodynamics-task-first-controls-2026-12-30.md)记录 16 项桌面/移动浏览器专项、定容升温压强数值、等容/等压 P-V 轨迹、测验首次作答门槛，以及 320px 初态和全站队列变化。Actions #52639812768 七个作业成功，manifest 和线上页面字节一致；320px 公开 Chromium 关键路径通过。真实设备、完整屏幕阅读器和学习者试用尚未验收。
 [大学数理统计先猜后看与键盘交互复核](university-statistics-task-first-accessibility-2026-12-30.md)为四个模式补语义页签与方向键/Home/End，在点估计加入标准误预测并折叠评价说明，综合题改用原生按钮。桌面/移动专项 14 项通过，320px 最长可见段落减少 22.2%，四个未标记模式入口归零；页面总高度增加 116px。Actions #52632143075 七个作业全部成功，公开 manifest 与统计页 SHA-256 已核对一致；OpenSpec 已归档。
