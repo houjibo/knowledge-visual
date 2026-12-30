@@ -2,7 +2,7 @@
 
 **先玩一局，再看原理。** 学生打开一个主题，先看到能动的对象和一个问题。点一下就看到结果，改一个条件就能再试，想知道原因时再展开公式。
 
-[打开跷跷板挑战](demo/lever.htm)　·　[交给 GPT 6 Luna](handoff.md)　·　[详细设计](design.md)　·　[证据与复现](audit.md)　·　[396 页优先级清单](queue.csv)　·　[2026-12-30 第七十轮扫描](checks/scan-results-2026-12-30-round70.json)　·　[第七十轮队列](checks/queue-2026-12-30-round70.csv)　·　[第七十四轮扫描](checks/scan-results-2026-12-30-round74.json)　·　[第七十四轮队列](checks/queue-2026-12-30-round74.csv)　·　[第七十五轮扫描](checks/scan-results-2026-12-30-round75.json)　·　[第七十五轮队列](checks/queue-2026-12-30-round75.csv)　·　[第七十六轮扫描](checks/scan-results-2026-12-30-round76.json)　·　[第七十六轮队列](checks/queue-2026-12-30-round76.csv)
+[打开跷跷板挑战](demo/lever.htm)　·　[交给 GPT 6 Luna](handoff.md)　·　[详细设计](design.md)　·　[证据与复现](audit.md)　·　[396 页优先级清单](queue.csv)　·　[2026-12-30 第七十轮扫描](checks/scan-results-2026-12-30-round70.json)　·　[第七十轮队列](checks/queue-2026-12-30-round70.csv)　·　[第七十四轮扫描](checks/scan-results-2026-12-30-round74.json)　·　[第七十四轮队列](checks/queue-2026-12-30-round74.csv)　·　[第七十五轮扫描](checks/scan-results-2026-12-30-round75.json)　·　[第七十五轮队列](checks/queue-2026-12-30-round75.csv)　·　[第七十六轮扫描](checks/scan-results-2026-12-30-round76.json)　·　[第七十六轮队列](checks/queue-2026-12-30-round76.csv)　·　[第七十七轮扫描](checks/scan-results-2026-12-30-round77.json)　·　[第七十七轮队列](checks/queue-2026-12-30-round77.csv)
 
 ![跷跷板挑战，先从三幅图中选一幅预测](images/start-1280.png)
 
@@ -174,6 +174,10 @@
 
 大学化学热力学页补定容升温压强预测和按需说明，四主题提供语义键盘页签。等容图现固定体积并正确呈现压强变化，测验允许错后练习且保留首答门槛。专项桌面/移动 16 项通过。320px 加载初态可见字符 271→154，最长段 18→31，页面高度 1,403→1,182px。全站重扫 396 个主题后无根级横溢，未标记控件 37→33，队列 B9/C56/D63/E268，本页由 B 转入 E。完整范围见[评估记录](../../assessments/university-chemistry-thermodynamics-task-first-controls-2026-12-30.md)。Actions #52639812768 七个作业成功，公开页面 SHA-256 与提交一致，320px 线上 Chromium 关键路径通过。
 
+
+## 2026-12-30 第七十七轮大学级数先预测后观察
+
+扫描快照见[第七十七轮扫描](checks/scan-results-2026-12-30-round77.json)和[队列](checks/queue-2026-12-30-round77.csv)。级数页四主题改为语义页签，数项、幂级数和傅里叶各先做一题短预测，讲解按需展开。实验控件紧邻任务卡，带可读单位值；Canvas 名称随级数、函数、波形和参数变化。方波吉布斯过冲按跳幅比例计算，五谐波首态约 9%。测验每题首答后锁定，保留随机五题和 3/5 完成门槛。专项桌面/移动 14 项通过，320px 页头避开固定导航且任务和控件先于画布。初态字符 248→199，最长段保持 19，页面高度 1,120→1,175px；未标记控件由 4 降至 0。全站 396 主题根级溢出为零，B5/C56/D63/E272，本页从 B 转入 E。公开发布核验待前一轮 Actions 完成。范围与边界见[级数评估记录](../../assessments/university-series-task-first-controls-2026-12-30.md)。
 
 ## 2026-12-30 第七十四轮大学拓扑学任务优先复核
 
