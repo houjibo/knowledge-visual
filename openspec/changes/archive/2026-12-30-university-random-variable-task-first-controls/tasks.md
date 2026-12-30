@@ -14,4 +14,4 @@
 
 - [x] 3.1 Register tests and refresh the interaction evidence, scan, queue and assessment.
 - [x] 3.2 Run focused browser tests, full static checks, strict OpenSpec and Markdown checks.
-- [ ] 3.3 Push, verify Actions and public bytes, archive the change and rerun relevant checks.
+- [x] 3.3 Push, verify Actions and public bytes, archive the change and rerun relevant checks.

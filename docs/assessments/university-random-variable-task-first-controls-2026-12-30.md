@@ -19,8 +19,10 @@
 | 浏览器专项 | 修改后桌面与移动共 14 项通过，覆盖键盘页签、三类预测与重试、说明展开、模型数值、样本条件重置、首答计分及 5/8 完成边界。 |
 | 320px 加载初态 | 可见字符由 263 降至 253，减少 3.8%；最长可见段由 27 增至 30；页面总高由 1,157px 增至 1,361px。预测卡排在分布画布前，卡片底部位于 740px 视口内，预测选项均不小于 44px。 |
 | 全站扫描 | 重扫 396 个主题，根级横向溢出仍为零。未标记自制控件由 29 降至 25，涉及页面由 8 降至 7。建议队列 B7/C56/D63/E270，本页从 B 操作复核移入 E 轮换抽查。 |
-| 全站本地验证 | `npm run check:static` 退出码为 0，严格 OpenSpec 552 项通过，Markdown 检查 3,530 文件/4,551 链接通过。浏览器项目收集桌面与移动各 2,832 项，总计 5,664 项，指纹为 `bce4bd38433bb5ee21ccf4eb5c30748a2537ba10ffd4834e0e1d7a6ac70bcf53`。 |
-| 验收边界 | 专项和全站本地检查已完成。Actions 与公开页面字节核验将在推送后补录。未测真实设备、完整屏幕阅读器和学习者试用。 |
+| 全站本地验证 | `npm run check:static` 退出码为 0，严格 OpenSpec 552 项通过，Markdown 检查 3,531 文件/4,552 链接通过。浏览器项目收集桌面与移动各 2,832 项，总计 5,664 项，指纹为 `347d689af124a2a324d63578a0031f27d03506571e9ee19f5a80ac080efe6777`。 |
+| 发布验证 | Actions [#52657062946](https://github.com/houjibo/knowledge-visual/actions/runs/52657062946) 七个作业全部成功。公开 release manifest revision 为 `2995a2d3595564eb3534e27fde7d5757fe5635ce`，`site_files_modified=false`。线上页面 HTTP 200，55,167 字节，SHA-256 `de4edc1aac20cc0b9009b36f1564f575cb089835516b1c85890cd911221a75e5`，与本地逐字节一致。 |
+| 320px 线上操作 | 公开 Chromium 检查通过，四主题页签正常，三项预测均可先错后重试并给出计算反馈，练习首答锁定，页面宽度 320px 且无横向溢出；无控制台或页面异常。 |
+| 验收边界 | 专项、全站本地检查、CI 和公开页面核验已完成。未测真实设备、完整屏幕阅读器和学习者试用。 |
 
 浏览器实拍见[320px 首态](../plans/interaction-redesign/images/university-random-variable-320-2026-12-30.png)与[1280px 首态](../plans/interaction-redesign/images/university-random-variable-1280-2026-12-30.png)。
 

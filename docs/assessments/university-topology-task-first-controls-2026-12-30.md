@@ -22,4 +22,4 @@
 | 320px 线上操作 | 公开 Chromium 检查通过，预测卡排在画布前，错误后可重试，四面体/正方体数据正确，莫比乌斯 360° 状态更新，五题首答完成条件生效；无控制台或页面异常。 |
 | 验收边界 | 本轮未测真实设备、完整屏幕阅读器体验或学习者试用。 |
 
-扫描和队列见[第七十四轮扫描](../plans/interaction-redesign/checks/scan-results-2026-12-30-round74.json)与[第七十四轮队列](../plans/interaction-redesign/checks/queue-2026-12-30-round74.csv)。全量静态检查退出码为 0，严格 OpenSpec 校验 551 项通过，3,525 个 Markdown 文件和 4,541 条本地链接通过；桌面/移动项目覆盖分别为 2,825 项。OpenSpec 归档与归档后复核已完成。
+扫描和队列见[第七十四轮扫描](../plans/interaction-redesign/checks/scan-results-2026-12-30-round74.json)与[第七十四轮队列](../plans/interaction-redesign/checks/queue-2026-12-30-round74.csv)。归档后 `npm run check:static` 退出码为 0，严格 OpenSpec 校验 552 项通过，3,531 个 Markdown 文件和 4,552 条本地链接通过；浏览器项目覆盖桌面/移动各 2,832 项，指纹为 `347d689af124a2a324d63578a0031f27d03506571e9ee19f5a80ac080efe6777`。OpenSpec 归档与归档后复核已完成。
