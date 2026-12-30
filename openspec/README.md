@@ -1,3 +1,5 @@
+[初中智慧社会图书咨询加餐挑战](changes/archive/2026-12-31-ai-middle-smart-society-bonus-challenge-disclosure/proposal.md)将图书咨询规则智能体折叠为原生按需入口，保留核心三步与完整加餐流程。320px 首态文字减少 34.4%、页面高减少 25.2%，专项桌面/移动 18 项通过。Actions [#52840099286](https://github.com/houjibo/knowledge-visual/actions/runs/52840099286) 七个作业成功，公开 147 项资源核验通过，页面与三项依赖字节一致，320px 键盘开合无横溢。核心页仍在 C 阅读复核队列，真实读屏和学习者试用待核。
+
 # OpenSpec
 
 [高中信息系统工作台分阶段学习](changes/archive/2026-12-31-computer-high-information-system-staged-learning/proposal.md)已按已有学习证据逐步开放配置、观察和风险判断，并折叠挑战明细。信息系统相关桌面/移动专项 34 项中 33 项通过、1 项按发布子路径条件跳过。公开浏览器流程桌面/移动 18 项通过，Actions [#52819922109](https://github.com/houjibo/knowledge-visual/actions/runs/52819922109) 七个作业成功。公开 revision `49643d9b` 的页面、控制器与模型 SHA-256 均和本地一致。真实设备、完整读屏和学习者试用仍待人工核验。
