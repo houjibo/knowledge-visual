@@ -27,4 +27,8 @@
 - 数据采集历史、AI 活动来源与资源校验通过。工作台 HTML、课程来源和进度存储键未改。浏览器项目收集检查确认桌面与移动各 2,880 项。
 - `npm run check` 退出 0，浏览器主矩阵 5,741 项通过、15 项按套件条件跳过，全页冒烟 430 项通过，发布分组 1,994、22、2、4 项通过。严格 OpenSpec 561 项和 3,581 个 Markdown 文件 / 4,642 条本地链接通过。GitHub Actions 与公开发布检查待本次提交后验证。
 
+## 远端发布核验
+
+GitHub Actions [#52766428265](https://github.com/houjibo/knowledge-visual/actions/runs/52766428265) 七个作业全部成功，包含桌面/移动交互矩阵、发布构建、Pages 部署和独立公开站点验证。公开 manifest revision 为 `7d56d06af658054c4c4415f543a294aabf00c7ec`，`site_files_modified=false`。公开 `computer/high/assets/data-workbench.js` SHA-256 为 `deafedc9e4801a242c97a6ff6f78b315fc504ab563b4dcb0f2bbae31b5bd4187`，与本地一致。更新后的发布浏览器全套 18 项通过。
+
 未覆盖真实手机、Safari/Firefox、完整屏幕阅读器听读和学习者试用。自动检查可以验证可见状态与键盘触发路径，不能替代读屏听读或学习结果观察。

@@ -15,4 +15,4 @@
 
 - [x] 3.1 Register browser tests and refresh scan, queue, inventory, interaction evidence and assessment.
 - [x] 3.2 Run full static checks, strict OpenSpec, Markdown link checks and focused browser regression. `npm run check:static` passed, including 556 strict OpenSpec items and 3,552 Markdown files / 4,602 local links. Focused Playwright passed 14/14 desktop/mobile cases.
-- [ ] 3.3 Push after the preceding deployment is verified, confirm Actions and public bytes, archive the change and rerun checks.
+- [x] 3.3 Push, verify Actions and public bytes, and archive. Actions #52766428265 passed all seven jobs. The public manifest is `7d56d06af658054c4c4415f543a294aabf00c7ec`; the crystal page SHA matches the local file.

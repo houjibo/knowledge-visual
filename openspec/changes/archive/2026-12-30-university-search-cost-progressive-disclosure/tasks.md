@@ -9,4 +9,4 @@
 
 - [x] 2.1 生成全站窄屏测量，更新队列和评估文档
 - [x] 2.2 运行 `npm run check:browser-projects`、全量 `npm run check`、严格 OpenSpec、Markdown 链接和 `git diff --check`
-- [ ] 2.3 提交推送并验证 GitHub Actions、发布 revision 和目标资源
+- [x] 2.3 提交推送并验证 Actions、公开 revision 和目标资源。Actions #52766428265 七个作业成功，公开 manifest revision `7d56d06af658054c4c4415f543a294aabf00c7ec`，查找成本脚本公开 SHA 与本地一致。

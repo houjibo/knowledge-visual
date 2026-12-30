@@ -14,4 +14,4 @@
 
 - [x] 3.1 运行工作台、AI 活动桌面/移动专项和相关历史检查，并确认通过
 - [x] 3.2 运行 `npm run check`、`openspec validate --all --strict`、Markdown 链接和 `git diff --check`
-- [ ] 3.3 提交推送并验证 GitHub Actions、发布 revision 和目标公开资源
+- [x] 3.3 提交推送并验证 Actions、公开 revision 和目标资源。Actions #52766428265 七个作业成功，公开 manifest revision `7d56d06af658054c4c4415f543a294aabf00c7ec`，工作台脚本公开 SHA 与本地一致。

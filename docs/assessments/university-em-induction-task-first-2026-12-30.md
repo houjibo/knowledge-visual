@@ -22,7 +22,7 @@
 | 全站扫描 | 396 个主题无根级溢出。未标记控件 17→13，涉及页 5→4。队列 B5/C56/D63/E272 调整为 B4/C56/D63/E273，本页由 B 转入 E 类轮换抽查。 |
 | 浏览器项目收集 | 桌面/移动各 2,851 项，总计 5,702 项；指纹 `24f2bae0d6b77f0e965443e653d2b9a9cc4ee2c45246d2097483c831d0387e24`。收集检查不代表全量用例均执行。 |
 | 完整门禁 | `npm run check:static` 退出码为 0，页面结构、严格 OpenSpec、Markdown 链接和项目索引检查通过。专项 Playwright 桌面/移动 14 项通过。 |
-| 发布验证 | 等待级数迭代前置发布完成后推送本轮，再核对 Actions、manifest 与页面字节。 |
+| 发布验证 | Actions [#52766428265](https://github.com/houjibo/knowledge-visual/actions/runs/52766428265) 七个作业全部成功。公开 manifest revision `7d56d06af658054c4c4415f543a294aabf00c7ec` 且 `site_files_modified=false`。电磁感应页公开 SHA-256 `e259a9fee7e8ad8b41647cf8e05600462243531239da93373256b9d984d44141`，与本地完全一致。 |
 | 验收边界 | 未测真实手机、完整屏幕阅读器听读和真实学习者试用。 |
 
 浏览器截图见[320px](../plans/interaction-redesign/images/university-em-induction-320-2026-12-30.png)和[1280px](../plans/interaction-redesign/images/university-em-induction-1280-2026-12-30.png)。专项用例见[浏览器测试](../../tests/browser/university-em-induction-task-first.spec.js)。扫描与队列见[第七十八轮扫描](../plans/interaction-redesign/checks/scan-results-2026-12-30-round78.json)和[第七十八轮队列](../plans/interaction-redesign/checks/queue-2026-12-30-round78.csv)。

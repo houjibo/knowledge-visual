@@ -20,7 +20,7 @@
 | 320px 初态 | 任务卡位于 Canvas 前，卡片底部约 504px，页头低于固定导航，根级宽度为 320px。全站扫描字符为 265，较原 251 增加 14；最长段由 21 增至 27；页面高从 1,276px 增至 1,518px。增加任务、控件标签和短状态反馈后页面更长，长解释已折叠。 |
 | 全站扫描 | 396 个主题，根级横向溢出为零，未标记自制控件由 25 降至 21，涉及页由 7 降至 6。建议队列 B6/C56/D63/E271，本页从 B 移入 E。 |
 | 全站本地验证 | `npm run check:static` 退出码为 0；严格 OpenSpec 553 项通过；Markdown 检查 3,537 个文件、4,565 条链接通过。浏览器项目收集桌面/移动各 2,837 项，总计 5,674 项，指纹 `2c9df29c03803eddb87b280f075782b9c70c33164f188401303099d7c81d5c67`。 |
-| 发布验证 | 待推送后记录 Actions、公开页面字节和 320px 操作。 |
+| 发布验证 | Actions [#52766428265](https://github.com/houjibo/knowledge-visual/actions/runs/52766428265) 七个作业全部成功。公开 manifest revision `7d56d06af658054c4c4415f543a294aabf00c7ec` 且 `site_files_modified=false`。线性方程组页公开 SHA-256 `da7aa48f5088e2d7e94cb2a358073752e4f48d13466b0b4cb3cf20a65fc109bb`，与本地完全一致。 |
 | 验收边界 | 未测真实设备、完整屏幕阅读器或学习者试用。 |
 
 浏览器实拍见[320px](../plans/interaction-redesign/images/university-linear-systems-320-2026-12-30.png)和[1280px](../plans/interaction-redesign/images/university-linear-systems-1280-2026-12-30.png)。扫描与队列见[第七十六轮扫描](../plans/interaction-redesign/checks/scan-results-2026-12-30-round76.json)和[第七十六轮队列](../plans/interaction-redesign/checks/queue-2026-12-30-round76.csv)。专项回归见[浏览器测试](../../tests/browser/university-linear-systems-task-first-controls.spec.js)及[有符号输入回归](../../tests/browser/university-linear-system-signed-input.spec.js)。

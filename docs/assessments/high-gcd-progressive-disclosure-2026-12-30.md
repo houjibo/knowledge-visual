@@ -33,5 +33,6 @@
 - Actions [#52753651018](https://github.com/houjibo/knowledge-visual/actions/runs/52753651018) 的 core-checks、桌面/移动浏览器、构建和 Pages 部署均成功。公开核验作业在 10 分钟时限耗尽后被取消。工作流核验时限现提高到 20 分钟，原因是该作业还需在独立 runner 安装依赖和 Chromium。
 - 公网浏览器复测发现通用验收流程仍按旧初态访问被折叠的整理任务。已更新为先正确预测三种 UTF-8 符号，并逐步断言相邻交换排序比较次数。修正后的全量公网浏览器 18 项在 desktop/mobile 通过，目标 manifest revision 为 `1c5a5a8ec36d1c543ff5644e040559049be65191`。独立资源脚本在本机两次遇到 TLS 握手超时，完整资源核对仍交由延长时限的 CI 作业完成。
 - Actions [#52763465261](https://github.com/houjibo/knowledge-visual/actions/runs/52763465261) 在静态门禁发现发布浏览器测试计数历史 SHA 尚未重绑。已加入精确历史还原，并更新当前哈希。修复后的 `npm run check:static` 563 项通过，测量采集校验、严格 OpenSpec 563 项、3,591 份 Markdown/4,657 条本地链接和 `git diff --check` 均通过。
+- 最终 Actions [#52766428265](https://github.com/houjibo/knowledge-visual/actions/runs/52766428265) 七个作业全部成功，包含桌面/移动浏览器、core release、构建、部署和公开核验。公开 revision 为 `7d56d06af658054c4c4415f543a294aabf00c7ec`，`site_files_modified=false`。公开 GCD 脚本 `computer/high/assets/gcd-algorithm.js` SHA-256 `ec238dbe82763af41549db0d811937ef57bd24755ebb4114fd60a88b4d896f3c` 与本地一致。发布专用浏览器 18 项全部通过，公开资源脚本验证 147 项资源。
 
 真实手机、Safari/Firefox、完整屏幕阅读器听读和学习者试用仍未覆盖。自动化验证不能说明学生兴趣或算法迁移。

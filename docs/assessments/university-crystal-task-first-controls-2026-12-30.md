@@ -23,7 +23,7 @@
 | 全站扫描 | 396 个主题，根级横向溢出 0。未标记自制控件 13→9，相关页面 4→3。队列 B4/C56/D63/E273 调整为 B3/C56/D63/E274，本页从 B 类操作复核转入 E 类轮换抽查。 |
 | 浏览器项目收集 | 桌面/移动各 2,858 项，总计 5,716 项，指纹 `19cdc4842f87db4406e24216447d8aea72df90ff725f18669c2d2091c9ee7791`。此项检查确认收集覆盖，不表示所有项目用例均已执行。 |
 | 完整本地门禁 | `npm run check:static` 通过。严格 OpenSpec 556 项通过，3,552 个 Markdown 文件和 4,602 条本地链接通过。专项 Playwright 14/14 通过。 |
-| 发布验证 | 功能提交为 `a838dbb9`。等待电磁感应前置提交部署验收后再推送，并核对 Actions、公开 manifest 和晶体页字节。 |
+| 发布验证 | Actions [#52766428265](https://github.com/houjibo/knowledge-visual/actions/runs/52766428265) 七个作业全部成功。公开 manifest revision `7d56d06af658054c4c4415f543a294aabf00c7ec` 且 `site_files_modified=false`。晶体页公开 SHA-256 `880a8f0a0cd6581bf25a6e23c93f2ab265d3b4163e2c57e325a2f8a9545aaed1`，与本地完全一致。 |
 | 验收边界 | 已完成本地桌面、移动视口和 Chromium 截图核对。真实手机、完整屏幕阅读器听读和学习者试用仍未验收。 |
 
 窄屏截图见[320px](../plans/interaction-redesign/images/university-crystal-320-2026-12-30.png)，桌面截图见[1280px](../plans/interaction-redesign/images/university-crystal-1280-2026-12-30.png)。专项用例见[浏览器测试](../../tests/browser/university-crystal-task-first.spec.js)。扫描快照见[第七十九轮扫描](../plans/interaction-redesign/checks/scan-results-2026-12-30-round79.json)和[第七十九轮队列](../plans/interaction-redesign/checks/queue-2026-12-30-round79.csv)。

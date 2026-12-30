@@ -27,6 +27,6 @@
 - 查找成本旧专项和新 disclosure 专项桌面/移动共 38 项通过、2 项按配置跳过。覆盖 320px 无溢出、键盘开合、轨迹后展开、错误答案不提前打开、正确答案后展开、新输入重置和模型缺失静态回退。
 - `npm run check:browser-projects` 检查 desktop/mobile 各 2,883 项，共 5,766 项，指纹为 `6415bbd6f6a618d0caf7a394fa1cd6a3e886ca017538f4e3956d76fe6cf00610`。全量 `npm run check` 完成，静态/OpenSpec 等 562 项通过，主浏览器矩阵 5,750 项通过、16 项按项目配置跳过，冒烟 430 项通过，发布浏览器组依次为 1,997、22、2、4 项通过。
 - 发布包验证在第一次检查尚未就绪后重试成功，核对 revision `2313012228be278e21f3178bdfa766a31b8f4ee8` 和 48 个公开资源。严格 OpenSpec、课程来源交叉表、测量历史、Markdown 本地链接与 `git diff --check` 均通过。
-- GitHub Actions 和托管页面对应的提交/资源哈希仍待推送后核验。本地全量门禁成功不能替代远端构建与部署检查。
+- GitHub Actions [#52766428265](https://github.com/houjibo/knowledge-visual/actions/runs/52766428265) 七个作业全部成功，包含 desktop/mobile、发布构建、Pages 部署和独立公开站点核验。公开 manifest revision 为 `7d56d06af658054c4c4415f543a294aabf00c7ec`，`site_files_modified=false`。公开 `computer/uni/assets/search-cost.js` SHA-256 `365540433af83add06f802204c736d3631f6adda27082ec2d131051dcf8d415e` 与本地逐字节一致。
 
 真实手机、Safari/Firefox、完整屏幕阅读器听读和学习者试用仍未覆盖。自动化可核对交互路径与布局，不能推断学生兴趣或迁移学习表现。
