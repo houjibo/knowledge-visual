@@ -1,0 +1,18 @@
+## 1. Baseline and tests
+
+- [x] 1.1 Add desktop/mobile tests for semantic tabs, prediction, time controls, quiz answers and 320px layout.
+- [x] 1.2 Run the current-page baseline. All 14 desktop/mobile cases failed, exposing missing tab semantics, no prediction or time control, unnamed sliders, non-native quiz options and Canvas-first mobile order.
+
+## 2. Interaction implementation
+
+- [x] 2.1 Convert mode navigation and quiz options to keyboard-accessible native controls.
+- [x] 2.2 Add a retryable short prediction, direct time control and folded explanations.
+- [x] 2.3 Label decay controls and synchronize Canvas/model summaries.
+- [x] 2.4 Preserve the decay formula, four-question quiz, first-answer scoring, 3/4 threshold and `nuclear` completion key.
+- [x] 2.5 Focused desktop/mobile Playwright passed 14/14 cases, including exact half-life and 1/8 timing, play/pause stability and 320px DOM reading order.
+
+## 3. Evidence and delivery
+
+- [ ] 3.1 Register browser tests and refresh scan, queue, inventory, interaction evidence and assessment.
+- [ ] 3.2 Run full static checks, strict OpenSpec, Markdown link checks and focused browser regression.
+- [ ] 3.3 Push after the preceding release is verified, confirm Actions and public bytes, archive the change and rerun checks.
