@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：396；已登记部分交互证据：321；尚未登记：75。
+主题总数：396；已登记部分交互证据：322；尚未登记：74。
 
 ## 已登记部分交互证据
 
@@ -665,6 +665,8 @@
   - 四主题键盘语义页签，马尔可夫链/泊松过程/布朗运动短预测和即时反馈，模型说明按需展开，四个范围输入具名并播报读数，练习原生选项与主动下一题，保留原模型和 5/8 首答完成规则，320px/390px 无横向溢出和操作目标至少 44px。真实设备、完整屏幕阅读器和学习者试用未验收。 [university-stochastic-process-task-first.spec.js](../../tests/browser/university-stochastic-process-task-first.spec.js)、[university-markov-stationary-correctness.spec.js](../../tests/browser/university-markov-stationary-correctness.spec.js)、[university-poisson-simulation-consistency.spec.js](../../tests/browser/university-poisson-simulation-consistency.spec.js)、[university-brownian-distance-correctness.spec.js](../../tests/browser/university-brownian-distance-correctness.spec.js)
 - [实对称矩阵的谱分解 · 大学数学互动可视化](../../math/uni/symmetric-spectral.html)
   - 桌面与移动视口核验不同实根、有理与无理特征值、标量重根、零矩阵、零向量、精确正交投影与谱重构、预测完成条件、无效输入、320px、键盘、文件直开及发布子路径；模型限 2×2 与 −5 到 5 对称整数矩阵，真实学习者及完整屏幕阅读器待核。 [university-symmetric-spectral-decomposition.spec.js](../../tests/browser/university-symmetric-spectral-decomposition.spec.js)
+- [拓扑学入门 · 互动可视化](../../math/uni/topology.html)
+  - 四主题语义页签和方向键/Home/End、320px 下欧拉预测先于画布、错后重试及四面体/正方体 V−E+F 反馈、三组说明键盘折叠、选择器数据同步、莫比乌斯滑块与画布摘要、动画按下状态、八题按钮键盘作答、反馈与切题焦点恢复、5/8 首答完成边界。真实设备、完整屏幕阅读器和学习者试用未验收。 [university-topology-task-first-controls.spec.js](../../tests/browser/university-topology-task-first-controls.spec.js)
 - [矢量分析 · 梯度 散度 旋度 · 互动可视化](../../math/uni/vector-calculus.html)
   - 在 320px 与 390px 视口检查矢量分析、激光原理和光电效应画布边界及实际参数反馈，并验证模式按钮键盘切换。 [responsive-canvas-layout-round3.spec.js](../../tests/browser/responsive-canvas-layout-round3.spec.js)
 - [交变电流 · 高中物理互动可视化](../../physics/high/alternating-current.html)
@@ -957,7 +959,6 @@
 - [随机变量及其分布 · 互动可视化](../../math/uni/random-variable.html)
 - [级数 · 互动可视化](../../math/uni/series.html)
 - [矩形矩阵的奇异值分解 · 大学数学互动可视化](../../math/uni/svd.html)
-- [拓扑学入门 · 互动可视化](../../math/uni/topology.html)
 - [光现象 - 初中物理互动可视化](../../physics/middle/light.html)
 - [玻尔原子模型 - 大学物理互动可视化](../../physics/uni/atom-physics.html)
 - [电磁感应 · 互动可视化](../../physics/uni/em-induction.html)
