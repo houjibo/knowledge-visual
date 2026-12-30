@@ -14,7 +14,7 @@
 - [生成式 AI 与公共通知 · 高中人工智能](../../ai/high/generative-public-notices.html)
   - 比较两种输入的脚本生成样例，核对技术特点、来源、人工审核与乘客影响，验证目录进度、窄屏和写入失败重试。 [high-ai-generative-public-notices.spec.js](../../tests/browser/high-ai-generative-public-notices.spec.js)
 - [分类阈值与误报漏报实验室 · 高中人工智能](../../ai/high/threshold-errors.html)
-  - 桌面与移动视口核对虚构工件分值、阈值4/9/13、四格结果、精确率和召回率、先预测后揭晓、两种目标判断、保存失败与损坏、首页搜索、320px键盘、file直开及发布子路径；真实模型、设备、完整屏幕阅读器和学习效果未验收。 [high-ai-threshold-errors.spec.js](../../tests/browser/high-ai-threshold-errors.spec.js)
+  - 桌面与移动视口核对阈值4/9/13、四格结果、精确率/召回率、先预测后揭晓、目标判断和进度边界；独立试点挑战与模型依据改为默认折叠，Enter/Space可展开收起；保留保存失败、首页搜索、文件直开、发布子路径及320px无溢出。真实质检模型、设备、完整屏幕阅读器和学习效果未验收。 [high-ai-threshold-errors.spec.js](../../tests/browser/high-ai-threshold-errors.spec.js)
 - [训练与测试集实验室 · 高中人工智能训练集和留出测试集样本及分类阈值](../../ai/high/train-test-generalization.html)
   - 桌面与移动浏览器验证固定样本下训练/测试准确率、测试标签揭示、调参警示、键盘阈值、进度存储拒绝和高中目录计数；现实数据代表性、真实设备和整页屏幕阅读器未验收。 [high-ai-train-test-visualization.spec.js](../../tests/browser/high-ai-train-test-visualization.spec.js)
 - [AI 应用识别实验室 · 初中人工智能](../../ai/middle/ai-application-recognition.html)
