@@ -13,6 +13,6 @@
 
 ## 3. Evidence and delivery
 
-- [ ] 3.1 Register tests and refresh scan, queue, inventory, interaction evidence and assessment.
-- [ ] 3.2 Run full static checks, strict OpenSpec, Markdown link checks and focused browser regression.
+- [x] 3.1 Register tests and refresh scan, queue, inventory, interaction evidence and assessment.
+- [x] 3.2 Run full static checks, strict OpenSpec, Markdown link checks and focused browser regression.
 - [ ] 3.3 Push after the preceding release is verified, confirm Actions and public bytes, archive the change and rerun checks.

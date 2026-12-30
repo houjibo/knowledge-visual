@@ -123,6 +123,42 @@ test('五题测验锁首答并保留三题正确完成门槛', async ({page}) =>
   expect(await page.evaluate(() => window.seriesProgressMarks)).toEqual(['series']);
 });
 
+test('实验动画可手动停止，离开主题时清理计时器', async ({page}) => {
+  await page.goto('/math/uni/series.html');
+  const seriesAnimation = page.locator('#btnAnimate');
+  const itemCount = page.locator('#sliderN');
+  await seriesAnimation.click();
+  await expect(seriesAnimation).toHaveAttribute('aria-pressed', 'true');
+  await expect(seriesAnimation).toContainText('停止');
+  await page.waitForTimeout(220);
+  const advancedItems = Number(await itemCount.inputValue());
+  expect(advancedItems).toBeGreaterThan(1);
+  await seriesAnimation.click();
+  await expect(seriesAnimation).toHaveAttribute('aria-pressed', 'false');
+  const stoppedItems = await itemCount.inputValue();
+  await page.waitForTimeout(180);
+  await expect(itemCount).toHaveValue(stoppedItems);
+
+  await seriesAnimation.click();
+  await page.waitForTimeout(180);
+  await page.getByRole('tab', {name: '幂级数'}).click();
+  await expect(seriesAnimation).toHaveAttribute('aria-pressed', 'false');
+  const currentItems = await itemCount.inputValue();
+  await page.waitForTimeout(180);
+  await expect(itemCount).toHaveValue(currentItems);
+
+  const waveAnimation = page.locator('#btnWaveAnimate');
+  await page.getByRole('tab', {name: '傅里叶级数'}).click();
+  await waveAnimation.click();
+  await expect(waveAnimation).toHaveAttribute('aria-pressed', 'true');
+  await page.waitForTimeout(180);
+  await page.getByRole('tab', {name: '互动练习'}).click();
+  await expect(waveAnimation).toHaveAttribute('aria-pressed', 'false');
+  const harmonics = await page.locator('#sliderHarm').inputValue();
+  await page.waitForTimeout(180);
+  await expect(page.locator('#sliderHarm')).toHaveValue(harmonics);
+});
+
 test('320px 先看到任务和控制，页头避开导航且无横向溢出', async ({page}) => {
   await page.setViewportSize({width: 320, height: 740});
   await page.goto('/math/uni/series.html');
