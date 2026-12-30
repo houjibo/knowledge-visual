@@ -27,7 +27,7 @@
 - [桌面 1280px](evidence/middle-ai-smart-society-bonus-1280.png)
 - [移动 320px](evidence/middle-ai-smart-society-bonus-320.png)
 
-自动化回归覆盖默认折叠、摘要可聚焦、Enter 展开、Space 收起、核心任务可用、规则设置、六请求评估、模型资源缺失回退及文件/发布子路径。本地相关浏览器测试 18 项通过。历史资源检查 `python3 scripts/check_library_agent.py` 通过。以上是自动化与截图复核，不代表真实设备、完整屏幕阅读器听读或学习者试用已验收。
+自动化回归覆盖默认折叠、摘要可聚焦、Enter 展开、Space 收起、核心任务可用、规则设置、六请求评估、模型资源缺失回退及文件/发布子路径。本地相关浏览器测试 18 项通过。历史资源检查 `python3 scripts/check_library_agent.py` 通过。全站第 89 轮扫描绑定代码 revision `a19c8676e42006fa9c2175cf2b755bf2c0546655`，记录 `site_files_modified=false`。396 个主题零横溢和零未标记控件，本页由 C 队列首位降至第 15 位但仍在 C 类。扫描与队列见[第 89 轮结果](../plans/interaction-redesign/checks/scan-results-2026-12-31-round89.json)和[队列](../plans/interaction-redesign/checks/queue-2026-12-31-round89.csv)。以上是自动化与截图复核，不代表真实设备、完整屏幕阅读器听读或学习者试用已验收。
 
 ## 后续门槛
 
