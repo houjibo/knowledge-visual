@@ -25,6 +25,7 @@
 | 浏览器项目收集 | 桌面/移动各 2,865 项，总计 5,730 项，指纹 `b365a35b9ef8ce4947b0f84dcfc0cd8357c15ecee04b4cf21facf05a3656b715`。收集覆盖检查不表示所有用例均已执行。 |
 | 本地静态门禁 | `npm run check:static` 通过。严格 OpenSpec 557 项通过，3,557 个 Markdown 文件和 4,612 条本地链接通过。 |
 | 发布验收 | 等待前置部署完成后推送本轮，再核对 Actions、manifest 和页面字节。 |
+| DOM 读序补充 | 后续检查发现纯 CSS 前移不能保证虚拟浏览顺序。控制面板现已重排到 DOM 中对应 Canvas 之前，独立断言纳入三页共用专项，40 项通过；完整屏幕阅读器听读仍未验收。 |
 | 验收边界 | 已核对本地 Chromium 桌面、移动截图和窄屏行为。真实手机、完整屏幕阅读器听读和学习者试用仍未验收。 |
 
 截图见[320px 学习页](../plans/interaction-redesign/images/university-fourier-320-2026-12-30.png)、[320px 练习页](../plans/interaction-redesign/images/university-fourier-practice-320-2026-12-30.png)和[1280px](../plans/interaction-redesign/images/university-fourier-1280-2026-12-30.png)。专项用例见[浏览器测试](../../tests/browser/university-fourier-task-first-controls.spec.js)。全站观察见[第八十轮扫描](../plans/interaction-redesign/checks/scan-results-2026-12-30-round80.json)和[队列快照](../plans/interaction-redesign/checks/queue-2026-12-30-round80.csv)。本地完整静态门禁待本记录更新后复跑，公开发布验收待前置部署完成后进行。

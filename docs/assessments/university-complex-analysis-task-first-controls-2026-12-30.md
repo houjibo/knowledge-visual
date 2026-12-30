@@ -24,6 +24,7 @@
 | 浏览器项目收集 | 桌面/移动各 2,871 项，总计 5,742 项，指纹 `0877fe499dd42c04bcf1cb2a05aadfe0d5f77e74acf6ea99e45b3c5a74e0c4bd`。该检查验证收集清单，不表示所有用例均已执行。 |
 | 本地静态门禁 | `npm run check:static` 通过。严格 OpenSpec 558 项、3,562 个 Markdown 文件和 4,622 条本地链接通过。数学复数运算模型和浏览器专项 12/12 通过。 |
 | 发布验收 | 等待傅里叶发布完成后推送本轮，再核对 Actions、manifest 和线上页面字节。 |
+| DOM 读序补充 | 后续检查发现纯 CSS 前移不能保证虚拟浏览顺序。控制面板现已重排到 DOM 中对应 Canvas 之前，独立断言纳入三页共用专项，40 项通过；完整屏幕阅读器听读仍未验收。 |
 | 验收边界 | 已核对本地 Chromium 桌面与 320px 截图。真实手机、完整屏幕阅读器听读和学习者试用尚未验收。 |
 
 截图见[320px 学习页](../plans/interaction-redesign/images/university-complex-analysis-320-2026-12-30.png)、[320px 指数映射练习](../plans/interaction-redesign/images/university-complex-analysis-practice-320-2026-12-30.png)和[1280px](../plans/interaction-redesign/images/university-complex-analysis-1280-2026-12-30.png)。专项用例见[浏览器测试](../../tests/browser/university-complex-analysis-task-first-controls.spec.js)。全站观察见[第八十一轮扫描](../plans/interaction-redesign/checks/scan-results-2026-12-30-round81.json)和[队列快照](../plans/interaction-redesign/checks/queue-2026-12-30-round81.csv)。

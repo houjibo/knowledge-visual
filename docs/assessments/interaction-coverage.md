@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：396；已登记部分交互证据：328；尚未登记：68。
+主题总数：396；已登记部分交互证据：329；尚未登记：67。
 
 ## 已登记部分交互证据
 
@@ -808,6 +808,8 @@
   - 比较低速线性阻力的速度分量、方向和终端条件。 [university-linear-drag.spec.js](../../tests/browser/university-linear-drag.spec.js)
   - 计算二维恒力做功的分量、总功和倍增关系。 [university-scalar-work.spec.js](../../tests/browser/university-scalar-work.spec.js)
   - 首屏调参观察先向右后向左的速度反转，按需展开运动方程与五个补充实验；从首页任务和历史片段进入，覆盖键盘、文件直开、无脚本回退与不写课程完成记录。 [task-first-mechanics-exploration-round12.spec.js](../../tests/browser/task-first-mechanics-exploration-round12.spec.js)
+- [原子核物理 · 大学物理互动可视化](../../physics/uni/nuclear.html)
+  - 三个语义模式页签及键盘导航；三个半衰期剩余比例预测可错后重试；衰变类型、半衰期、核数滑杆名称/单位值和 Canvas 摘要；半衰期与 N₀/8 时间控制、播放/暂停和离开练习/后台暂停；四题原生按钮首答锁定、全部作答后提交和 3/4 完成门槛；两组概念折叠、320px DOM 任务顺序和无横溢。真实设备、完整屏幕阅读器和学习者试用未验收。 [university-nuclear-task-first-controls.spec.js](../../tests/browser/university-nuclear-task-first-controls.spec.js)
 - [相变与临界现象 · 大学物理互动可视化](../../physics/uni/phase-transitions.html)
   - 五个大学物理主题的顶层模式键盘切换、可见面板与焦点；未核验主题内容或内部交互。 [university-physics-mode-accessibility.spec.js](../../tests/browser/university-physics-mode-accessibility.spec.js)
   - 五个大学物理同构测验键盘答题、修改答案、计分及保存异常重试；不代表教学内容或其他交互已全面核验。 [university-physics-quiz-accessibility.spec.js](../../tests/browser/university-physics-quiz-accessibility.spec.js)
@@ -969,5 +971,4 @@
 - [矩形矩阵的奇异值分解 · 大学数学互动可视化](../../math/uni/svd.html)
 - [光现象 - 初中物理互动可视化](../../physics/middle/light.html)
 - [玻尔原子模型 - 大学物理互动可视化](../../physics/uni/atom-physics.html)
-- [原子核物理 · 大学物理互动可视化](../../physics/uni/nuclear.html)
 - [共享传动轴工坊模拟 · 模拟世界](../../simulation-world/line-shaft-workshop.html)
