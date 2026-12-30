@@ -24,7 +24,11 @@ test('challenge route and model notes open by keyboard when requested', async ({
   await expect(page.locator('#challenge-progress')).toHaveAttribute('max', '7');
   await expect(page.locator('#challenge-progress')).toHaveJSProperty('value', 0);
   await expect(page.locator('#challenge-count')).toHaveText('0/7');
+  await expect(page.locator('#configure-stage')).toBeHidden();
+  await expect(page.locator('#observation-stage')).toBeHidden();
+  await expect(page.locator('#risk-stage')).toBeHidden();
   await expect(page.locator('#completion-guide')).not.toHaveAttribute('open', '');
+  await expect(page.locator('#challenge-evidence')).not.toHaveAttribute('open', '');
   await expect(page.locator('#model-details')).not.toHaveAttribute('open', '');
 
   const guideSummary = page.locator('#completion-guide summary');
@@ -38,9 +42,63 @@ test('challenge route and model notes open by keyboard when requested', async ({
   await page.locator('#model-details summary').click();
   await expect(page.locator('#model-details')).toHaveAttribute('open', '');
   await expect(page.getByRole('link', {name: 'NIST 访问控制术语'})).toBeVisible();
+  const evidenceSummary = page.locator('#challenge-evidence summary');
+  await evidenceSummary.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#challenge-evidence')).toHaveAttribute('open', '');
+  await expect(page.locator('#challenge-list li')).toHaveCount(7);
+  await page.keyboard.press('Space');
+  await expect(page.locator('#challenge-evidence')).not.toHaveAttribute('open', '');
   const sizes = await page.evaluate(() => ({content: document.documentElement.scrollWidth,
     viewport: document.documentElement.clientWidth}));
   expect(sizes.content).toBeLessThanOrEqual(sizes.viewport);
+});
+
+test('错答保留第一站，正确辨析后按顺序开放后续阶段', async ({page}) => {
+  await page.goto(topic);
+  await page.locator('#element-input').selectOption('request');
+  await page.locator('#element-rule').selectOption('inventory');
+  await page.locator('#element-data').selectOption('policy');
+  await page.locator('#element-output').selectOption('decision');
+  await page.locator('#check-elements').click();
+  await expect(page.locator('#elements-status')).toContainText('尚未放对');
+  await expect(page.locator('#configure-stage')).toBeHidden();
+
+  await correctElements(page);
+  await expect(page.locator('#configure-stage')).toBeVisible();
+  await expect(page.locator('#observation-stage')).toBeHidden();
+  await expect(page.locator('#risk-stage')).toBeHidden();
+  await expect(page.locator('#journey-status')).toContainText('第二站已开启');
+});
+
+test('首个请求开放观察台，权限绕过开放修复题且重置保留已解锁阶段', async ({page}) => {
+  await page.goto(topic);
+  await correctElements(page);
+  await page.locator('#connection').selectOption('offline');
+  await run(page, 'borrowed', 'S-01', 'borrow');
+  await expect(page.locator('#prediction-status')).toContainText('预测未通过');
+  await expect(page.locator('#observation-stage')).toBeVisible();
+  await expect(page.locator('#risk-stage')).toBeHidden();
+
+  await page.locator('#connection').selectOption('online');
+  await page.locator('#access-check').selectOption('off');
+  await run(page, 'restocked', 'S-01', 'restock');
+  await expect(page.locator('#risk-stage')).toBeVisible();
+  await expect(page.locator('#risk-decision')).toBeEnabled();
+  await page.locator('#reset-state').click();
+  await expect(page.locator('#configure-stage')).toBeVisible();
+  await expect(page.locator('#observation-stage')).toBeVisible();
+  await expect(page.locator('#risk-stage')).toBeVisible();
+  await expect(page.locator('#stock-count')).toHaveText('2 本');
+});
+
+test('脚本未加载时各阶段学习材料仍在静态页面中', async ({page}) => {
+  await page.route('**/*.js', route => route.abort());
+  await page.goto(topic);
+  await expect(page.locator('#configure-stage')).toBeVisible();
+  await expect(page.locator('#observation-stage')).toBeVisible();
+  await expect(page.locator('#risk-stage')).toBeVisible();
+  await expect(page.locator('#challenge-progress')).toBeVisible();
 });
 
 test('challenge meter advances only for correctly completed evidence', async ({page}) => {

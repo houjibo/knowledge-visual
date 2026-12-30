@@ -17,6 +17,7 @@ async function correctElements(page) {
 }
 
 async function run(page, actor, action, prediction) {
+  if (await page.locator('#configure-stage').isHidden()) await correctElements(page);
   await page.locator('#request-actor').selectOption(actor);
   await page.locator('#request-action').selectOption(action);
   await page.locator('#outcome-prediction').selectOption(prediction);
@@ -103,6 +104,7 @@ test('permission check blocks student write and unsafe configuration exposes a c
 
 test('offline never reaches rules and boundary stock cases do not fabricate writes', async ({page}) => {
   await page.goto(topic);
+  await correctElements(page);
   await page.locator('#connection').selectOption('offline');
   await run(page, 'S-01', 'borrow', 'offline');
   await expect(page.locator('#flow [data-stage="network"]')).toHaveClass(/blocked/);
@@ -180,6 +182,7 @@ test('320px keyboard route shows a readable vertical flow without overflow', asy
   await page.setViewportSize({width: 320, height: 720});
   await page.emulateMedia({reducedMotion: 'reduce'});
   await page.goto(topic);
+  await correctElements(page);
   await page.locator('#outcome-prediction').selectOption('borrowed');
   await page.locator('#run-request').focus();
   await page.keyboard.press('Enter');

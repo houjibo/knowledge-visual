@@ -2,7 +2,7 @@
 
 **先玩一局，再看原理。** 学生打开一个主题，先看到能动的对象和一个问题。点一下就看到结果，改一个条件就能再试，想知道原因时再展开公式。
 
-[打开跷跷板挑战](demo/lever.htm)　·　[交给 GPT 6 Luna](handoff.md)　·　[详细设计](design.md)　·　[证据与复现](audit.md)　·　[396 页优先级清单](queue.csv)　·　[最新第八十七轮扫描](checks/scan-results-2026-12-31-round87.json)　·　[第八十七轮队列](checks/queue-2026-12-31-round87.csv)
+[打开跷跷板挑战](demo/lever.htm)　·　[交给 GPT 6 Luna](handoff.md)　·　[详细设计](design.md)　·　[证据与复现](audit.md)　·　[396 页优先级清单](queue.csv)　·　[最新第八十八轮扫描](checks/scan-results-2026-12-31-round88.json)　·　[第八十八轮队列](checks/queue-2026-12-31-round88.csv)
 
 ![跷跷板挑战，先从三幅图中选一幅预测](images/start-1280.png)
 
@@ -231,3 +231,7 @@
 ## 2026-12-31 第八十七轮高中算法流程图分阶段交互
 
 构造正确后显示流程图、伪代码和首个案例，后续案例按完成进度依序展开并保留轨迹，三例完成后才开放终止解释。320px 初态字符 1,313→380，最长段 176→23，页面高 5,587→1,716px。专项桌面/移动 14 项通过、0 项跳过。全站 396 个主题零根级溢出，建议队列 C52/D63/E281，本页转入 E 类。全量 `npm run check` 与 561 项严格 OpenSpec 通过。Actions [#52794236918](https://github.com/houjibo/knowledge-visual/actions/runs/52794236918) 七项成功，公开 revision `81ac24aab669fefdd9c4bc6ac98b0ea3bad3f5e5`，目标页、控制器和模型字节与本地一致。详见[评估记录](../../assessments/high-algorithm-flowchart-progressive-learning-2026-12-31.md)。
+
+## 2026-12-31 第八十八轮高中信息系统逐站解锁
+
+信息系统页先显示要素判断，答对后开放配置，首次请求后开放处理观察，观测到权限绕过后开放修复题。七项明细收进原生折叠区，进度数值保持可见。320px 首态字符 1,307→576，最长段 61→27，页面高 5,164→2,295px。全站 396 个主题零根级溢出和未标记控件，队列 C51/D63/E282，本页由 C 转入 E。专项和原有回归桌面/移动合计 34 项，33 项通过、1 项按配置跳过。全量 `npm run check` 各阶段报告通过，严格 OpenSpec 561 项通过，主浏览器 5,766 项通过、16 项按配置跳过，烟雾 430 项通过，发布组 2,003/22/2/4/3 项通过。外层 zsh 汇总未打印顶层退出码，原因与测试结果记录在[评估](../../assessments/high-information-system-progressive-stages-2026-12-31.md)。模型、完成门槛、存储键和无脚本静态材料保持不变。公开验收和真实学习者试用待核。详情见[信息系统逐站学习评估](../../assessments/high-information-system-progressive-stages-2026-12-31.md)。

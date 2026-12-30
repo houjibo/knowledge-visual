@@ -7,6 +7,7 @@
   let historicalCompletion = previous !== null && previous[slug] === true;
   let state = Model.createState(2);
   let elementsCorrect = false, riskCorrect = false, observedBypass = false;
+  let configureUnlocked = false, observationUnlocked = false, riskUnlocked = false;
   const scenarios = new Set();
   const history = [];
   let earned = false, pendingSave = false, saveNotice = '';
@@ -25,6 +26,18 @@
     const node = get(id);
     node.textContent = message;
     node.className = `feedback${kind ? ` ${kind}` : ''}`;
+  }
+
+  function renderLearningRoute() {
+    get('configure-stage').hidden = !configureUnlocked;
+    get('observation-stage').hidden = !observationUnlocked;
+    get('risk-stage').hidden = !riskUnlocked;
+    const message = riskUnlocked ? '第四站已开启：选择修复权限风险的做法。'
+      : observationUnlocked ? '第三站已开启：查看数据状态与处理轨迹。'
+      : configureUnlocked ? '第二站已开启：配置请求并先作预测。'
+      : '从第一站开始，答对后继续解锁。';
+    const status = get('journey-status');
+    if (status.textContent !== message) status.textContent = message;
   }
 
   function renderChallenges() {
@@ -135,9 +148,11 @@
       const item = document.createElement('li'); item.textContent = `${checks[key] ? '✓' : '请再检查'} ${text}`; list.append(item);
     }
     elementsCorrect = checks.ready;
+    if (checks.ready) configureUnlocked = true;
     setFeedback('elements-status', checks.ready
       ? '四项要素判断正确。人、终端和模拟连接也参与了这次流程。'
       : '有要素尚未放对；观察上方系统组成后再试。', checks.ready ? 'success' : 'error');
+    renderLearningRoute();
     maybeEarn();
   }
 
@@ -158,6 +173,7 @@
     history.push({actor: Model.ACTORS[request.actor].label, action: request.action === 'borrow' ? '借阅' : '补库存',
       prediction: Model.OUTCOME_LABELS[prediction], actual: Model.OUTCOME_LABELS[result.outcome],
       before: result.before.stock, after: result.after.stock});
+    observationUnlocked = true;
     renderHistory();
     setFeedback('prediction-status', `${correct ? '预测正确' : '预测未通过'}：实际结果为“${Model.OUTCOME_LABELS[result.outcome]}”。${result.reason}`,
       result.risk ? 'warning' : correct ? 'success' : 'error');
@@ -166,10 +182,12 @@
       : `没有数据写入：库存仍为 ${result.after.stock} 本，版本仍为 ${result.after.revision}。`);
     if (result.risk) {
       observedBypass = true;
+      riskUnlocked = true;
       get('risk-decision').disabled = false;
       get('check-risk').disabled = false;
       setFeedback('risk-status', '已观察到学生补库存被错误放行；请选择修复做法。', 'warning');
     }
+    renderLearningRoute();
     if (correct) {
       if (result.outcome === 'borrowed' && config.accessCheck) scenarios.add('borrowed');
       if (result.outcome === 'limit') scenarios.add('limit');
@@ -211,5 +229,5 @@
   });
   get('check-risk').addEventListener('click', checkRisk);
   get('retry-save').addEventListener('click', saveCompletion);
-  renderState(); renderChallenges();
+  renderState(); renderChallenges(); renderLearningRoute();
 })();

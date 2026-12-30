@@ -49,6 +49,18 @@ def previous_count(name,raw):
                   "    await expect(page.locator('[data-case=\"first-duplicate\"] [data-case-status]')).toContainText('运行完成：索引 1');")
         assert text.count(current)==1, 'flowchart release assertion adapter changed'
         text=text.replace(current,previous)
+    if name=='tests/browser/high-information-system.spec.js' and '#configure-stage' in text:
+        helper="  if (await page.locator('#configure-stage').isHidden()) await correctElements(page);\n"
+        assert text.count(helper)==1, 'information-system request helper adapter changed'
+        text=text.replace(helper,'')
+        current="  await page.goto(topic);\n  await correctElements(page);\n  await page.locator('#connection').selectOption('offline');"
+        previous="  await page.goto(topic);\n  await page.locator('#connection').selectOption('offline');"
+        assert text.count(current)==1, 'information-system offline setup adapter changed'
+        text=text.replace(current,previous)
+        current="  await page.goto(topic);\n  await correctElements(page);\n  await page.locator('#outcome-prediction').selectOption('borrowed');"
+        previous="  await page.goto(topic);\n  await page.locator('#outcome-prediction').selectOption('borrowed');"
+        assert text.count(current)==1, 'information-system keyboard setup adapter changed'
+        text=text.replace(current,previous)
     if name=='tests/browser/published-live-site.spec.js' and 'data-cleanup-stage' in text:
         current = '''  await page.locator('#prediction-select').selectOption('3');
   await expect(page.locator('#prediction-select')).toHaveValue('3');
