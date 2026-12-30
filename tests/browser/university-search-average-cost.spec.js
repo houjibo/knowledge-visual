@@ -6,14 +6,20 @@ const topic = process.env.KV_PUBLISHED_BASE_URL
   ? new URL('computer/uni/search-average.html', process.env.KV_PUBLISHED_BASE_URL.replace(/\/?$/, '/')).href
   : '/computer/uni/search-average.html';
 const key = 'kv-computer-uni-progress';
+async function openStep(page, id) {
+  const step = page.locator(id);
+  if (!(await step.evaluate(element => element.open))) await step.locator('summary').click();
+}
 async function fractions(page, prefix, values, button) {
   for (const [i, id] of [prefix+'linear-n', prefix+'linear-d', prefix+'binary-n', prefix+'binary-d'].entries()) await page.locator('#'+id).fill(String(values[i]));
   await page.locator('#'+button).click();
 }
 const mean = (p, values) => fractions(p, 'mean-', values, 'check-average');
-const part = (p, values) => fractions(p, 'part-', values, 'check-contribution');
-async function uniform(page) { await page.locator('#weights-all').click(); await mean(page, [28,5,41,15]); await part(page, [7,15,1,5]); await page.locator('#record-distribution').click(); }
-async function front(page) { await page.locator('#weights-first').click(); await mean(page, [1,1,3,1]); await part(page, [1,1,3,1]); await page.locator('#record-distribution').click(); }
+async function part(page, values) { await openStep(page, '#average-contribution-step'); await fractions(page, 'part-', values, 'check-contribution'); }
+async function record(page) { await openStep(page, '#average-practice-step'); await page.locator('#record-distribution').click(); }
+async function showReference(page) { await openStep(page, '#average-contribution-step'); await page.locator('#toggle-average-reference').click(); }
+async function uniform(page) { await page.locator('#weights-all').click(); await mean(page, [28,5,41,15]); await part(page, [7,15,1,5]); await record(page); }
+async function front(page) { await page.locator('#weights-first').click(); await mean(page, [1,1,3,1]); await part(page, [1,1,3,1]); await record(page); }
 async function weights(page, values) {
   for (const [i, value] of values.entries()) await page.locator('#weight-'+(i+1)).fill(String(value));
   await page.getByRole('button', {name: '应用全部权重', exact: true}).click();
@@ -35,21 +41,21 @@ test('native complete distributions and contributions record bounded practice pr
 });
 
 test('reference and invalid fraction formats never confirm practice or fabricate zero', async ({page}) => {
-  await page.goto(topic); await page.locator('#toggle-average-reference').click();
+  await page.goto(topic); await showReference(page);
   await expect(page.locator('#average-rows tr')).toHaveCount(15);
   await expect(page.locator('#sum-status')).toContainText('顺序28/5次，二分41/15次');
   await page.locator('#check-average').click(); await expect(page.locator('#average-status')).toContainText('未核验');
   await mean(page, [28,0,41,15]); await expect(page.locator('#average-status')).toContainText('未核验');
   await mean(page, [0,1,0,1]); await expect(page.locator('#average-status')).toContainText('尚未全对');
-  await part(page, [7,15,1,5]); await page.locator('#record-distribution').click();
+  await part(page, [7,15,1,5]); await record(page);
   await expect(page.locator('#average-history li')).toHaveCount(0);
   expect(await page.evaluate(k => localStorage.getItem(k), key)).toBeNull();
 });
 
 test('equivalent fractions grade correctly and proportional weights are not a second distribution', async ({page}) => {
-  await page.goto(topic); await mean(page, [56,10,82,30]); await part(page, [14,30,2,10]); await page.locator('#record-distribution').click();
+  await page.goto(topic); await mean(page, [56,10,82,30]); await part(page, [14,30,2,10]); await record(page);
   await weights(page, Array(15).fill(2));
-  await mean(page, [28,5,41,15]); await part(page, [7,15,1,5]); await page.locator('#record-distribution').click();
+  await mean(page, [28,5,41,15]); await part(page, [7,15,1,5]); await record(page);
   await expect(page.locator('#practice-feedback')).toContainText('已经记录');
   await expect(page.locator('#average-history li')).toHaveCount(1);
   expect(await page.evaluate(k => localStorage.getItem(k), key)).toBeNull();
@@ -57,20 +63,20 @@ test('equivalent fractions grade correctly and proportional weights are not a se
 
 test('draft edits discard stale means contributions and reference content', async ({page}) => {
   await page.goto(topic); await mean(page, [28,5,41,15]); await part(page, [7,15,1,5]);
-  await page.locator('#toggle-average-reference').click(); await page.locator('#weight-1').fill('0');
+  await showReference(page); await page.locator('#weight-1').fill('0');
   await expect(page.locator('#average-reference')).toBeHidden(); await expect(page.locator('#mean-visual')).toBeHidden();
   await expect(page.locator('#record-distribution')).toBeDisabled(); await expect(page.locator('#mean-linear-n')).toHaveValue('');
   await page.locator('#weights-all').click(); await mean(page, [28,5,41,15]); await part(page, [7,15,1,5]);
-  await page.locator('#mean-linear-n').fill(''); await page.locator('#record-distribution').click();
+  await page.locator('#mean-linear-n').fill(''); await record(page);
   await expect(page.locator('#average-history li')).toHaveCount(0);
-  await mean(page, [28,5,41,15]); await page.locator('#part-linear-n').fill(''); await page.locator('#record-distribution').click();
+  await mean(page, [28,5,41,15]); await page.locator('#part-linear-n').fill(''); await record(page);
   await expect(page.locator('#average-history li')).toHaveCount(0);
 });
 
 test('same scale comparison and mixed event mass are explicit qualification conditions', async ({page}) => {
   await page.goto(topic); await uniform(page);
   await page.locator('#average-size').fill('8'); await page.locator('#weights-first').click();
-  await mean(page, [1,1,3,1]); await part(page, [1,1,3,1]); await page.locator('#record-distribution').click();
+  await mean(page, [1,1,3,1]); await part(page, [1,1,3,1]); await record(page);
   await expect(page.locator('#average-history li')).toHaveCount(2);
   expect(await page.evaluate(k => localStorage.getItem(k), key)).toBeNull();
   await page.locator('#average-size').fill('7'); await front(page);
@@ -79,11 +85,11 @@ test('same scale comparison and mixed event mass are explicit qualification cond
 
 test('same expected comparison and absence of mixed mass each prevent finite completion', async ({page}) => {
   await page.goto(topic); await uniform(page);
-  await page.locator('#weights-middle').click(); await mean(page, [4,1,1,1]); await part(page, [4,1,1,1]); await page.locator('#record-distribution').click();
+  await page.locator('#weights-middle').click(); await mean(page, [4,1,1,1]); await part(page, [4,1,1,1]); await record(page);
   await expect(page.locator('#average-history li')).toHaveCount(2);
   expect(await page.evaluate(k => localStorage.getItem(k), key)).toBeNull();
   await page.locator('#clear-average-practice').click(); await front(page);
-  await page.locator('#weights-middle').click(); await mean(page, [4,1,1,1]); await part(page, [4,1,1,1]); await page.locator('#record-distribution').click();
+  await page.locator('#weights-middle').click(); await mean(page, [4,1,1,1]); await part(page, [4,1,1,1]); await record(page);
   await expect(page.locator('#average-history li')).toHaveCount(2);
   expect(await page.evaluate(k => localStorage.getItem(k), key)).toBeNull();
 });
@@ -92,7 +98,7 @@ test('conditional means and total expectation contributions use different denomi
   await page.goto(topic); await page.locator('#average-kind').selectOption('found');
   await mean(page, [4,1,17,7]); await expect(page.locator('#average-status')).toContainText('均正确');
   await expect(page.locator('#group-status')).toContainText('概率7/15');
-  await part(page, [7,15,1,5]); await page.locator('#record-distribution').click();
+  await part(page, [7,15,1,5]); await record(page);
   await expect(page.locator('#average-history li')).toHaveCount(0);
   await page.locator('#average-kind').selectOption('missing'); await mean(page, [7,1,3,1]);
   await expect(page.locator('#average-status')).toContainText('均正确');
@@ -103,7 +109,7 @@ test('zero conditional mass has undefined mean while complete domain retains its
   await page.goto(topic); await page.locator('#average-size').fill('8'); await page.locator('#weights-first').click();
   await page.locator('#average-kind').selectOption('missing');
   await expect(page.locator('#check-average')).toBeDisabled(); await expect(page.locator('#group-status')).toContainText('条件均值未定义');
-  await page.locator('#toggle-average-reference').click();
+  await showReference(page);
   await expect(page.locator('#range-status')).toContainText('二分完整域3—4次，正权重支持集无事件');
   expect(await page.evaluate(k => localStorage.getItem(k), key)).toBeNull();
 });
@@ -112,10 +118,10 @@ test('two missing gaps have equal failure mass but different binary means at n8'
   await page.goto(topic); await page.locator('#average-size').fill('8'); await page.locator('#weights-missing').click();
   await weights(page, Array.from({length:17}, (_, i) => Number(i === 0))); await mean(page, [8,1,3,1]);
   await expect(page.locator('#average-status')).toContainText('均正确');
-  await page.locator('#toggle-average-reference').click(); await expect(page.locator('#range-status')).toContainText('二分完整域1—4次，正权重支持集3—3次');
+  await showReference(page); await expect(page.locator('#range-status')).toContainText('二分完整域1—4次，正权重支持集3—3次');
   await weights(page, Array.from({length:17}, (_, i) => Number(i === 16))); await mean(page, [8,1,4,1]);
   await expect(page.locator('#average-status')).toContainText('均正确');
-  await page.locator('#toggle-average-reference').click(); await expect(page.locator('#range-status')).toContainText('二分完整域1—4次，正权重支持集4—4次');
+  await showReference(page); await expect(page.locator('#range-status')).toContainText('二分完整域1—4次，正权重支持集4—4次');
   await expect(page.locator('#distribution-summary')).toContainText('成功总权重0，缺失总权重1');
 });
 
@@ -126,7 +132,7 @@ test('empty size new empty weights all zero and malformed weights cannot imply s
   await page.getByRole('button', {name:'应用全部权重', exact:true}).click(); await expect(page.locator('#distribution-status')).toContainText('分布无效');
   await weights(page, [0]); await expect(page.locator('#distribution-status')).toContainText('总权重必须大于0');
   await page.locator('#weights-all').click(); await mean(page, [0,1,0,1]); await part(page, [0,1,0,1]);
-  await page.locator('#record-distribution').click(); await expect(page.locator('#average-history li')).toHaveCount(0);
+  await record(page); await expect(page.locator('#average-history li')).toHaveCount(0);
   await page.locator('#average-kind').selectOption('found'); await expect(page.locator('#group-status')).toContainText('完整域0个事件');
   await page.locator('#weight-1').fill('101'); await page.getByRole('button', {name:'应用全部权重', exact:true}).click();
   await expect(page.locator('#check-average')).toBeDisabled();
@@ -201,7 +207,7 @@ test('direct file loads exact finite means and complete contribution reference',
   test.skip(!!process.env.KV_PUBLISHED_BASE_URL, '本地文件直开');
   await page.goto(pathToFileURL(resolve('computer/uni/search-average.html')).href);
   await mean(page, [28,5,41,15]); await expect(page.locator('#average-status')).toContainText('均正确');
-  await page.locator('#toggle-average-reference').click(); await expect(page.locator('#average-rows tr')).toHaveCount(15);
+  await showReference(page); await expect(page.locator('#average-rows tr')).toHaveCount(15);
 });
 
 test('unseeded discovery completes average only then returns through three topics and home32 search', async ({page}) => {

@@ -4,7 +4,7 @@ import json
 import struct
 from pathlib import Path
 
-from check_search_general_average_history import PAGE,PREVIOUS,previous_page,restore_current_discovery_ui_bytes
+from check_search_general_average_history import PAGE,PREVIOUS,previous_page,restore_current_discovery_ui_bytes,restore_general_average_test_bytes
 from check_physics_measurement_evidence import lesson_resources
 from check_reference_topic_evidence import local_file
 
@@ -47,6 +47,8 @@ def check_general(review=None):
         raw=local_file(ROOT,path).read_bytes()
         if path==PAGE:
             raw=restore_current_discovery_ui_bytes(raw)
+        elif path=='tests/browser/university-search-general-average.spec.js':
+            raw=restore_general_average_test_bytes(raw)
         resources[path]=hashlib.sha256(raw).hexdigest()
     assert r['resources']==resources
     assert (r['tree_sizes'],r['mixtures_per_size'],r['large_recurrences'],r['local_browser_passed'])==(1024,5,6,6)

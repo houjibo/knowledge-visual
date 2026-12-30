@@ -2,7 +2,7 @@
 
 **先玩一局，再看原理。** 学生打开一个主题，先看到能动的对象和一个问题。点一下就看到结果，改一个条件就能再试，想知道原因时再展开公式。
 
-[打开跷跷板挑战](demo/lever.htm)　·　[交给 GPT 6 Luna](handoff.md)　·　[详细设计](design.md)　·　[证据与复现](audit.md)　·　[396 页优先级清单](queue.csv)　·　[2026-12-30 第七十轮扫描](checks/scan-results-2026-12-30-round70.json)　·　[第七十轮队列](checks/queue-2026-12-30-round70.csv)　·　[第七十四轮扫描](checks/scan-results-2026-12-30-round74.json)　·　[第七十四轮队列](checks/queue-2026-12-30-round74.csv)　·　[第七十五轮扫描](checks/scan-results-2026-12-30-round75.json)　·　[第七十五轮队列](checks/queue-2026-12-30-round75.csv)　·　[第七十六轮扫描](checks/scan-results-2026-12-30-round76.json)　·　[第七十六轮队列](checks/queue-2026-12-30-round76.csv)　·　[第七十七轮扫描](checks/scan-results-2026-12-30-round77.json)　·　[第七十七轮队列](checks/queue-2026-12-30-round77.csv)　·　[第七十八轮扫描](checks/scan-results-2026-12-30-round78.json)　·　[第七十八轮队列](checks/queue-2026-12-30-round78.csv)
+[打开跷跷板挑战](demo/lever.htm)　·　[交给 GPT 6 Luna](handoff.md)　·　[详细设计](design.md)　·　[证据与复现](audit.md)　·　[396 页优先级清单](queue.csv)　·　[最新第八十三轮扫描](checks/scan-results-2026-12-30-round83.json)　·　[第八十三轮队列](checks/queue-2026-12-30-round83.csv)
 
 ![跷跷板挑战，先从三幅图中选一幅预测](images/start-1280.png)
 

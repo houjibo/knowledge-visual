@@ -4,14 +4,16 @@ const {pathToFileURL}=require('node:url');
 const {startReleaseServer}=require('./release-server');
 const topic='computer/uni/search-average.html',base=process.env.KV_PUBLISHED_BASE_URL;
 const url=base?new URL(topic,base.replace(/\/?$/,'/')).href:'/'+topic;
+async function openGeneral(page){const step=page.locator('#average-general-step');if(!(await step.evaluate(element=>element.open)))await step.locator('summary').first().click();}
 async function fill(page,n,p,linear,binary,bound='linear-log'){
+  await openGeneral(page);
   await page.locator('#general-size').fill(String(n));
   await page.locator('#general-probability').selectOption(String(p));
   await page.locator('#general-linear').fill(linear);
   await page.locator('#general-binary').fill(binary);
   await page.locator('#general-bound').selectOption(bound);
 }
-async function check(page){await page.getByRole('button',{name:'核对一般规模预测'}).press('Enter');}
+async function check(page){await openGeneral(page);await page.getByRole('button',{name:'核对一般规模预测'}).press('Enter');}
 test.beforeEach(async({page},info)=>{
   if(info.project.name==='mobile') await page.setViewportSize({width:320,height:760});
 });
@@ -38,6 +40,7 @@ test('一般规模预测订正并展示条件平均和总平均',async({page},in
 });
 test('一般规模边界与推导可键盘查看',async({page})=>{
   await page.goto(url);
+  await openGeneral(page);
   await page.getByText('查看二分次数总和的推导').press('Enter');
   await expect(page.getByText(/相减并归纳得/)).toBeVisible();
   await fill(page,1000001,2,'1','1');await check(page);
@@ -57,6 +60,7 @@ test('一般模型故障保留有限实验并支持文件与发布路径',async(
       await expect(page.locator('#general-average-result')).toBeVisible();
     }
     await page.route('**/search-general-average-model.js',r=>r.abort());await page.goto(url);
+    await openGeneral(page);
     await expect(page.getByRole('button',{name:'核对一般规模预测'})).toBeDisabled();
     await expect(page.locator('#general-average-status')).toContainText('未加载');
     await expect(page.getByRole('button',{name:'应用全部权重'})).toBeEnabled();

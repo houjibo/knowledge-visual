@@ -24,6 +24,21 @@ def previous_catalog(raw):
 
 def previous_count(name,raw):
     text=raw.decode()
+    if name=='tests/browser/university-search-average-cost.spec.js' and 'async function openStep(page, id)' in text:
+        # The staged learning disclosures add deterministic opening helpers to
+        # the cost tests. Remove only those wrappers when reconstructing the
+        # source used by the historical count-only rebinding evidence.
+        adaptations=[
+            ("async function openStep(page, id) {\n  const step = page.locator(id);\n  if (!(await step.evaluate(element => element.open))) await step.locator('summary').click();\n}\n",''),
+            ("async function part(page, values) { await openStep(page, '#average-contribution-step'); await fractions(page, 'part-', values, 'check-contribution'); }", "const part = (p, values) => fractions(p, 'part-', values, 'check-contribution');"),
+            ("async function record(page) { await openStep(page, '#average-practice-step'); await page.locator('#record-distribution').click(); }\n",''),
+            ("async function showReference(page) { await openStep(page, '#average-contribution-step'); await page.locator('#toggle-average-reference').click(); }\n",''),
+            ('await record(page)', "await page.locator('#record-distribution').click()"),
+            ('await showReference(page)', "await page.locator('#toggle-average-reference').click()"),
+        ]
+        for current,previous in adaptations:
+            assert text.count(current)==1 if current.startswith('async function') else text.count(current)==(12 if current=='await record(page)' else 6), 'disclosure test adaptation changed'
+            text=text.replace(current,previous)
     if name=='tests/browser/middle-ai-smart-society-system.spec.js' and 'const fromPublishedSite' in text:
         current = '''    const url = new URL(request.url());
     const host = url.hostname;
