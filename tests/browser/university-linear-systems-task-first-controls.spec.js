@@ -159,8 +159,11 @@ test('320px 首屏先呈现短任务，页面无横向溢出', async ({page}) =>
   const order = await page.evaluate(() => {
     const task = document.querySelector('#task-gauss').getBoundingClientRect();
     const canvas = document.querySelector('#gaussCanvas').getBoundingClientRect();
-    return {taskTop: task.top, canvasTop: canvas.top, width: document.documentElement.scrollWidth};
+    const heading = document.querySelector('header h1').getBoundingClientRect();
+    const navigation = document.querySelector('.kv-nav').getBoundingClientRect();
+    return {taskTop: task.top, canvasTop: canvas.top, width: document.documentElement.scrollWidth, headingBelowNavigation: heading.top >= navigation.bottom};
   });
   expect(order.taskTop).toBeLessThan(order.canvasTop);
   expect(order.width).toBeLessThanOrEqual(320);
+  expect(order.headingBelowNavigation).toBe(true);
 });
