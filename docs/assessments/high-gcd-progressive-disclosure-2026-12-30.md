@@ -28,6 +28,7 @@
 - 320px 全页截图已查看，记录在[交互截图](../plans/interaction-redesign/images/high-gcd-disclosure-320-2026-12-30.png)。
 - 材料哈希复核仅覆盖现有交互脚本与测试适配。算法页面、算法模型和模型独立测试保持原哈希。课程映射状态、课程覆盖声明与学习达成声明均未改变。
 - `npm run check` 全量通过。静态门禁 563 项通过，浏览器项目收集为 desktop/mobile 各 2,886 项，主浏览器矩阵 5,756 项通过、16 项按配置跳过，烟雾测试 430 项通过。发布组 2,000、22、2、4、3 项全部通过，最后一组包含本页 disclosure 测试。
-- 课程交叉表已在静态门禁通过。严格 OpenSpec、Markdown 链接和工作区差异复核待文档收尾后执行。GitHub Actions、公开 revision 与目标资源哈希待推送后核验。
+- 课程交叉表已在静态门禁通过。最终文档复核中，严格 OpenSpec 563 项通过，Markdown 3,591 份文件和 4,657 条本地链接通过，测量收集复核与 `git diff --check` 通过。
+- GitHub Actions [#52748643771](https://github.com/houjibo/knowledge-visual/actions/runs/52748643771) 的 core-checks、桌面和移动浏览器作业均成功。部署前的 main revision 对齐检查失败，部署与公开资源核验因此未执行。重新 fetch 后 `origin/main` 与提交 `786fc437d9df` 一致，将通过后续提交重新触发发布检查。
 
 真实手机、Safari/Firefox、完整屏幕阅读器听读和学习者试用仍未覆盖。自动化验证不能说明学生兴趣或算法迁移。
