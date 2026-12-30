@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：396；已登记部分交互证据：325；尚未登记：71。
+主题总数：396；已登记部分交互证据：326；尚未登记：70。
 
 ## 已登记部分交互证据
 
@@ -95,6 +95,8 @@
   - 测验重复计分、四题通关、刷新与写入失败；不代表整页模拟或内容已验收。 [physics-chemistry-quizzes.spec.js](../../tests/browser/physics-chemistry-quizzes.spec.js)
 - [结构化学 · 大学化学互动可视化](../../chemistry/uni/04-structure.html)
   - 结构化学主题面板显示；原子轨道、分子与杂化选择的键盘按钮及同步状态；四个滑杆标签、单位值和模型同步；短任务、说明折叠、按题保留首答及 320px 控件边界。新增检查 Canvas 图像名称与说明关联、轨道密度/速度、分子键长/键级/磁性以及杂化类型/键角变化后的动态文字替代。 [university-structure-interactive-controls.spec.js](../../tests/browser/university-structure-interactive-controls.spec.js)
+- [晶体结构 · 互动可视化](../../chemistry/uni/05-crystal.html)
+  - 四主题语义页签键盘导航；晶格、NaCl 配位、晶格能和导电性短预测可重试；晶格与模型原生按钮和选中状态；电荷/半径标签、单位读数、aria-valuetext 与相对能量；Canvas 动态摘要；性质规律折叠及独立归一化说明；四主题完成仅记录一次；320px 任务/控件优先、44px 操作目标、固定导航避让和无溢出。真实设备、完整屏幕阅读器和学习者试用未验收。 [university-crystal-task-first.spec.js](../../tests/browser/university-crystal-task-first.spec.js)
 - [酸碱平衡与沉淀 · 大学化学互动可视化](../../chemistry/uni/06-acid-base.html)
   - 大学酸碱页的四主题与三理论模式键盘语义，六个滑杆标签/单位值/反馈同步；四主题短任务、长说明折叠、题目往返保留答案与即时反馈、五题唯一作答门槛、320px/390px 控件目标至少44px且无溢出。 新增检查酸碱理论、缓冲和沉淀三张 Canvas 的图像名称、说明关联及模式/pH/浓度变化后的动态文字替代。 [university-acid-base-interactive-controls.spec.js](../../tests/browser/university-acid-base-interactive-controls.spec.js)、[university-acid-base-task-first-quiz-integrity.spec.js](../../tests/browser/university-acid-base-task-first-quiz-integrity.spec.js)
 - [滴定分析 · 大学化学互动可视化](../../chemistry/uni/07-titration.html)
@@ -909,7 +911,6 @@
 - [酸和碱 - 互动可视化](../../chemistry/middle/10-acid-base.html)
 - [盐和化肥 - 互动可视化](../../chemistry/middle/11-salt-fertilizer.html)
 - [化学与生活 - 互动可视化](../../chemistry/middle/12-chemistry-life.html)
-- [晶体结构 · 互动可视化](../../chemistry/uni/05-crystal.html)
 - [直线与圆 - 高中数学](../../math/high/line-circle.html)
 - [数列 - 高中数学](../../math/high/sequence.html)
 - [解三角形 - 高中数学](../../math/high/solve-triangle.html)

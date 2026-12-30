@@ -13,6 +13,6 @@
 
 ## 3. Evidence and delivery
 
-- [ ] 3.1 Register browser tests and refresh scan, queue, inventory, interaction evidence and assessment.
-- [ ] 3.2 Run full static checks, strict OpenSpec, Markdown link checks and focused browser regression.
+- [x] 3.1 Register browser tests and refresh scan, queue, inventory, interaction evidence and assessment.
+- [x] 3.2 Run full static checks, strict OpenSpec, Markdown link checks and focused browser regression. `npm run check:static` passed, including 556 strict OpenSpec items and 3,552 Markdown files / 4,602 local links. Focused Playwright passed 14/14 desktop/mobile cases.
 - [ ] 3.3 Push after the preceding deployment is verified, confirm Actions and public bytes, archive the change and rerun checks.
