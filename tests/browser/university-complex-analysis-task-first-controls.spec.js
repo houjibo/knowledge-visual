@@ -122,11 +122,13 @@ test('320px 任务和控件先于画布且页面不横溢', async ({page}) => {
     taskTop: document.querySelector('#task-complex-square').getBoundingClientRect().top,
     functionControlsTop: document.querySelector('#sec-learn .fn-switch').getBoundingClientRect().top,
     canvasTop: document.querySelector('#zCanvas').getBoundingClientRect().top,
+    panelBeforeCanvas: Boolean(document.querySelector('#sec-learn .panel').compareDocumentPosition(document.querySelector('#zCanvas')) & Node.DOCUMENT_POSITION_FOLLOWING),
     targetHeight: document.querySelector('#task-complex-square button').getBoundingClientRect().height,
   }));
   expect(metrics.width).toBeLessThanOrEqual(320);
   expect(metrics.taskTop).toBeLessThan(metrics.canvasTop);
   expect(metrics.functionControlsTop).toBeLessThan(metrics.canvasTop);
+  expect(metrics.panelBeforeCanvas).toBe(true);
   expect(metrics.targetHeight).toBeGreaterThanOrEqual(44);
   const concepts = page.locator('details.concept-explanation');
   await expect(concepts).not.toHaveAttribute('open', '');

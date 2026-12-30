@@ -38,7 +38,7 @@ Waveform, speed and harmonic controls SHALL have labels and synchronized values,
 - **THEN** 可见读数、模型误差与画布摘要同步
 
 ### Requirement: 窄屏优先显示操作
-At 320px width, practice tasks and controls SHALL precede the Canvas without horizontal overflow, and touch targets SHALL be at least 44px high.
+At 320px width, practice tasks and controls SHALL precede the Canvas without horizontal overflow, and touch targets SHALL be at least 44px high. The source DOM order SHALL place the control panel before its Canvas.
 
 #### Scenario: 用户在窄屏打开练习
 - **WHEN** 用户选择练习主题

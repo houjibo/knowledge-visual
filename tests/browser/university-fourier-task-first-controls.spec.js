@@ -109,6 +109,7 @@ test('320px 先显示任务与控件，画布不溢出', async ({page}) => {
     width: document.documentElement.scrollWidth,
     panelTop: document.querySelector('#tab-practice .panel').getBoundingClientRect().top,
     canvasTop: document.querySelector('#pCanvas').getBoundingClientRect().top,
+    panelBeforeCanvas: Boolean(document.querySelector('#tab-practice .panel').compareDocumentPosition(document.querySelector('#pCanvas')) & Node.DOCUMENT_POSITION_FOLLOWING),
     taskTop: document.querySelector('#pTarget').getBoundingClientRect().top,
     targets: [...document.querySelectorAll('.tab, .wave-btn, #pCheck, #pNext, input[type="range"]')]
       .filter(node => node.getBoundingClientRect().height > 0)
@@ -116,6 +117,7 @@ test('320px 先显示任务与控件，画布不溢出', async ({page}) => {
   }));
   expect(metrics.width).toBeLessThanOrEqual(320);
   expect(metrics.panelTop).toBeLessThan(metrics.canvasTop);
+  expect(metrics.panelBeforeCanvas).toBe(true);
   expect(metrics.taskTop).toBeLessThan(metrics.canvasTop);
   expect(Math.min(...metrics.targets)).toBeGreaterThanOrEqual(44);
 });
