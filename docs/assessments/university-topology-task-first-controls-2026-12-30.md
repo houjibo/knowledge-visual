@@ -18,6 +18,8 @@
 | 浏览器专项 | 修改后桌面/移动共 18 项通过。覆盖 320px 页签和任务顺序、预测重试、折叠说明、模型计数、莫比乌斯方向、键盘答题及完成阈值。 |
 | 320px 加载初态 | 加载后的可见内容由 269 降至 183 字符，减少 32.0%；最长可见段落维持 22 字符；页面高度由 1,292 降至 1,254 CSS 像素。浏览器断言确认预测卡排在画布前，整张卡片在 740px 高视口内。 |
 | 全站扫描 | 重扫 396 个主题，根级横向溢出为零。未标记自制控件由 33 降至 29，涉及页面由 9 降至 8。队列为 B8/C56/D63/E269，本页从 B 操作复核移入 E 轮换抽查。 |
+| 发布验证 | Actions [#52652951206](https://github.com/houjibo/knowledge-visual/actions/runs/52652951206) 七个作业全部成功。公开 manifest revision 为 `06051213cd3eae8bec6d6a3cee3cc3cc1aa9a44c`，`site_files_modified=false`。线上页面 HTTP 200，41,686 字节，SHA-256 为 `ffceb25408964222951f68a0edbe6e5ea885d8681ebde1030d3e9693c4715514`，与本地完全一致。 |
+| 320px 线上操作 | 公开 Chromium 检查通过，预测卡排在画布前，错误后可重试，四面体/正方体数据正确，莫比乌斯 360° 状态更新，五题首答完成条件生效；无控制台或页面异常。 |
 | 验收边界 | 本轮未测真实设备、完整屏幕阅读器体验或学习者试用。 |
 
-扫描和队列见[第七十四轮扫描](../plans/interaction-redesign/checks/scan-results-2026-12-30-round74.json)与[第七十四轮队列](../plans/interaction-redesign/checks/queue-2026-12-30-round74.csv)。全量静态检查退出码为 0，严格 OpenSpec 校验 551 项通过，3,525 个 Markdown 文件和 4,541 条本地链接通过；桌面/移动项目覆盖分别为 2,825 项。完整主线发布及公开字节核验将在推送后补录。
+扫描和队列见[第七十四轮扫描](../plans/interaction-redesign/checks/scan-results-2026-12-30-round74.json)与[第七十四轮队列](../plans/interaction-redesign/checks/queue-2026-12-30-round74.csv)。全量静态检查退出码为 0，严格 OpenSpec 校验 551 项通过，3,525 个 Markdown 文件和 4,541 条本地链接通过；桌面/移动项目覆盖分别为 2,825 项。OpenSpec 归档与归档后复核已完成。

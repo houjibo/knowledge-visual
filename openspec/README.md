@@ -1,5 +1,7 @@
 # OpenSpec
 
+[大学拓扑学先预测后观察与控件复核](changes/archive/2026-12-30-topology-task-first-controls/proposal.md)已完成桌面/移动专项 18 项及公开 320px 关键路径。Actions #52652951206 七个作业成功，公开 revision `06051213`，拓扑页与本地 SHA-256 完全一致；OpenSpec 已归档。
+
 [大学化学热力学先预测后验证与控件复核](changes/archive/2026-12-30-university-chemistry-thermodynamics-task-first-controls/proposal.md) 已完成桌面/移动 16 项及公开 320px Chromium 关键路径，Actions #52639812768 七个作业成功，公开页面字节与提交一致。
 
 [大学数理统计先猜后看与键盘交互](changes/archive/2026-12-30-university-statistics-task-first-accessibility/proposal.md) 已完成桌面/移动 14 项、全站扫描和公开发布核验，Actions #52632143075 七个作业成功，统计页线上字节与 `7c1777ad` 一致。

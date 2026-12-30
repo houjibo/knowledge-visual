@@ -14,4 +14,4 @@
 
 - [x] 3.1 Register the browser tests and refresh page inventory, interaction evidence, scan, queue and assessment.
 - [x] 3.2 Run full static checks, strict OpenSpec, Markdown link checks and relevant browser regression.
-- [ ] 3.3 Push, verify Actions and public bytes, then archive the change and rerun checks.
+- [x] 3.3 Push, verify Actions and public bytes, then archive the change and rerun checks.
