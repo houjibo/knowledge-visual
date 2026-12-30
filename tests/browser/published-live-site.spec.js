@@ -142,6 +142,10 @@ test('公网发布版本、万有引力及计算机和人工智能交互可用',
   await expect(page.locator('#mean-status')).toContainText('预测正确');
   await page.goto(new URL('computer/high/information-system.html', base).href, {waitUntil: 'domcontentloaded'});
   await expect(page).toHaveTitle(/图书借阅信息系统工作台/);
+  for (const [id, value] of [['input', 'request'], ['rule', 'policy'], ['data', 'inventory'], ['output', 'decision']])
+    await page.locator(`#element-${id}`).selectOption(value);
+  await page.locator('#check-elements').click();
+  await expect(page.locator('#elements-status')).toContainText('四项要素判断正确');
   await page.locator('#outcome-prediction').selectOption('borrowed');
   await page.locator('#run-request').click();
   await expect(page.locator('#stock-count')).toHaveText('1 本');
