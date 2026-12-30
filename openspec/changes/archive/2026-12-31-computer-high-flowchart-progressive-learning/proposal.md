@@ -15,13 +15,9 @@
 
 ## Capabilities
 
-### Added
-
-- `computer-high-flowchart-progressive-learning`
-
 ### Modified
 
-- `high-algorithm-flowchart-lab`
+- `high-algorithm-flowchart-workbench`
 
 ## Impact
 

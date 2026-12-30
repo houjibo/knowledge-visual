@@ -230,4 +230,4 @@
 
 ## 2026-12-31 第八十七轮高中算法流程图分阶段交互
 
-构造正确后显示流程图、伪代码和首个案例，后续案例按完成进度依序展开并保留轨迹，三例完成后才开放终止解释。320px 初态字符 1,313→380，最长段 176→23，页面高 5,587→1,716px。专项桌面/移动 14 项通过、0 项跳过。全站 396 个主题零根级溢出，建议队列 C52/D63/E281，本页转入 E 类。全量 `npm run check` 与 561 项严格 OpenSpec 通过。推送后的 Actions、公网 manifest 和相关资源字节待核验。详见[评估记录](../../assessments/high-algorithm-flowchart-progressive-learning-2026-12-31.md)。
+构造正确后显示流程图、伪代码和首个案例，后续案例按完成进度依序展开并保留轨迹，三例完成后才开放终止解释。320px 初态字符 1,313→380，最长段 176→23，页面高 5,587→1,716px。专项桌面/移动 14 项通过、0 项跳过。全站 396 个主题零根级溢出，建议队列 C52/D63/E281，本页转入 E 类。全量 `npm run check` 与 561 项严格 OpenSpec 通过。Actions [#52794236918](https://github.com/houjibo/knowledge-visual/actions/runs/52794236918) 七项成功，公开 revision `81ac24aab669fefdd9c4bc6ac98b0ea3bad3f5e5`，目标页、控制器和模型字节与本地一致。详见[评估记录](../../assessments/high-algorithm-flowchart-progressive-learning-2026-12-31.md)。

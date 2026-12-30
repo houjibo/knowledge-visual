@@ -27,6 +27,8 @@
 
 [320px 首态截图](../plans/interaction-redesign/images/high-flowchart-progressive-320-2026-12-31.png)已目视检查。课程映射与覆盖状态没有改变。既有 CS2023 证据快照引用了本页和控制器的旧字节，已按[交互材料复核记录](high-algorithm-flowchart-progressive-learning-rebind-2026-12-31.json)建立可追溯的新旧哈希链，算法模型和模型测试字节保持不变。
 
-## 尚待核验
+## 交付验收与边界
 
-全量 `npm run check` 已通过，包含 561 项严格 OpenSpec、静态检查、桌面与移动浏览器矩阵、全页冒烟和发布分组检查。提交推送后的 GitHub Actions、公开 manifest 与资源 SHA-256 尚待核验。真实设备、完整屏幕阅读器和学习者试用未测。
+全量 `npm run check` 已通过，包含 561 项严格 OpenSpec、静态检查、桌面与移动浏览器矩阵、全页冒烟和发布分组检查。提交 `81ac24aa` 的 GitHub Actions [#52794236918](https://github.com/houjibo/knowledge-visual/actions/runs/52794236918) 七项全部成功。公开 manifest revision 为 `81ac24aab669fefdd9c4bc6ac98b0ea3bad3f5e5`，`site_files_modified=false`。目标页、控制器和模型三个资源的公开 SHA-256 与本地完全一致。真实设备、完整屏幕阅读器和学习者试用未测。
+
+OpenSpec 规格已同步到 [`high-algorithm-flowchart-workbench`](../../openspec/specs/high-algorithm-flowchart-workbench/spec.md)，变更归档于 [`2026-12-31-computer-high-flowchart-progressive-learning`](../../openspec/changes/archive/2026-12-31-computer-high-flowchart-progressive-learning/proposal.md)。

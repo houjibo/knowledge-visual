@@ -319,6 +319,14 @@ def check_flowchart_disclosure_rebind(root, name, previous_hash):
     new_row = next(row for row in current['rows'] if row['path'] == page)
     for row, expected, label in [(old_row, scan.get('target_before', {}), 'before'), (new_row, scan.get('target_after', {}), 'after')]:
         assert {key: row[key] for key in ('chars', 'longest', 'height')} == expected, 'flowchart ' + label + ' scan result changed'
+    publication = record.get('publication', {})
+    assert re.fullmatch(r'[0-9a-f]{40}', publication.get('revision', '')), 'flowchart public revision missing'
+    assert publication.get('successful_jobs') == 7 and publication.get('site_files_modified') is False and publication.get('public_manifest_verified') is True, 'flowchart deployment result changed'
+    public_hashes = publication.get('resource_sha256', {})
+    assert publication.get('matching_public_resources') == 3 and set(public_hashes) == {FLOWCHART_DISCLOSURE_PATH, FLOWCHART_CONTROLLER_PATH, 'computer/high/assets/algorithm-flowchart-model.js'}, 'flowchart public resource scope changed'
+    for path, checksum in public_hashes.items():
+        assert checksum == hashlib.sha256(local_file(root, path).read_bytes()).hexdigest(), 'flowchart public resource hash changed'
+    assert publication.get('actions_url', '').endswith('/actions/runs/52794236918'), 'flowchart Actions identity changed'
 
 
 def previous_bytes(name, current):

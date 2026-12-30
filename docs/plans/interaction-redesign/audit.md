@@ -155,4 +155,4 @@
 
 ## 2026-12-31 第八十七轮高中算法流程图分阶段交互
 
-全站 396 个主题重新扫描，结果见[第八十七轮快照](checks/scan-results-2026-12-31-round87.json)和[队列快照](checks/queue-2026-12-31-round87.csv)。目标页先显示构造，正确后显示流程图、伪代码与首个预测案例，后续案例逐步出现并保留已完成轨迹，全部完成后才展示终止解释。320px 初态字符 1,313→380，最长段 176→23，页面高度 5,587→1,716px。根级溢出与未标记控件均为零，建议队列 C52/D63/E281，本页由 C 转入 E。专项桌面/移动 14 项通过、0 项跳过。模型、判题、完成门槛和本机进度键保持不变。完整 `npm run check` 与 561 项严格 OpenSpec 已通过；推送后 CI、公开 manifest 和资源字节待核验。详情见[评估记录](../../assessments/high-algorithm-flowchart-progressive-learning-2026-12-31.md)。
+全站 396 个主题重新扫描，结果见[第八十七轮快照](checks/scan-results-2026-12-31-round87.json)和[队列快照](checks/queue-2026-12-31-round87.csv)。目标页先显示构造，正确后显示流程图、伪代码与首个预测案例，后续案例逐步出现并保留已完成轨迹，全部完成后才展示终止解释。320px 初态字符 1,313→380，最长段 176→23，页面高度 5,587→1,716px。根级溢出与未标记控件均为零，建议队列 C52/D63/E281，本页由 C 转入 E。专项桌面/移动 14 项通过、0 项跳过。模型、判题、完成门槛和本机进度键保持不变。完整 `npm run check` 与 561 项严格 OpenSpec 已通过。Actions [#52794236918](https://github.com/houjibo/knowledge-visual/actions/runs/52794236918) 七项成功，公开 revision `81ac24aab669fefdd9c4bc6ac98b0ea3bad3f5e5`，目标页、控制器和模型 SHA-256 均与本地一致。详情见[评估记录](../../assessments/high-algorithm-flowchart-progressive-learning-2026-12-31.md)。

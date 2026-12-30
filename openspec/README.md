@@ -1,5 +1,7 @@
 # OpenSpec
 
+[高中算法流程图实验室分阶段学习](changes/archive/2026-12-31-computer-high-flowchart-progressive-learning/proposal.md)完成分阶段展开、静态回退和保存行为回归。专项桌面/移动 14 项通过，全量 `npm run check` 通过。Actions [#52794236918](https://github.com/houjibo/knowledge-visual/actions/runs/52794236918) 七项成功，公开 manifest revision 和三个算法实验室资源字节均与本地一致。
+
 [大学平均查找成本实验室分段交互](changes/archive/2026-12-30-university-search-average-progressive-disclosure/proposal.md)把五个预置情境移至第一步，并将贡献、一般规模与本机练习按需展开。320px 首态字符减少 50.6%，相关本地及公开浏览器检查通过；Actions [#52719999970](https://github.com/houjibo/knowledge-visual/actions/runs/52719999970) 七项成功，公开 revision 和九项目标资源逐字节匹配。真实设备、完整读屏与学习者试用仍待核验。
 
 [大学随机变量先预测后观察与控件复核](changes/archive/2026-12-30-university-random-variable-task-first-controls/proposal.md)已完成桌面/移动 14 项、全站检查和公开 320px Chromium 核验。Actions #52657062946 七个作业成功，公开页与本地 SHA-256 一致；OpenSpec 已归档。
