@@ -24,4 +24,5 @@
 - `computer/high/assets/information-system.js`
 - `tests/browser/high-information-system.spec.js`
 - `tests/browser/high-information-system-short-guide.spec.js`
+- `tests/browser/published-live-site.spec.js`
 - 互动扫描、队列与评估记录
