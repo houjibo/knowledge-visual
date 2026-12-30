@@ -2,7 +2,7 @@
 
 **先玩一局，再看原理。** 学生打开一个主题，先看到能动的对象和一个问题。点一下就看到结果，改一个条件就能再试，想知道原因时再展开公式。
 
-[打开跷跷板挑战](demo/lever.htm)　·　[交给 GPT 6 Luna](handoff.md)　·　[详细设计](design.md)　·　[证据与复现](audit.md)　·　[396 页优先级清单](queue.csv)　·　[最新第八十四轮扫描](checks/scan-results-2026-12-30-round84.json)　·　[第八十四轮队列](checks/queue-2026-12-30-round84.csv)
+[打开跷跷板挑战](demo/lever.htm)　·　[交给 GPT 6 Luna](handoff.md)　·　[详细设计](design.md)　·　[证据与复现](audit.md)　·　[396 页优先级清单](queue.csv)　·　[最新第八十五轮扫描](checks/scan-results-2026-12-30-round85.json)　·　[第八十五轮队列](checks/queue-2026-12-30-round85.csv)
 
 ![跷跷板挑战，先从三幅图中选一幅预测](images/start-1280.png)
 
@@ -219,3 +219,7 @@
 ## 2026-12-30 第八十四轮高中数据工作台分阶段交互
 
 先看到 UTF-8 预测，再展开原始记录和整理判断。三种预测答对后自动展开数据挑战，AI 算力活动和依据说明可随时打开。320px 初态字符 1,540→449、最长段 132→54、页面高 4,580→1,812px。专项桌面/移动 33 项通过、1 项按公开条件跳过。模型和进度条件不变。范围与待核边界见[评估记录](../../assessments/high-data-workbench-progressive-disclosure-2026-12-30.md)。
+
+## 2026-12-30 第八十五轮大学查找成本分阶段交互
+
+先呈现规模、预测和实际查找轨迹，随后按步骤展开最好/最坏情形与增长解释。320px 初态字符 1,415→531、最长段 120→46、页面高 5,480→3,055px。专项旧回归与新交互测试 38 项通过、2 项按配置跳过。全量 `npm run check` 和本地 48 个发布资源检查通过，远端 Actions 与托管资源哈希待推送后复核。具体范围见[评估记录](../../assessments/university-search-cost-progressive-disclosure-2026-12-30.md)。

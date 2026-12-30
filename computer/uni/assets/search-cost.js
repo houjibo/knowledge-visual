@@ -2,6 +2,29 @@
   'use strict';
   const $ = id => document.getElementById(id), Model = window.SearchCostModel;
   const methods = ['inspect', 'summarize', 'worstCounts', 'parseCount', 'gradePrediction'];
+  function makeDisclosure(headingId, detailsId, summaryLabel) {
+    const heading = $(headingId), section = heading && heading.closest('section');
+    if (!section || section.parentElement?.tagName === 'DETAILS') return null;
+    const details = document.createElement('details'), summary = document.createElement('summary');
+    details.id = detailsId;
+    details.className = 'panel search-cost-disclosure';
+    summary.textContent = summaryLabel;
+    section.classList.remove('panel');
+    section.replaceWith(details);
+    details.append(summary, section);
+    return details;
+  }
+  function makeTextDisclosure(elementId, detailsId, summaryLabel) {
+    const element = $(elementId);
+    if (!element || element.parentElement?.tagName === 'DETAILS') return null;
+    const details = document.createElement('details'), summary = document.createElement('summary');
+    details.id = detailsId;
+    details.className = 'search-cost-disclosure';
+    summary.textContent = summaryLabel;
+    element.replaceWith(details);
+    details.append(summary, element);
+    return details;
+  }
   if (!Model || !methods.every(name => typeof Model[name] === 'function')) {
     $('config-status').textContent = '查找成本模型不可用，暂不能核验；算法说明与原有导航仍可阅读。';
     const saved = readSaved();
@@ -10,6 +33,14 @@
       : saved === null ? '本机记录暂不可读取；模型不可用，本轮尚不能核验。'
         : '当前模型不可用，本轮未核验；不会因此写入或删除本机记录。';
     return;
+  }
+  makeDisclosure('rules-title', 'search-cost-rules-disclosure', '算法与计数约定 · 随时可查');
+  const analysisDisclosure = makeDisclosure('analysis-title', 'search-cost-analysis-disclosure', '3 · 对比同规模的最好与最坏');
+  const growthDisclosure = makeDisclosure('growth-title', 'search-cost-growth-disclosure', '4 · 比较规模变大后的检查次数');
+  const practiceRule = $('practice-title')?.closest('section')?.querySelector('p');
+  if (practiceRule) {
+    practiceRule.id = 'search-cost-practice-conditions';
+    makeTextDisclosure('search-cost-practice-conditions', 'search-cost-practice-rule-disclosure', '本机练习的完成条件');
   }
   document.querySelectorAll('[data-cost-control]').forEach(control => { control.disabled = false; });
   let run, summary, cursor = 0, draft = false, prediction = null, analysisCorrect = false;
@@ -132,6 +163,8 @@
     try { run = Model.inspect(size, target); }
     catch (_) { announce('config-status', '输入无效：n须为0—256整数，目标须为1—2n+1整数。未应用草稿。', 'error'); return; }
     draft = false; cursor = 0; prediction = null;
+    if (analysisDisclosure) analysisDisclosure.open = false;
+    if (growthDisclosure) growthDisclosure.open = false;
     $('size').value = String(size); $('target').value = String(target); $('target').max = String(2 * size + 1);
     $('predict-linear').value = ''; $('predict-binary').value = '';
     for (const id of ['submit-prediction', 'case-kind', 'toggle-reference']) $(id).disabled = false;
@@ -167,8 +200,11 @@
     announce('prediction-status', '两侧预测已提交。请单步核对实际检查，结束后对照预测。'); renderTrace();
   });
   $('step').addEventListener('click', () => {
-    if (draft || !prediction || cursor >= Math.max(run.linear.visits, run.binary.visits)) return;
-    cursor++; renderTrace(); recordAttempt();
+    const steps = Math.max(run.linear.visits, run.binary.visits);
+    if (draft || !prediction || cursor >= steps) return;
+    cursor++; renderTrace();
+    if (run.size > 0 && cursor >= steps && analysisDisclosure) analysisDisclosure.open = true;
+    recordAttempt();
   });
   $('restart-trace').addEventListener('click', () => { if (draft || !prediction) return; cursor = 0; announce('prediction-status', '保留本轮预测，从第一步重新核对。'); renderTrace(); });
   $('case-kind').addEventListener('change', resetAnalysis);
@@ -180,6 +216,10 @@
     const expected = ['linear', 'binary'].flatMap(algorithm => ['best', 'worst'].map(extreme => summary.extremes[algorithm][extreme].visits));
     analysisCorrect = answers.every((answer, i) => answer === expected[i]);
     announce('analysis-status', analysisCorrect ? '四项情形成本均正确。可查看实际目标见证，并与单次轨迹区分。' : '情形成本尚未全对。请确认分析的是成功、缺失还是全部目标，再结合见证修正。', analysisCorrect ? 'success' : 'error');
+    if (analysisCorrect && growthDisclosure && !growthDisclosure.open) {
+      growthDisclosure.open = true;
+      renderGrowth();
+    }
     recordAttempt();
   });
   $('toggle-reference').addEventListener('click', () => { if (draft) return; const open = $('case-reference').hidden; if (open) renderReference(); $('case-reference').hidden = !open; $('toggle-reference').setAttribute('aria-expanded', String(open)); });

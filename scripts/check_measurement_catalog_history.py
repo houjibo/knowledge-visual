@@ -28,6 +28,13 @@ def previous_count(name,raw):
         current="  await page.locator('#data-cleanup-stage').evaluate(element => { element.open = true; });\n"
         assert text.count(current)==2, 'data workbench disclosure test adapter changed'
         text=text.replace(current,'')
+    if name=='tests/browser/university-search-cost-analysis.spec.js' and 'async function openAnalysis(page)' in text:
+        helper="async function openAnalysis(page) {\n  const section = page.locator('#search-cost-analysis-disclosure');\n  if (await section.count() && !(await section.evaluate(element => element.open))) await section.locator('summary').click();\n}\n"
+        assert text.count(helper)==1, 'search-cost disclosure helper changed'
+        text=text.replace(helper,'')
+        current="  await openAnalysis(page);\n"
+        assert text.count(current)==5, 'search-cost disclosure test adapters changed'
+        text=text.replace(current,'')
     if name=='tests/browser/university-search-average-cost.spec.js' and 'async function openStep(page, id)' in text:
         # The staged learning disclosures add deterministic opening helpers to
         # the cost tests. Remove only those wrappers when reconstructing the

@@ -12,7 +12,12 @@ async function predict(page, linear, binary) {
   await page.locator('#submit-prediction').click();
 }
 async function steps(page, count) { for (let i = 0; i < count; i++) await page.locator('#step').click(); }
+async function openAnalysis(page) {
+  const section = page.locator('#search-cost-analysis-disclosure');
+  if (await section.count() && !(await section.evaluate(element => element.open))) await section.locator('summary').click();
+}
 async function analysis(page, values) {
+  await openAnalysis(page);
   for (const [i, id] of ['linear-best', 'linear-worst', 'binary-best', 'binary-worst'].entries()) await page.locator('#' + id).fill(String(values[i]));
   await page.locator('#check-analysis').click();
 }
@@ -86,6 +91,7 @@ test('empty and singleton cases do not fabricate success witnesses or practice c
   await expect(page.locator('#trace-status')).toContainText('成本均为0');
   await expect(page.locator('#search-axis')).toBeHidden();
   await expect(page.locator('#step')).toBeDisabled();
+  await openAnalysis(page);
   await page.locator('#case-kind').selectOption('found');
   await expect(page.locator('#case-count')).toContainText('0个目标代表');
   await expect(page.locator('#check-analysis')).toBeDisabled();
@@ -93,6 +99,7 @@ test('empty and singleton cases do not fabricate success witnesses or practice c
   await expect(page.locator('#case-rows tr')).toHaveCount(0);
   await expect(page.locator('#witnesses')).toContainText('没有目标见证');
   await page.locator('#size').fill('1'); await page.locator('#target').fill('2'); await page.locator('#apply').click();
+  await openAnalysis(page);
   await page.locator('#case-kind').selectOption('all');
   await predict(page, 1, 1); await steps(page, 1); await analysis(page, [1, 1, 1, 1]);
   await expect(page.locator('#practice-history li')).toHaveCount(0);
@@ -101,6 +108,7 @@ test('empty and singleton cases do not fabricate success witnesses or practice c
 
 test('success and missing extrema and actual witnesses remain separate from references', async ({page}) => {
   await page.goto(topic); await page.locator('#case-missing').click();
+  await openAnalysis(page);
   await page.locator('#case-kind').selectOption('missing');
   await expect(page.locator('#case-count')).toContainText('9个目标代表');
   await analysis(page, [1, 8, 1, 4]); await expect(page.locator('#analysis-status')).toContainText('尚未全对');
@@ -157,6 +165,7 @@ test('native keyboard and 320px touch controls retain readable complete feedback
   await expect(page.locator('#linear-trace li')).toHaveCount(1);
   if (info.project.name === 'mobile') await page.locator('#step').tap(); else await page.locator('#step').click();
   await expect(page.locator('#linear-trace li')).toHaveCount(2);
+  await openAnalysis(page);
   expect(await page.evaluate(() => ({width: innerWidth, scroll: document.documentElement.scrollWidth}))).toEqual({width: 320, scroll: 320});
   for (const id of ['predict-linear', 'predict-binary', 'step', 'case-kind', 'linear-best', 'check-analysis']) {
     const box = await page.locator('#' + id).boundingBox(); expect(box.width).toBeGreaterThanOrEqual(44); expect(box.height).toBeGreaterThanOrEqual(44);
