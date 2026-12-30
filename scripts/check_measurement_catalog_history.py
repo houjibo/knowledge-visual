@@ -24,6 +24,31 @@ def previous_catalog(raw):
 
 def previous_count(name,raw):
     text=raw.decode()
+    if name=='tests/browser/high-algorithm-flowchart.spec.js' and "reveals representations and cases only as construction" in text:
+        start=text.index("test('reveals representations and cases only as construction")
+        end=text.index("test('corrupt progress remains intact",start)
+        text=text[:start]+text[end:]
+        keyboard="  await expect(page.locator('#representation-stage')).toBeHidden();\n  await construct(page);\n  await expect(page.locator('#representation-stage')).toBeVisible();\n"
+        assert text.count(keyboard)==1, 'flowchart keyboard-stage test adapter changed'
+        text=text.replace(keyboard,'')
+        current=("  await construct(page);\n  await predictAndRun(page, 'first-duplicate', 'index-1', '索引 1');\n"
+                 "  await predictAndRun(page, 'last-match', 'index-4', '索引 4');\n"
+                 "  await predictAndRun(page, 'not-found', 'not-found', '未找到');\n\n"
+                 "  const release = await startReleaseServer();")
+        previous=("  await construct(page);\n  await page.locator('#predict-not-found').selectOption('not-found');\n"
+                  "  await page.locator('[data-case=\"not-found\"] [data-action=\"check-prediction\"]').click();\n"
+                  "  await page.locator('[data-case=\"not-found\"] [data-action=\"run\"]').click();\n"
+                  "  await expect(page.locator('[data-case=\"not-found\"] [data-case-status]')).toContainText('运行完成：未找到');\n\n"
+                  "  const release = await startReleaseServer();")
+        assert text.count(current)==1, 'flowchart direct-file assertion adapter changed'
+        text=text.replace(current,previous)
+        current="    await construct(page);\n    await predictAndRun(page, 'first-duplicate', 'index-1', '索引 1');"
+        previous=("    await construct(page);\n    await page.locator('#predict-first-duplicate').selectOption('index-1');\n"
+                  "    await page.locator('[data-case=\"first-duplicate\"] [data-action=\"check-prediction\"]').click();\n"
+                  "    await page.locator('[data-case=\"first-duplicate\"] [data-action=\"run\"]').click();\n"
+                  "    await expect(page.locator('[data-case=\"first-duplicate\"] [data-case-status]')).toContainText('运行完成：索引 1');")
+        assert text.count(current)==1, 'flowchart release assertion adapter changed'
+        text=text.replace(current,previous)
     if name=='tests/browser/published-live-site.spec.js' and 'data-cleanup-stage' in text:
         current = '''  await page.locator('#prediction-select').selectOption('3');
   await expect(page.locator('#prediction-select')).toHaveValue('3');

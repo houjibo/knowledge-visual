@@ -16,6 +16,11 @@ SEARCH_COST_DISCLOSURE_REBIND = 'docs/assessments/university-search-cost-progres
 GCD_DISCLOSURE_PATH = 'computer/high/assets/gcd-algorithm.js'
 GCD_DISCLOSURE_PRIOR = 'd4d1e097869ab7faddaa7b5849328a59d16d65fa05cb3b0481f7bb928873a17c'
 GCD_DISCLOSURE_REBIND = 'docs/assessments/high-gcd-progressive-disclosure-rebind-2026-12-30.json'
+FLOWCHART_DISCLOSURE_PATH = 'computer/high/algorithm-flowchart.html'
+FLOWCHART_DISCLOSURE_PRIOR = 'ee0c3572be6eb621f5ea5f55293c407658c12fab454b881fdd0d20a6a0f02d46'
+FLOWCHART_CONTROLLER_PATH = 'computer/high/assets/algorithm-flowchart.js'
+FLOWCHART_CONTROLLER_PRIOR = 'ad519bd5fbfc4afffb9f1417f25130a8211e97c2475483fd08d92427f3d93416'
+FLOWCHART_DISCLOSURE_REBIND = 'docs/assessments/high-algorithm-flowchart-progressive-learning-rebind-2026-12-31.json'
 
 
 def previous_discrete_mode_controls_page(raw):
@@ -267,6 +272,55 @@ def check_gcd_disclosure_rebind(root, name, previous_hash):
         assert {key: row[key] for key in ('chars', 'longest', 'height')} == expected, 'GCD ' + label + ' scan result changed'
 
 
+def check_flowchart_disclosure_rebind(root, name, previous_hash):
+    from check_reference_topic_evidence import local_file
+    prior_hashes = {FLOWCHART_DISCLOSURE_PATH: FLOWCHART_DISCLOSURE_PRIOR, FLOWCHART_CONTROLLER_PATH: FLOWCHART_CONTROLLER_PRIOR}
+    assert prior_hashes.get(name) == previous_hash, 'unexpected flowchart UI material history'
+    record = json.loads(local_file(root, FLOWCHART_DISCLOSURE_REBIND).read_text(encoding='utf-8'))
+    assert record.get('kind') == 'high-algorithm-flowchart-progressive-learning-ui-rebind', 'invalid flowchart UI rebind kind'
+    assert record.get('path') == FLOWCHART_DISCLOSURE_PATH, 'flowchart target path changed'
+    assert record.get('previous_sha256') == FLOWCHART_DISCLOSURE_PRIOR and record.get('previous_controller_sha256') == FLOWCHART_CONTROLLER_PRIOR, 'flowchart prior material changed'
+    assert hashlib.sha256(local_file(root, FLOWCHART_DISCLOSURE_PATH).read_bytes()).hexdigest() == record.get('current_sha256'), 'flowchart page changed beyond reviewed bytes'
+    changed = record.get('changed_files', {})
+    assert set(changed) == {FLOWCHART_DISCLOSURE_PATH, FLOWCHART_CONTROLLER_PATH}, 'flowchart UI change scope changed'
+    for path, checksum in changed.items():
+        assert hashlib.sha256(local_file(root, path).read_bytes()).hexdigest() == checksum, 'flowchart UI resource changed beyond reviewed bytes'
+    unchanged = record.get('unchanged_files', {})
+    assert set(unchanged) == {'computer/high/assets/algorithm-flowchart-model.js', 'tests/high-algorithm-flowchart-model.test.js'}, 'flowchart algorithm scope changed'
+    for path, checksum in unchanged.items():
+        assert hashlib.sha256(local_file(root, path).read_bytes()).hexdigest() == checksum, 'flowchart algorithm or model test changed'
+    assert record.get('curriculum_mapping_status_changed') is False and record.get('course_coverage_claim_added') is False and record.get('learner_attainment_claim_added') is False, 'flowchart UI rebind expanded curriculum claims'
+
+    browser = record.get('browser', {})
+    test_path = 'tests/browser/high-algorithm-flowchart.spec.js'
+    assert browser.get('test_files') == [test_path], 'flowchart browser test scope changed'
+    assert browser.get('test_sha256') == {test_path: hashlib.sha256(local_file(root, test_path).read_bytes()).hexdigest()}, 'flowchart browser test changed beyond reviewed assertions'
+    assert browser.get('projects') == ['desktop', 'mobile'] and browser.get('expected') == 14 and browser.get('skipped') == 0, 'flowchart browser result changed'
+    assert browser.get('unexpected') == browser.get('flaky') == 0, 'flowchart browser run failed'
+    assert re.fullmatch(r'[0-9a-f]{64}', browser.get('raw_report_sha256', '')), 'flowchart browser report identity missing'
+
+    visual = record.get('visual', {})
+    image = local_file(root, visual.get('image', '')).read_bytes()
+    assert visual.get('actually_viewed') is True and visual.get('viewport_width') == 320, 'flowchart visual review missing'
+    assert hashlib.sha256(image).hexdigest() == visual.get('image_sha256') and image[:8] == bytes.fromhex('89504e470d0a1a0a'), 'flowchart visual evidence changed'
+
+    scan = record.get('scan', {})
+    baseline_bytes = local_file(root, scan.get('baseline_path', '')).read_bytes()
+    current_bytes = local_file(root, scan.get('path', '')).read_bytes()
+    assert hashlib.sha256(baseline_bytes).hexdigest() == scan.get('baseline_sha256'), 'flowchart scan baseline changed'
+    assert hashlib.sha256(current_bytes).hexdigest() == scan.get('sha256'), 'flowchart scan result changed'
+    baseline, current = json.loads(baseline_bytes), json.loads(current_bytes)
+    assert baseline.get('release', {}).get('site_files_modified') is True and current.get('release', {}).get('site_files_modified') is True, 'flowchart scan revisions changed'
+    assert scan.get('topics') == current.get('summary', {}).get('topics') == 396, 'flowchart scan page scope changed'
+    assert scan.get('root_overflow_pages') == current.get('summary', {}).get('overflowPages') == 0, 'flowchart scan overflow changed'
+    assert scan.get('unmarked_custom_controls') == current.get('summary', {}).get('unmarkedDivs') == 0, 'flowchart scan control scope changed'
+    page = FLOWCHART_DISCLOSURE_PATH
+    old_row = next(row for row in baseline['rows'] if row['path'] == page)
+    new_row = next(row for row in current['rows'] if row['path'] == page)
+    for row, expected, label in [(old_row, scan.get('target_before', {}), 'before'), (new_row, scan.get('target_after', {}), 'after')]:
+        assert {key: row[key] for key in ('chars', 'longest', 'height')} == expected, 'flowchart ' + label + ' scan result changed'
+
+
 def previous_bytes(name, current):
     lines = []
     for line in current.decode('utf-8').splitlines(keepends=True):
@@ -293,6 +347,9 @@ def check_rebound_material(root, name, previous_hash):
         return
     if name == GCD_DISCLOSURE_PATH and previous_hash == GCD_DISCLOSURE_PRIOR:
         check_gcd_disclosure_rebind(root, name, previous_hash)
+        return
+    if name in {FLOWCHART_DISCLOSURE_PATH, FLOWCHART_CONTROLLER_PATH} and previous_hash == {FLOWCHART_DISCLOSURE_PATH: FLOWCHART_DISCLOSURE_PRIOR, FLOWCHART_CONTROLLER_PATH: FLOWCHART_CONTROLLER_PRIOR}[name]:
+        check_flowchart_disclosure_rebind(root, name, previous_hash)
         return
     record = json.loads(local_file(root, RECORD).read_text(encoding='utf-8'))
     assert record['kind'] == 'count-only-browser-assertion-rebinding'

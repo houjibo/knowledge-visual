@@ -86,6 +86,20 @@
     renderRepresentations();
     renderLearningSteps();
     renderControls();
+    updateStageVisibility();
+  }
+
+  function updateStageVisibility() {
+    const constructed = done.construction;
+    byId('representation-stage').hidden = !constructed;
+    byId('run-stage').hidden = !constructed;
+    const caseIds = Object.keys(cases);
+    const currentIndex = caseIds.findIndex(id => !done[id]);
+    for (const [index, id] of caseIds.entries()) {
+      const card = document.querySelector(`[data-case="${id}"]`);
+      card.hidden = !constructed || (currentIndex >= 0 && index > currentIndex);
+    }
+    byId('termination-stage').hidden = !caseIds.every(id => done[id]);
   }
 
   function renderLearningSteps() {
@@ -119,13 +133,14 @@
     const result = Model.validateConstruction(readChoices());
     done.construction = result.valid;
     if (result.valid) {
-      showFeedback(byId('construction-status'), '结构正确。流程图和伪代码现在表示同一个有限算法；先预测每个例子的输出。', 'success');
+      showFeedback(byId('construction-status'), '结构正确。流程图与伪代码表示同一算法，先预测第一个例子。', 'success');
     } else {
       showFeedback(byId('construction-status'), result.errors.join(' '), 'error');
     }
     renderRepresentations();
     renderLearningSteps();
     renderControls();
+    updateStageVisibility();
   }
 
   function checkPrediction(caseId) {
@@ -191,6 +206,7 @@
     }
     renderLearningSteps();
     renderControls();
+    updateStageVisibility();
   }
 
   function startOrAdvance(caseId, finish = false) {
@@ -262,5 +278,6 @@
   renderRepresentations();
   renderLearningSteps();
   renderControls();
+  updateStageVisibility();
   updateProgressStatus();
 })();

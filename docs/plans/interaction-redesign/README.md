@@ -2,7 +2,7 @@
 
 **先玩一局，再看原理。** 学生打开一个主题，先看到能动的对象和一个问题。点一下就看到结果，改一个条件就能再试，想知道原因时再展开公式。
 
-[打开跷跷板挑战](demo/lever.htm)　·　[交给 GPT 6 Luna](handoff.md)　·　[详细设计](design.md)　·　[证据与复现](audit.md)　·　[396 页优先级清单](queue.csv)　·　[最新第八十六轮扫描](checks/scan-results-2026-12-30-round86.json)　·　[第八十六轮队列](checks/queue-2026-12-30-round86.csv)
+[打开跷跷板挑战](demo/lever.htm)　·　[交给 GPT 6 Luna](handoff.md)　·　[详细设计](design.md)　·　[证据与复现](audit.md)　·　[396 页优先级清单](queue.csv)　·　[最新第八十七轮扫描](checks/scan-results-2026-12-31-round87.json)　·　[第八十七轮队列](checks/queue-2026-12-31-round87.csv)
 
 ![跷跷板挑战，先从三幅图中选一幅预测](images/start-1280.png)
 
@@ -227,3 +227,7 @@
 ## 2026-12-30 第八十六轮高中最大公约数分阶段交互
 
 先构造余数循环，再按已有检查结果展开流程表示、输入验证、效率比较和固定错误草案。首次进度提示改为说明尚未完成。320px 首态字符 1,397→596，最长段 288→83，页面高 6,098→2,462px。原专项与 disclosure 测试 desktop/mobile 共 14 项通过。模型与判题不变，课程依据可随时查看。全量门禁、Actions 与公开资源核验待本轮完成。详情见[评估记录](../../assessments/high-gcd-progressive-disclosure-2026-12-30.md)。
+
+## 2026-12-31 第八十七轮高中算法流程图分阶段交互
+
+构造正确后显示流程图、伪代码和首个案例，后续案例按完成进度依序展开并保留轨迹，三例完成后才开放终止解释。320px 初态字符 1,313→380，最长段 176→23，页面高 5,587→1,716px。专项桌面/移动 14 项通过、0 项跳过。全站 396 个主题零根级溢出，建议队列 C52/D63/E281，本页转入 E 类。全量 `npm run check` 与 561 项严格 OpenSpec 通过。推送后的 Actions、公网 manifest 和相关资源字节待核验。详见[评估记录](../../assessments/high-algorithm-flowchart-progressive-learning-2026-12-31.md)。
