@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：396；已登记部分交互证据：324；尚未登记：72。
+主题总数：396；已登记部分交互证据：325；尚未登记：71。
 
 ## 已登记部分交互证据
 
@@ -778,6 +778,8 @@
   - 在 320px 与 390px 视口检查波动光学、多普勒和大学电化学画布/面板边界及实际参数反馈；验证波动光学方向键页签和电化学模式按钮。 [responsive-canvas-layout.spec.js](../../tests/browser/responsive-canvas-layout.spec.js)
 - [静电场 · 互动可视化](../../physics/uni/electrostatic-field.html)
   - 大学静电场五主题具名语义页签，检查选中状态、五个面板关联、左右方向键循环、Home/End、Enter/Space、唯一 Tab 停靠点，以及 320px 下无横向溢出和 44px 触控高度。未重新校验全部物理模型、真实设备或完整屏幕阅读器听读。 [university-electrostatic-field-keyboard-tabs.spec.js](../../tests/browser/university-electrostatic-field-keyboard-tabs.spec.js)
+- [电磁感应 · 互动可视化](../../physics/uni/em-induction.html)
+  - 四主题语义页签键盘导航；法拉第与涡流短预测、错后重试；磁铁位置键盘滑杆和参数单位读数；四个麦克斯韦方程原生按钮与动画状态；Canvas 动态摘要；八题每题首答锁定、作答后才能前进、6/8 未完成和 7/8 点亮 em-induction；320px 控件优先、固定导航避让和无溢出。真实设备、完整屏幕阅读器和学习者试用未验收。 [university-em-induction-task-first.spec.js](../../tests/browser/university-em-induction-task-first.spec.js)
 - [热力学第二定律与熵 · 互动可视化](../../physics/uni/entropy.html)
   - 在 320px 与 390px 视口检查熵、圆柱和圆锥、稳恒磁场的图形边界与参数反馈，并验证外层页签和磁场源模式的键盘切换状态。 [responsive-canvas-layout-round5.spec.js](../../tests/browser/responsive-canvas-layout-round5.spec.js)
 - [流体力学 · 伯努利方程 · 互动可视化](../../physics/uni/fluid-mechanics.html)
@@ -964,6 +966,5 @@
 - [矩形矩阵的奇异值分解 · 大学数学互动可视化](../../math/uni/svd.html)
 - [光现象 - 初中物理互动可视化](../../physics/middle/light.html)
 - [玻尔原子模型 - 大学物理互动可视化](../../physics/uni/atom-physics.html)
-- [电磁感应 · 互动可视化](../../physics/uni/em-induction.html)
 - [原子核物理 · 大学物理互动可视化](../../physics/uni/nuclear.html)
 - [共享传动轴工坊模拟 · 模拟世界](../../simulation-world/line-shaft-workshop.html)

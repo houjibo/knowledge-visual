@@ -2,7 +2,7 @@
 
 **先玩一局，再看原理。** 学生打开一个主题，先看到能动的对象和一个问题。点一下就看到结果，改一个条件就能再试，想知道原因时再展开公式。
 
-[打开跷跷板挑战](demo/lever.htm)　·　[交给 GPT 6 Luna](handoff.md)　·　[详细设计](design.md)　·　[证据与复现](audit.md)　·　[396 页优先级清单](queue.csv)　·　[2026-12-30 第七十轮扫描](checks/scan-results-2026-12-30-round70.json)　·　[第七十轮队列](checks/queue-2026-12-30-round70.csv)　·　[第七十四轮扫描](checks/scan-results-2026-12-30-round74.json)　·　[第七十四轮队列](checks/queue-2026-12-30-round74.csv)　·　[第七十五轮扫描](checks/scan-results-2026-12-30-round75.json)　·　[第七十五轮队列](checks/queue-2026-12-30-round75.csv)　·　[第七十六轮扫描](checks/scan-results-2026-12-30-round76.json)　·　[第七十六轮队列](checks/queue-2026-12-30-round76.csv)　·　[第七十七轮扫描](checks/scan-results-2026-12-30-round77.json)　·　[第七十七轮队列](checks/queue-2026-12-30-round77.csv)
+[打开跷跷板挑战](demo/lever.htm)　·　[交给 GPT 6 Luna](handoff.md)　·　[详细设计](design.md)　·　[证据与复现](audit.md)　·　[396 页优先级清单](queue.csv)　·　[2026-12-30 第七十轮扫描](checks/scan-results-2026-12-30-round70.json)　·　[第七十轮队列](checks/queue-2026-12-30-round70.csv)　·　[第七十四轮扫描](checks/scan-results-2026-12-30-round74.json)　·　[第七十四轮队列](checks/queue-2026-12-30-round74.csv)　·　[第七十五轮扫描](checks/scan-results-2026-12-30-round75.json)　·　[第七十五轮队列](checks/queue-2026-12-30-round75.csv)　·　[第七十六轮扫描](checks/scan-results-2026-12-30-round76.json)　·　[第七十六轮队列](checks/queue-2026-12-30-round76.csv)　·　[第七十七轮扫描](checks/scan-results-2026-12-30-round77.json)　·　[第七十七轮队列](checks/queue-2026-12-30-round77.csv)　·　[第七十八轮扫描](checks/scan-results-2026-12-30-round78.json)　·　[第七十八轮队列](checks/queue-2026-12-30-round78.csv)
 
 ![跷跷板挑战，先从三幅图中选一幅预测](images/start-1280.png)
 
@@ -174,6 +174,11 @@
 
 大学化学热力学页补定容升温压强预测和按需说明，四主题提供语义键盘页签。等容图现固定体积并正确呈现压强变化，测验允许错后练习且保留首答门槛。专项桌面/移动 16 项通过。320px 加载初态可见字符 271→154，最长段 18→31，页面高度 1,403→1,182px。全站重扫 396 个主题后无根级横溢，未标记控件 37→33，队列 B9/C56/D63/E268，本页由 B 转入 E。完整范围见[评估记录](../../assessments/university-chemistry-thermodynamics-task-first-controls-2026-12-30.md)。Actions #52639812768 七个作业成功，公开页面 SHA-256 与提交一致，320px 线上 Chromium 关键路径通过。
 
+
+
+## 2026-12-30 第七十八轮大学电磁感应先预测后观察
+
+全站扫描见[第七十八轮快照](checks/scan-results-2026-12-30-round78.json)和[队列](checks/queue-2026-12-30-round78.csv)。电磁感应页四主题采用键盘页签，法拉第与涡流先预测再动手；磁铁位置可拖动或用滑杆控制，麦克斯韦方程改为按钮选择。八题测验按首答锁定，7/8 才点亮原进度键。桌面/移动专项 14 项通过，320px 无根级溢出，控件触控高度至少 44px。首态字符 185→211，最长段 38→23，页面高 1,041→1,355px。全站未标记控件 17→13，相关页 5→4，队列 B4/C56/D63/E273，本页转入 E。截图和验收边界见[大学电磁感应评估记录](../../assessments/university-em-induction-task-first-2026-12-30.md)。真实设备、完整读屏与学习者试用仍待核验。
 
 ## 2026-12-30 第七十七轮大学级数先预测后观察
 
