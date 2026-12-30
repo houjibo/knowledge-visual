@@ -14,4 +14,4 @@
 
 - [x] 3.1 登记浏览器专项并更新交互证据、全站扫描、队列与评估记录。
 - [x] 3.2 运行全量静态、严格 OpenSpec、Markdown 链接和相关桌面/移动回归。
-- [ ] 3.3 推送后核验完整 Actions、公开 manifest 和页面/资源字节，再归档 OpenSpec 并复查。
+- [x] 3.3 推送后核验完整 Actions、公开 manifest 和页面/资源字节，再归档 OpenSpec 并复查。

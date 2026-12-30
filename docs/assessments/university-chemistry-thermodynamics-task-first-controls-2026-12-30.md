@@ -19,4 +19,4 @@
 | 全站扫描 | 重扫 396 个主题，根级横向溢出为零。未标记自制控件由 37 降至 33，涉及页面由 10 降至 9。队列为 B9/C56/D63/E268，本页从 B 操作复核移到 E 轮换抽查。 |
 | 验收边界 | 自动化覆盖桌面、移动项目和 320px 窄屏。真实设备、完整屏幕阅读器听读和学习者试用尚未进行。 |
 
-扫描快照与建议队列见[第七十三轮扫描](../plans/interaction-redesign/checks/scan-results-2026-12-30-round73.json)和[第七十三轮队列](../plans/interaction-redesign/checks/queue-2026-12-30-round73.csv)。全量静态检查退出码为 0。严格 OpenSpec 校验 550 项通过，3,519 个 Markdown 文件和 4,533 条本地链接通过；桌面/移动浏览器项目覆盖分别为 2,816 项。完整发布套件和主线公开字节核验仍待推送后执行。
+扫描快照与建议队列见[第七十三轮扫描](../plans/interaction-redesign/checks/scan-results-2026-12-30-round73.json)和[第七十三轮队列](../plans/interaction-redesign/checks/queue-2026-12-30-round73.csv)。OpenSpec 已归档。归档后全量静态检查退出码为 0，严格 OpenSpec 校验 550 项通过，3,519 个 Markdown 文件和 4,533 条本地链接通过；桌面/移动浏览器项目覆盖分别为 2,816 项。提交 `c1006cfa67f10f583ebc8d768383315c4674c318` 的 Actions [#52639812768](https://github.com/houjibo/knowledge-visual/actions/runs/52639812768) 七个作业全部成功。公开 manifest revision 与该提交一致，`site_files_modified=false`。线上页面为 37,703 字节，SHA-256 `00d888b31428fc58b5ba258f772be6125f62fae54d931898f1859eebf710a8ed`，与提交内容逐字节相同。公开 Chromium 在 320px 视口完成错后重试、249.4→291.0 kPa 预测、等容过程检查及六题首答全对，HTTP 200、无脚本错误、无横向溢出。
