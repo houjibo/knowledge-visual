@@ -2,7 +2,7 @@
 
 **先玩一局，再看原理。** 学生打开一个主题，先看到能动的对象和一个问题。点一下就看到结果，改一个条件就能再试，想知道原因时再展开公式。
 
-[打开跷跷板挑战](demo/lever.htm)　·　[交给 GPT 6 Luna](handoff.md)　·　[详细设计](design.md)　·　[证据与复现](audit.md)　·　[396 页优先级清单](queue.csv)　·　[最新第八十九轮扫描](checks/scan-results-2026-12-31-round89.json)　·　[第八十九轮队列](checks/queue-2026-12-31-round89.csv)
+[打开跷跷板挑战](demo/lever.htm)　·　[交给 GPT 6 Luna](handoff.md)　·　[详细设计](design.md)　·　[证据与复现](audit.md)　·　[396 页优先级清单](queue.csv)　·　[最新第九十轮扫描](checks/scan-results-2026-12-31-round90.json)　·　[第九十轮队列](checks/queue-2026-12-31-round90.csv)
 
 ![跷跷板挑战，先从三幅图中选一幅预测](images/start-1280.png)
 
@@ -237,4 +237,9 @@
 信息系统页先显示要素判断，答对后开放配置，首次请求后开放处理观察，观测到权限绕过后开放修复题。七项明细收进原生折叠区，进度数值保持可见。320px 首态字符 1,307→576，最长段 61→27，页面高 5,164→2,295px。全站 396 个主题零根级溢出和未标记控件，队列 C51/D63/E282，本页由 C 转入 E。专项和原有回归桌面/移动合计 34 项，33 项通过、1 项按配置跳过。全量 `npm run check` 各阶段报告通过，严格 OpenSpec 561 项通过，主浏览器 5,766 项通过、16 项按配置跳过，烟雾 430 项通过，发布组 2,003/22/2/4/3 项通过。外层 zsh 汇总未打印顶层退出码，原因与测试结果记录在[评估](../../assessments/high-information-system-progressive-stages-2026-12-31.md)。模型、完成门槛、存储键和无脚本静态材料保持不变。公开验收和真实学习者试用待核。详情见[信息系统逐站学习评估](../../assessments/high-information-system-progressive-stages-2026-12-31.md)。
 ## 2026-12-31 第八十九轮初中智慧社会加餐折叠
 
-图书咨询智能体现收在原生折叠挑战入口，三步核心判断保留原位置与规则。320px 首态字符 1,287→844，最长段保持 79，页面高 4,629→3,463px，无横溢。全站 396 个主题无根级横溢与未标记控件，建议队列 C51/D63/E282；目标页从 C 队列首位降至第 15 位，仍需继续阅读复核。桌面/移动专项 18 项通过。完整扫描绑定 revision `a19c8676e42006fa9c2175cf2b755bf2c0546655` 且 `site_files_modified=false`。详见[第八十九轮扫描](checks/scan-results-2026-12-31-round89.json)、[队列](checks/queue-2026-12-31-round89.csv)和[验收记录](../../assessments/middle-ai-smart-society-bonus-disclosure-2026-12-31.md)。公开发布验收待推送后完成。
+图书咨询智能体现收在原生折叠挑战入口，三步核心判断保留原位置与规则。320px 首态字符 1,287→844，最长段保持 79，页面高 4,629→3,463px，无横溢。全站 396 个主题无根级横溢与未标记控件，建议队列 C51/D63/E282；目标页从 C 队列首位降至第 15 位，仍需继续阅读复核。桌面/移动专项 18 项通过。Actions #52840099286 与 #52845921703 七个作业全部成功；公开 revision `9cb292c3ffbefda881b805be5387a492a0a6d25c` 的 147 个代表资源和目标页字节核验通过，320px 键盘展开/收起通过。详见[第八十九轮扫描](checks/scan-results-2026-12-31-round89.json)、[队列](checks/queue-2026-12-31-round89.csv)和[验收记录](../../assessments/middle-ai-smart-society-bonus-disclosure-2026-12-31.md)。
+
+
+## 2026-12-31 第九十轮高中 AI 分类阈值页按需阅读
+
+分类阈值主实验保持直接可用，独立试点部署判断与模型边界依据分别收进原生折叠区。320px 首态可见字符 1,119→497，最长项 100→73，页面高 4,323→2,240px，无根级横溢。桌面/移动专项 24 项通过，`npm run check` 全部阶段完成。全站 396 个主题无根级溢出和未标记控件，队列 C50/D63/E283；目标页从 C 队列首位转入 E 队列第 49 位。干净 revision `94576c3c67112dfd2ee616df8d86f2d1d6ef323f` 的[扫描](checks/scan-results-2026-12-31-round90.json)记录 `site_files_modified=false`，队列见[第九十轮快照](checks/queue-2026-12-31-round90.csv)。模型、判题、完成门槛与进度键保持不变。公开 Actions 和部署 revision 核验待推送后完成，真实设备、完整屏幕阅读器听读和学习者试用待核。细节见[高中 AI 阈值页评估记录](../../assessments/high-ai-threshold-disclosure-2026-12-31.md)。

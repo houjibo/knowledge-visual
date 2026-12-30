@@ -27,6 +27,10 @@
 
 浏览器回归覆盖默认折叠、核心任务仍可见、Enter/Space 开合、320px 无横溢、主实验阈值结果、试点题反馈订正、存储不写入边界、文件和发布子路径。本地截图与自动化结果不替代真实设备、完整屏幕阅读器听读和学习者试用。
 
+## 全站扫描
+
+干净 revision 的[第九十轮扫描](../plans/interaction-redesign/checks/scan-results-2026-12-31-round90.json)覆盖 396 个主题，根级横向溢出和未标记控件均为 0。建议队列为 C50/D63/E283；本页从 C 队列首位转入 E 队列第 49 位。扫描记录绑定 `94576c3c67112dfd2ee616df8d86f2d1d6ef323f`，`site_files_modified=false`。
+
 ## 发布状态
 
-改动仍处于本地迭代。全站检查、最终干净 revision 扫描、GitHub Actions 和公网验收完成后，将补上扫描队列和发布 revision。
+代码与检查材料已提交为 `94576c3c67112dfd2ee616df8d86f2d1d6ef323f`。GitHub Actions、部署 revision、公开页面字节和窄屏交互核验待推送后完成。
