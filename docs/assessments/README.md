@@ -1,3 +1,4 @@
+[高中数据编码与分析工作台分阶段交互复核](high-data-workbench-progressive-disclosure-2026-12-30.md)把 UTF-8 预测作为首个挑战，将原始数据整理、AI 算力活动和边界说明按需展开。320px 初态字符减少 70.8%，最长段落减少 59.1%，页面高度减少 2,768px。`npm run check`、严格 OpenSpec 561 项、Markdown 4,642 条链接与专项测试通过。GitHub Actions 和公开发布验收待本次提交后完成。
 [大学平均查找成本实验室分段交互复核](university-search-average-progressive-disclosure-2026-12-30.md)把五种预置查询情境提前，并将贡献、一般规模和本机记录改为可独立展开步骤。320px 首态字符减少 50.6%，最长段减少 59.2%，页面高度减少 2,482px；本地 `npm run check` 通过，Actions #52719999970 七项成功，公开 revision 与 9 项目标资源字节匹配。真实设备、完整读屏和学习者试用仍待核验。
 [大学电磁感应先预测后观察与控件复核](university-em-induction-task-first-2026-12-30.md)记录两组实验预测、键盘位置滑杆、麦克斯韦方程按钮和八题首答门槛。桌面/移动专项 14 项通过；真实设备、完整屏幕阅读器和学习者试用待核。
 [大学级数先预测后观察与控件复核](university-series-task-first-controls-2026-12-30.md)记录三种实验预测、过冲比例、语义页签、滑杆读数、首答测验与 320px 布局。桌面/移动专项 14 项通过；真实设备、完整屏幕阅读器和学习者试用待核。

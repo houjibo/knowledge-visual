@@ -24,6 +24,10 @@ def previous_catalog(raw):
 
 def previous_count(name,raw):
     text=raw.decode()
+    if name=='tests/browser/high-data-workbench.spec.js' and "#data-cleanup-stage" in text:
+        current="  await page.locator('#data-cleanup-stage').evaluate(element => { element.open = true; });\n"
+        assert text.count(current)==2, 'data workbench disclosure test adapter changed'
+        text=text.replace(current,'')
     if name=='tests/browser/university-search-average-cost.spec.js' and 'async function openStep(page, id)' in text:
         # The staged learning disclosures add deterministic opening helpers to
         # the cost tests. Remove only those wrappers when reconstructing the

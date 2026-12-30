@@ -2,6 +2,58 @@
   'use strict';
   const Model = window.DataWorkbenchModel;
   const get = id => document.getElementById(id);
+
+  function installProgressiveStyles() {
+    const style = document.createElement('style');
+    style.textContent = `
+      .progressive-panel { padding: 0; }
+      .progressive-panel > summary { min-height: 52px; padding: 12px 16px; cursor: pointer; color: #292564; font-weight: 800; }
+      .progressive-panel > summary:focus-visible { outline: 3px solid #1459bf; outline-offset: -4px; border-radius: 14px; }
+      .progressive-panel > summary .disclosure-title { display: block; }
+      .progressive-panel > summary .disclosure-hint { display: block; margin-top: 1px; color: #536176; font-size: .9rem; font-weight: 600; }
+      .progressive-panel[open] > summary { border-bottom: 1px solid #dbe2ef; }
+      .progressive-panel > .progressive-content { margin: 0; padding: 12px clamp(14px, 3vw, 20px); border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+      .progressive-panel > .progressive-content + .progressive-content { margin-top: 3px; padding-top: 16px; border-top: 1px solid #dbe2ef; }
+    `;
+    document.head.append(style);
+  }
+
+  function wrapPanels(id, title, hint, panels, extraClass = '') {
+    if (!panels.length || !panels[0]?.parentNode) return null;
+    const details = document.createElement('details');
+    details.id = id;
+    details.className = `panel progressive-panel${extraClass ? ` ${extraClass}` : ''}`;
+    const summary = document.createElement('summary');
+    const heading = document.createElement('span');
+    heading.className = 'disclosure-title';
+    heading.textContent = title;
+    const description = document.createElement('span');
+    description.className = 'disclosure-hint';
+    description.textContent = hint;
+    summary.append(heading, description);
+    details.append(summary);
+    panels[0].before(details);
+    panels.forEach(panel => {
+      panel.classList.remove('panel');
+      panel.classList.add('progressive-content');
+      details.append(panel);
+    });
+    return details;
+  }
+
+  installProgressiveStyles();
+  const recordsPanel = get('raw-records')?.closest('section.panel');
+  const planPanel = get('plan-title')?.closest('section.panel');
+  const cleanupStage = wrapPanels('data-cleanup-stage', '第 2–3 步 · 整理数据挑战',
+    '先判断，卡住时再看六条记录', [recordsPanel, planPanel].filter(Boolean));
+  const aiPanel = document.querySelector('.ai-resource-lab');
+  if (aiPanel) wrapPanels('ai-resource-stage', '可选扩展 · AI 数据与算力',
+    '先猜样本核验与计算配置', [aiPanel]);
+  const boundaryPanel = [...document.querySelectorAll('#main-content > section.panel')]
+    .find(panel => panel.querySelector('h2')?.textContent.trim() === '本模型的边界与依据');
+  if (boundaryPanel) wrapPanels('workbench-boundary-stage', '参考依据与模型边界',
+    '查看依据和结论范围', [boundaryPanel]);
+
   const subject = 'computer', stage = 'high', slug = 'data-workbench';
   const previous = window.SubjectProgress.read(subject, stage);
   let historicalCompletion = previous !== null && previous[slug] === true;
@@ -88,6 +140,7 @@
       item.append(title, hex, binary); list.append(item);
     });
     get('encoding-result').hidden = false;
+    const wasComplete = encoded.size === 3;
     const correct = Number(prediction) === result.count;
     if (correct) encoded.add(result.key);
     setFeedback('encoding-status', correct
@@ -95,6 +148,7 @@
       : `这次预测不符：${result.symbol} 实际占 ${result.count} 字节；观察下方逐字节证据后可重试。`,
     correct ? 'success' : 'error');
     updateEncodingTally();
+    if (correct && !wasComplete && encoded.size === 3 && cleanupStage) cleanupStage.open = true;
     maybeEarn();
   }
 

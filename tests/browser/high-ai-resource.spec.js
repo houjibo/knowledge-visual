@@ -4,6 +4,10 @@ const topic = process.env.KV_PUBLISHED_BASE_URL
   ? new URL('computer/high/data-workbench.html', process.env.KV_PUBLISHED_BASE_URL.replace(/\/?$/, '/')).href
   : '/computer/high/data-workbench.html';
 
+async function openActivity(page) {
+  await page.locator('#ai-resource-stage').evaluate(element => { element.open = true; });
+}
+
 async function predict(page, correct, fastest, control = 'audit') {
   await page.locator('#ai-resource-correct').selectOption(String(correct));
   await page.locator('#ai-resource-fastest').selectOption(fastest);
@@ -13,6 +17,7 @@ async function predict(page, correct, fastest, control = 'audit') {
 
 test('reference labels change accuracy without changing the algorithm', async ({page}) => {
   await page.goto(topic);
+  await openActivity(page);
   await expect(page.locator('#ai-resource-reference')).toContainText('12：正常');
   await expect(page.locator('#ai-resource-holdout')).toContainText('62：需复核');
   await expect(page.locator('#ai-resource-check')).toBeDisabled();
@@ -31,6 +36,7 @@ test('reference labels change accuracy without changing the algorithm', async ({
 
 test('workload and constraints change the fastest eligible configuration', async ({page}) => {
   await page.goto(topic);
+  await openActivity(page);
   await page.locator('#ai-resource-requests').selectOption('1000');
   await predict(page, 6, 'cloud');
   await expect(page.locator('#ai-resource-options')).toContainText('云端服务：0.700 秒');
@@ -46,6 +52,7 @@ test('workload and constraints change the fastest eligible configuration', async
 test('missing resource model prevents false feedback', async ({page}) => {
   await page.route('**/ai-resource-model.js', route => route.abort());
   await page.goto(topic);
+  await openActivity(page);
   await expect(page.locator('#ai-resource-status')).toContainText('模型加载失败');
   await expect(page.locator('#ai-resource-check')).toBeDisabled();
   await expect(page.locator('#ai-resource-data')).toBeDisabled();
@@ -57,6 +64,7 @@ test('direct files support keyboard checks without overflowing', async ({page}) 
   const {pathToFileURL} = require('node:url');
   await page.setViewportSize({width: 320, height: 900});
   await page.goto(pathToFileURL(resolve(__dirname, '../../computer/high/data-workbench.html')).href);
+  await openActivity(page);
   await page.locator('#ai-resource-correct').selectOption('6');
   await page.locator('#ai-resource-fastest').selectOption('local');
   await page.locator('#ai-resource-control').selectOption('audit');

@@ -20,6 +20,7 @@ async function encodeAll(page) {
 }
 
 async function correctPlan(page) {
+  await page.locator('#data-cleanup-stage').evaluate(element => { element.open = true; });
   await page.locator('#unit-decision').selectOption('divide-1000');
   await page.locator('#missing-decision').selectOption('exclude');
   await page.locator('#duplicate-decision').selectOption('single');
@@ -63,6 +64,7 @@ test('three UTF-8 examples reveal real bytes and wrong guesses do not count', as
 
 test('cleanup excludes missing and duplicate records, then supports a bounded report', async ({page}) => {
   await page.goto(topic);
+  await page.locator('#data-cleanup-stage').evaluate(element => { element.open = true; });
   await page.locator('#unit-decision').selectOption('as-is');
   await page.locator('#missing-decision').selectOption('zero');
   await page.locator('#duplicate-decision').selectOption('both');
