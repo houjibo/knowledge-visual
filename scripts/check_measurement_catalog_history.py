@@ -35,6 +35,10 @@ def previous_count(name,raw):
         current="  await openAnalysis(page);\n"
         assert text.count(current)==5, 'search-cost disclosure test adapters changed'
         text=text.replace(current,'')
+    if name=='tests/browser/high-gcd-algorithm.spec.js' and "#gcd-representation-stage" in text:
+        current="  await expect(page.locator('#gcd-representation-stage')).not.toHaveAttribute('open');\n  await construct(page);\n  await expect(page.locator('#gcd-representation-stage')).toHaveAttribute('open', '');\n"
+        assert text.count(current)==1, 'GCD disclosure test adapter changed'
+        text=text.replace(current,'')
     if name=='tests/browser/university-search-average-cost.spec.js' and 'async function openStep(page, id)' in text:
         # The staged learning disclosures add deterministic opening helpers to
         # the cost tests. Remove only those wrappers when reconstructing the

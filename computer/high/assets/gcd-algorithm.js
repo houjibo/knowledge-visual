@@ -11,9 +11,40 @@
     output: {'return-a': '输出 a', 'return-b': '输出 b', 'return-remainder': '输出 r'}
   };
   const done = {construction: false, positive: false, boundary: false, efficiency: false, risk: false};
+  const lessonDetails = {};
   let activeRun = null;
   let predictionReady = false;
   let draftWasRun = false;
+
+  function createLessonDetails() {
+    if (!Model || !['validateConstruction', 'runEuclid', 'compareAlgorithms', 'runFixedDraft'].every(name => typeof Model[name] === 'function')) return;
+    const sections = [
+      ['representation-title', 'gcd-representation-stage'],
+      ['verify-title', 'gcd-verification-stage'],
+      ['compare-title', 'gcd-efficiency-stage'],
+      ['risk-title', 'gcd-risk-stage'],
+      ['basis-title', 'gcd-course-basis']
+    ];
+    for (const [headingId, detailsId] of sections) {
+      const heading = byId(headingId), section = heading && heading.closest('section');
+      if (!section || section.parentElement?.tagName === 'DETAILS') continue;
+      const stepLabel = section.querySelector('.step-label')?.textContent.trim();
+      const details = document.createElement('details');
+      const summary = document.createElement('summary');
+      details.id = detailsId;
+      details.className = 'panel lesson-details';
+      summary.style.cursor = 'pointer';
+      summary.style.fontWeight = '800';
+      summary.style.lineHeight = '1.5';
+      summary.textContent = stepLabel ? `${stepLabel} · ${heading.textContent.trim()}` : heading.textContent.trim();
+      section.classList.remove('panel');
+      section.replaceWith(details);
+      details.append(summary, section);
+      lessonDetails[headingId] = details;
+    }
+  }
+
+  createLessonDetails();
 
   function feedback(element, message, kind = '') {
     element.textContent = message;
@@ -75,6 +106,7 @@
     const value = window.SubjectProgress.read('computer', 'high');
     if (value === null) feedback(byId('progress-status'), '本机学习进度暂不可用；实验仍可继续。', 'warning');
     else if (value['gcd-algorithm']) feedback(byId('progress-status'), '本机已记录完成；仍可继续操作和复习。', 'success');
+    else feedback(byId('progress-status'), '本机尚未记录完成，可以按步骤继续学习。');
   }
 
   function renderControls() {
@@ -103,6 +135,10 @@
     else feedback(byId('construction-status'), result.errors.join(' '), 'error');
     renderRepresentations();
     renderDone();
+    if (result.valid) {
+      if (lessonDetails['representation-title']) lessonDetails['representation-title'].open = true;
+      if (lessonDetails['verify-title']) lessonDetails['verify-title'].open = true;
+    }
   }
 
   function validateCurrentNumbers() {
@@ -172,6 +208,7 @@
       else done.boundary = true;
       byId('run-summary').textContent = `运行完成：最大公约数为 ${result.gcd}；余数运算 ${result.operations} 轮后终止。`;
       feedback(byId('prediction-status'), '状态轨迹与预测一致。可继续比较算法。', 'success');
+      if (done.positive && done.boundary && lessonDetails['compare-title']) lessonDetails['compare-title'].open = true;
       saveCompletion();
     } else {
       byId('run-summary').textContent = `已显示 ${activeRun.visible}/${result.trace.length} 个状态步骤。`;
@@ -201,6 +238,7 @@
     feedback(byId('compare-status'), '两个算法得到相同结果。图中比较的是循环主体操作次数，不是机器运行时间。', 'success');
     done.efficiency = true;
     renderDone();
+    if (lessonDetails['risk-title']) lessonDetails['risk-title'].open = true;
     saveCompletion();
   }
 

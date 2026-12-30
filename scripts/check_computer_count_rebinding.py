@@ -13,6 +13,9 @@ DISCRETE_KEYBOARD_REBIND = 'docs/assessments/university-graph-keyboard-authoring
 SEARCH_COST_DISCLOSURE_PATH = 'computer/uni/assets/search-cost.js'
 SEARCH_COST_DISCLOSURE_PRIOR = 'c467c4c76696c4a28691d4d28338863502e6d94e105b9446b273536960c3984d'
 SEARCH_COST_DISCLOSURE_REBIND = 'docs/assessments/university-search-cost-progressive-disclosure-rebind-2026-12-30.json'
+GCD_DISCLOSURE_PATH = 'computer/high/assets/gcd-algorithm.js'
+GCD_DISCLOSURE_PRIOR = 'd4d1e097869ab7faddaa7b5849328a59d16d65fa05cb3b0481f7bb928873a17c'
+GCD_DISCLOSURE_REBIND = 'docs/assessments/high-gcd-progressive-disclosure-rebind-2026-12-30.json'
 
 
 def previous_discrete_mode_controls_page(raw):
@@ -220,6 +223,50 @@ def check_search_cost_disclosure_rebind(root, name, previous_hash):
         assert {key: row[key] for key in ('chars', 'longest', 'height')} == expected, 'search-cost ' + label + ' scan result changed'
 
 
+def check_gcd_disclosure_rebind(root, name, previous_hash):
+    from check_reference_topic_evidence import local_file
+    assert name == GCD_DISCLOSURE_PATH and previous_hash == GCD_DISCLOSURE_PRIOR, 'unexpected GCD UI material history'
+    record = json.loads(local_file(root, GCD_DISCLOSURE_REBIND).read_text(encoding='utf-8'))
+    assert record.get('kind') == 'high-gcd-progressive-disclosure-ui-rebind', 'invalid GCD UI rebind kind'
+    assert record.get('path') == name and record.get('previous_sha256') == previous_hash, 'GCD UI prior material changed'
+    assert hashlib.sha256(local_file(root, name).read_bytes()).hexdigest() == record.get('current_sha256'), 'GCD UI material changed beyond reviewed bytes'
+    unchanged = record.get('unchanged_files', {})
+    assert set(unchanged) == {'computer/high/gcd-algorithm.html', 'computer/high/assets/gcd-algorithm-model.js', 'tests/gcd-algorithm-model.test.js'}, 'GCD algorithm material scope changed'
+    for path, checksum in unchanged.items():
+        assert hashlib.sha256(local_file(root, path).read_bytes()).hexdigest() == checksum, 'GCD algorithm source changed'
+    assert record.get('curriculum_mapping_status_changed') is False and record.get('course_coverage_claim_added') is False and record.get('learner_attainment_claim_added') is False, 'GCD UI rebind expanded course claims'
+
+    browser = record.get('browser', {})
+    tests = browser.get('test_files')
+    expected_tests = {'tests/browser/high-gcd-algorithm.spec.js', 'tests/browser/high-gcd-progressive-disclosure.spec.js'}
+    assert isinstance(tests, list) and len(tests) == len(set(tests)) and set(tests) == expected_tests, 'GCD browser test scope changed'
+    hashes = browser.get('test_sha256')
+    assert isinstance(hashes, dict) and set(hashes) == expected_tests, 'GCD browser test hash scope changed'
+    for path, checksum in hashes.items():
+        assert hashlib.sha256(local_file(root, path).read_bytes()).hexdigest() == checksum, 'GCD browser test changed'
+    assert browser.get('projects') == ['desktop', 'mobile'] and browser.get('expected') == 14 and browser.get('skipped') == 0, 'GCD browser result count changed'
+    assert browser.get('unexpected') == browser.get('flaky') == 0, 'GCD browser result failed'
+    assert re.fullmatch(r'[0-9a-f]{64}', browser.get('raw_report_sha256', '')), 'GCD browser report identity missing'
+
+    visual = record.get('visual', {})
+    image = local_file(root, visual.get('image', ''))
+    assert visual.get('actually_viewed') is True and visual.get('viewport_width') == 320, 'GCD visual review missing'
+    assert hashlib.sha256(image.read_bytes()).hexdigest() == visual.get('image_sha256'), 'GCD visual evidence changed'
+    scan = record.get('scan', {})
+    baseline_path, current_path = scan.get('baseline_path'), scan.get('path')
+    baseline_bytes, current_bytes = local_file(root, baseline_path).read_bytes(), local_file(root, current_path).read_bytes()
+    assert hashlib.sha256(baseline_bytes).hexdigest() == scan.get('baseline_sha256'), 'GCD scan baseline changed'
+    assert hashlib.sha256(current_bytes).hexdigest() == scan.get('sha256'), 'GCD current scan changed'
+    baseline, current = json.loads(baseline_bytes), json.loads(current_bytes)
+    assert baseline.get('release', {}).get('site_files_modified') is True and current.get('release', {}).get('site_files_modified') is True, 'GCD scan revisions changed'
+    assert scan.get('topics') == 396 and scan.get('root_overflow_pages') == current.get('summary', {}).get('overflowPages') == 0, 'GCD scan page scope changed'
+    page = 'computer/high/gcd-algorithm.html'
+    old_row = next(row for row in baseline['rows'] if row['path'] == page)
+    new_row = next(row for row in current['rows'] if row['path'] == page)
+    for row, expected, label in [(old_row, scan.get('target_before', {}), 'before'), (new_row, scan.get('target_after', {}), 'after')]:
+        assert {key: row[key] for key in ('chars', 'longest', 'height')} == expected, 'GCD ' + label + ' scan result changed'
+
+
 def previous_bytes(name, current):
     lines = []
     for line in current.decode('utf-8').splitlines(keepends=True):
@@ -243,6 +290,9 @@ def check_rebound_material(root, name, previous_hash):
         return
     if name == SEARCH_COST_DISCLOSURE_PATH and previous_hash == SEARCH_COST_DISCLOSURE_PRIOR:
         check_search_cost_disclosure_rebind(root, name, previous_hash)
+        return
+    if name == GCD_DISCLOSURE_PATH and previous_hash == GCD_DISCLOSURE_PRIOR:
+        check_gcd_disclosure_rebind(root, name, previous_hash)
         return
     record = json.loads(local_file(root, RECORD).read_text(encoding='utf-8'))
     assert record['kind'] == 'count-only-browser-assertion-rebinding'

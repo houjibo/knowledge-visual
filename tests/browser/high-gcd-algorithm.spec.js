@@ -125,6 +125,9 @@ test('320px keyboard access keeps controls and state views within the viewport',
   await page.locator('#block-condition').focus();
   await page.locator('#block-condition').selectOption('while-b-nonzero');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await expect(page.locator('#gcd-representation-stage')).not.toHaveAttribute('open');
+  await construct(page);
+  await expect(page.locator('#gcd-representation-stage')).toHaveAttribute('open', '');
   await expect(page.locator('#flowchart')).toBeVisible();
   await expect(page.locator('#number-a')).toBeVisible();
 });
