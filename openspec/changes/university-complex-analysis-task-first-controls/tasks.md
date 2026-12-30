@@ -13,6 +13,6 @@
 
 ## 3. Evidence and delivery
 
-- [ ] 3.1 Register browser tests and refresh scan, queue, inventory, interaction evidence and assessment.
-- [ ] 3.2 Run full static checks, strict OpenSpec, Markdown link checks and focused browser regression.
+- [x] 3.1 Register browser tests and refresh scan, queue, inventory, interaction evidence and assessment. The post-feature scan is pinned to `4ece4d36` with `site_files_modified=false`.
+- [x] 3.2 `npm run check:static` passed. Strict OpenSpec passed 558 items; 3,562 Markdown files and 4,622 local links passed. Focused desktop/mobile Playwright passed 12/12 and browser collection passed with 5,742 entries.
 - [ ] 3.3 Push after the preceding release is verified, confirm Actions and public bytes, archive the change and rerun checks.

@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：396；已登记部分交互证据：327；尚未登记：69。
+主题总数：396；已登记部分交互证据：328；尚未登记：68。
 
 ## 已登记部分交互证据
 
@@ -604,6 +604,8 @@
   - 按测试名称覆盖部分初始化或特定题目边界；不代表主题完整交互。 [primary-initialization.spec.js](../../tests/browser/primary-initialization.spec.js)
 - [组合数学 · 互动可视化](../../math/uni/combinatorics.html)
   - 五模式语义页签与键盘导航；排列、杨辉三角、鸽巢和容斥短任务与折叠解释；具名滑杆和计算摘要；减少动态偏好下的鸽巢结果单步完成；八题首答保持、显式导航、完整作答及6/8通过门槛；320px/390px无溢出、面板优先和44px操作区、1280px双列布局。真实设备、完整屏幕阅读器和学习者试用未验收。 [university-combinatorics-task-first-controls.spec.js](../../tests/browser/university-combinatorics-task-first-controls.spec.js)
+- [复变函数 · 大学数学互动可视化](../../math/uni/complex-analysis.html)
+  - 三主题页签键盘导航；z² 30°→60°预测与错后重试；五类函数按钮状态和示例点动态读数；网格/缩放/扇形滑杆名称与单位；z/w/练习 Canvas 摘要；z²、1/z、e^z 练习条件反馈；四题原生按钮首答锁定、全部作答后才能提交、3/4 完成门槛；概念折叠和 320px 任务优先。真实设备、完整屏幕阅读器和学习者试用未验收。 [university-complex-analysis-task-first-controls.spec.js](../../tests/browser/university-complex-analysis-task-first-controls.spec.js)
 - [导数与微分 · 大学数学互动可视化](../../math/uni/derivative.html)
   - 初中、高中、大学目录的跨标签徽章、存储异常及同名主题隔离；不代表全部主题的完成条件已核验。 [math-stage-directory-progress.spec.js](../../tests/browser/math-stage-directory-progress.spec.js)、[math-progress.spec.js](../../tests/browser/math-progress.spec.js)
   - 修复导数定义初始切点与有限读数，支持具名模式/函数/动画按钮、稳定参数焦点、画布独立动画和按需说明。 [university-derivative-interaction-first.spec.js](../../tests/browser/university-derivative-interaction-first.spec.js)
@@ -961,7 +963,6 @@
 - [时间计算](../../math/topics/time-calculation/index.html)
 - [三角形的高与分类](../../math/topics/triangle-properties/index.html)
 - [非正交基的坐标与相似变换 · 大学数学互动可视化](../../math/uni/change-of-basis.html)
-- [复变函数 · 大学数学互动可视化](../../math/uni/complex-analysis.html)
 - [Haar 基变换与图像系数截断 · 大学数学互动可视化](../../math/uni/haar-basis-compression.html)
 - [大学数学 - 重积分可视化](../../math/uni/multiple-integrals.html)
 - [消元与 PLU 分解 · 大学数学互动可视化](../../math/uni/plu-elimination.html)
