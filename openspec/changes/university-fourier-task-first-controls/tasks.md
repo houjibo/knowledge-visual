@@ -14,5 +14,5 @@
 ## 3. Evidence and delivery
 
 - [x] 3.1 Register browser tests and refresh inventory, interaction evidence and assessment. Final scan and queue are generated after the feature commit.
-- [ ] 3.2 Run static checks, strict OpenSpec, Markdown links and focused browser regression.
+- [x] 3.2 Run `npm run check:static` (strict OpenSpec 557 items; 3,557 Markdown files and 4,612 local links), focused desktop/mobile Playwright 14/14, browser project collection 5,730 entries with fingerprint `b365a35b9ef8ce4947b0f84dcfc0cd8357c15ecee04b4cf21facf05a3656b715`, and final 396-topic scan with zero root overflow.
 - [ ] 3.3 Push after the preceding deployment is verified, confirm Actions and public bytes, archive the change and rerun checks.

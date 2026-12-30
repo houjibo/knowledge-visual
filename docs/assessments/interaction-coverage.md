@@ -4,7 +4,7 @@
 > 本索引只记录已登记的部分自动化场景，不表示测试本次已运行、主题已验收、教学内容正确或无障碍达标。
 > 加载冒烟不算交互证据；未登记不等于一定没有测试。具体场景以链接的测试代码为准。
 
-主题总数：396；已登记部分交互证据：326；尚未登记：70。
+主题总数：396；已登记部分交互证据：327；尚未登记：69。
 
 ## 已登记部分交互证据
 
@@ -624,6 +624,8 @@
   - 四主题具名页签、方向键/Home/End和关联面板；键盘答题、错题订正、反馈保留与主动下一题；六题完成和重练；320px/390px触控尺寸及根级溢出。真实设备、完整屏幕阅读器听读与学习者试用未核验。 [university-eigenvalues-interactive-controls.spec.js](../../tests/browser/university-eigenvalues-interactive-controls.spec.js)
 - [四个基本子空间 · 大学数学互动可视化](../../math/uni/four-subspaces.html)
   - 桌面与移动视口核验满秩、秩亏、零、矩形与方阵的基和维数、替代基、精确分数乘积、错误输入、学习完成、320px、键盘、文件直开与发布子路径；矩阵限 2–3 行列及 −5 到 5 整数，真实学习者与完整屏幕阅读器待核。 [university-four-subspaces-workbench.spec.js](../../tests/browser/university-four-subspaces-workbench.spec.js)
+- [傅里叶级数 · 频谱可视化互动学习](../../math/uni/fourier-analysis.html)
+  - 三主题语义页签键盘导航；方波谐波短预测和错后重试；方波/锯齿/三角按钮状态；项数、速度滑杆标签和 aria-valuetext；时域波形/频谱/练习 Canvas 动态摘要；四关按不同关卡计数并保持 2/4 门槛；四题原生按钮首答锁定、3/4 门槛和重做；长概念/提示默认折叠；320px 任务和控件先于画布、44px 目标和无溢出。真实设备、完整屏幕阅读器和学习者试用未验收。 [university-fourier-task-first-controls.spec.js](../../tests/browser/university-fourier-task-first-controls.spec.js)
 - [博弈论入门 · 互动可视化](../../math/uni/game-theory.html)
   - 五个模式页签键盘导航与活动状态；四种探索模式任务优先和折叠原理；零和与性别之战概率滑杆的名称、读数和关键均衡收益；重复囚徒困境收益及模式切换时计时停止；混合策略对局反馈和重置；八题测验反馈保持、显式导航与6/8完成门槛；320px/390px布局和44px操作区。真实设备、完整屏幕阅读器和学习者试用未验证。 [university-game-theory-task-first-controls.spec.js](../../tests/browser/university-game-theory-task-first-controls.spec.js)
 - [Gram–Schmidt 与 QR · 大学数学互动可视化](../../math/uni/gram-schmidt-qr.html)
@@ -960,7 +962,6 @@
 - [三角形的高与分类](../../math/topics/triangle-properties/index.html)
 - [非正交基的坐标与相似变换 · 大学数学互动可视化](../../math/uni/change-of-basis.html)
 - [复变函数 · 大学数学互动可视化](../../math/uni/complex-analysis.html)
-- [傅里叶级数 · 频谱可视化互动学习](../../math/uni/fourier-analysis.html)
 - [Haar 基变换与图像系数截断 · 大学数学互动可视化](../../math/uni/haar-basis-compression.html)
 - [大学数学 - 重积分可视化](../../math/uni/multiple-integrals.html)
 - [消元与 PLU 分解 · 大学数学互动可视化](../../math/uni/plu-elimination.html)
