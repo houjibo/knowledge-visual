@@ -24,6 +24,35 @@ def previous_catalog(raw):
 
 def previous_count(name,raw):
     text=raw.decode()
+    if name=='tests/browser/published-live-site.spec.js' and 'data-cleanup-stage' in text:
+        current = '''  await page.locator('#prediction-select').selectOption('3');
+  await expect(page.locator('#prediction-select')).toHaveValue('3');
+  for (let step = 1; step <= 10; step++) {
+    await page.locator('#step-button').click();
+    await expect(page.locator('#comparison-count')).toHaveText(String(step));
+  }
+'''
+        previous = '''  await page.locator('#prediction-select').selectOption('3');
+  for (let step = 0; step < 10; step++) await page.locator('#step-button').click();
+'''
+        assert text.count(current)==1, 'published adjacent-sort assertion changed'
+        text=text.replace(current,previous)
+        current = '''  for (const [symbol, bytes] of [['A', '1'], ['han', '3'], ['seedling', '4']]) {
+    await page.locator('#symbol-select').selectOption(symbol);
+    await page.locator('#byte-prediction').selectOption(bytes);
+    await page.locator('#check-encoding').click();
+    if (symbol === 'han') await expect(page.locator('#byte-list')).toContainText('E4₁₆');
+  }
+  await expect(page.locator('#data-cleanup-stage')).toHaveAttribute('open', '');
+  await expect(page.locator('#encoding-tally')).toContainText('3/3');
+'''
+        previous = '''  await page.locator('#symbol-select').selectOption('han');
+  await page.locator('#byte-prediction').selectOption('3');
+  await page.locator('#check-encoding').click();
+  await expect(page.locator('#byte-list')).toContainText('E4₁₆');
+'''
+        assert text.count(current)==1, 'published UTF-8 stage assertion changed'
+        text=text.replace(current,previous)
     if name=='tests/browser/high-data-workbench.spec.js' and "#data-cleanup-stage" in text:
         current="  await page.locator('#data-cleanup-stage').evaluate(element => { element.open = true; });\n"
         assert text.count(current)==2, 'data workbench disclosure test adapter changed'

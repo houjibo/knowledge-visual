@@ -31,6 +31,7 @@
 - 课程交叉表已在静态门禁通过。最终文档复核中，严格 OpenSpec 563 项通过，Markdown 3,591 份文件和 4,657 条本地链接通过，测量收集复核与 `git diff --check` 通过。
 - GitHub Actions [#52748643771](https://github.com/houjibo/knowledge-visual/actions/runs/52748643771) 的 core-checks、桌面和移动浏览器作业均成功。部署前的 main revision 对齐检查失败，部署与公开资源核验因此未执行。重新 fetch 后 `origin/main` 与提交 `786fc437d9df` 一致，将通过后续提交重新触发发布检查。
 - Actions [#52753651018](https://github.com/houjibo/knowledge-visual/actions/runs/52753651018) 的 core-checks、桌面/移动浏览器、构建和 Pages 部署均成功。公开核验作业在 10 分钟时限耗尽后被取消。工作流核验时限现提高到 20 分钟，原因是该作业还需在独立 runner 安装依赖和 Chromium。
-- 公网浏览器首轮复测发现通用验收流程仍按旧初态访问被折叠的整理任务。已更新为先正确预测三种 UTF-8 符号，并逐步断言相邻交换排序比较次数。修正后的公网主流程 desktop/mobile 2 项通过。其余 16 项在同次全量公网试跑中通过；修正后的整组复跑待新 Actions。
+- 公网浏览器复测发现通用验收流程仍按旧初态访问被折叠的整理任务。已更新为先正确预测三种 UTF-8 符号，并逐步断言相邻交换排序比较次数。修正后的全量公网浏览器 18 项在 desktop/mobile 通过，目标 manifest revision 为 `1c5a5a8ec36d1c543ff5644e040559049be65191`。独立资源脚本在本机两次遇到 TLS 握手超时，完整资源核对仍交由延长时限的 CI 作业完成。
+- Actions [#52763465261](https://github.com/houjibo/knowledge-visual/actions/runs/52763465261) 在静态门禁发现发布浏览器测试计数历史 SHA 尚未重绑。已加入精确历史还原，并更新当前哈希。修复后的 `npm run check:static` 563 项通过，测量采集校验、严格 OpenSpec 563 项、3,591 份 Markdown/4,657 条本地链接和 `git diff --check` 均通过。
 
 真实手机、Safari/Firefox、完整屏幕阅读器听读和学习者试用仍未覆盖。自动化验证不能说明学生兴趣或算法迁移。
