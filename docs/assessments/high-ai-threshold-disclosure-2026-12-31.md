@@ -33,4 +33,4 @@
 
 ## 发布状态
 
-代码与检查材料已提交为 `94576c3c67112dfd2ee616df8d86f2d1d6ef323f`。GitHub Actions、部署 revision、公开页面字节和窄屏交互核验待推送后完成。
+代码与检查材料提交为 `94576c3c67112dfd2ee616df8d86f2d1d6ef323f`，扫描与队列记录提交为 `741185744e86475cdd0098cbb83ae7df6ea9f01c`。Actions [#52855043825](https://github.com/houjibo/knowledge-visual/actions/runs/52855043825) 八个作业全部成功。公开 manifest revision 为 `741185744e86475cdd0098cbb83ae7df6ea9f01c`，`site_files_modified=false`；147 个代表资源核验通过，阈值页面及六个关联 CSS/脚本逐字节匹配本地 SHA-256。公开 Chromium 320px 路径验证默认折叠、Enter/Space 展开收起、核心阈值预测 75% 精确率和零横向溢出。
