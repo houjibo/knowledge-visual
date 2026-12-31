@@ -23,7 +23,8 @@
 - 新专项在改动前桌面与移动共 6 项失败，改动后与既有数据最小化专项共 18 项通过。
 - 覆盖首态任务、0/5 到 5/5 进度、推荐不变、字段与输入不持久化、原生判断 disclosure 的 Enter/Space、原完成逻辑和 320px 溢出。
 - 静态检查、OpenSpec 严格验证、Markdown 链接、浏览器项目收集和发布组配置检查通过。浏览器项目矩阵收集为桌面 2,902 项、移动 2,902 项。
-- 全站 430 页冒烟通过，`npm run test:release` 五组回归通过。完整桌面/移动矩阵以配置跳过规则执行，公网验收待本轮提交后执行。
+- 全站 430 页冒烟通过，`npm run test:release` 五组回归通过。Actions [#1063](https://github.com/houjibo/knowledge-visual/actions/runs/52968073032) 的核心检查、桌面/移动矩阵、构建、部署和公开验收全部成功。
+- 公开 manifest revision 为 `24498784e2415e23a1c0ae6ba81849ebaf86068e`，147 项代表资源检查通过。目标 HTML、`subject-learning.css` 与 `subject-progress.js` 的公开 SHA-256 均与本地一致；公网桌面/移动专项 18 项通过。
 
 ## 全站扫描
 
