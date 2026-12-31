@@ -18,6 +18,9 @@ async function completeComparison(page) {
 }
 
 async function completeDeployment(page) {
+  if (!(await page.locator('#deployment-details').evaluate(details => details.open))) {
+    await page.locator('#deployment-summary').click();
+  }
   await page.locator('#architecture').selectOption('local');
   await page.locator('#network-state').selectOption('offline');
   await page.locator('input[name="deployment-prediction"][value="yes"]').check();
@@ -33,6 +36,9 @@ async function completeDeployment(page) {
 async function completeAll(page) {
   await completeComparison(page);
   await completeDeployment(page);
+  if (!(await page.locator('#autonomy-details').evaluate(details => details.open))) {
+    await page.locator('#autonomy-summary').click();
+  }
   await page.locator('input[name="autonomy-judgement"][value="evidence"]').check();
   await page.locator('#check-autonomy').click();
 }
@@ -80,6 +86,7 @@ test('local and cloud outage paths, autonomy boundary, progress and discovery', 
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(topic);
+  await page.locator('#deployment-summary').click();
   await page.locator('#run-deployment').click();
   await expect(page.locator('#deployment-status')).toContainText('先预测');
 
@@ -110,11 +117,17 @@ test('local and cloud outage paths, autonomy boundary, progress and discovery', 
   await expect(page.locator('#path-controller')).toContainText('收到云端决定');
   await expect(page.locator('#path-network')).toHaveAttribute('data-state', 'active');
 
+  if (!(await page.locator('#autonomy-details').evaluate(details => details.open))) {
+    await page.locator('#autonomy-summary').click();
+  }
   await page.locator('input[name="autonomy-judgement"][value="offline"]').check();
   await page.locator('#check-autonomy').click();
   await expect(page.locator('#autonomy-status')).toContainText('推广成普遍结论');
   await completeComparison(page);
   await completeDeployment(page);
+  if (!(await page.locator('#autonomy-details').evaluate(details => details.open))) {
+    await page.locator('#autonomy-summary').click();
+  }
   await page.locator('input[name="autonomy-judgement"][value="evidence"]').check();
   await page.locator('#check-autonomy').click();
   await expect(page.locator('#learning-steps li[data-done="true"]')).toHaveCount(3);
@@ -183,6 +196,8 @@ test('320px keyboard flow remains visible without horizontal overflow', async ({
   await expect(page.locator('#scheduled-trace li')).toHaveCount(5);
   expect(await page.evaluate(() => document.documentElement.scrollWidth))
     .toBeLessThanOrEqual(await page.evaluate(() => document.documentElement.clientWidth));
+  await page.locator('#deployment-summary').focus();
+  await page.keyboard.press('Enter');
   await expect(page.locator('#deployment-path')).toBeVisible();
 });
 

@@ -140,6 +140,17 @@ def previous_count(name,raw):
     if (host !== '127.0.0.1' && host !== 'localhost' && host !== '::1') requests.push(request.url());'''
         assert text.count(current)==1, 'published request guard changed'
         text=text.replace(current,previous)
+    if name=='tests/browser/high-iot-feedback-control.spec.js' and '#deployment-summary' in text:
+        adaptations=[
+            ("  if (!(await page.locator('#deployment-details').evaluate(details => details.open))) {\n    await page.locator('#deployment-summary').click();\n  }\n", ''),
+            ("  if (!(await page.locator('#autonomy-details').evaluate(details => details.open))) {\n    await page.locator('#autonomy-summary').click();\n  }\n", ''),
+            ("  await page.goto(topic);\n  await page.locator('#deployment-summary').click();\n  await page.locator('#run-deployment').click();", "  await page.goto(topic);\n  await page.locator('#run-deployment').click();"),
+            ("  await page.locator('#deployment-summary').focus();\n  await page.keyboard.press('Enter');\n", ''),
+        ]
+        for current,previous in adaptations:
+            expected=3 if "#autonomy-details" in current else 1
+            assert text.count(current)==expected, 'IoT disclosure test history adapter changed'
+            text=text.replace(current,previous)
     if name=='index.html':
         current='35 个知识点</span>\n      <div class="subject-progress" data-subject="computer" data-total="35">'
         if current in text:

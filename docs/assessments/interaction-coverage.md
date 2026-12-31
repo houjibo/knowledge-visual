@@ -148,7 +148,7 @@
 - [图书借阅信息系统工作台 · 高中计算机](../../computer/high/information-system.html)
   - 桌面与移动模拟视口验证系统要素、逐站解锁、请求与处理轨迹、权限错误放行、断线和边界请求、七项完成进度与异常存储、挑战明细键盘展开、首页搜索、320px键盘、file直开及发布子路径；真实部署、学习者效果与整页屏幕阅读器仍待核验。 [high-information-system.spec.js](../../tests/browser/high-information-system.spec.js)、[high-information-system-short-guide.spec.js](../../tests/browser/high-information-system-short-guide.spec.js)
 - [物联网反馈控制实验室 · 高中计算机](../../computer/high/iot-feedback-control.html)
-  - 桌面与移动模拟视口验证扰动下的固定时序/传感反馈预测、逐轮轨迹、同分情境、本地与云端断网及联网路径、自主可控证据边界、异常存储与重试、目录/搜索/进度、320px键盘、直接文件和发布子路径；不覆盖真实设备、真实性能或学习者迁移。 [high-iot-feedback-control.spec.js](../../tests/browser/high-iot-feedback-control.spec.js)
+  - 桌面与移动模拟视口验证固定时序/传感反馈预测、扰动轨迹、同分情境、本地与云端断网/联网路径、自主可控证据边界、异常存储重试、目录搜索进度、320px键盘、直接文件和发布子路径；新增检查首个反馈任务首态可用、部署与自主可控挑战默认收起、原生指针/Enter/Space开合、开合不改进度及折叠/展开窄屏布局。真实设备、真实性能或学习者迁移未核验。 [high-iot-feedback-control.spec.js](../../tests/browser/high-iot-feedback-control.spec.js)、[high-iot-feedback-control-disclosure.spec.js](../../tests/browser/high-iot-feedback-control-disclosure.spec.js)
 - [测量数据采集与报告 · 高中计算机](../../computer/high/measurement-collection.html)
   - 制定水量采集方案，整理匿名读数的单位、缺失和重复，查看图表与均值并形成带改进建议的本地报告。实际采集和学习达成仍需教师核验。 [high-measurement-collection.spec.js](../../tests/browser/high-measurement-collection.spec.js)
 - [小型网络组装与带宽实验室 · 高中计算机](../../computer/high/network-assembly.html)
