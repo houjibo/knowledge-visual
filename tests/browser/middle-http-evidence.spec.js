@@ -4,6 +4,7 @@ test.beforeEach(async ({page}, info) => {
   const path = 'computer/middle/message-transfer.html';
   await page.goto(process.env.KV_PUBLISHED_BASE_URL ? new URL(path,process.env.KV_PUBLISHED_BASE_URL).href : '/' + path);
   await page.getByRole('link',{name:'比较网页协议与呈现'}).click();
+  await page.locator('#httpEvidenceSummary').click();
 });
 async function diagnose(page, value) {
   await page.getByLabel('哪项解释符合最初的响应记录？').selectOption(value);
@@ -38,6 +39,7 @@ test('区分暂缺字节与应用层 404，重传后可解码', async ({page}) =
 });
 test('模型未加载时禁用协议练习', async ({page}) => {
   await page.route('**/http-evidence-model.js',route => route.abort()); await page.reload();
+  await page.locator('#httpEvidenceSummary').click();
   await expect(page.locator('#httpFeedback')).toContainText('模型未加载');
   await expect(page.getByRole('button',{name:'核对协议证据'})).toBeDisabled();
 });
