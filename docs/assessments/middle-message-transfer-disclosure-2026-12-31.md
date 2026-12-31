@@ -15,19 +15,26 @@
 
 桌面首态为 601 个可见字符、最长段 64 字、2,094px 高。截图均为完整页面首态，已查看。
 
-- [1280px 桌面首态](evidence/message-transfer-disclosure-1280.png)
-- [320px 窄屏首态](evidence/message-transfer-disclosure-320.png)
+- [1280px 桌面首态](evidence/message-transfer-disclosure-1280.png)，SHA-256 `df31fad750520ac725677ed554255481ef9fc442d6da554b19e579229cb07159`
+- [320px 窄屏首态](evidence/message-transfer-disclosure-320.png)，SHA-256 `1258709c69aa700bf6a0bba0c08ca9d37efc4b384813c591675b9d0417205e66`
 
 ## 自动化验证
 
-- 新 disclosure 专项、HTTP 证据专项和原消息传输专项合计 22 项桌面/移动浏览器测试通过。
-- 新专项核对消息主任务仍可用、页头锚点落到入口、挑战初始关闭、Enter/Space 开合及 320px 根级无溢出。
+- disclosure 专项、HTTP 证据专项和原消息传输专项合计 22 项桌面/移动浏览器测试通过。
+- 新专项核对消息主任务仍可用、页头锚点落到入口、挑战初始关闭、Enter/Space 开合、进度状态不变及 320px 根级无溢出。
 - HTTP 证据专项先显式展开挑战，再验证响应诊断、暂缺字节重传与模型脚本故障状态。
-- 消息模型三项 Node 测试与历史课程 HTTP 来源、资源和快照守卫通过。
-- 全量 `npm run check` 正在执行，结果将在发布归档记录中补齐。
+- `npm run check` 完整通过。全量浏览器 5,774 项通过、16 项按既有配置跳过；全页冒烟 430 项通过；发布浏览器分组 2,005 项通过。Playwright 使用两 worker。
+- 严格 OpenSpec 562 项通过；Markdown 检查 3,627 个文件和 4,714 条本地链接通过；交互覆盖索引检查通过。
+- 消息模型三项 Node 测试与 HTTP 课程来源、资源和历史快照守卫通过。历史快照辅助脚本已兼容当前原生 `<details>` 容器。
 
-## 课程依据与范围
+## 全站扫描
 
-保留原消息传输和 HTTP 证据模型。HTTP 实验仍是教学示例，没有真实网络请求。页面没有把 UTF-8 分块描述为 IP 包或 TCP 报文，也不声称覆盖真实 HTTPS 或完整协议栈。
+全站重扫 396 个主题，扫描基于提交 `9b9815745d4ec13ce8d0fc9d7e5a9572674fb798` 的本地发布包，`site_files_modified=false`。根级横向溢出和未标记自制控件均为零。字符数 p50/p75/p90/max 为 289/487/696/1,015；最长段为 27/58/79/148；页面高度为 1,522/2,049/2,776/4,608px。
 
-真实设备、完整屏幕阅读器听读与学习者试用尚未验收。
+目标页 320px 首态为 601 个可见字符、最长段 64 字、页面高 2,776px，根宽与视口同为 320px。建议队列从 C49/D63/E284 调整为 C48/D63/E285，目标页进入 E 类第 137 位。完整数据见[第九十二轮扫描](../plans/interaction-redesign/checks/scan-results-2026-12-31-round92.json)和[队列快照](../plans/interaction-redesign/checks/queue-2026-12-31-round92.csv)。
+
+## 发布验收与未测边界
+
+提交 `9b9815745d4ec13ce8d0fc9d7e5a9572674fb798` 的 Actions [#52881527850](https://github.com/houjibo/knowledge-visual/actions/runs/52881527850) 七个作业全部成功，包含核心检查、桌面/移动浏览器、构建、部署和公开 revision/资源核验。公开 `release-version.json` 指向该修订且 `site_files_modified=false`。目标页 11,109 字节，SHA-256 为 `faef034bf9726742ab6bca1fdd8483f9947081e03fd06ab7b5cf746f4ac47ddd`；页面与三项 HTTP 依赖逐字节匹配本地。公网 320px disclosure 与 HTTP 专项桌面/移动共 8 项通过，包含摘要可见、Enter/Space 开合、诊断、重传和模型失败路径。
+
+页面中的 HTTP 内容仍是模拟示例，没有真实网络请求。真实设备、完整屏幕阅读器听读与学习者试用尚未验收。

@@ -2,7 +2,7 @@
 
 **先玩一局，再看原理。** 学生打开一个主题，先看到能动的对象和一个问题。点一下就看到结果，改一个条件就能再试，想知道原因时再展开公式。
 
-[打开跷跷板挑战](demo/lever.htm)　·　[交给 GPT 6 Luna](handoff.md)　·　[详细设计](design.md)　·　[证据与复现](audit.md)　·　[396 页优先级清单](queue.csv)　·　[最新第九十一轮扫描](checks/scan-results-2026-12-31-round91.json)　·　[第九十一轮队列](checks/queue-2026-12-31-round91.csv)
+[打开跷跷板挑战](demo/lever.htm)　·　[交给 GPT 6 Luna](handoff.md)　·　[详细设计](design.md)　·　[证据与复现](audit.md)　·　[396 页优先级清单](queue.csv)　·　[最新第九十二轮扫描](checks/scan-results-2026-12-31-round92.json)　·　[第九十二轮队列](checks/queue-2026-12-31-round92.csv)
 
 ![跷跷板挑战，先从三幅图中选一幅预测](images/start-1280.png)
 
@@ -247,3 +247,9 @@
 ## 2026-12-31 第九十一轮初中一次函数挑战分层
 
 首态保留坐标画布、坐标反馈和即时题目，情境函数、描点判断与方程点坐标三个后续实验改为各自默认收起的原生挑战入口。320px 首态字符由 1,086 降至 290，最长项由 44 降至 27，页面高度由 3,915px 降至 1,292px，根级无横向溢出。一次函数五份关联浏览器专项 44 项通过，四份历史课程摘要守卫通过。全站扫描 396 页，根级溢出和未标记控件均为零，队列 C49/D63/E284；目标页由 C 阅读复核转入 E 轮换抽查第 137 位。Playwright 全量 5,772 项通过、16 项按既有条件跳过。Actions [#52873734507](https://github.com/houjibo/knowledge-visual/actions/runs/52873734507) 七个作业全部成功，公开 revision `3f1a8368` 的目标页与 13 项关联资源逐字节匹配，公网桌面/移动 disclosure 专项各 1 项通过。提交与扫描见[第九十一轮扫描](checks/scan-results-2026-12-31-round91.json)、[队列快照](checks/queue-2026-12-31-round91.csv)和[评估记录](../../assessments/middle-linear-function-disclosure-2026-12-31.md)。模型、完成条件和进度键未改。真实设备、完整屏幕阅读器听读和学习者试用待核。
+
+## 2026-12-31 第九十二轮初中消息传输挑战分层
+
+消息传送主任务保持首态可用，HTTP/1.1 响应证据作为可发现的进阶挑战默认收起，页头锚点落在摘要入口，Enter/Space 可开合且不改变原任务进度。320px 首态字符由 1,046 降至 601，最长段由 80 降至 64，页面高度由 4,100px 降至 2,776px，根级宽度保持 320px。消息传输、HTTP 证据与新 disclosure 专项 22 项桌面/移动测试通过；`npm run check` 全部阶段通过，主浏览器 5,774 项通过、16 项按配置跳过，全页冒烟 430 项、发布浏览器分组 2,005 项通过，严格 OpenSpec 562 项与 4,714 条本地链接通过。
+
+全站 396 个主题根级横溢和未标记控件均为零，建议队列 C48/D63/E285；本页进入 E 类第 137 位。扫描由提交 `9b9815745d4ec13ce8d0fc9d7e5a9572674fb798` 生成，`site_files_modified=false`。完整结果见[第九十二轮扫描](checks/scan-results-2026-12-31-round92.json)、[队列快照](checks/queue-2026-12-31-round92.csv)与[评估记录](../../assessments/middle-message-transfer-disclosure-2026-12-31.md)。Actions [#52881527850](https://github.com/houjibo/knowledge-visual/actions/runs/52881527850) 七个作业全部成功，公开 manifest revision 与 `9b9815745d4ec13ce8d0fc9d7e5a9572674fb798` 一致，目标页和三项 HTTP 依赖字节匹配；公网桌面/移动专项 8 项通过。模型、完成门槛和进度键保持不变。真实设备、完整屏幕阅读器听读与学习者试用仍待核验。
