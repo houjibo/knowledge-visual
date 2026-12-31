@@ -7,7 +7,7 @@
 
 ## 2. Evidence and release
 
-- [ ] 2.1 Save 1280px and 320px initial-state screenshots and compare visible characters, longest item, height and root width
+- [x] 2.1 Save 1280px and 320px initial-state screenshots and compare visible characters, longest item, height and root width
 - [x] 2.2 Update interaction evidence and the topic coverage index
-- [ ] 2.3 Run the 396-topic scan, static checks, strict OpenSpec, Markdown links and full project checks
-- [ ] 2.4 Verify Actions, public revision, page dependencies and public desktop/mobile paths, then archive
+- [x] 2.3 Run the 396-topic scan, static checks, strict OpenSpec, Markdown links and full project checks
+- [x] 2.4 Verify Actions, public revision, page dependencies and public desktop/mobile paths, then archive
