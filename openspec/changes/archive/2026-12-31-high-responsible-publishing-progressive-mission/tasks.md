@@ -11,4 +11,4 @@
 - [x] 2.1 Capture 320px and 1280px initial states and compare character count, longest visible item, height and overflow
 - [x] 2.2 Update the target page's 396-topic scan/queue snapshot and interaction evidence
 - [x] 2.3 Run focused tests, static checks, strict OpenSpec, Markdown links, browser/release suites and page smoke
-- [ ] 2.4 Verify Actions, public revision, changed page dependencies and public desktop/mobile paths, then archive
+- [x] 2.4 Verify Actions, public revision, changed page dependencies and public desktop/mobile paths, then archive

@@ -27,7 +27,19 @@
 - 新专项已加入显式浏览器测试清单、发布回归组和交互证据索引。
 - `npm run check` 通过。全量 Playwright 5,794 项通过、16 项按既有环境条件跳过，430 页冒烟通过；发布回归五组分别通过 2,011、22、2、4、3 项。
 
-提交 `59de0c803124451bed6a1355ad312d8ecab55e1b` 的全站快照覆盖 396 个主题，根级溢出 0 页、未标记控件 0 页，`site_files_modified=false`。建议队列为 C44/D63/E289，本页进入 E 轮换抽查第 179 位。扫描和队列见[第九十六轮扫描](../plans/interaction-redesign/checks/scan-results-2026-12-31-round96.json)与[队列](../plans/interaction-redesign/checks/queue-2026-12-31-round96.csv)。公开 Actions、revision、目标资源字节和线上路径验收待推送后核验。
+提交 `59de0c803124451bed6a1355ad312d8ecab55e1b` 的全站快照覆盖 396 个主题，根级溢出 0 页、未标记控件 0 页，`site_files_modified=false`。建议队列为 C44/D63/E289，本页进入 E 轮换抽查第 179 位。扫描和队列见[第九十六轮扫描](../plans/interaction-redesign/checks/scan-results-2026-12-31-round96.json)与[队列](../plans/interaction-redesign/checks/queue-2026-12-31-round96.csv)。
+
+提交 `56358b4d7bbdcc2975f186721644707e3cf1d596` 的 GitHub Actions [#52983982001](https://github.com/houjibo/knowledge-visual/actions/runs/52983982001) 七个作业全部成功。公开 manifest revision 与提交一致，`site_files_modified=false`；[147 项代表资源核验](https://houjibo.github.io/knowledge-visual/release-version.json)通过。页面与依赖逐字节比较如下。
+
+| 公共资源 | SHA-256 |
+|---|---|
+| `computer/high/responsible-publishing.html` | `ac3aaf514a4470eb1c642b4cdf36add06d9b95748d7889bc3f93049ba271114f` |
+| `computer/high/assets/responsible-publishing-model.js` | `29ab64ed361e82201c160498d635004c7879cbd667738d5c4c454b7523a08cfa` |
+| `computer/high/assets/responsible-publishing.js` | `cc3d282fc080ea41474c6c905a952dbab9366b4138e06a141a46310c49a89e5e` |
+| `assets/css/subject-learning.css` | `8274e77992fa19caf8750d9402e2af30f90f7f87da3ea8fd71372e149e926781` |
+| `assets/js/subject-progress.js` | `47c513e8288190a4058eb4155118b0de438dae8fd5c45a207b2b04c47a620307` |
+
+公网 Chromium 在 320px 和 1280px 均完成三阶段，计数从 0/3 到 3/3，保存到原进度键且没有页面异常；320px 还确认未发起外部请求、没有横向溢出。Actions 的 `verify-deployment` 成功，OpenSpec 已归档至[本轮变更记录](../../openspec/changes/archive/2026-12-31-high-responsible-publishing-progressive-mission/proposal.md)。
 
 ## 未覆盖范围
 
