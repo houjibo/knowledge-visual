@@ -17,6 +17,12 @@ async function fourDigit(page, digits, prediction) {
   await page.locator('#div-reason-fieldset input[value="multiple"]').check();
   await page.locator('#div-reason-submit').click();
 }
+async function openSquareChallenge(page) {
+  const summary=page.locator('#square-summary');
+  await expect(summary).toBeVisible();
+  await summary.click();
+  await expect(page.locator('#square-challenge')).toHaveAttribute('open','');
+}
 async function endingFive(page, a, square) {
   await page.locator('#square-a').selectOption(String(a));
   await page.locator('#square-predict').fill(String(square));
@@ -55,6 +61,7 @@ test('两条推理链先预测、再给恒等式与理由，错误可逐步修�
   await page.locator('#div-reason-submit').click();
   await expect(page.locator('#div-conclusion')).toContainText('1233 = 1224 + 9');
   await expect(page.locator('#progress-detail')).toContainText('四位数两类 1/2');
+  await openSquareChallenge(page);
 
   await page.locator('#square-predict').fill('625');
   await page.locator('#square-predict-submit').click();
@@ -83,6 +90,7 @@ test('两条推理链先预测、再给恒等式与理由，错误可逐步修�
 test('示例不计完成，四类独立作答后保存且目录徽章一致', async ({page}) => {
   await page.goto(topic);
   await page.locator('#div-example').click();
+  await openSquareChallenge(page);
   await page.locator('#square-example').click();
   await expect(page.locator('#div-example-text')).toContainText('不计独立完成');
   await fourDigit(page, [1, 2, 3, 3], 'yes');
@@ -106,6 +114,7 @@ test('按比例面积图、320px 与键盘操作可用，数字切换清理当�
   await page.setViewportSize({width: 320, height: 740});
   await page.goto(topic);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await openSquareChallenge(page);
   await page.locator('#square-a').selectOption('1');
   const small = Number(await page.locator('#square-big').getAttribute('width'));
   expect(small).toBeCloseTo(220 * 10 / 15, 6);
@@ -132,6 +141,7 @@ test('文件直开仍能完成推理', async ({page}) => {
   await page.goto(localUrl);
   await fourDigit(page, [1, 2, 3, 4], 'no');
   await expect(page.locator('#div-conclusion')).toContainText('1234 = 1224 + 10');
+  await openSquareChallenge(page);
   await endingFive(page, 9, 9025);
   await expect(page.locator('#square-conclusion')).toContainText('9×10 个整百加 25');
 });
@@ -149,6 +159,7 @@ test('存储失败保留完成并允许重试', async ({page}) => {
   await page.goto(topic);
   await fourDigit(page, [1, 2, 3, 3], 'yes');
   await fourDigit(page, [1, 2, 3, 4], 'no');
+  await openSquareChallenge(page);
   await endingFive(page, 3, 1225);
   await endingFive(page, 7, 5625);
   await expect(page.locator('#learning-progress')).toContainText('暂未保存');
