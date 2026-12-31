@@ -2,7 +2,7 @@
 
 **先玩一局，再看原理。** 学生打开一个主题，先看到能动的对象和一个问题。点一下就看到结果，改一个条件就能再试，想知道原因时再展开公式。
 
-[打开跷跷板挑战](demo/lever.htm)　·　[交给 GPT 6 Luna](handoff.md)　·　[详细设计](design.md)　·　[证据与复现](audit.md)　·　[396 页优先级清单](queue.csv)　·　[最新第九十五轮扫描](checks/scan-results-2026-12-31-round95.json)　·　[第九十五轮队列](checks/queue-2026-12-31-round95.csv)
+[打开跷跷板挑战](demo/lever.htm)　·　[交给 GPT 6 Luna](handoff.md)　·　[详细设计](design.md)　·　[证据与复现](audit.md)　·　[396 页优先级清单](queue.csv)　·　[最新第九十六轮扫描](checks/scan-results-2026-12-31-round96.json)　·　[第九十六轮队列](checks/queue-2026-12-31-round96.csv)
 
 ![跷跷板挑战，先从三幅图中选一幅预测](images/start-1280.png)
 
@@ -269,3 +269,7 @@
 五轮扰动对比保留首态操作，断网控制路径与自主可控证据判断按需展开。320px 可见字符由 992 降至 617，最长段保持 74，页面高度由 4,608px 降至 2,897px，根宽等于视口；新增折叠回归与既有专项合计 16 项桌面/移动测试通过。
 
 全站 396 个主题根级溢出与未标记控件均为零，建议队列 C46/D63/E287；本页进入 E 类第 25 位。扫描由提交 `f525ce00c60beabb6c4c9bca7b63f3287f72805a` 生成，`site_files_modified=false`。详情见[第九十四轮扫描](checks/scan-results-2026-12-31-round94.json)、[队列快照](checks/queue-2026-12-31-round94.csv)和[评估记录](../../assessments/iot-feedback-control-disclosure-2026-12-31.md)。本地全量浏览器首轮 5,721 项通过、61 项移动用例失败、16 项跳过；串行重跑 61 项全部通过，烟测 430 项和发布回归五组通过。Actions [#1061](https://github.com/houjibo/knowledge-visual/actions/runs/52897996020) 七项成功，公开清单 revision 一致，147 项资源与目标页五项依赖字节匹配。模型、完成门槛、进度键和课程证据范围保持不变。真实硬件/性能、完整读屏听读和学习者试用仍待核。
+
+## 2026-12-31 第九十六轮高中负责任发布侦查逐步解锁
+
+平台选择、发布前证据核验和撤回判断按前置条件逐步出现。320px 初态可见字符 973→237、最长段 90→31、页面高 3,530→942px，根级无横向溢出；三个选择项在 320×640 首屏可见。桌面与移动新旧专项 16 项通过。`npm run check` 全部通过，全量 Playwright 5,794 项通过、16 项按环境条件跳过，430 页冒烟通过，发布组 2,011/22/2/4/3 项通过。提交 `59de0c803124451bed6a1355ad312d8ecab55e1b` 的全站扫描覆盖 396 主题，根级溢出和未标记控件均为零，队列 C44/D63/E289，目标页进入 E 类第 179 位。原进度键、3/3 完成规则、错答订正、本地模拟和来源披露保持不变。公开验收将在本轮推送后补记。细节见[评估记录](../../assessments/high-responsible-publishing-progressive-mission-2026-12-31.md)、[第九十六轮扫描](checks/scan-results-2026-12-31-round96.json)和[队列](checks/queue-2026-12-31-round96.csv)。
