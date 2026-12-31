@@ -11,4 +11,13 @@ def before_linear_equation_link(page):
             pattern += r'\n'
         page, count = re.subn(pattern, '', page)
         assert count == 1, part
+
+    pattern = r'(?m)^<!-- linear-activity-disclosure:style:start -->\n[\s\S]*?^<!-- linear-activity-disclosure:style:end -->\n'
+    page, count = re.subn(pattern, '', page)
+    assert count in (0, 1), 'linear activity disclosure style'
+    for panel in ('function-concepts-disclosure', 'linear-graph-disclosure', 'linear-equation-disclosure'):
+        pattern = (r'(?m)^<details class="linear-activity-disclosure" id="' + panel + r'">\n'
+                   r'  <summary id="[^"]+">[\s\S]*?</summary>\n([\s\S]*?)\n</details>\n')
+        page, count = re.subn(pattern, r'\1\n', page)
+        assert count in (0, 1), panel
     return page

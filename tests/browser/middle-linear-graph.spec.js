@@ -14,6 +14,7 @@ const cases=[
 for(const [index,values] of cases.entries()){
   test('一次函数描点与性质情境 '+index,async({page})=>{
     await page.goto(pagePath);
+    await page.locator('#linear-graph-summary').click();
     await fill(page,values);
     await page.locator('#lgCheck').click();
     await expect(page.locator('#lgFeedback')).toHaveText('两点和性质均正确。');
@@ -23,6 +24,7 @@ for(const [index,values] of cases.entries()){
 }
 test('缺失坐标、相同横坐标和错误性质有反馈',async({page})=>{
   await page.goto(pagePath);
+  await page.locator('#linear-graph-summary').click();
   await page.locator('#lgCheck').click();
   await expect(page.locator('#lgFeedback')).toHaveText('请完整选择两个点的坐标。');
   await fill(page,{X1:0,Y1:1,X2:0,Y2:1});
@@ -37,6 +39,7 @@ test('缺失坐标、相同横坐标和错误性质有反馈',async({page})=>{
 });
 test('切换关系式和重新描点清除旧反馈',async({page})=>{
   await page.goto(pagePath);
+  await page.locator('#linear-graph-summary').click();
   await fill(page,cases[0]);
   await page.locator('#lgCheck').click();
   await fill(page,{Case:1});
@@ -49,6 +52,7 @@ test('切换关系式和重新描点清除旧反馈',async({page})=>{
 test('窄屏键盘操作与网格预览',async({page})=>{
   await page.setViewportSize({width:320,height:800});
   await page.goto(pagePath);
+  await page.locator('#linear-graph-summary').click();
   const section=page.locator('#linearGraph');
   await section.scrollIntoViewIfNeeded();
   await expect(section).toBeVisible();
@@ -62,6 +66,7 @@ test('窄屏键盘操作与网格预览',async({page})=>{
 test('脚本不可用时保留原页面与说明',async({page})=>{
   await page.route('**/linear-graph*.js',route=>route.abort());
   await page.goto(pagePath);
+  await page.locator('#linear-graph-summary').click();
   await expect(page.getByRole('heading',{name:'描点并判断一次函数图像'})).toBeVisible();
   await expect(page.locator('#lgX1')).toBeDisabled();
   await expect(page.locator('#lgCase')).toBeDisabled();

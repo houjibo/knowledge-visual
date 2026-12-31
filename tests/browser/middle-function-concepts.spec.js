@@ -3,6 +3,7 @@ test.beforeEach(async ({page},info)=>{
   if(info.project.name==='mobile') await page.setViewportSize({width:320,height:760});
   const path='math/middle/linear-function.html';
   await page.goto(process.env.KV_PUBLISHED_BASE_URL ? new URL(path,process.env.KV_PUBLISHED_BASE_URL).href : '/'+path);
+  await page.locator('#function-concepts-summary').click();
   await expect(page.locator('#functionConcepts')).toBeVisible();
 });
 async function selectRelation(page,index,trend) {
@@ -42,6 +43,7 @@ test('离散计费情境切换后重新选择关系',async ({page})=>{
 });
 test('模型加载失败时保留原有函数页签',async ({page})=>{
   await page.route('**/function-concepts-model.js',r=>r.abort());await page.reload();
+  await page.locator('#function-concepts-summary').click();
   await expect(page.locator('#fcFeedback')).toContainText('模型未加载');
   await expect(page.getByLabel('选择函数情境',{exact:true})).toBeDisabled();
   await page.getByRole('button',{name:/正比例函数/}).click();
