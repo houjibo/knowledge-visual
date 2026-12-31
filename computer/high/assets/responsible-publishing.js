@@ -25,8 +25,7 @@
 
   function renderTaskAndPlatforms() {
     const task = Model.getTask();
-    get('task-requirement').innerHTML = '';
-    get('task-requirement').append(`任务：${task.requirement}`);
+    get('task-requirement').textContent = task.requirement;
 
     const grid = get('platform-grid');
     for (const platform of Model.getPlatforms()) {
@@ -34,44 +33,47 @@
       card.className = 'platform-card';
 
       const label = document.createElement('label');
+      label.className = 'platform-choice-label';
       const radio = document.createElement('input');
       radio.type = 'radio';
       radio.name = 'platform-choice';
       radio.value = platform.id;
       label.appendChild(radio);
-      label.append(` ${platform.label}`);
+      const choiceName = document.createElement('span');
+      choiceName.textContent = platform.label;
+      label.appendChild(choiceName);
+      const compact = {
+        'personal-public': '受众全网 · 权限个人 · 副本难控',
+        'class-space': '受众本班 · 权限协作 · 班内可撤',
+        'school-platform': '受众全校 · 教师确认 · 校内可撤'
+      }[platform.id];
+      const summary = document.createElement('span');
+      summary.className = 'platform-choice-summary';
+      summary.textContent = compact;
+      label.appendChild(summary);
       card.appendChild(label);
-
-      const meta = document.createElement('ul');
-      meta.className = 'platform-meta';
-      for (const text of [`受众：${platform.audience}`, `权限：${platform.permission}`, `撤回：${platform.retractable}`]) {
-        const item = document.createElement('li');
-        item.textContent = text;
-        meta.appendChild(item);
-      }
-      card.appendChild(meta);
       grid.appendChild(card);
     }
   }
 
   const CHECK_FIELDS = [
-    {key: 'source', label: '来源检查', question: '结论是否有可核对的来源？'},
-    {key: 'privacy', label: '隐私检查', question: '是否包含可识别个人的真实姓名？'},
-    {key: 'authorization', label: '授权检查', question: '配图是否已确认使用授权？'},
-    {key: 'permission', label: '权限检查', question: '在所选平台的发布权限是否符合？'}
+    {key: 'source', label: '来源', question: '结论有可核对的来源吗？'},
+    {key: 'privacy', label: '隐私', question: '反馈含可识别姓名吗？'},
+    {key: 'authorization', label: '授权', question: '配图已确认授权吗？'},
+    {key: 'permission', label: '权限', question: '发布权限符合吗？'}
   ];
 
   function renderDraftAndChecks() {
     const draft = Model.getDraft();
     get('draft-title').textContent = draft.title;
     get('draft-body').textContent =
-      `${draft.body} 草稿写出了“全校可节水约三成”的结论、引用了同学“${draft.realNameSample}”的反馈，并配了一张来源不明的活动照片。`;
+      `本月观察显示节水约三成。稿件引用同学“${draft.realNameSample}”的反馈，配有一张网络图片。`;
     const clues = get('draft-clues');
     for (const text of [
-      '结论“约三成”没有标注任何数据来源或引用。',
-      `反馈中写出了同学真实姓名“${draft.realNameSample}”，属于可识别个人的信息。`,
-      '配图来自网络，尚未确认授权。',
-      '校内学习平台允许经指导老师确认后发布，权限本身没有问题。'
+      '数据结论未注明来源',
+      `反馈含姓名“${draft.realNameSample}”`,
+      '配图授权未核实',
+      '教师确认后可校内发布'
     ]) {
       const item = document.createElement('li');
       item.textContent = text;
@@ -95,7 +97,7 @@
 
       const options = document.createElement('div');
       options.className = 'check-options';
-      for (const [value, text] of [['pass', '通过（没有问题）'], ['fail', '不通过（需要处理）']]) {
+      for (const [value, text] of [['pass', '通过'], ['fail', '需处理']]) {
         const optionLabel = document.createElement('label');
         const radio = document.createElement('input');
         radio.type = 'radio';
@@ -116,16 +118,21 @@
   }
 
   function renderProgress() {
-    const labels = {
-      platform: '按需求选用受众可控、可撤回的平台',
-      prepublish: '发布前识别来源、隐私和授权问题',
-      withdrawal: '区分撤回原件与已传播副本'
-    };
+    const labels = {platform: '选平台', prepublish: '查草稿', withdrawal: '看撤回'};
+    const completedCount = Object.values(done).filter(Boolean).length;
+    const currentStep = Object.keys(done).find(key => !done[key]);
+    get('mission-meter').value = completedCount;
+    get('mission-meter').setAttribute('aria-valuetext', `${completedCount} / 3 步完成`);
+    get('mission-count').textContent = `${completedCount} / 3`;
     for (const [key, label] of Object.entries(labels)) {
       const item = document.querySelector(`[data-step="${key}"]`);
-      item.textContent = `${done[key] ? '✓ 已完成' : '○ 待完成'} · ${label}`;
+      item.textContent = `${done[key] ? '✓' : '○'} ${label}`;
       item.dataset.done = String(done[key]);
+      if (key === currentStep) item.setAttribute('aria-current', 'step');
+      else item.removeAttribute('aria-current');
     }
+    get('prepublish-panel').hidden = !done.platform;
+    get('withdrawal-panel').hidden = !done.prepublish;
 
     if (!Object.values(done).every(Boolean)) {
       pendingSave = false;
@@ -133,24 +140,27 @@
     }
 
     if (pendingSave) {
+      get('save-panel').hidden = false;
       feedback('save-status', '三项判断已完成，但本机进度未能保存。修复浏览器存储后可以重试；损坏的旧记录不会自动覆盖。', 'warning');
       get('retry-save').hidden = false;
       return;
     }
     if (saveNotice) {
+      get('save-panel').hidden = false;
       feedback('save-status', saveNotice, 'success');
       get('retry-save').hidden = true;
       return;
     }
-    if (historicalCompletion || readProgress()?.[slug] === true) {
+    const savedProgress = readProgress();
+    if (historicalCompletion || savedProgress?.[slug] === true) {
       historicalCompletion = true;
+      get('save-panel').hidden = false;
       feedback('save-status', '本机已有此主题的完成记录；仍可重新操作本实验。', 'success');
       get('retry-save').hidden = true;
       return;
     }
-    feedback('save-status', readProgress() === null
-      ? '本机进度暂不可用；学习交互仍可继续。'
-      : '完成三项判断后保存本机进度。');
+    get('save-panel').hidden = savedProgress !== null;
+    if (savedProgress === null) feedback('save-status', '本机记录暂不可用，仍可完成练习。', 'warning');
     get('retry-save').hidden = true;
   }
 
@@ -185,7 +195,6 @@
       done.withdrawal = false;
       get('check-fieldset').disabled = true;
       get('check-prepublish').disabled = true;
-      get('withdrawal-panel').hidden = true;
       const message = result.reason === 'over-public-uncontrolled-spread'
         ? '个人公开发布平台对所有人可见，转发和截图不可控，不符合“受众可控、可撤回”的任务要求。请重新选择。'
         : '班级协作空间仅本班可见，无法向全校师生展示，受众过窄。请重新选择。';
@@ -199,6 +208,7 @@
     feedback('platform-status', '正确：校内学习平台受众为全校师生且可控，支持发布者与管理员撤回，与任务需求匹配。', 'success');
     feedback('prepublish-status', '现在逐项判断这份草稿能否通过发布前检查。');
     renderProgress();
+    get('prepublish-title').focus();
   }
 
   function checkPrepublish() {
@@ -226,7 +236,6 @@
     if (!result.correct) {
       done.prepublish = false;
       done.withdrawal = false;
-      get('withdrawal-panel').hidden = true;
       const labels = {source: '来源', privacy: '隐私', authorization: '授权', permission: '权限'};
       const names = result.mismatches.map(item => labels[item.field]).join('、');
       feedback('prepublish-status', `“${names}”判断与草稿事实不符：无来源结论、真实姓名和未授权配图都应判为不通过，只有平台权限通过。请重新判断。`, 'error');
@@ -237,11 +246,10 @@
     const spread = Model.getSpreadState();
     get('spread-state').textContent =
       `模拟发布后：原帖可由发布者撤回（${spread.originalRetractable ? '是' : '否'}），但已有 ${spread.forwardedCopies} 个同学转发的副本，发布者无法删除（网络请求数仍为 ${spread.networkRequests}，全程只在本机模拟）。`;
-    get('withdrawal-panel').hidden = false;
     feedback('prepublish-status', '正确：来源、隐私、授权三项不通过，问题稿在发布前被阻止；只有平台权限通过。', 'success');
     feedback('withdrawal-status', '现在判断撤回对原件和已转发副本的影响。');
-    get('withdrawal-title').focus();
     renderProgress();
+    get('withdrawal-title').focus();
   }
 
   function checkWithdrawal() {
@@ -273,6 +281,17 @@
     feedback('withdrawal-status', '正确：原件可撤回，但已转发副本不由发布者控制，信息传播具有不可逆性；本页没有真实发布或网络请求。', 'success');
     maybeComplete();
   }
+
+  get('platform-grid').addEventListener('change', event => {
+    if (event.target.name !== 'platform-choice' || !done.platform || event.target.value === 'school-platform') return;
+    done.platform = false;
+    done.prepublish = false;
+    done.withdrawal = false;
+    get('check-fieldset').disabled = true;
+    get('check-prepublish').disabled = true;
+    feedback('platform-status', '平台选择已更改，请先重新检查平台。', 'warning');
+    renderProgress();
+  });
 
   renderTaskAndPlatforms();
   renderDraftAndChecks();

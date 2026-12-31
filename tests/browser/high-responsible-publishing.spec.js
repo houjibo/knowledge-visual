@@ -147,7 +147,7 @@ test('direct file and release subpath load without a publishing network service'
   watchExternalRequests(page, remoteRequests);
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(pathToFileURL(resolve(__dirname, '../../computer/high/responsible-publishing.html')).href);
-  await expect(page.getByRole('heading', {name: '负责任发布与传播实验室'})).toBeVisible();
+  await expect(page.getByRole('heading', {name: '负责任发布侦查'})).toBeVisible();
   await complete(page);
   expect(remoteRequests).toEqual([]);
 
