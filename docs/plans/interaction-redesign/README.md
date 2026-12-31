@@ -2,7 +2,7 @@
 
 **先玩一局，再看原理。** 学生打开一个主题，先看到能动的对象和一个问题。点一下就看到结果，改一个条件就能再试，想知道原因时再展开公式。
 
-[打开跷跷板挑战](demo/lever.htm)　·　[交给 GPT 6 Luna](handoff.md)　·　[详细设计](design.md)　·　[证据与复现](audit.md)　·　[396 页优先级清单](queue.csv)　·　[最新第九十四轮扫描](checks/scan-results-2026-12-31-round94.json)　·　[第九十四轮队列](checks/queue-2026-12-31-round94.csv)
+[打开跷跷板挑战](demo/lever.htm)　·　[交给 GPT 6 Luna](handoff.md)　·　[详细设计](design.md)　·　[证据与复现](audit.md)　·　[396 页优先级清单](queue.csv)　·　[最新第九十五轮扫描](checks/scan-results-2026-12-31-round95.json)　·　[第九十五轮队列](checks/queue-2026-12-31-round95.csv)
 
 ![跷跷板挑战，先从三幅图中选一幅预测](images/start-1280.png)
 
@@ -259,6 +259,10 @@
 四位数整除推理保留首态操作，末位为 5 的平方面积链收进默认关闭的原生挑战，页头链接可直达摘要。320px 首态字符由 1,015 降至 645，最长段保持 39，页面高度由 4,543px 降至 2,738px，根级宽度保持 320px。代数推理新旧专项 14 项通过，模型 9,009 个案例通过；`CI=1 npm run check` 全量通过，主浏览器 5,778 项通过、16 项按配置跳过，全页烟测 430 项、发布浏览器测试 2,005 项通过。
 
 全站 396 个主题根级溢出与未标记控件均为零，建议队列 C47/D63/E286；本页转入 E 类第 133 位。扫描由提交 `466c4f9fe7d1fa76e6ca1eb8c3713a85deb79259` 生成，`site_files_modified=false`。详情见[第九十三轮扫描](checks/scan-results-2026-12-31-round93.json)、[队列快照](checks/queue-2026-12-31-round93.csv)与[评估记录](../../assessments/middle-algebraic-reasoning-disclosure-2026-12-31.md)。实现已推送，Actions [#1059](https://github.com/houjibo/knowledge-visual/actions/runs/52888951070) 七项成功，公开 revision 一致且目标页与两项依赖字节匹配；公网桌面/移动专项 10 项通过、4 项按发布环境跳过。数学模型、完成门槛和进度键保持不变。开放证明、真实设备、完整屏幕阅读器听读与学习者试用仍待核。
+
+## 2026-12-31 第九十五轮初中 AI 数据清理任务优先
+
+先选择虚构年龄范围与兴趣，再清理五项不会改变推荐的字段。字段计数由原生进度条显示，较长的判断过程默认折叠。320px 首态字符 990→630，最长段 90→69，页面高度 3,737→2,965px；专项与既有回归 18 项桌面/移动通过，430 页加载冒烟及发布浏览器五组通过。扫描记录本轮只重测目标页，其余 395 个未改主题沿用第九十四轮同环境数据，见[第九十五轮扫描](checks/scan-results-2026-12-31-round95.json)、[队列](checks/queue-2026-12-31-round95.csv)和[评估记录](../../assessments/middle-ai-data-minimization-privacy-mission-2026-12-31.md)。公网验收待推送后的 Actions 完成。
 
 ## 2026-12-31 第九十四轮物联网反馈控制挑战分层
 
