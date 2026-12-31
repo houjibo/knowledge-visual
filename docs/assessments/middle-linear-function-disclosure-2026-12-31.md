@@ -26,9 +26,19 @@
 - 实现后，一次函数五份关联浏览器专项共 44 项通过，包含原先三个活动的题目反馈、订正、键盘与模型故障测试。
 - 新专项检查坐标主任务仍可见、三个摘要初始折叠、Enter 展开和 Space 收起、展开后内容可见及 320px 无根级溢出。
 - 四份历史课程资源摘要和页面版本重建检查通过，保留此前课程审查所绑定的分阶段源文件快照。
+- `npm run check:static` 和浏览器项目收集检查通过。归档后的严格 OpenSpec 561 项、3,622 个 Markdown 文件和 4,705 条本地链接均通过。
+- 本机默认并发的第一次全量检查有 28 项移动端超时，失败跨多个未改页面。按 CI 的两个 worker 复跑后，Playwright 报告 5,772 项通过、16 项按既有条件跳过、0 项失败，`test-results/.last-run.json` 状态为 `passed`。
 
 展开内容中模型计算正确性沿用既有回归覆盖。真实设备、完整屏幕阅读器听读和学习者试用仍未验收。
 
-## 发布状态
+## 全站扫描
 
-全量 `npm run check`、干净 revision 全站扫描、OpenSpec、Actions 和公网验收待完成后补录。
+全站重新扫描 396 个主题，使用提交 `3f1a8368689d66cfbd4ebd18691e82ff311752b5` 的本地发布包，`site_files_modified=false`。根级横溢和未标记自制控件均为零。可见字符 p50/p75/p90/max 为 289/487/715/1,046，最长段为 27/58/79/148，页面高为 1,522/2,049/2,783/4,608px。
+
+目标页 320px 首态为 290 个可见字符、最长项 27 字、页面高 1,292px，根宽与视口同为 320px。队列由 C50/D63/E283 调整为 C49/D63/E284，一次函数页进入 E 轮换抽查第 137 位。完整数据见[第九十一轮扫描](../plans/interaction-redesign/checks/scan-results-2026-12-31-round91.json)和[队列快照](../plans/interaction-redesign/checks/queue-2026-12-31-round91.csv)。
+
+## 发布验收
+
+提交 `3f1a8368689d66cfbd4ebd18691e82ff311752b5` 的 Actions [#52873734507](https://github.com/houjibo/knowledge-visual/actions/runs/52873734507) 七个作业全部成功，包含核心检查、桌面/移动浏览器矩阵、构建、部署和公开 revision/资源核验。公网 `release-version.json` 与该修订一致且 `site_files_modified=false`。一次函数页 39,215 字节，SHA-256 为 `7f6a16d61f17c105f9c2e7f7d6da0188da8ef83ff7c5321c3a4854b5b45ee902`；页面与 13 项关联资源逐字节匹配本地。对公网 320px 页面再次运行 disclosure 专项，桌面和移动各 1 项通过，Enter 展开、Space 收起和根级宽度均通过。
+
+本机全量测试结束后，外层 zsh 汇总包装因将退出码写入只读变量 `status` 而报错。Playwright 本身的汇总与 `.last-run.json` 都报告通过。该 shell 采集错误不代表测试失败。

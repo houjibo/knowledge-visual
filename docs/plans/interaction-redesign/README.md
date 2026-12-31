@@ -2,7 +2,7 @@
 
 **先玩一局，再看原理。** 学生打开一个主题，先看到能动的对象和一个问题。点一下就看到结果，改一个条件就能再试，想知道原因时再展开公式。
 
-[打开跷跷板挑战](demo/lever.htm)　·　[交给 GPT 6 Luna](handoff.md)　·　[详细设计](design.md)　·　[证据与复现](audit.md)　·　[396 页优先级清单](queue.csv)　·　[最新第九十轮扫描](checks/scan-results-2026-12-31-round90.json)　·　[第九十轮队列](checks/queue-2026-12-31-round90.csv)
+[打开跷跷板挑战](demo/lever.htm)　·　[交给 GPT 6 Luna](handoff.md)　·　[详细设计](design.md)　·　[证据与复现](audit.md)　·　[396 页优先级清单](queue.csv)　·　[最新第九十一轮扫描](checks/scan-results-2026-12-31-round91.json)　·　[第九十一轮队列](checks/queue-2026-12-31-round91.csv)
 
 ![跷跷板挑战，先从三幅图中选一幅预测](images/start-1280.png)
 
@@ -243,3 +243,7 @@
 ## 2026-12-31 第九十轮高中 AI 分类阈值页按需阅读
 
 分类阈值主实验保持直接可用，独立试点部署判断与模型边界依据分别收进原生折叠区。320px 首态可见字符 1,119→497，最长项 100→73，页面高 4,323→2,240px，无根级横溢。桌面/移动专项 24 项通过，`npm run check` 全部阶段完成。全站 396 个主题无根级溢出和未标记控件，队列 C50/D63/E283；目标页从 C 队列首位转入 E 队列第 49 位。干净 revision `94576c3c67112dfd2ee616df8d86f2d1d6ef323f` 的[扫描](checks/scan-results-2026-12-31-round90.json)记录 `site_files_modified=false`，队列见[第九十轮快照](checks/queue-2026-12-31-round90.csv)。Actions [#52855043825](https://github.com/houjibo/knowledge-visual/actions/runs/52855043825) 八个作业全部成功，公开 manifest revision 与 `74118574` 一致，147 个资源核验通过；阈值页及六项依赖字节与本地一致，320px 键盘开合和主实验预测通过。模型、判题、完成门槛与进度键保持不变。真实设备、完整屏幕阅读器听读和学习者试用待核。细节见[高中 AI 阈值页评估记录](../../assessments/high-ai-threshold-disclosure-2026-12-31.md)。
+
+## 2026-12-31 第九十一轮初中一次函数挑战分层
+
+首态保留坐标画布、坐标反馈和即时题目，情境函数、描点判断与方程点坐标三个后续实验改为各自默认收起的原生挑战入口。320px 首态字符由 1,086 降至 290，最长项由 44 降至 27，页面高度由 3,915px 降至 1,292px，根级无横向溢出。一次函数五份关联浏览器专项 44 项通过，四份历史课程摘要守卫通过。全站扫描 396 页，根级溢出和未标记控件均为零，队列 C49/D63/E284；目标页由 C 阅读复核转入 E 轮换抽查第 137 位。Playwright 全量 5,772 项通过、16 项按既有条件跳过。Actions [#52873734507](https://github.com/houjibo/knowledge-visual/actions/runs/52873734507) 七个作业全部成功，公开 revision `3f1a8368` 的目标页与 13 项关联资源逐字节匹配，公网桌面/移动 disclosure 专项各 1 项通过。提交与扫描见[第九十一轮扫描](checks/scan-results-2026-12-31-round91.json)、[队列快照](checks/queue-2026-12-31-round91.csv)和[评估记录](../../assessments/middle-linear-function-disclosure-2026-12-31.md)。模型、完成条件和进度键未改。真实设备、完整屏幕阅读器听读和学习者试用待核。

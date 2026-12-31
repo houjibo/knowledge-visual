@@ -4,6 +4,8 @@
 
 # OpenSpec
 
+[初中一次函数后续挑战按需展开](changes/archive/2026-12-31-middle-linear-function-progressive-disclosure/proposal.md)保留坐标系直接任务，将情境函数、描点和方程点坐标三个后续实验改为原生默认折叠挑战。全站 396 页扫描无根级溢出和未标记控件；全量 Playwright 5,772 项通过、16 项跳过。Actions [#52873734507](https://github.com/houjibo/knowledge-visual/actions/runs/52873734507) 七个作业成功，公开目标页和 13 项资源字节一致，桌面/移动键盘专项各 1 项通过。真实设备、完整读屏听读和学习者试用仍待核。
+
 [高中信息系统工作台分阶段学习](changes/archive/2026-12-31-computer-high-information-system-staged-learning/proposal.md)已按已有学习证据逐步开放配置、观察和风险判断，并折叠挑战明细。信息系统相关桌面/移动专项 34 项中 33 项通过、1 项按发布子路径条件跳过。公开浏览器流程桌面/移动 18 项通过，Actions [#52819922109](https://github.com/houjibo/knowledge-visual/actions/runs/52819922109) 七个作业成功。公开 revision `49643d9b` 的页面、控制器与模型 SHA-256 均和本地一致。真实设备、完整读屏和学习者试用仍待人工核验。
 
 [高中算法流程图实验室分阶段学习](changes/archive/2026-12-31-computer-high-flowchart-progressive-learning/proposal.md)完成分阶段展开、静态回退和保存行为回归。专项桌面/移动 14 项通过，全量 `npm run check` 通过。Actions [#52794236918](https://github.com/houjibo/knowledge-visual/actions/runs/52794236918) 七项成功，公开 manifest revision 和三个算法实验室资源字节均与本地一致。
