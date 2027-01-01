@@ -98,7 +98,7 @@ test('source edits preserve the saved history but withdraw the current success s
   expect(await hasCompletion(page)).toBe(true);
 });
 
-test('source edits clear a failed-save retry and prevent the stale retry from writing', async ({page}) => {
+async function failFirstSnapshotSave(page) {
   await page.addInitScript(key => {
     const original = Storage.prototype.setItem;
     Storage.prototype.setItem = function (name, value) {
@@ -112,6 +112,11 @@ test('source edits clear a failed-save retry and prevent the stale retry from wr
   await page.locator('input[name="snapshot-decision"][value="verified-only"]').check();
   await page.locator('#check-snapshot').click();
   await expect(page.locator('#retry-save')).toBeVisible();
+  expect(await hasCompletion(page)).toBe(false);
+}
+
+test('source edits clear a failed-save retry and prevent the stale retry from writing', async ({page}) => {
+  await failFirstSnapshotSave(page);
 
   await page.locator('input[name="verdict-out-a"][value="reject"]').check();
   await expect(page.locator('#retry-save')).toBeHidden();
@@ -125,4 +130,44 @@ test('source edits clear a failed-save retry and prevent the stale retry from wr
   await page.locator('input[name="verdict-out-a"][value="cite"]').check();
   await restoreCorrectVerdictsAndSave(page);
   expect(await hasCompletion(page)).toBe(true);
+});
+
+for (const changed of ['include-b', 'uncited-b']) {
+  test('snapshot edit to ' + changed + ' invalidates pending save until a new check', async ({page}) => {
+    await failFirstSnapshotSave(page);
+    const choice = page.locator(`input[name="snapshot-decision"][value="${changed}"]`);
+    await choice.press('Space');
+    await expect(choice).toBeChecked();
+
+    // Restore storage before invoking the retry, even when the button has been hidden.
+    await page.evaluate(() => window.restoreProgressWrites());
+    await page.locator('#retry-save').evaluate(button => button.click());
+    expect(await hasCompletion(page)).toBe(false);
+    await expect(page.locator('#retry-save')).toBeHidden();
+    await expect(page.locator('#save-status')).not.toContainText('未能保存');
+    await expect(page.locator('[data-step="input"]')).toHaveAttribute('data-done', 'true');
+    await expect(page.locator('[data-step="verify"]')).toHaveAttribute('data-done', 'true');
+    await expect(page.locator('[data-step="snapshot"]')).toHaveAttribute('data-done', 'false');
+    await expect(page.locator('#snapshot-status')).toContainText('重新检查');
+
+    await page.locator('input[name="snapshot-decision"][value="verified-only"]').check();
+    await page.locator('#retry-save').evaluate(button => button.click());
+    expect(await hasCompletion(page)).toBe(false);
+    await page.locator('#check-snapshot').click();
+    expect(await hasCompletion(page)).toBe(true);
+
+    await choice.check();
+    await expect(page.locator('[data-step="snapshot"]')).toHaveAttribute('data-done', 'false');
+    await expect(page.locator('#save-status')).toContainText('已有');
+    await page.reload();
+    expect(await hasCompletion(page)).toBe(true);
+  });
+}
+
+test('unchanged snapshot can still retry after storage recovers', async ({page}) => {
+  await failFirstSnapshotSave(page);
+  await page.evaluate(() => window.restoreProgressWrites());
+  await page.locator('#retry-save').press('Enter');
+  expect(await hasCompletion(page)).toBe(true);
+  await expect(page.locator('#retry-save')).toBeHidden();
 });
