@@ -183,7 +183,7 @@
 - [资料共享与同步实验室 · 初中计算机](../../computer/middle/online-collaboration.html)
   - 桌面与移动验证独立副本、共享同步、断线重连的逐步预测和版本状态、错误重做、结论门槛、保存失败重试、搜索目录、320px 键盘、直接文件与发布子路径；本轮缩短任务提示并将传播规则折叠，首态可见文字从 954 降至 799 字符，相关回归 16 项通过。真实多人协作、学习迁移、实机及整页屏幕阅读器仍待核。 [middle-online-collaboration.spec.js](../../tests/browser/middle-online-collaboration.spec.js)
 - [交流方式选择实验室 · 初中计算机](../../computer/middle/online-learning-modes.html)
-  - 桌面与移动验证四种任务条件、时间线与可行性、错误与修正、条件化结论、保存失败重试、目录搜索、加载就绪、320px 键盘、直接文件及发布子路径；真实在线活动、学习迁移、实机和整页屏幕阅读器仍待核。 [middle-online-learning-modes.spec.js](../../tests/browser/middle-online-learning-modes.spec.js)
+  - 桌面与移动验证四种情境的渐进式任务、当前条件摘要、按需展开完整时间线和三种方式对照、答错不推进、答对继续与全题完成后结论、保存失败重试、目录搜索、加载就绪、320px 键盘、直接文件及发布子路径；真实在线活动、学习迁移、实机和整页屏幕阅读器仍待核。 [middle-online-learning-modes.spec.js](../../tests/browser/middle-online-learning-modes.spec.js)
 - [网页编辑与发布实验室 · 初中计算机](../../computer/middle/webpage-publishing.html)
   - 桌面与移动视口核对结构化字段、按需展开数据、发布两版后显示理解题并移动焦点、快照和保存失败重试；包含 320px、键盘、file 直开及发布子路径。真实托管、公开发布和学习者迁移尚未验证。 [middle-webpage-publishing.spec.js](../../tests/browser/middle-webpage-publishing.spec.js)
 - [相邻交换排序实验室 · 小学计算机](../../computer/primary/adjacent-swap-sort.html)

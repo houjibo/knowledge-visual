@@ -5,6 +5,7 @@
   const keys = Object.keys(Model.CASES);
   const earned = new Set();
   let shifted = false;
+  let currentCorrect = false;
   let conclusionCorrect = false;
 
   function currentKey() {
@@ -17,6 +18,7 @@
   }
 
   function renderModes(result) {
+    $('mode-comparison').open = !!result;
     Object.keys(Model.MODES).forEach(mode => {
       const card = $(`mode-${mode}`);
       const possible = result && result.feasible[mode];
@@ -30,10 +32,15 @@
   }
 
   function renderProgress() {
+    const ready = earned.size === keys.length;
+    $('mission-progress').value = earned.size;
+    $('mission-progress').setAttribute('value', String(earned.size));
+    $('mission-progress-text').textContent = `${earned.size}/4`;
+    $('finish-panel').hidden = !ready;
+    $('next-case-button').hidden = !currentCorrect || ready;
     keys.forEach(key => {
       $(`challenge-${key}`).textContent = earned.has(key) ? '✓ 本轮已完成' : '○ 待完成';
     });
-    const ready = earned.size === keys.length;
     $('conclusion-choice').disabled = !ready;
     $('check-conclusion').disabled = !ready;
     const stored = window.SubjectProgress.read('computer', 'middle');
@@ -63,8 +70,9 @@
   }
 
   function renderSituation() {
+    currentCorrect = false;
     const current = Model.scenario(currentKey());
-    $('scenario-status').textContent = `${current.title}。先观察任务条件，再选最合适的方式与依据。`;
+    $('scenario-status').textContent = `当前情境：${current.title}`;
     $('task-text').textContent = current.task;
     $('place-value').textContent = current.place;
     $('network-value').textContent = current.internet ? '可用' : '暂不可用';
@@ -85,6 +93,20 @@
     renderProgress();
   }
 
+  function advanceToNextCase() {
+    const nextKey = keys.find(key => !earned.has(key));
+    if (!currentCorrect || !nextKey) return;
+    if (nextKey === 'remote-shifted') {
+      $('scenario').value = 'remote-question';
+      shifted = true;
+    } else {
+      $('scenario').value = nextKey;
+      shifted = false;
+    }
+    renderSituation();
+    $('scenario-status').focus();
+  }
+
   $('scenario').addEventListener('change', () => {
     shifted = false;
     renderSituation();
@@ -94,6 +116,7 @@
     shifted = !shifted;
     renderSituation();
   });
+  $('next-case-button').addEventListener('click', advanceToNextCase);
   $('check-choice').addEventListener('click', () => {
     const result = Model.assess(currentKey(), $('mode-choice').value, $('reason-choice').value);
     if (result.status === 'incomplete') {
@@ -102,11 +125,16 @@
     }
     renderModes(result);
     if (result.status === 'correct') {
+      currentCorrect = true;
       earned.add(currentKey());
       renderProgress();
     }
     feedback('choice-feedback', `${result.status === 'correct' ? '方式与依据均符合本情境。' : '请比较条件并修正。'}${result.feedback}`,
       result.status === 'correct' ? 'success' : 'error');
+    if (result.status === 'correct') {
+      if (earned.size === keys.length) $('finish-title').focus();
+      else $('next-case-button').focus();
+    }
   });
   $('check-conclusion').addEventListener('click', () => {
     if (earned.size !== keys.length) return;

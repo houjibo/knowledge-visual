@@ -24,6 +24,18 @@ def previous_catalog(raw):
 
 def previous_count(name,raw):
     text=raw.decode()
+    if name=='tests/browser/middle-online-learning-modes.spec.js' and "按四个条件逐步展开对照与结论" in text:
+        # Reconstruct the original scenario-switching assertions and preserve
+        # the newer progressive-flow assertions outside the historical count proof.
+        marker="\ntest('按四个条件逐步展开对照与结论，错误不推进且键盘可继续'"
+        assert text.count(marker)==1, 'online-learning modes progressive test changed'
+        text=text[:text.index(marker)]
+        current="  await page.locator('#next-case-button').click();\n"
+        assert text.count(current)==2, 'online-learning modes next-case adapters changed'
+        text=text.replace(current,"  await page.locator('#change-time-button').click();\n")
+        current="  await page.locator('#condition-details summary').click();\n"
+        assert text.count(current)==2, 'online-learning modes disclosure test adapters changed'
+        text=text.replace(current,'')
     if name=='tests/browser/high-network-assembly.spec.js' and "{name: '网络组装实验室'}" in text:
         # Reconstruct the browser spec before controls were moved into the
         # advanced-settings disclosure and the compact hero title was introduced.

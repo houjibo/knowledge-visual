@@ -16,7 +16,7 @@ async function answer(page, mode, reason) {
 
 async function completeAll(page) {
   await answer(page, 'live', 'immediate');
-  await page.locator('#change-time-button').click();
+  await page.locator('#next-case-button').click();
   await answer(page, 'board', 'flexible');
   await page.locator('#scenario').selectOption('club-plan');
   await answer(page, 'board', 'flexible');
@@ -28,6 +28,7 @@ async function completeAll(page) {
 
 test('remote question changes when shared time disappears, including feasibility feedback', async ({page}) => {
   await page.goto(topic);
+  await page.locator('#condition-details summary').click();
   await expect(page.locator('#task-text')).toContainText('两地同学');
   await expect(page.locator('#schedule-summary')).toContainText('两人有共同时间');
   await expect(page.locator('[data-person="a"][data-time="18:00"]')).toHaveText('可');
@@ -58,6 +59,7 @@ test('remote question changes when shared time disappears, including feasibility
 test('club and classroom cases expose delayed and offline conditions without universal claims', async ({page}) => {
   await page.goto(topic);
   await page.locator('#scenario').selectOption('club-plan');
+  await page.locator('#condition-details summary').click();
   await expect(page.locator('#task-text')).toContainText('活动建议');
   await expect(page.locator('#overlap-value')).toHaveText('没有');
   await answer(page, 'board', 'flexible');
@@ -97,7 +99,7 @@ test('wrong conclusion does not save, and storage denial can be retried', async 
   }, progressKey);
   await page.goto(topic);
   await answer(page, 'live', 'immediate');
-  await page.locator('#change-time-button').click();
+  await page.locator('#next-case-button').click();
   await answer(page, 'board', 'flexible');
   await page.locator('#scenario').selectOption('club-plan');
   await answer(page, 'board', 'flexible');
@@ -171,4 +173,57 @@ test('320px keyboard, direct file and release subpath retain the same decision a
     await completeAll(page);
     await expect(page.locator('#progress-status')).toContainText('本机已记录完成');
   } finally { await release.close(); }
+});
+
+test('按四个条件逐步展开对照与结论，错误不推进且键盘可继续', async ({page}) => {
+  await page.setViewportSize({width: 320, height: 800});
+  await page.goto(topic);
+  const progress = page.locator('#mission-progress');
+  const progressText = page.locator('#mission-progress-text');
+  const next = page.locator('#next-case-button');
+  const comparison = page.locator('#mode-comparison');
+  const conditionDetails = page.locator('#condition-details');
+  const finish = page.locator('#finish-panel');
+  await expect(progress).toHaveCount(1);
+  await expect(progressText).toHaveText('0/4');
+  await expect(conditionDetails).toBeVisible();
+  await expect(conditionDetails).not.toHaveAttribute('open', '');
+  await expect(comparison).toBeVisible();
+  await expect(comparison).not.toHaveAttribute('open', '');
+  await expect(finish).toBeHidden();
+  await expect(next).toBeHidden();
+  await expect(page.locator('#mode-choice')).toBeInViewport({ratio: 1});
+
+  await answer(page, 'board', 'flexible');
+  await expect(comparison).toHaveAttribute('open', '');
+  await expect(progressText).toHaveText('0/4');
+  await expect(next).toBeHidden();
+  await expect(finish).toBeHidden();
+
+  await answer(page, 'live', 'immediate');
+  await expect(progress).toHaveJSProperty('value', 1);
+  await expect(progressText).toHaveText('1/4');
+  await expect(next).toBeVisible();
+  await next.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#scenario')).toHaveValue('remote-question');
+  await page.locator('#condition-details summary').click();
+  await expect(page.locator('[data-person="b"][data-time="20:00"]')).toHaveText('可');
+  await expect(comparison).not.toHaveAttribute('open', '');
+
+  await answer(page, 'board', 'flexible');
+  await expect(progressText).toHaveText('2/4');
+  await next.focus();
+  await page.keyboard.press('Space');
+  await expect(page.locator('#scenario')).toHaveValue('club-plan');
+  await answer(page, 'board', 'flexible');
+  await expect(progressText).toHaveText('3/4');
+  await next.click();
+  await expect(page.locator('#scenario')).toHaveValue('classroom-offline');
+  await answer(page, 'face', 'nearby');
+  await expect(progressText).toHaveText('4/4');
+  await expect(finish).toBeVisible();
+  await expect(page.locator('#finish-title')).toBeFocused();
+  await expect(page.locator('#check-conclusion')).toBeEnabled();
+  await expect(page.locator('#progress-status')).toContainText('还需完成结论');
 });
