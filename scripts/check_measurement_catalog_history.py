@@ -126,6 +126,12 @@ def previous_count(name,raw):
         assert text.count(current)==1, 'information-system keyboard setup adapter changed'
         text=text.replace(current,previous)
     if name=='tests/browser/published-live-site.spec.js' and 'data-cleanup-stage' in text:
+        settings_adapter = "  await page.locator('#settings-details summary').click();\n"
+        if settings_adapter in text:
+            # Preserve the historical count-only baseline after the warehouse
+            # settings panel became a closed disclosure in the live-site flow.
+            assert text.count(settings_adapter)==1, 'published warehouse settings adapter changed'
+            text=text.replace(settings_adapter,'')
         current = '''  await page.locator('#prediction-select').selectOption('3');
   await expect(page.locator('#prediction-select')).toHaveValue('3');
   for (let step = 1; step <= 10; step++) {
