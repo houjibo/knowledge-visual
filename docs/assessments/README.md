@@ -1,4 +1,4 @@
-[高中查找策略任务优先与参数按需展开](high-search-strategies-progressive-disclosure-2027-01-02.md)将预测和查找操作置于首态，把参数及挑战明细改为原生折叠区并显示动态条件与进度。320px 初态字符减少 36.0%，最长项减少 43.6%，页面高度减少 29.9%；全库 `npm run check` 已通过。公开部署与真实读屏、学习者试用待核。
+[高中查找策略任务优先与参数按需展开](high-search-strategies-progressive-disclosure-2027-01-02.md)将预测和查找操作置于首态，把参数及挑战明细改为原生折叠区并显示动态条件与进度。320px 初态字符减少 36.0%，最长项减少 43.6%，页面高度减少 29.9%；修正版 [Actions #53199037737](https://github.com/houjibo/knowledge-visual/actions/runs/53199037737) 全部作业成功，公开 manifest revision 与提交 `88b8eb17` 一致，147 项资源验收通过，目标 HTML、控制器和模型哈希一致。真实读屏、学习者试用待核。
 
 [初中网页编辑与发布任务优先复核](middle-webpage-publishing-task-first-2027-01-01.md)默认收起结构化 JSON，发布两个不同版本后再显示理解检查并聚焦题目。320px 初态字符减少 47.3%，最长项减少 57.0%，页面高度减少 34.1%；桌面/移动专项 12 项通过。`npm run check`、Actions #1075 和公开 SHA 核验均通过；公网专项 6 项通过、6 项按发布条件跳过。
 
