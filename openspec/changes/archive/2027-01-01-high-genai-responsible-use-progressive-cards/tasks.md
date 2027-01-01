@@ -11,4 +11,4 @@
 - [x] 2.1 Capture 320px and 1280px before/after views and compare initial characters, longest visible item, height and overflow
 - [x] 2.2 Save a fresh 396-topic scan and priority queue, then update the page assessment and interaction-redesign log
 - [x] 2.3 Run focused tests, full static and strict OpenSpec checks, Markdown links, desktop/mobile suite, release checks and page smoke
-- [ ] 2.4 Verify Actions, public revision and resources, then archive this change
+- [x] 2.4 Verify Actions, public revision and resources, then archive this change

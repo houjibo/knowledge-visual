@@ -145,7 +145,7 @@
 - [最大公约数算法工作台 · 高中计算机](../../computer/high/gcd-algorithm.html)
   - 桌面与移动验证步骤构造/错误反馈、预测纠错、余数状态轨迹、(0,0) 定义域、正数与单零输入、操作次数条形图、静态错误草案重复状态、进度与损坏存储重试、目录搜索/总数、320px 键盘、文件直开和发布子路径；不执行学习者代码或实时模型，整页屏幕阅读器与真实学习者效果仍待核。 [high-gcd-algorithm.spec.js](../../tests/browser/high-gcd-algorithm.spec.js)
 - [生成式 AI 负责任使用实验室 · 高中计算机](../../computer/high/genai-responsible-use.html)
-  - 桌面与移动验证六类输入材料一次显示一张、序号与已通过计数、前后卡键盘导航、错答理由与订正、修改已通过分类后来源核验和协作决策复位；继续验证先预测再对照来源卡核验两段脚本结果（含一处虚构白皮书引用反例）、协作快照只纳入已核验且标注来源内容、无外部请求与真实发布、损坏/拒写进度恢复、首页搜索与主题计数、320px键盘、文件直开和发布子路径。输出为本地脚本而非真实生成式 AI，受控真实工具、真实协作、学习者迁移和整页屏幕阅读器未验收。 [high-genai-responsible-use.spec.js](../../tests/browser/high-genai-responsible-use.spec.js)
+  - 桌面与移动验证六类输入材料一次显示一张、序号与已通过计数、前后卡键盘导航、错答理由与订正、修改已通过分类后来源核验和协作决策复位；来源判断改答后撤销协作通过、清理失败保存重试且保留历史；继续验证先预测再对照来源卡核验两段脚本结果（含一处虚构白皮书引用反例）、协作快照只纳入已核验且标注来源内容、无外部请求与真实发布、损坏/拒写进度恢复、首页搜索与主题计数、320px键盘、文件直开和发布子路径。输出为本地脚本而非真实生成式 AI，受控真实工具、真实协作、学习者迁移和整页屏幕阅读器未验收。 [high-genai-responsible-use.spec.js](../../tests/browser/high-genai-responsible-use.spec.js)、[high-genai-source-edits.spec.js](../../tests/browser/high-genai-source-edits.spec.js)
 - [图书借阅信息系统工作台 · 高中计算机](../../computer/high/information-system.html)
   - 桌面与移动模拟视口验证系统要素、逐站解锁、请求与处理轨迹、权限错误放行、断线和边界请求、七项完成进度与异常存储、挑战明细键盘展开、首页搜索、320px键盘、file直开及发布子路径；真实部署、学习者效果与整页屏幕阅读器仍待核验。 [high-information-system.spec.js](../../tests/browser/high-information-system.spec.js)、[high-information-system-short-guide.spec.js](../../tests/browser/high-information-system-short-guide.spec.js)
 - [物联网反馈控制实验室 · 高中计算机](../../computer/high/iot-feedback-control.html)

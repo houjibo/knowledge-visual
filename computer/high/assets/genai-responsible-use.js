@@ -261,6 +261,8 @@
     if (level === 'input') {
       done.verify = false;
       done.snapshot = false;
+      pendingSave = false;
+      saveNotice = '';
       evidenceOpened = false;
       get('prediction-panel').hidden = true;
       get('sources-panel').hidden = true;
@@ -268,6 +270,19 @@
       document.querySelectorAll('input[name="genai-prediction"], input[name^="verdict-"], input[name="snapshot-decision"]')
         .forEach(input => { input.checked = false; });
     }
+  }
+
+  function sourceVerdictChanged() {
+    done.verify = false;
+    done.snapshot = false;
+    pendingSave = false;
+    saveNotice = '';
+    get('snapshot-panel').hidden = true;
+    document.querySelectorAll('input[name="snapshot-decision"]')
+      .forEach(input => { input.checked = false; });
+    feedback('verdict-status', '来源判断已修改，请重新核验两段结果。', 'warning');
+    feedback('snapshot-status', '来源判断变更后，请先重新核验再作协作决策。', 'warning');
+    renderProgress();
   }
 
   function checkInputs() {
@@ -427,6 +442,8 @@
   get('check-inputs').addEventListener('click', checkInputs);
   get('prev-candidate').addEventListener('click', () => moveCandidate(-1));
   get('next-candidate').addEventListener('click', () => moveCandidate(1));
+  document.querySelectorAll('input[name^="verdict-"]')
+    .forEach(input => input.addEventListener('change', sourceVerdictChanged));
   get('reveal-sources').addEventListener('click', revealSources);
   get('check-verdicts').addEventListener('click', checkVerdicts);
   get('check-snapshot').addEventListener('click', checkSnapshot);
