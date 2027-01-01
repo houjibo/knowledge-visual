@@ -6,7 +6,7 @@
 
 概率模型、样本空间、计算题和课程完成行为未改。折叠只控制呈现，不清除实验答案或记录。
 
-详细方案见[OpenSpec 变更](../../openspec/changes/high-probability-supplemental-labs-disclosure/proposal.md)、[设计](../../openspec/changes/high-probability-supplemental-labs-disclosure/design.md)和[任务表](../../openspec/changes/high-probability-supplemental-labs-disclosure/tasks.md)。
+详细方案见[已归档 OpenSpec 变更](../../openspec/changes/archive/2027-01-01-high-probability-supplemental-labs-disclosure/proposal.md)、[设计](../../openspec/changes/archive/2027-01-01-high-probability-supplemental-labs-disclosure/design.md)和[任务表](../../openspec/changes/archive/2027-01-01-high-probability-supplemental-labs-disclosure/tasks.md)。
 
 ## 首态测量
 
@@ -32,6 +32,7 @@
 - 完整 `npm run check` 通过，包含静态检查、桌面和移动浏览器回归、430 页加载冒烟及七组发布浏览器检查。
 - `git diff --check`、Markdown 链接检查通过。
 - Markdown 链接扫描共检查 3,697 个文件和 4,825 个本地链接。
+- Actions [#53153170009](https://github.com/houjibo/knowledge-visual/actions/runs/53153170009) 的七个作业成功。公开 manifest revision 为 `90d06625263fdb09f12b7ccc3cf7e2b9b7bc17e5`，概率 HTML 与本地 SHA-256 均为 `b79b3ae6feafd082207a0c5dc7461dbe9901a9cc988e90b0bf6ceb4ad70b6b8d`，公网专项桌面和移动 8 项通过；已完成归档。
 
 ## 未验收边界
 

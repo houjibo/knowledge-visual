@@ -10,6 +10,8 @@
 
 # OpenSpec
 
+[高中概率补充实验按需展开](changes/archive/2027-01-01-high-probability-supplemental-labs-disclosure/proposal.md)将事件独立性与概率法则两项补充实验改为默认收起，并保留片段导航与键盘焦点行为。Actions [#53153170009](https://github.com/houjibo/knowledge-visual/actions/runs/53153170009) 七个作业成功，公开 revision `90d06625263fdb09f12b7ccc3cf7e2b9b7bc17e5`，目标 HTML SHA-256 和本地一致，公网桌面/移动专项 8 项通过。
+
 [大学电化学预测先做、来源与原理按需展开](changes/archive/2027-01-01-university-nernst-task-first-disclosure/proposal.md)保留四情境能斯特预测所需公式与读数，把完整来源和电极解释收进两项原生详情；桌面/移动专项 8 项与仓库全量检查通过。Actions [#1077](https://github.com/houjibo/knowledge-visual/actions/runs/53115447213) 七个作业成功，公开 revision `2bcfe92dd27c5aa999b4dbab499289281ae912f1`，147 项资源通过核验，目标页和三个依赖字节匹配；公网专项 4 项通过、4 项按本地条件跳过。
 
 [初中网页编辑发布任务优先展开](changes/archive/2027-01-01-middle-webpage-publishing-task-first/proposal.md)将结构化 JSON 改为按需展开，并在发布两个不同版本后显示理解检查。320px 初态字符减少 47.3%、页面高度减少 34.1%，桌面/移动专项 12 项通过，完整 `npm run check` 通过；Actions 与公开验收待完成。
