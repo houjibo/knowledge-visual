@@ -7,6 +7,9 @@
   const slug = 'smart-society-system';
   const get = id => document.getElementById(id);
   const done = {elements: false, boundary: false, control: false};
+  const systemElements = Model.getSystemElements();
+  const matchedElements = new Map();
+  let elementIndex = 0;
   let pendingSave = false;
   let historicalCompletion = false;
   let saveNotice = '';
@@ -29,30 +32,55 @@
 
   function renderElements() {
     get('task-note').textContent = Model.getTask().note;
+    renderElementStep();
+  }
+
+  function renderElementStep() {
     const list = get('element-list');
-    const componentIds = Model.getSystemElements().map(e => e.componentId);
-    for (const element of Model.getSystemElements()) {
-      const card = document.createElement('div');
-      card.className = 'case-card';
-      const strong = document.createElement('strong');
-      strong.textContent = `${element.label}对应哪个环节？`;
-      card.appendChild(strong);
-      const wrap = document.createElement('div');
-      wrap.className = 'case-options';
-      for (const componentId of componentIds) {
-        const component = Model.getSystemElements().find(e => e.componentId === componentId);
-        const label = document.createElement('label');
-        const radio = document.createElement('input');
-        radio.type = 'radio';
-        radio.name = `element-${element.id}`;
-        radio.value = componentId;
-        label.appendChild(radio);
-        label.append(` ${component.componentLabel}`);
-        wrap.appendChild(label);
-      }
-      card.appendChild(wrap);
-      list.appendChild(card);
+    list.replaceChildren();
+    const history = get('element-history');
+    history.replaceChildren();
+    for (const element of systemElements) {
+      if (!matchedElements.has(element.id)) continue;
+      const item = document.createElement('li');
+      item.textContent = `${element.label} → ${systemElements.find(candidate => candidate.componentId === matchedElements.get(element.id)).componentLabel}`;
+      history.appendChild(item);
     }
+    const completed = matchedElements.size;
+    get('element-review').hidden = completed === 0;
+    get('element-review').querySelector('summary').textContent = `已完成 ${completed} / ${systemElements.length} 项 · 查看已匹配环节`;
+
+    if (elementIndex >= systemElements.length) {
+      get('elements-progress').textContent = `${systemElements.length} / ${systemElements.length} 项 · 全部完成`;
+      get('check-elements').hidden = true;
+      get('element-review').open = true;
+      return;
+    }
+
+    const element = systemElements[elementIndex];
+    get('elements-progress').textContent = `第 ${elementIndex + 1} / ${systemElements.length} 项 · ${element.label}`;
+    get('check-elements').hidden = false;
+    const card = document.createElement('div');
+    card.className = 'case-card';
+    const fieldset = document.createElement('fieldset');
+    const legend = document.createElement('legend');
+    legend.textContent = `${element.label}对应哪个环节？`;
+    fieldset.appendChild(legend);
+    const wrap = document.createElement('div');
+    wrap.className = 'case-options';
+    for (const component of systemElements) {
+      const label = document.createElement('label');
+      const radio = document.createElement('input');
+      radio.type = 'radio';
+      radio.name = `element-${element.id}`;
+      radio.value = component.componentId;
+      label.appendChild(radio);
+      label.append(` ${component.componentLabel}`);
+      wrap.appendChild(label);
+    }
+    fieldset.appendChild(wrap);
+    card.appendChild(fieldset);
+    list.appendChild(card);
   }
 
   function renderBoundary() {
@@ -159,17 +187,19 @@
   }
 
   function checkElements() {
-    const selection = {};
-    const missing = [];
-    for (const element of Model.getSystemElements()) {
-      const value = selectedValue(`element-${element.id}`);
-      if (!value) missing.push(element.label);
-      else selection[element.id] = value;
-    }
-    if (missing.length) {
-      feedback('elements-status', `还有 ${missing.length} 个要素没有选择环节。`, 'warning');
+    if (elementIndex >= systemElements.length) return;
+    const element = systemElements[elementIndex];
+    const selected = selectedValue(`element-${element.id}`);
+    if (!selected) {
+      feedback('elements-status', '当前要素没有选择环节，请选一项继续。', 'warning');
+      get('element-list').querySelector('input').focus();
       return;
     }
+
+    const selection = Object.fromEntries(systemElements.map(candidate => [
+      candidate.id,
+      candidate.id === element.id ? selected : candidate.componentId
+    ]));
     let result;
     try { result = Model.matchElements(selection); }
     catch (error) {
@@ -177,15 +207,21 @@
       return;
     }
     if (!result.correct) {
-      done.elements = false;
-      done.boundary = false;
-      done.control = false;
-      get('boundary-panel').hidden = true;
-      get('control-panel').hidden = true;
-      feedback('elements-status', '要素与环节不匹配，请重新判断：请按感知→网络→平台→决策→应用→制度的数据闭环对应。', 'error');
-      renderProgress();
+      const expected = systemElements.find(candidate => candidate.componentId === element.componentId);
+      feedback('elements-status', `${element.label}应对应“${expected.componentLabel}”。请重新选择。`, 'error');
+      get('element-list').querySelector(`input[name="element-${element.id}"][value="${selected}"]`).focus();
       return;
     }
+
+    matchedElements.set(element.id, selected);
+    elementIndex += 1;
+    renderElementStep();
+    if (elementIndex < systemElements.length) {
+      feedback('elements-status', `正确。已完成 ${matchedElements.size} / ${systemElements.length} 项，请继续匹配下一要素。`, 'success');
+      get('element-list').querySelector('input').focus();
+      return;
+    }
+
     done.elements = true;
     get('boundary-panel').hidden = false;
     feedback('elements-status', '正确：数据从感知设备经网络到数据平台，由算法决策后通过应用服务市民，并由人与制度保障运行。', 'success');

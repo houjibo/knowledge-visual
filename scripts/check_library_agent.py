@@ -4,6 +4,7 @@ import json
 import re
 import struct
 from pathlib import Path
+from smart_society_element_stepper_history import before_smart_society_element_stepper
 
 ROOT=Path(__file__).resolve().parents[1]
 PAGE='ai/middle/smart-society-system.html'
@@ -18,7 +19,7 @@ def digest(raw):
 
 
 def previous_page(raw):
-    page=raw.decode()
+    page=before_smart_society_element_stepper(raw.decode())
     for name in ('style','section','assets'):
         pattern=rf'<!-- library-agent:{name}:start -->.*?<!-- library-agent:{name}:end -->\n'
         page,count=re.subn(pattern,'',page,flags=re.S)
@@ -38,7 +39,9 @@ def check(review=None):
     assert r['scope']=={'local_rule_agent':True,'real_catalog':False,'model_training':False,
         'external_service':False,'student_attainment':False,'complete_guide_coverage':False}
     assert r['activity']=={'states':4,'actions':4,'requests':6,'policies_checked':256}
-    assert r['resources']=={p:digest((ROOT/p).read_bytes()) for p in ASSETS}
+    current_resources={p:(ROOT/p).read_bytes() for p in ASSETS}
+    current_resources[PAGE]=before_smart_society_element_stepper(current_resources[PAGE].decode()).encode()
+    assert r['resources']=={p:digest(raw) for p,raw in current_resources.items()}
     for width,image in zip([1280,320],r['images'],strict=True):
         path=f'docs/assessments/evidence/library-agent-{width}.png'
         raw=(ROOT/path).read_bytes()

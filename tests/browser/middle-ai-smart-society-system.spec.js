@@ -34,9 +34,9 @@ async function complete(page) {
     'people-rule': 'management-rule'
   };
   for (const [element, component] of Object.entries(mapping)) {
-    await page.locator(`input[name="element-${element}"][value="${component}"]`).check();
+    await page.locator(`#element-list input[name="element-${element}"][value="${component}"]`).check();
+    await page.locator('#check-elements').click();
   }
-  await page.locator('#check-elements').click();
   const boundary = {
     'smart-traffic': 'system',
     'smart-community': 'system',
@@ -60,29 +60,40 @@ test('identifies system elements, boundary and autonomous control', async ({page
   watchExternalRequests(page, remoteRequests);
   await page.goto(topic);
   await expect(page).toHaveTitle(/智慧社会系统辨析实验室/);
-  await expect(page.locator('#element-list .case-card')).toHaveCount(6);
+  await expect(page.locator('#element-list .case-card')).toHaveCount(1);
+  await expect(page.locator('#element-list input[type="radio"]')).toHaveCount(6);
+  await expect(page.locator('#elements-progress')).toContainText('第 1 / 6 项');
   await expect(page.locator('#boundary-panel')).toBeHidden();
   await expect(page.locator('#control-panel')).toBeHidden();
+  expect(await page.evaluate(key => localStorage.getItem(key), progressKey)).toBeNull();
 
   await page.locator('#check-elements').click();
-  await expect(page.locator('#elements-status')).toContainText('没有选择环节');
+  await expect(page.locator('#elements-status')).toContainText('当前要素没有选择环节');
+  await expect(page.locator('#element-list input[type="radio"]').first()).toBeFocused();
 
-  // Wrong element mapping is rejected.
+  // A wrong mapping stays on the current item and does not advance progress.
   await page.locator('input[name="element-sensing"][value="travel-app"]').check();
-  for (const [element, component] of Object.entries({
-    network: 'comm-network', 'data-platform': 'data-center',
-    decision: 'algo-dispatch', application: 'camera-sensor', 'people-rule': 'management-rule'
-  })) {
-    await page.locator(`input[name="element-${element}"][value="${component}"]`).check();
-  }
   await page.locator('#check-elements').click();
-  await expect(page.locator('#elements-status')).toContainText('请重新判断');
+  await expect(page.locator('#elements-status')).toContainText('感知设备应对应');
+  await expect(page.locator('input[name="element-sensing"][value="travel-app"]')).toBeFocused();
+  await expect(page.locator('#elements-progress')).toContainText('第 1 / 6 项');
+  await expect(page.locator('#element-history li')).toHaveCount(0);
   await expect(page.locator('#boundary-panel')).toBeHidden();
 
-  // Correct all six.
+  // Correct the first item and continue through the remaining five.
   await page.locator('input[name="element-sensing"][value="camera-sensor"]').check();
-  await page.locator('input[name="element-application"][value="travel-app"]').check();
   await page.locator('#check-elements').click();
+  await expect(page.locator('#elements-progress')).toContainText('第 2 / 6 项');
+  await expect(page.locator('#element-history li')).toHaveCount(1);
+  await expect(page.locator('#element-history')).toContainText('感知设备 → 路口摄像头与流量传感器');
+  expect(await page.evaluate(key => localStorage.getItem(key), progressKey)).toBeNull();
+  for (const [element, component] of Object.entries({
+    network: 'comm-network', 'data-platform': 'data-center', decision: 'algo-dispatch',
+    application: 'travel-app', 'people-rule': 'management-rule'
+  })) {
+    await page.locator(`#element-list input[name="element-${element}"][value="${component}"]`).check();
+    await page.locator('#check-elements').click();
+  }
   await expect(page.locator('#boundary-panel')).toBeVisible();
   await expect(page.locator('#boundary-title')).toBeFocused();
 
@@ -174,6 +185,9 @@ test('320px keyboard flow remains visible without horizontal overflow', async ({
   await page.locator('input[name="element-sensing"][value="camera-sensor"]').focus();
   await page.keyboard.press('Space');
   await expect(page.locator('input[name="element-sensing"][value="camera-sensor"]')).toBeChecked();
+  await page.getByRole('button', {name: '核对并进入下一项'}).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#elements-progress')).toContainText('第 2 / 6 项');
   expect(await page.evaluate(() => document.documentElement.scrollWidth))
     .toBeLessThanOrEqual(await page.evaluate(() => document.documentElement.clientWidth));
 });

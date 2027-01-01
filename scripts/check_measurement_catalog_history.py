@@ -1,6 +1,7 @@
 """Reconstruct the catalog and count assertions before the measurement activity."""
 import json
 import re
+from smart_society_element_stepper_history import before_smart_society_element_stepper_tests
 
 ENTRY={
     'path':'computer/high/measurement-collection.html',
@@ -230,4 +231,7 @@ def previous_count(name,raw):
                 line=line.replace('35 个知识点','34 个知识点')
             lines.append(line)
         text=''.join(lines)
-    return text.encode()
+    raw=text.encode()
+    if name=='tests/browser/middle-ai-smart-society-system.spec.js':
+        raw=before_smart_society_element_stepper_tests(raw)
+    return raw

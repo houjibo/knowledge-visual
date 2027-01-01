@@ -31,7 +31,7 @@
   - 桌面与移动验证训练子集、阈值误差与并列规则、同一留出集合对照、测试参与选择提示、进度异常、320px 键盘、文件直开及发布子路径；真实数据、真实学习迁移、实机和整页屏幕阅读器仍待核。 [middle-ai-rule-learned.spec.js](../../tests/browser/middle-ai-rule-learned.spec.js)
 - [智慧社会系统辨析实验室 · 初中人工智能](../../ai/middle/smart-society-system.html)
   - 将图书咨询规则智能体收进默认折叠的加餐入口，键盘可展开与收起；设置本地规则智能体状态与动作，运行六个案例。活动不连接真实目录或训练模型。 [middle-ai-library-agent.spec.js](../../tests/browser/middle-ai-library-agent.spec.js)
-  - 桌面与移动验证虚构城市案例的智慧社会系统六要素匹配（感知/网络/平台/决策/应用/制度）、系统与单一自动化设备边界（感应门、定时路灯反例）、自主可控做法与单一厂商锁定风险、无真实平台与外部请求、损坏/拒写进度恢复、首页 AI 学科计数、320px键盘、文件直开和发布子路径；案例为本地脚本而非真实城市系统，真实系统调研、平台运维、学习者迁移和整页屏幕阅读器未验收。 [middle-ai-smart-society-system.spec.js](../../tests/browser/middle-ai-smart-society-system.spec.js)
+  - 桌面与移动验证虚构城市案例六要素逐项匹配、进度播报、错答停留、已匹配项回看和全对后开放边界判断，系统与单一自动化设备边界、自主可控做法与单一厂商锁定风险、零真实平台连接与站外请求、损坏和拒写进度恢复、首页 AI 学科计数、320px 键盘、文件直开和发布子路径。真实系统调研、平台运维、学习者迁移和整页屏幕阅读器未验收。 [middle-ai-smart-society-system.spec.js](../../tests/browser/middle-ai-smart-society-system.spec.js)
 - [文具数据采集与标注 · 小学人工智能](../../ai/primary/data-collection.html)
   - 观察文具并记录特征与标签，逐条复查、修改恢复和核对理解，验证本机进度保存重试。 [primary-ai-data-collection.spec.js](../../tests/browser/primary-ai-data-collection.spec.js)
 - [特征线索分类实验室 · 小学人工智能](../../ai/primary/feature-classification-lab.html)
