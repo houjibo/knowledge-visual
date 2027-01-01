@@ -1,7 +1,7 @@
 # high-chemistry-experiment-mode-accessibility Specification
 
 ## Purpose
-确保高中化学实验页面的四种实验模式可被键盘和辅助技术发现、切换与确认，同时维持指针操作和对应实验内容的一致性。
+确保高中化学实验页面的五种实验模式可被键盘和辅助技术发现、切换与确认，并让补充实验可按需展开，同时维持指针操作和对应实验内容的一致性。
 
 ## Requirements
 
