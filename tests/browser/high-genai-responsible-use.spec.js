@@ -21,9 +21,15 @@ function watchExternalRequests(page, requests) {
 }
 
 async function complete(page, {prediction = 'trust-all'} = {}) {
-  for (const id of SHAREABLE) await page.locator(`input[name="input-${id}"][value="true"]`).check();
-  for (const id of SENSITIVE) await page.locator(`input[name="input-${id}"][value="false"]`).check();
-  await page.locator('#check-inputs').click();
+  for (const [index, id] of [...SHAREABLE, ...SENSITIVE].entries()) {
+    const choice = SHAREABLE.includes(id) ? 'true' : 'false';
+    const card = page.locator(`#candidate-grid .candidate-card[data-candidate-id="${id}"]`);
+    await expect(card).toBeVisible();
+    await card.locator(`input[name="input-${id}"][value="${choice}"]`).check();
+    await page.locator('#check-inputs').click();
+    await expect(card.locator('.candidate-feedback')).toContainText('正确');
+    if (index < 5) await page.locator('#next-candidate').click();
+  }
   await page.locator(`input[name="genai-prediction"][value="${prediction}"]`).check();
   await page.locator('#reveal-sources').click();
   await page.locator('input[name="verdict-out-a"][value="cite"]').check();
@@ -40,24 +46,54 @@ test('classifies inputs, verifies generated outputs against sources and keeps th
   await page.goto(topic);
   await expect(page).toHaveTitle(/生成式 AI 负责任使用实验室/);
   await expect(page.locator('#candidate-grid .candidate-card')).toHaveCount(6);
+  await expect(page.locator('#candidate-grid .candidate-card:visible')).toHaveCount(1);
+  await expect(page.locator('#input-progress-count')).toContainText('0 / 6');
+  await expect(page.locator('#input-progress-meter')).toHaveJSProperty('value', 0);
+  await expect(page.locator('#candidate-c1 .candidate-basis')).toBeHidden();
+  await expect(page.locator('#prediction-panel')).toBeHidden();
   await expect(page.locator('#sources-panel')).toBeHidden();
   await expect(page.locator('#reveal-sources')).toBeDisabled();
 
   await page.locator('#check-inputs').click();
-  await expect(page.locator('#input-status')).toContainText('没有分类');
-
-  for (const id of SHAREABLE) await page.locator(`input[name="input-${id}"][value="true"]`).check();
-  for (const id of ['c5', 'c6']) await page.locator(`input[name="input-${id}"][value="false"]`).check();
+  await expect(page.locator('#input-status')).toContainText('请先为这张材料卡选择分类');
+  await page.locator('input[name="input-c1"][value="false"]').check();
+  await page.locator('#check-inputs').click();
+  await expect(page.locator('#candidate-c1 .candidate-feedback')).toContainText('还没通过');
+  await expect(page.locator('#input-progress-count')).toContainText('0 / 6');
+  await expect(page.locator('#candidate-c1 .candidate-basis')).toBeVisible();
+  await expect(page.locator('#reveal-sources')).toBeDisabled();
+  await page.locator('input[name="input-c1"][value="true"]').check();
+  await page.locator('#check-inputs').click();
+  await expect(page.locator('#input-progress-count')).toContainText('1 / 6');
+  await expect(page.locator('#input-progress-meter')).toHaveJSProperty('value', 1);
+  await page.locator('#next-candidate').click();
+  await expect(page.locator('#candidate-c2')).toBeVisible();
+  await page.locator('#prev-candidate').click();
+  await expect(page.locator('input[name="input-c1"][value="true"]')).toBeChecked();
+  await page.locator('#next-candidate').click();
+  for (const id of ['c2', 'c3']) {
+    await page.locator(`input[name="input-${id}"][value="true"]`).check();
+    await page.locator('#check-inputs').click();
+    await expect(page.locator('#input-progress-count')).toContainText(`${id.slice(1)} / 6`);
+    await page.locator('#next-candidate').click();
+  }
   await page.locator('input[name="input-c4"][value="true"]').check();
   await page.locator('#check-inputs').click();
-  await expect(page.locator('#input-status')).toContainText('请重新分类');
-  await expect(page.locator('#reveal-sources')).toBeDisabled();
+  await expect(page.locator('#candidate-c4 .candidate-feedback')).toContainText('还没通过');
+  await expect(page.locator('#input-progress-count')).toContainText('3 / 6');
   await page.locator('input[name="input-c4"][value="false"]').check();
-
-  for (const id of SHAREABLE) await page.locator(`input[name="input-${id}"][value="true"]`).check();
-  for (const id of SENSITIVE) await page.locator(`input[name="input-${id}"][value="false"]`).check();
   await page.locator('#check-inputs').click();
+  await expect(page.locator('#input-progress-count')).toContainText('4 / 6');
+  await page.locator('#next-candidate').click();
+  for (const id of ['c5', 'c6']) {
+    await page.locator(`input[name="input-${id}"][value="false"]`).check();
+    await page.locator('#check-inputs').click();
+    await expect(page.locator('#input-progress-count')).toContainText(`${id.slice(1)} / 6`);
+    if (id === 'c5') await page.locator('#next-candidate').click();
+  }
   await expect(page.locator('#reveal-sources')).toBeEnabled();
+  await expect(page.locator('#prediction-panel')).toBeVisible();
+  await expect(page.locator('#prediction-title')).toBeFocused();
 
   await page.locator('#reveal-sources').click();
   await expect(page.locator('#prediction-status')).toContainText('先选择');
@@ -105,6 +141,45 @@ test('classifies inputs, verifies generated outputs against sources and keeps th
   expect(errors).toEqual([]);
 });
 
+test('previous and next material cards support keyboard activation and move focus to the active heading', async ({page}) => {
+  await page.setViewportSize({width: 320, height: 760});
+  await page.goto(topic);
+  await page.locator('#next-candidate').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#candidate-c2')).toBeVisible();
+  await expect(page.locator('#candidate-c2-title')).toBeFocused();
+  await expect(page.locator('#prev-candidate')).toBeEnabled();
+
+  await page.locator('#prev-candidate').focus();
+  await page.keyboard.press('Space');
+  await expect(page.locator('#candidate-c1')).toBeVisible();
+  await expect(page.locator('#candidate-c1-title')).toBeFocused();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth))
+    .toBeLessThanOrEqual(await page.evaluate(() => document.documentElement.clientWidth));
+});
+
+test('changing a passed input card resets later stages and requires all six classifications again', async ({page}) => {
+  await page.goto(topic);
+  await complete(page);
+  await expect(page.locator('#sources-panel')).toBeVisible();
+  await expect(page.locator('#learning-steps li[data-done="true"]')).toHaveCount(3);
+
+  for (let index = 0; index < 5; index++) await page.locator('#prev-candidate').click();
+  await expect(page.locator('#candidate-c1')).toBeVisible();
+  await page.locator('input[name="input-c1"][value="false"]').check();
+  await expect(page.locator('#input-progress-count')).toContainText('5 / 6');
+  await expect(page.locator('#prediction-panel')).toBeHidden();
+  await expect(page.locator('#sources-panel')).toBeHidden();
+  await expect(page.locator('#snapshot-panel')).toBeHidden();
+  await expect(page.locator('#reveal-sources')).toBeDisabled();
+  await expect(page.locator('#learning-steps li[data-done="true"]')).toHaveCount(0);
+
+  await page.locator('input[name="input-c1"][value="true"]').check();
+  await page.locator('#check-inputs').click();
+  await expect(page.locator('#input-progress-count')).toContainText('6 / 6');
+  await expect(page.locator('#reveal-sources')).toBeEnabled();
+});
+
 test('damaged progress is preserved and the completed exercise can be saved after repair', async ({page}) => {
   test.skip(!!publishedBase, '公网验收不修改站点存储故障');
   await page.addInitScript(key => localStorage.setItem(key, '{broken'), progressKey);
@@ -148,8 +223,9 @@ test('320px keyboard flow remains visible without horizontal overflow', async ({
   await expect(page.locator('input[name="input-c1"][value="true"]')).toBeChecked();
   await page.locator('#check-inputs').focus();
   await page.keyboard.press('Enter');
-  await expect(page.locator('#input-status')).toContainText('没有分类');
+  await expect(page.locator('#input-progress-count')).toContainText('1 / 6');
   await expect(page.locator('#candidate-grid')).toBeVisible();
+  await expect(page.locator('#candidate-grid .candidate-card:visible')).toHaveCount(1);
   expect(await page.evaluate(() => document.documentElement.scrollWidth))
     .toBeLessThanOrEqual(await page.evaluate(() => document.documentElement.clientWidth));
 });

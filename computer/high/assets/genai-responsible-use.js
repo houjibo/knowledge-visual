@@ -7,6 +7,8 @@
   const slug = 'genai-responsible-use';
   const get = id => document.getElementById(id);
   const done = {input: false, verify: false, snapshot: false};
+  const acceptedInputs = Object.create(null);
+  let currentCandidateIndex = 0;
   let evidenceOpened = false;
   let pendingSave = false;
   let historicalCompletion = false;
@@ -26,11 +28,17 @@
 
   function renderCandidates() {
     const grid = get('candidate-grid');
-    for (const candidate of Model.getInputCandidates()) {
+    const candidates = Model.getInputCandidates();
+    for (const [index, candidate] of candidates.entries()) {
       const card = document.createElement('article');
       card.className = 'candidate-card';
+      card.id = `candidate-${candidate.id}`;
+      card.dataset.candidateId = candidate.id;
+      card.hidden = index !== currentCandidateIndex;
 
       const heading = document.createElement('h3');
+      heading.id = `candidate-${candidate.id}-title`;
+      heading.tabIndex = -1;
       heading.textContent = candidate.label;
       card.appendChild(heading);
 
@@ -39,6 +47,10 @@
       detail.textContent = candidate.detail;
       card.appendChild(detail);
 
+      const fieldset = document.createElement('fieldset');
+      const legend = document.createElement('legend');
+      legend.textContent = '这类材料可以输入公开生成式工具吗？';
+      fieldset.appendChild(legend);
       const options = document.createElement('div');
       options.className = 'inline-options';
       for (const [value, text] of [['true', '可以输入'], ['false', '不宜输入']]) {
@@ -47,19 +59,85 @@
         radio.type = 'radio';
         radio.name = `input-${candidate.id}`;
         radio.value = value;
+        radio.addEventListener('change', () => inputSelectionChanged(candidate, value === 'true'));
         label.appendChild(radio);
         label.append(` ${text}`);
         options.appendChild(label);
       }
-      card.appendChild(options);
+      fieldset.appendChild(options);
+      card.appendChild(fieldset);
 
       const basis = document.createElement('p');
-      basis.className = 'source-note';
-      basis.textContent = `提示：${candidate.basis}`;
+      basis.className = 'candidate-basis';
+      basis.hidden = true;
       card.appendChild(basis);
+
+      const status = document.createElement('p');
+      status.className = 'candidate-feedback feedback';
+      status.setAttribute('role', 'status');
+      status.setAttribute('aria-live', 'polite');
+      status.hidden = true;
+      card.appendChild(status);
+
+      const marker = document.createElement('p');
+      marker.className = 'candidate-mark source-note';
+      marker.id = `candidate-${candidate.id}-mark`;
+      marker.textContent = '尚未通过';
+      card.appendChild(marker);
 
       grid.appendChild(card);
     }
+    updateCandidateView();
+  }
+
+  function updateCandidateView(moveFocus = false) {
+    const candidates = Model.getInputCandidates();
+    candidates.forEach((candidate, index) => {
+      const card = get(`candidate-${candidate.id}`);
+      card.hidden = index !== currentCandidateIndex;
+      const marker = get(`candidate-${candidate.id}-mark`);
+      const passed = Object.prototype.hasOwnProperty.call(acceptedInputs, candidate.id);
+      marker.textContent = passed ? '✓ 已通过' : '尚未通过';
+      marker.classList.toggle('success', passed);
+    });
+    const current = candidates[currentCandidateIndex];
+    const passedCount = Object.keys(acceptedInputs).length;
+    get('input-progress-count').textContent =
+      `第 ${currentCandidateIndex + 1} / ${candidates.length} 张材料 · 已通过 ${passedCount} / ${candidates.length}`;
+    get('input-progress-meter').value = passedCount;
+    get('prev-candidate').disabled = currentCandidateIndex === 0;
+    get('next-candidate').disabled = currentCandidateIndex === candidates.length - 1;
+    if (moveFocus) get(`candidate-${current.id}-title`).focus();
+  }
+
+  function inputSelectionChanged(candidate, shareable) {
+    const hasAcceptedAnswer = Object.prototype.hasOwnProperty.call(acceptedInputs, candidate.id);
+    if (hasAcceptedAnswer && acceptedInputs[candidate.id] !== shareable) {
+      delete acceptedInputs[candidate.id];
+      if (done.input) {
+        done.input = false;
+        resetDownstream('input');
+      }
+      get('reveal-sources').disabled = true;
+    }
+    const card = get(`candidate-${candidate.id}`);
+    card.querySelector('.candidate-basis').hidden = true;
+    card.querySelector('.candidate-feedback').hidden = true;
+    updateCandidateView();
+    feedback('input-status', '选择已更新。检查这张卡后再继续。');
+    renderProgress();
+  }
+
+  function showCandidateFeedback(candidate, message, kind) {
+    const card = get(`candidate-${candidate.id}`);
+    const basis = card.querySelector('.candidate-basis');
+    basis.textContent = `核对理由：${candidate.basis}`;
+    basis.hidden = false;
+    const status = card.querySelector('.candidate-feedback');
+    status.textContent = message;
+    status.classList.remove('success', 'error', 'warning');
+    status.classList.add(kind);
+    status.hidden = false;
   }
 
   function renderSourcesAndOutputs() {
@@ -184,48 +262,65 @@
       done.verify = false;
       done.snapshot = false;
       evidenceOpened = false;
+      get('prediction-panel').hidden = true;
       get('sources-panel').hidden = true;
       get('snapshot-panel').hidden = true;
-      document.querySelectorAll('input[name^="verdict-"], input[name="snapshot-decision"]')
+      document.querySelectorAll('input[name="genai-prediction"], input[name^="verdict-"], input[name="snapshot-decision"]')
         .forEach(input => { input.checked = false; });
     }
   }
 
   function checkInputs() {
-    const selection = {};
-    const missing = [];
-    for (const candidate of Model.getInputCandidates()) {
-      const value = selectedValue(`input-${candidate.id}`);
-      if (value === '') missing.push(candidate.id);
-      else selection[candidate.id] = value === 'true';
-    }
-    if (missing.length) {
-      feedback('input-status', `还有 ${missing.length} 类材料没有分类，请逐项选择后再检查。`, 'warning');
+    const candidates = Model.getInputCandidates();
+    const candidate = candidates[currentCandidateIndex];
+    const value = selectedValue(`input-${candidate.id}`);
+    if (value === '') {
+      feedback('input-status', '请先为这张材料卡选择分类。', 'warning');
       return;
     }
     let result;
-    try { result = Model.checkInputClassification(selection); }
+    try { result = Model.checkInputCandidate(candidate.id, value === 'true'); }
     catch (error) {
       feedback('input-status', `分类数据异常：${error.message}`, 'error');
       return;
     }
     if (!result.correct) {
-      done.input = false;
-      get('reveal-sources').disabled = true;
-      resetDownstream('input');
-      const names = result.mismatches.map(item => {
-        const candidate = Model.getInputCandidates().find(candidate => candidate.id === item.id);
-        return candidate ? candidate.label : item.id;
-      }).join('、');
-      feedback('input-status', `“${names}”的分类不合适：个人敏感信息或未公开内部资料不应输入外部工具，公开或去标识化材料才可在本例使用。请重新分类。`, 'error');
+      delete acceptedInputs[candidate.id];
+      showCandidateFeedback(candidate,
+        `这张还没通过。应选择“${result.expected ? '可以输入' : '不宜输入'}”，请核对理由后重试。`,
+        'error');
+      updateCandidateView();
+      feedback('input-status', '分类不合适。请在本张卡改选后重试。', 'error');
       renderProgress();
       return;
     }
-    done.input = true;
-    get('reveal-sources').disabled = false;
-    feedback('input-status', '正确：本例只把公开或去标识化材料输入工具，个人敏感信息与内部文件保持在工具之外。真实场景还需结合用途与授权。', 'success');
-    feedback('prediction-status', '先记录你对两段生成结果的预测。');
+    acceptedInputs[candidate.id] = result.expected;
+    const passedCount = Object.keys(acceptedInputs).length;
+    if (passedCount === candidates.length) {
+      const completeResult = Model.checkInputClassification(acceptedInputs);
+      done.input = completeResult.correct;
+    } else done.input = false;
+    get('reveal-sources').disabled = !done.input;
+    get('prediction-panel').hidden = !done.input;
+    showCandidateFeedback(candidate, '判断正确。', 'success');
+    updateCandidateView();
+    feedback('input-status', done.input
+      ? '六张材料卡全部通过。现在可以进入来源核验。'
+      : `这张判断正确，已通过 ${passedCount} / ${candidates.length} 张。可以继续或回看。`, 'success');
+    if (done.input) {
+      feedback('prediction-status', '先记录你对两段生成结果的预测。');
+      get('prediction-title').focus();
+    }
     renderProgress();
+  }
+
+  function moveCandidate(direction) {
+    const count = Model.getInputCandidates().length;
+    const nextIndex = currentCandidateIndex + direction;
+    if (nextIndex < 0 || nextIndex >= count) return;
+    currentCandidateIndex = nextIndex;
+    updateCandidateView(true);
+    feedback('input-status', `当前是第 ${currentCandidateIndex + 1} 张材料卡。可分类或回看已通过卡。`);
   }
 
   function revealSources() {
@@ -330,6 +425,8 @@
   renderCandidates();
   renderSourcesAndOutputs();
   get('check-inputs').addEventListener('click', checkInputs);
+  get('prev-candidate').addEventListener('click', () => moveCandidate(-1));
+  get('next-candidate').addEventListener('click', () => moveCandidate(1));
   get('reveal-sources').addEventListener('click', revealSources);
   get('check-verdicts').addEventListener('click', checkVerdicts);
   get('check-snapshot').addEventListener('click', checkSnapshot);

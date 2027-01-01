@@ -14,6 +14,19 @@ assert.deepEqual(shareable.map(item => item.id), ['c1', 'c2', 'c3']);
 assert.deepEqual(sensitive.map(item => item.id), ['c4', 'c5', 'c6']);
 for (const item of candidates) assert.equal(typeof item.basis, 'string');
 
+for (const item of candidates) {
+  const result = Model.checkInputCandidate(item.id, item.shareable);
+  assert.deepEqual(result, {
+    correct: true,
+    expected: item.shareable,
+    reason: 'classification-correct'
+  });
+  assert.equal(Model.checkInputCandidate(item.id, !item.shareable).correct, false);
+}
+assert.throws(() => Model.checkInputCandidate('missing', true), RangeError);
+assert.throws(() => Model.checkInputCandidate('c1', 'true'), TypeError);
+assert.equal(Object.isFrozen(Model.checkInputCandidate('c1', true)), true);
+
 const correctSelection = {c1: true, c2: true, c3: true, c4: false, c5: false, c6: false};
 assert.deepEqual(Model.checkInputClassification(correctSelection), {
   correct: true, mismatches: [], reason: 'all-classified-correctly'

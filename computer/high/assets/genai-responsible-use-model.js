@@ -79,6 +79,17 @@
     return GENERATED_OUTPUTS;
   }
 
+  function checkInputCandidate(candidateId, shareable) {
+    const candidate = INPUT_CANDIDATES.find(item => item.id === candidateId);
+    if (!candidate) throw new RangeError('unknown input candidate');
+    if (typeof shareable !== 'boolean') throw new TypeError('shareable must be boolean');
+    return deepFreeze({
+      correct: candidate.shareable === shareable,
+      expected: candidate.shareable,
+      reason: candidate.shareable === shareable ? 'classification-correct' : 'classification-mismatch'
+    });
+  }
+
   function checkInputClassification(selection) {
     if (!selection || typeof selection !== 'object' || Array.isArray(selection)) {
       throw new TypeError('selection must be an object keyed by candidate id');
@@ -171,6 +182,7 @@
     getInputCandidates,
     getSources,
     getGeneratedOutputs,
+    checkInputCandidate,
     checkInputClassification,
     verifyOutputs,
     checkSnapshotDecision,

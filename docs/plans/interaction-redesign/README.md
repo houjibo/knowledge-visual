@@ -2,7 +2,7 @@
 
 **先玩一局，再看原理。** 学生打开一个主题，先看到能动的对象和一个问题。点一下就看到结果，改一个条件就能再试，想知道原因时再展开公式。
 
-[打开跷跷板挑战](demo/lever.htm)　·　[交给 GPT 6 Luna](handoff.md)　·　[详细设计](design.md)　·　[证据与复现](audit.md)　·　[396 页优先级清单](queue.csv)　·　[最新第九十七轮扫描](checks/scan-results-2027-01-01-round97.json)　·　[第九十七轮队列](checks/queue-2027-01-01-round97.csv)
+[打开跷跷板挑战](demo/lever.htm)　·　[交给 GPT 6 Luna](handoff.md)　·　[详细设计](design.md)　·　[证据与复现](audit.md)　·　[396 页优先级清单](queue.csv)　·　[最新第九十八轮扫描](checks/scan-results-2027-01-01-round98.json)　·　[第九十八轮队列](checks/queue-2027-01-01-round98.csv)
 
 ![跷跷板挑战，先从三幅图中选一幅预测](images/start-1280.png)
 
@@ -277,3 +277,7 @@
 ## 2027-01-01 第九十七轮高中化学实验加餐任务按需展开
 
 五种主实验模式保持首态可用，探究过程和分离质量核对两项加餐改为独立原生折叠入口。320px 初态可见非空白字符 972→524，最长项 72→61，页面高度 3,789px→2,226px，根级无横向溢出。桌面/移动新旧专项 52 项通过，快捷链接和直接片段焦点路径重复验证 80 项通过。全站扫描 396 页，根级溢出与未标记自制控件均为零，队列 C43/D63/E290，本页在 E 类第 49 位。`npm run check` 全量浏览器 5,802 项通过、16 项跳过，430 页冒烟及发布组 2,015/22/2/4/3 项全部通过。Actions [#53067555539](https://github.com/houjibo/knowledge-visual/actions/runs/53067555539) 七个作业成功，公开 revision `21e3acc6`，147 项资源和目标页六项依赖 SHA-256 匹配，公网专项 8 项通过。后续 Actions #1068 找到热力学旧回归中的画布帧采样时序问题，改用轮询后桌面/移动共重复 160 项通过；Actions [#53075973281](https://github.com/houjibo/knowledge-visual/actions/runs/53075973281) 七个作业全部成功。细节见[化学实验评估记录](../../assessments/high-chemistry-experiment-supplemental-disclosures-2027-01-01.md)、[时序修复评估](../../assessments/university-chemistry-thermodynamics-canvas-test-sync-2027-01-01.md)、[第九十七轮扫描](checks/scan-results-2027-01-01-round97.json)和[队列快照](checks/queue-2027-01-01-round97.csv)。真实手机、屏幕阅读器听读和学习者试用仍待核验。
+
+## 2027-01-01 第九十八轮高中生成式 AI 负责任使用卡片逐张核验
+
+六类输入材料改为一次显示一张，显示当前卡序与已通过数量；错答后才显示依据，上一张/下一张支持键盘回看。修改已通过分类会撤销该卡状态并隐藏已开放的来源核验和协作判断。只有六张全部通过才开放第二步。320px 初态字符 935→472，最长项 100→65，页面高度 3,605px→1,904px，根级宽度保持 320px。桌面/移动专项 14 项与模型断言通过，前后卡焦点、错答重试、步骤重置、进度保存、文件直开、发布子路径和无外部请求均有覆盖。全站 396 页扫描零根级溢出和未标记自制控件，队列 C43→42/D63/E290→291；目标页由 C 队列首位进入 E 类第 66 位。证据和边界见[逐张核验评估](../../assessments/high-genai-responsible-use-progressive-cards-2027-01-01.md)、[第九十八轮扫描](checks/scan-results-2027-01-01-round98.json)与[队列](checks/queue-2027-01-01-round98.csv)。真实手机、完整屏幕阅读器听读和学习者试用待核验。
