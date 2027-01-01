@@ -414,6 +414,13 @@
     renderProgress();
   }
 
+  function snapshotDecisionChanged() {
+    if (!done.snapshot) return;
+    done.snapshot = false;
+    feedback('snapshot-status', '协作决策已修改，请重新检查。', 'warning');
+    renderProgress();
+  }
+
   function checkSnapshot() {
     if (!done.verify) {
       feedback('snapshot-status', '先完成来源核验。', 'warning');
@@ -452,6 +459,8 @@
     .forEach(input => input.addEventListener('change', sourceVerdictChanged));
   get('reveal-sources').addEventListener('click', revealSources);
   get('check-verdicts').addEventListener('click', checkVerdicts);
+  document.querySelectorAll('input[name="snapshot-decision"]')
+    .forEach(input => input.addEventListener('change', snapshotDecisionChanged));
   get('check-snapshot').addEventListener('click', checkSnapshot);
   get('retry-save').addEventListener('click', saveCompletion);
   renderProgress();
