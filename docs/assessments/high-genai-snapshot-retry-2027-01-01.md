@@ -36,7 +36,7 @@ npm run check:static
 openspec validate --all --strict
 ```
 
-未运行其他课程的全站浏览器回归、真机或读屏测试，未向远端推送，未验证部署或线上版本。
+本轮独立本机复验未运行其他课程的全站浏览器回归，也未做真机或读屏测试。当时尚未推送和验证部署，后续发布状态见下节。
 
 ## 当前主线集成复验
 
@@ -45,4 +45,6 @@ openspec validate --all --strict
 - 课程模型回归通过。
 - 高中生成式 AI 课程及来源改答、协作改选保存重试浏览器回归在 1280 × 720、390 × 844 和 320 × 760 分别运行，共 42 项通过。Playwright retries=0，无跳过。
 - `npm run check:static` 通过。`openspec validate --all --strict` 为 565/565。`git diff --check` 通过。
-- 本次只核验本机组合与课程当前主线，不推送远端，不发布静态站点。真实设备、辅助技术及学习者表现仍未核验。
+- 集成提交 `dff827b60370eca1c986f2a973171cc729293141` 已快进推送到 `main`。GitHub Actions [#1079](https://github.com/houjibo/knowledge-visual/actions/runs/53124633385) 的七个作业全部成功，包括公开修订与资源核验、发布浏览器检查。
+- 本机独立公开站点核验六次都因 TLS 握手超时失败；相同发布核验在 Actions 的 `verify-deployment` 作业中通过。
+- 真实设备、辅助技术及学习者表现仍未核验。
