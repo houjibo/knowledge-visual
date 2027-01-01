@@ -121,6 +121,7 @@ test('公网发布版本、万有引力及计算机和人工智能交互可用',
   await expect(page.locator('#linear-count')).toHaveText('14');
   await expect(page.locator('#binary-count')).toHaveText('3');
   await expect(page.locator('#prediction-status')).toContainText('预测正确');
+  await page.locator('#settings-details > summary').click();
   await page.locator('#order-select').selectOption('shuffled');
   await expect(page.locator('#binary-next')).toContainText('不能直接使用');
   await page.goto(new URL('computer/high/data-workbench.html', base).href, {waitUntil: 'domcontentloaded'});

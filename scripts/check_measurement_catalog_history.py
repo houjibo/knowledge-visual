@@ -126,6 +126,11 @@ def previous_count(name,raw):
         assert text.count(current)==1, 'information-system keyboard setup adapter changed'
         text=text.replace(current,previous)
     if name=='tests/browser/published-live-site.spec.js' and 'data-cleanup-stage' in text:
+        search_settings_adapter = "  await page.locator('#settings-details > summary').click();\n"
+        # Reconstruct the historical direct control access before search
+        # settings moved into the native disclosure.
+        assert text.count(search_settings_adapter)==1, 'published search settings adapter changed'
+        text=text.replace(search_settings_adapter,'')
         settings_adapter = "  await page.locator('#settings-details summary').click();\n"
         if settings_adapter in text:
             # Preserve the historical count-only baseline after the warehouse

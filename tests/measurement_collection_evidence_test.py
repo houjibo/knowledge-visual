@@ -35,3 +35,17 @@ except AssertionError:
     pass
 else:
     raise AssertionError('Unrecognized published request guard accepted')
+
+# Preserve the prior public smoke flow while opening the search settings
+# disclosure before it changes the data order.
+live_name='tests/browser/published-live-site.spec.js'
+live_raw=(Path(__file__).resolve().parents[1]/live_name).read_bytes()
+live_restored=previous_count(live_name,live_raw)
+assert b"await page.locator('#settings-details > summary').click();" not in live_restored
+assert live_restored.count(b"await page.locator('#order-select').selectOption('shuffled');") == 1
+try:
+    previous_count(live_name,live_raw.replace(b"await page.locator('#settings-details > summary').click();\n",b'',1))
+except AssertionError:
+    pass
+else:
+    raise AssertionError('Missing search disclosure history guard')
