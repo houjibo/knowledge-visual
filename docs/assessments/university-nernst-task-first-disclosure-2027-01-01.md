@@ -29,7 +29,9 @@
 - `python3 scripts/check_nernst_prediction.py` 验证 MIT 来源记录、项目边界和资源指纹通过。
 - `npm run check:browser-projects` 覆盖桌面 2916 项、移动 2916 项，共 5832 项，指纹为 `31193bdea174d7c8fa9659670a77d19ca9568716f7159d61a1164044ee7a357e`。
 - 仓库全量 `npm run check` 通过，覆盖静态检查、桌面/移动主矩阵、整站加载冒烟和五组发布浏览器测试。Playwright 最后运行状态为 passed，失败项为零。
-- GitHub Actions 与公开站点字节验收仍待推送后补记。
+- GitHub Actions [#1077](https://github.com/houjibo/knowledge-visual/actions/runs/53115447213) 的七个作业全部成功，公开 manifest revision 为 `2bcfe92dd27c5aa999b4dbab499289281ae912f1`，`site_files_modified=false`。
+- `python3 scripts/verify_published_site.py --base-url https://houjibo.github.io/knowledge-visual/ --expected-revision 2bcfe92dd27c5aa999b4dbab499289281ae912f1` 核验 147 项公开资源通过。
+- 公网能斯特桌面/移动专项 4 项通过、4 项按配置跳过。目标 HTML、模型、交互控制器和 CSS 均与提交逐字节一致，SHA-256 分别为 `01c3d5d5c3cba80a84cc0a1dda1bfbff4a43167b997508e3a963353868e85929`、`2b3d35c4ef62006e977c5e494c11662b3862ce3f854175f6bb1fab13551d1ad8`、`e1c9b61a4a6db3f2e48756839c59f607059e7cf6e597bd31b016785cf98ef8a6`、`458dd54fa5edbe4061ac171d871ebcc9a4b908266dc4d98eb98b43bc603a1f9e`。
 
 ## 范围与限制
 
