@@ -3,7 +3,7 @@
 const assert = require('node:assert/strict');
 const {argumentsFor} = require('../scripts/run-release-browser-checks');
 const groups = require('../scripts/release-browser-groups.json');
-assert.equal(groups.length, 9);
+assert.equal(groups.length, 10);
 for (const group of groups) assert.equal(argumentsFor(group)[0], 'test');
 assert.equal(groups[0].project, 'desktop');
 assert.equal(groups[0].workers, 2);
@@ -59,6 +59,12 @@ assert.deepEqual(groups[7], {
 
 assert.deepEqual(groups[8], {
   files: ['tests/browser/high-ai-train-test-progressive-disclosure.spec.js'],
+  project: 'mobile',
+  workers: 2
+});
+
+assert.deepEqual(groups[9], {
+  files: ['tests/browser/primary-condition-robot-progressive-guidance.spec.js'],
   project: 'mobile',
   workers: 2
 });

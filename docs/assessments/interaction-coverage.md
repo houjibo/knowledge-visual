@@ -189,7 +189,7 @@
 - [相邻交换排序实验室 · 小学计算机](../../computer/primary/adjacent-swap-sort.html)
   - 桌面与移动模拟视口验证五数相邻交换、第一轮预测、轮次与已就位区域、无交换早停、两类完成、连续/暂停、异常存储、搜索与进度、320px键盘、减少动态、file及发布子路径；真实设备、屏幕阅读器和真实学习者效果仍需后续核验。 [primary-computer-adjacent-swap-sort.spec.js](../../tests/browser/primary-computer-adjacent-swap-sort.spec.js)
 - [条件分支机器人 · 小学计算机](../../computer/primary/conditional-robot.html)
-  - 桌面/移动检查条件真假、旧位置快照、唯一分支、两条有效规则、墙与边界、参数重置、真实保存及异常存储/先前资格、无自动循环、键盘/320px/减少动态、同屏比较、发现与file协议；真实设备、屏幕阅读器及学习者效果尚未全面验收。 [primary-computer-condition-branches.spec.js](../../tests/browser/primary-computer-condition-branches.spec.js)
+  - 桌面/移动检查条件真假、旧位置快照、唯一分支、两条有效规则、墙与边界、参数重置、真实保存及异常存储/先前资格、无自动循环、键盘/320px/减少动态、同屏比较、发现与file协议；新增首态挑战提示、路线说明原生详情开合和单步状态不变回归；真实设备、屏幕阅读器及学习者效果尚未全面验收。 [primary-computer-condition-branches.spec.js](../../tests/browser/primary-computer-condition-branches.spec.js)、[primary-condition-robot-progressive-guidance.spec.js](../../tests/browser/primary-condition-robot-progressive-guidance.spec.js)
 - [图书编码与解码 · 小学计算机](../../computer/primary/encoding-rules.html)
   - 桌面与窄屏选择组码与序号，核查重复、解码、重新编辑、键盘和存储失败；真实学习者达成及数据校验另审。 [primary-encoding-rules.spec.js](../../tests/browser/primary-encoding-rules.spec.js)
   - 三轮传输记录核对单数字替换、交换漏检和校验位错误，并练习解释局限。桌面与窄屏验证订正、重置、键盘和模型加载失败。 [primary-data-check-digits.spec.js](../../tests/browser/primary-data-check-digits.spec.js)
