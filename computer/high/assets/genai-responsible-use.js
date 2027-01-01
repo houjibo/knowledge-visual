@@ -273,6 +273,7 @@
   }
 
   function sourceVerdictChanged() {
+    const wasVerified = done.verify;
     done.verify = false;
     done.snapshot = false;
     pendingSave = false;
@@ -280,8 +281,13 @@
     get('snapshot-panel').hidden = true;
     document.querySelectorAll('input[name="snapshot-decision"]')
       .forEach(input => { input.checked = false; });
-    feedback('verdict-status', '来源判断已修改，请重新核验两段结果。', 'warning');
-    feedback('snapshot-status', '来源判断变更后，请先重新核验再作协作决策。', 'warning');
+    if (wasVerified) {
+      feedback('verdict-status', '来源判断已修改，请重新核验两段结果。', 'warning');
+      feedback('snapshot-status', '来源判断变更后，请先重新核验再作协作决策。', 'warning');
+    } else {
+      feedback('verdict-status', '请核对两段来源判断后，点击“检查来源核验”。');
+      feedback('snapshot-status', '完成来源核验后再作协作决策。');
+    }
     renderProgress();
   }
 
