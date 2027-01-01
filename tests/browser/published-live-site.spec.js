@@ -249,6 +249,7 @@ test('公网发布版本、万有引力及计算机和人工智能交互可用',
   await page.locator('#site-results a[href="simulation-world/warehouse-sort.html"]').click();
   await page.waitForLoadState('domcontentloaded');
   await expect(page).toHaveTitle('仓储分拣模拟 · 模拟世界');
+  await page.locator('#settings-details summary').click();
   await page.locator('#preset-b').click();
   await page.locator('#prediction-select').selectOption('B');
   for (let second = 0; second <= 5; second++) await page.locator('#step-button').click();

@@ -29,7 +29,8 @@
 - 既有回归覆盖两轮完整结果、重置、连续运行暂停、后台暂停、文件直开、320px操作和发布包子路径。
 - 全库 `npm run check` 通过，浏览器专项 5,856 项通过、16 项按环境跳过，430 页冒烟通过，11 个发布浏览器组通过，组内数量为 2,035/22/2/4/3/8/4/5/5/4/5。
 - `openspec validate --all --strict` 通过，566 项通过。Markdown 链接检查覆盖3,717个文件和4,873条本地链接，发布组校验、交互覆盖索引和 `git diff --check` 均通过。
-- Actions、公开 manifest、页面资源哈希及公网子路径专项待完成。
+- Actions 核心、桌面、移动、构建与部署通过。公开 manifest revision `67a2a373cc6f23c3f067f8d48c0537b2f46d03ab`，`site_files_modified=false`。页面、控制器和模型 SHA-256 与本地一致，公网专项10/10通过。
+- 站点级公网综合流程发现预设折叠后仍被直接点击，已在 `published-live-site.spec.js` 中补充展开参数详情，使用已部署版本重跑该综合流程9/9通过。最终 `verify-deployment` 将在修复提交对应的下一轮 Actions 中复验。
 
 ## 未验收边界
 
