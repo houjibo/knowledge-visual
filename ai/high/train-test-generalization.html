@@ -19,6 +19,8 @@
     .sample-list li { overflow-wrap: anywhere; }
     .caution { border-left: 4px solid #986000; padding: 10px 12px; background: #fff7df; }
     .metric small { display: block; margin-top: 4px; color: #4a5569; }
+    .progressive-details > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 800; }
+    .progressive-details > summary:focus-visible { outline: 3px solid #1459bf; outline-offset: 3px; }
     @media (max-width: 380px) {
       .visual { padding: 10px; }
       .dataset-legend { gap: 6px 10px; font-size: .9rem; }
@@ -87,18 +89,28 @@
 
       <section class="panel" aria-labelledby="samples-heading">
         <h2 id="samples-heading">逐项预测</h2>
-        <h3>训练样本</h3>
-        <ol id="training-results" class="sample-list" aria-label="训练集逐项预测"></ol>
-        <h3>留出测试样本</h3>
-        <p id="test-hidden" class="note">真实类别先保持隐藏；查看测试结果后，这些样本会成为已查看的数据。</p>
-        <ol id="test-results" class="sample-list" aria-label="测试集逐项预测" hidden></ol>
+        <details id="sample-review" class="progressive-details">
+          <summary id="sample-review-summary" aria-controls="sample-review-body">查看逐项预测（训练 8 个，测试标签待揭示）</summary>
+          <div id="sample-review-body">
+            <h3>训练样本</h3>
+            <ol id="training-results" class="sample-list" aria-label="训练集逐项预测"></ol>
+            <h3>留出测试样本</h3>
+            <p id="test-hidden" class="note">真实类别先保持隐藏；查看测试结果后，这些样本会成为已查看的数据。</p>
+            <ol id="test-results" class="sample-list" aria-label="测试集逐项预测" hidden></ol>
+          </div>
+        </details>
       </section>
 
-      <section class="panel">
-        <h2>怎样理解这组结果？</h2>
-        <p>训练集用于选择规则，留出的测试集用于检查规则面对尚未参与选择的样本时表现如何。两组准确率不同并不自动证明模型好或坏；它提醒我们，训练样本上的高分不能单独说明模型能处理新样本。</p>
-        <p class="caution">本实验使用 12 个虚构样本和一个手动阈值规则，只用于观察评价流程。样本太少，不能代表现实数据，也不能据此估计真实模型性能。查看测试结果后反复调阈值，会让测试集信息进入选择过程。</p>
-        <p>进一步阅读：<a href="https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets">Google：划分训练、验证和测试数据</a>；<a href="https://scikit-learn.org/stable/common_pitfalls.html#data-leakage">scikit-learn：数据泄漏与测试数据</a>。</p>
+      <section class="panel" aria-labelledby="interpretation-heading">
+        <h2 id="interpretation-heading">怎样理解这组结果？</h2>
+        <details id="interpretation-details" class="progressive-details">
+          <summary>展开训练/测试的用途与样本边界</summary>
+          <div>
+            <p>训练集用于选择规则，留出的测试集用于检查规则面对尚未参与选择的样本时表现如何。两组准确率不同并不自动证明模型好或坏；它提醒我们，训练样本上的高分不能单独说明模型能处理新样本。</p>
+            <p class="caution">本实验使用 12 个虚构样本和一个手动阈值规则，只用于观察评价流程。样本太少，不能代表现实数据，也不能据此估计真实模型性能。查看测试结果后反复调阈值，会让测试集信息进入选择过程。</p>
+            <p>进一步阅读：<a href="https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets">Google：划分训练、验证和测试数据</a>；<a href="https://scikit-learn.org/stable/common_pitfalls.html#data-leakage">scikit-learn：数据泄漏与测试数据</a>。</p>
+          </div>
+        </details>
       </section>
     </main>
     <footer class="footer-nav"><a href="index.html">← 返回高中人工智能</a></footer>
@@ -124,6 +136,8 @@
     const trainingResults = document.getElementById('training-results');
     const testResults = document.getElementById('test-results');
     const testHidden = document.getElementById('test-hidden');
+    const sampleReview = document.getElementById('sample-review');
+    const sampleReviewSummary = document.getElementById('sample-review-summary');
     const testWarning = document.getElementById('test-warning');
     const feedback = document.getElementById('experiment-feedback');
     const progressStatus = document.getElementById('progress-status');
@@ -201,6 +215,9 @@
       testing.forEach((sample, index) => addSample(testingPoints, sample, index, 128, 'test', testRevealed));
       testResults.hidden = !testRevealed;
       testHidden.hidden = testRevealed;
+      sampleReviewSummary.textContent = testRevealed
+        ? `查看逐项预测（训练 ${training.length} 个，测试 ${testing.length} 个）`
+        : `查看逐项预测（训练 ${training.length} 个，测试标签待揭示）`;
       testWarning.hidden = !testUsedForTuning;
       document.getElementById('plot-summary').textContent = testRevealed
         ? `训练集 ${training.length} 个样本；测试集 ${testing.length} 个标签已查看。当前阈值 ${threshold.value}。`
@@ -227,6 +244,7 @@
       const firstView = !testRevealed;
       testRevealed = true;
       if (!firstView) testUsedForTuning = true;
+      sampleReview.open = true;
       renderPlot();
       feedback.className = 'status success';
       feedback.textContent = firstView

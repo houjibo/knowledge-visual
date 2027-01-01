@@ -1,6 +1,7 @@
 """Reconstruct the catalog and AI counts before the primary collection activity."""
 import json
 from check_measurement_catalog_history import previous_catalog as before_measurement_catalog, previous_count as before_measurement_count
+from train_test_disclosure_test_history import before_train_test_disclosure_test
 
 ENTRY = {
     'path':'ai/primary/data-collection.html',
@@ -23,6 +24,8 @@ def previous_catalog(raw):
 
 def previous_count(name, raw):
     raw=before_measurement_count(name,raw)
+    if name == 'tests/browser/high-ai-train-test-visualization.spec.js':
+        raw=before_train_test_disclosure_test(raw)
     text = raw.decode()
     if name == 'index.html':
         old = '16 个知识点</span>\n      <div class="subject-progress" data-subject="ai" data-total="16">'

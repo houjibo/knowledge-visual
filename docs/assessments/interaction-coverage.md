@@ -16,7 +16,7 @@
 - [分类阈值与误报漏报实验室 · 高中人工智能](../../ai/high/threshold-errors.html)
   - 桌面与移动视口核对阈值4/9/13、四格结果、精确率/召回率、先预测后揭晓、目标判断和进度边界；独立试点挑战与模型依据改为默认折叠，Enter/Space可展开收起；保留保存失败、首页搜索、文件直开、发布子路径及320px无溢出。真实质检模型、设备、完整屏幕阅读器和学习效果未验收。 [high-ai-threshold-errors.spec.js](../../tests/browser/high-ai-threshold-errors.spec.js)
 - [训练与测试集实验室 · 高中人工智能训练集和留出测试集样本及分类阈值](../../ai/high/train-test-generalization.html)
-  - 桌面与移动浏览器验证固定样本下训练/测试准确率、测试标签揭示、调参警示、键盘阈值、进度存储拒绝和高中目录计数；现实数据代表性、真实设备和整页屏幕阅读器未验收。 [high-ai-train-test-visualization.spec.js](../../tests/browser/high-ai-train-test-visualization.spec.js)
+  - 桌面与移动浏览器验证固定样本下训练/测试准确率、测试标签揭示、调参警示、样本与解释详情默认折叠及键盘开合、键盘阈值、进度存储拒绝和高中目录计数；现实数据代表性、真实设备和整页屏幕阅读器未验收。 [high-ai-train-test-visualization.spec.js](../../tests/browser/high-ai-train-test-visualization.spec.js)、[high-ai-train-test-progressive-disclosure.spec.js](../../tests/browser/high-ai-train-test-progressive-disclosure.spec.js)
 - [AI 应用识别实验室 · 初中人工智能](../../ai/middle/ai-application-recognition.html)
   - 桌面与移动验证去品牌化案例中 AI 应用与固定自动化的区分（是否从数据学习/适应新情况）、学习/生活/工作多影响域归类、AI 可可靠辅助与需人类复核任务的能力边界、无真实服务与外部请求、损坏/拒写进度恢复、首页 AI 学科计数、320px键盘、文件直开和发布子路径；案例为本地脚本而非真实应用，真实应用调研、平台实测、学习者迁移和整页屏幕阅读器未验收。 [middle-ai-application-recognition.spec.js](../../tests/browser/middle-ai-application-recognition.spec.js)
 - [数据标签侦察实验室 · 初中人工智能](../../ai/middle/data-label-quality.html)

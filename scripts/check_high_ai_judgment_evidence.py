@@ -8,6 +8,7 @@ from check_physics_measurement_evidence import lesson_resources
 from check_reference_topic_evidence import local_file
 from check_school_ai_guide import check as check_guide
 from check_classification_stump_history import previous_page
+from train_test_progressive_disclosure_history import before_train_test_progressive_disclosure
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = 'docs/assessments/school-ai-guide-primary-materials-2026-12-12.json'
@@ -56,6 +57,8 @@ def check_judgment(review=None, source=None):
         expected.pop('ai/high/assets/' + asset)
     expected[PAGES['classifier']] = hashlib.sha256(previous_page(local_file(ROOT, PAGES['classifier']).read_bytes())).hexdigest()
     assert expected[PAGES['classifier']] == '30da5ed12fab0481c8f17859ca9d69aea382577fc1d9019aa68e08ab4189ea89'
+    expected[PAGES['training']] = hashlib.sha256(before_train_test_progressive_disclosure(local_file(ROOT, PAGES['training']).read_bytes())).hexdigest()
+    assert expected[PAGES['training']] == 'a5ee9770659de5a497f40532ea9c39a8d3319184c02ca8f726a46bb4eb098233'
     assert review['resources'] == expected
     activity = review['activity']
     assert activity['page'] == PAGES['threshold']

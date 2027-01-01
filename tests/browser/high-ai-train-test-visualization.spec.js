@@ -10,6 +10,7 @@ test('训练集指标先更新，测试集揭示后再调参会持续显示独�
   await expect(page.locator('#training-accuracy')).toHaveText('100%');
   await expect(page.locator('#training-count')).toHaveText('正确 8 / 8');
   await expect(page.locator('#test-accuracy')).toHaveText('尚未查看');
+  await page.locator('#sample-review-summary').click();
   await expect(page.locator('#test-hidden')).toBeVisible();
   await expect(page.locator('#test-results')).toBeHidden();
 
