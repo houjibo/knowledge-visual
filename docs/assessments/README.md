@@ -444,6 +444,8 @@
 - [大学高分子化学任务优先与交互复核](university-polymer-task-first-controls-2026-12-27.md)
 - [大学博弈论任务优先与模式交互复核](university-game-theory-task-first-controls-2026-12-27.md)
 
+[大学能斯特预测任务优先与说明按需展开](university-nernst-task-first-disclosure-2027-01-01.md)记录预测控件保持直达、来源和原理按需展开、窄屏文字与页面高度复测，以及模型和判题规则保持不变。
+
 [高中近代物理任务优先与交互可靠性复核](high-modern-physics-task-first-controls-2026-12-27.md)记录五模式键盘导航、六个滑杆、四题首答持久状态和 320px/390px 窄屏测量。真实设备与完整屏幕阅读器仍待核。
 
 [大学多元函数微分任务优先与控件复核](university-multivariable-task-first-controls-2026-12-27.md)记录五模式键盘导航、函数选择、13 个滑杆、四类画布摘要、八题练习边界和 320px/390px 窄屏专项。真实设备与完整屏幕阅读器仍待核。

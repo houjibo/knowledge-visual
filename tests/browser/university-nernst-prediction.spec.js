@@ -36,6 +36,34 @@ test('四种浓度下预测反应商、电势和标准电势比较',async({page}
   expect(width.scroll).toBeLessThanOrEqual(width.view);
   expect(errors).toEqual([]);
 });
+test('计算约定和电极原理按需展开，任务控件保持可用',async({page})=>{
+  await page.goto(url);
+  const source=page.locator('#nernst-source');
+  const principles=page.locator('#nernst-principles');
+  await expect(source).not.toHaveAttribute('open','');
+  await expect(principles).not.toHaveAttribute('open','');
+  await expect(page.locator('#nernst-fields')).toBeEnabled();
+  await page.locator('#nernst-source summary').click();
+  await expect(source).toHaveAttribute('open','');
+  await expect(source).toContainText('MIT 5.111 第 25 讲');
+  await page.locator('#nernst-source summary').focus();
+  await page.keyboard.press('Enter');
+  await expect(source).not.toHaveAttribute('open','');
+  await page.keyboard.press('Space');
+  await expect(source).toHaveAttribute('open','');
+  await page.locator('#nernst-principles summary').click();
+  await expect(principles).toHaveAttribute('open','');
+  await expect(principles).toContainText('负极（阳极）· 氧化');
+  await page.locator('#nernst-principles summary').focus();
+  await page.keyboard.press('Space');
+  await expect(principles).not.toHaveAttribute('open','');
+  await page.keyboard.press('Enter');
+  await expect(principles).toHaveAttribute('open','');
+  const summaryHeights=await page.locator('#nernst-source summary, #nernst-principles summary').evaluateAll(nodes=>nodes.map(node=>node.getBoundingClientRect().height));
+  expect(summaryHeights.every(height=>height>=44)).toBe(true);
+  await page.locator('#nernst-case').selectOption('product-rich');
+  await fill(page,.1,.001);
+});
 test('文件和发布子路径保留电势预测',async({page})=>{
   test.skip(Boolean(base),'本地路径检查');
   const server=await startReleaseServer();

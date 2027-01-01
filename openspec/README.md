@@ -8,6 +8,8 @@
 
 # OpenSpec
 
+[大学电化学预测先做、来源与原理按需展开](changes/university-nernst-task-first-disclosure/proposal.md)保留四情境能斯特预测所需公式与读数，把完整来源和电极解释收进两项原生详情；桌面/移动专项 8 项与仓库全量检查通过，Actions 和公开验收待补。
+
 [初中网页编辑发布任务优先展开](changes/archive/2027-01-01-middle-webpage-publishing-task-first/proposal.md)将结构化 JSON 改为按需展开，并在发布两个不同版本后显示理解检查。320px 初态字符减少 47.3%、页面高度减少 34.1%，桌面/移动专项 12 项通过，完整 `npm run check` 通过；Actions 与公开验收待完成。
 
 [高中生成式 AI 负责任使用材料卡逐张核验](changes/archive/2027-01-01-high-genai-responsible-use-progressive-cards/proposal.md)把六类输入材料改为一次一张、显示进度并允许回看，六卡全部通过后才开放来源核验。Actions [#53087220146](https://github.com/houjibo/knowledge-visual/actions/runs/53087220146) 七个作业成功，公开 revision `977fefcf` 和 147 项资源核验通过，目标页与两个脚本 SHA-256 一致；公网专项 8 项通过、6 项按环境跳过。随后来源判断改答复位已在[独立评估](../docs/assessments/high-genai-source-verdict-edit-invalidation-2027-01-01.md)中完成记录，Actions [#53094529608](https://github.com/houjibo/knowledge-visual/actions/runs/53094529608) 七个作业成功并通过公开目标页验收。

@@ -114,7 +114,7 @@
 - [胶体与界面化学 · 丁达尔效应 · 大学化学互动可视化](../../chemistry/uni/colloid.html)
   - 在 320px 与 390px 视口检查相平衡、胶体和 RLC 画布边界、温度/粒径/频率反馈及练习模式原生按钮切换。 [responsive-canvas-layout-round2.spec.js](../../tests/browser/responsive-canvas-layout-round2.spec.js)
 - [电化学 · 能斯特方程 · 互动可视化](../../chemistry/uni/electrochem.html)
-  - 在理想锌铜电池的四种浓度情境中计算反应商、电势及其相对标准电势的变化。 [university-nernst-prediction.spec.js](../../tests/browser/university-nernst-prediction.spec.js)
+  - 在理想锌铜电池的四种浓度情境中计算反应商、电势及其相对标准电势的变化；来源和电极原理可按需展开，核验展开后摘要可键盘操作且预测控件保持可用。 [university-nernst-prediction.spec.js](../../tests/browser/university-nernst-prediction.spec.js)
   - 在 320px 与 390px 视口检查波动光学、多普勒和大学电化学画布/面板边界及实际参数反馈；验证波动光学方向键页签和电化学模式按钮。 [responsive-canvas-layout.spec.js](../../tests/browser/responsive-canvas-layout.spec.js)
 - [化学平衡 · 大学化学互动可视化](../../chemistry/uni/equilibrium.html)
   - 综合练习逐题得分、重试及完成；未覆盖平衡和相图模拟。 [equilibrium-quiz.spec.js](../../tests/browser/equilibrium-quiz.spec.js)
