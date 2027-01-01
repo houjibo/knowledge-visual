@@ -6,7 +6,7 @@
 
 保留了条件模型、四个情境、结论判断、课程进度键、首次完成规则、写入失败重试、手动情境选择、目录搜索和课程导航。交互没有增加账号、网络通信或学习者数据采集。
 
-变更由 [OpenSpec 方案](../../openspec/changes/middle-online-learning-modes-progressive-flow/proposal.md)、[设计](../../openspec/changes/middle-online-learning-modes-progressive-flow/design.md)和[任务表](../../openspec/changes/middle-online-learning-modes-progressive-flow/tasks.md)记录。
+变更由[已归档 OpenSpec 方案](../../openspec/changes/archive/2027-01-01-middle-online-learning-modes-progressive-flow/proposal.md)、[设计](../../openspec/changes/archive/2027-01-01-middle-online-learning-modes-progressive-flow/design.md)和[任务表](../../openspec/changes/archive/2027-01-01-middle-online-learning-modes-progressive-flow/tasks.md)记录。
 
 ## 首态测量
 
@@ -30,7 +30,17 @@
 - 新增行为覆盖初始折叠、错答不推进、答对后的下一步、Enter/Space 键盘操作、四情境进度、末题开放总结和焦点移动。
 - 既有专项继续覆盖时间条件变化、保存失败重试、目录发现、320px、`file://` 与发布子路径。
 
-完整 `npm run check` 通过，包含静态检查、桌面与移动浏览器回归、430 页加载冒烟和六组发布浏览器检查。远程 Actions 与公开站点字节一致性需在提交推送后核验，结果将在此补记。
+完整 `npm run check` 通过，包含静态检查、桌面与移动浏览器回归、430 页加载冒烟和六组发布浏览器检查。Actions [#53145153267](https://github.com/houjibo/knowledge-visual/actions/runs/53145153267) 七个作业全部成功，桌面、移动、核心检查、发布构建、部署与 `verify-deployment` 均为成功。
+
+公开 `release-version.json` revision 与提交 `4269e63771851c1c55c7c6a68eab318c05f35bcc` 相同，`site_files_modified=false`。公开页面、控制器和模型脚本的 SHA-256 均与本地一致。
+
+| 公开资源 | SHA-256 |
+| --- | --- |
+| `computer/middle/online-learning-modes.html` | `b201476bf6900089893df18915d1474fe814f054efbd83abfc0daa90003735a0` |
+| `computer/middle/assets/online-learning-modes.js` | `b0e81ed0c4e03bf42e412c9112f8c02ce558b7fc059a5f655ad51b261b8ba338` |
+| `computer/middle/assets/online-learning-modes-model.js` | `b5c084861086047a160bca3a100e05bc574fd65e175b201d5d1a34b710773a9a` |
+
+`KV_PUBLISHED_BASE_URL=https://houjibo.github.io/knowledge-visual/ npx playwright test tests/browser/middle-online-learning-modes.spec.js --reporter=line` 公网 10 项通过，6 项按本地存储、脚本延迟和站内发现的环境限制跳过。GitHub Actions 的 `verify-deployment` 也已成功运行仓库发布站点验收器。当前工作站直接调用 Python `urllib` 时多次遇到 TLS 握手超时，公开 manifest、资源哈希和 Chromium 公网专项均通过，远端完整验收作业成功。
 
 ## 未验收边界
 
