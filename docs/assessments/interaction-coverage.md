@@ -904,6 +904,7 @@
   - 桌面与移动视口检查分类搜索、预测前隐藏相位、左右交替进汽与真实SVG几何、15/30 rpm周期、键盘、320px、减少动态及隐藏自动暂停、两圈边界、file直开和发布子路径；真实蒸汽机、屏幕阅读器及学习效果尚未验收。 [simulation-world-steam-engine.spec.js](../../tests/browser/simulation-world-steam-engine.spec.js)
 - [仓储分拣模拟 · 模拟世界](../../simulation-world/warehouse-sort.html)
   - 桌面与移动视口检查分类搜索、A/B/无等待预测、固定12件逐秒分流、两次完整运行对照、参数及动态偏好暂停、file直开、320px键盘操作和发布子路径；真实设备、屏幕阅读器及实际仓储参数未验收。 [simulation-world-warehouse-sort.spec.js](../../tests/browser/simulation-world-warehouse-sort.spec.js)
+  - 先猜再验证的短挑战首态、参数与模型细节默认收起、44px 原生详情键盘操作、先排队的支路反馈、换条件后摘要更新。 [simulation-world-warehouse-sort-progressive-challenge.spec.js](../../tests/browser/simulation-world-warehouse-sort-progressive-challenge.spec.js)
 
 ## 尚未登记交互证据
 

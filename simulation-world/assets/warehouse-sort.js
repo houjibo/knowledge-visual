@@ -126,6 +126,8 @@
   }
 
   function render() {
+    const config = state.config;
+    get('challenge-condition').textContent = `当前条件：每 ${config.arrivalInterval} 秒到 1 件；A 口 ${config.serviceA} 秒，B 口 ${config.serviceB} 秒。`;
     get('clock').textContent = state.time < 0 ? '未开始' : `${state.time} 秒`;
     get('arrived-count').textContent = `${state.nextArrival} / ${Model.PARCELS.length}`;
     get('completed-count').textContent = `${state.done.length} / ${Model.PARCELS.length}`;

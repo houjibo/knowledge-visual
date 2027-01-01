@@ -164,3 +164,13 @@
 ## 2027-01-01 单页复测补充
 
 第九十九轮只改动并复测 `computer/middle/webpage-publishing.html`。320px 记录使用与第九十八轮相同的指标定义和 Chromium 视口，调整前 897 字符、最长 79、页面高 3,633px，调整后 473 字符、最长 34、页面高 2,393px，根元素宽度均为 320px。其他 395 个主题沿用第九十八轮数据，目标页结果见[网页发布评估记录](../../assessments/middle-webpage-publishing-task-first-2027-01-01.md)。这组单页复测没有更新 396 页全站统计或优先级队列。
+
+
+
+## 2027-01-02 第一百零六轮小学条件分支机器人路线提示按需展开
+
+全站重扫396个主题，根级溢出与未标记自制控件均为零。条件分支机器人页保留地图、规则编辑和单步操作，把路线示例与重置说明改为原生按需查看。320px 首态字符 832→663，最长项 85→44，页面高度 2554→2343px，队列 C34/D63/E299，目标页由 C 转入 E。桌面/移动相关回归38项通过。全库 `npm run check` 通过，浏览器 5,846 项通过、16 项按环境跳过，430 页冒烟和十个发布组通过。Actions [#53169404730](https://github.com/houjibo/knowledge-visual/actions/runs/53169404730) 的核心、桌面、移动、构建、部署和校验全部成功，公开目标页 SHA-256 与本地一致，公网专项8项通过。详见[评估记录](../../assessments/primary-condition-robot-guidance-disclosure-2027-01-02.md)、[扫描数据](checks/scan-results-2027-01-02-round106.json)与[队列](checks/queue-2027-01-02-round106.csv)。
+
+## 2027-01-02 第一百零七轮仓储分拣首态任务复核
+
+重新扫描396个主题，根级溢出与未标记自制控件均为零。仓储分拣页先显示预测任务、当前条件和单步入口，参数及模型边界改为原生按需查看。320px 首态字符 811→508，最长项 65→32，页面高度 2913→2289px，队列 C33/D63/E300，目标页由 C 转入 E。桌面/移动专项与既有页面回归24项通过。详见[评估记录](../../assessments/simulation-world-warehouse-sort-progressive-challenge-2027-01-02.md)、[扫描数据](checks/scan-results-2027-01-02-round107.json)和[队列](checks/queue-2027-01-02-round107.csv)。全量质量门禁和公开核验待记录。

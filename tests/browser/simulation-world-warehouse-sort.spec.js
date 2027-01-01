@@ -58,6 +58,7 @@ test('默认先预测A口，逐秒看见等待而B口空闲', async ({page}) => 
 
 test('B口受压与无等待示例给出不同预测结果', async ({page}) => {
   await page.goto(topic);
+  await page.locator('#settings-details summary').click();
   await page.locator('#preset-b').click();
   await page.locator('#prediction-select').selectOption('B');
   await step(page, 6);
@@ -86,6 +87,7 @@ test('两次完整运行可比较批次时间，重置不覆盖完整记录', as
   await page.locator('#reset-button').click();
   await expect(page.locator('#clock')).toHaveText('未开始');
   await expect(page.locator('#comparison-old')).toContainText('整批 24 秒');
+  await page.locator('#settings-details summary').click();
   await page.locator('#preset-clear').click();
   await page.locator('#prediction-select').selectOption('none');
   await finish(page);
@@ -98,6 +100,7 @@ test('两次完整运行可比较批次时间，重置不覆盖完整记录', as
 test('参数变化与动态偏好变化都会停掉旧计时器', async ({page}) => {
   await page.clock.install();
   await page.goto(topic);
+  await page.locator('#settings-details summary').click();
   await page.locator('#prediction-select').selectOption('A');
   await page.locator('#run-button').click();
   await page.clock.runFor(700);
@@ -121,7 +124,7 @@ test('file直开和320px宽度下仍能用键盘完成单步', async ({page}) =>
   await page.setViewportSize({width:320, height:700});
   await page.goto(pathToFileURL(resolve(__dirname, '../../simulation-world/warehouse-sort.html')).href);
   await expect(page.locator('#step-button')).toBeEnabled();
-  const prediction = page.getByRole('combobox', {name:'哪一口会先出现等待？'});
+  const prediction = page.getByRole('combobox', {name:'哪一口会先排队？'});
   await prediction.selectOption('A');
   await expect(prediction).toHaveValue('A');
   await page.getByRole('button', {name:'前进 1 秒'}).focus();
@@ -144,6 +147,7 @@ test('发布包子路径中的模型与控制器均可加载', async ({page}) =>
     });
     const response = await page.goto(server.base + 'simulation-world/warehouse-sort.html', {waitUntil:'domcontentloaded'});
     expect(response.status()).toBe(200);
+    await page.locator('#settings-details summary').click();
     await page.locator('#preset-b').click();
     await page.locator('#prediction-select').selectOption('B');
     await step(page, 6);
