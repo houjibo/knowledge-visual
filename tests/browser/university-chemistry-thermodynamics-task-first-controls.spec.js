@@ -113,9 +113,9 @@ test('等容过程显示定体积的竖直轨迹，等压过程显示水平轨�
   await page.locator('.tab[data-tab="1"]').click();
   const isochoric = page.locator('.mode-btn[data-process="isochoric"]');
   await isochoric.click();
-  await page.waitForTimeout(40);
-  const verticalSpan = await scanGreenCurve(page, 'vertical');
-  expect(verticalSpan).toBeGreaterThan(0.18);
+  await expect.poll(() => scanGreenCurve(page, 'vertical'), {
+    message: '等容过程的画布轨迹应更新为竖直线'
+  }).toBeGreaterThan(0.18);
   await expect(isochoric).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#process-summary')).toContainText('体积保持 10 L 不变');
   await expect(page.locator('#process-summary')).toContainText('W=0');
@@ -124,9 +124,9 @@ test('等容过程显示定体积的竖直轨迹，等压过程显示水平轨�
   await isobaric.click();
   await expect(isobaric).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#process-summary')).toContainText('压强不变');
-  await page.waitForTimeout(40);
-  const horizontalSpan = await scanGreenCurve(page, 'horizontal');
-  expect(horizontalSpan).toBeGreaterThan(0.35);
+  await expect.poll(() => scanGreenCurve(page, 'horizontal'), {
+    message: '等压过程的画布轨迹应更新为水平线'
+  }).toBeGreaterThan(0.35);
 });
 
 test('测验选项是按钮，键盘可答且错答后能练习', async ({page}) => {
