@@ -22,6 +22,10 @@ test.beforeEach(async ({page}, info) => {
 test('逐场景核对可观测性、转移和策略，完成后保存进度', async ({page}) => {
   await page.goto(url);
   await expect(page.getByRole('heading',{name:'智能体与环境判断'})).toBeVisible();
+  await expect(page.locator('#concept-details')).not.toHaveJSProperty('open', true);
+  await expect(page.locator('#agent-example-details')).not.toHaveJSProperty('open', true);
+  await expect(page.locator('#rational-behavior-details')).not.toHaveJSProperty('open', true);
+  await expect(page.locator('#agent-step')).toHaveJSProperty('value', 1);
   await expect(page.locator('#example-outcomes li')).toHaveCount(1);
   await answer(page, ['partial','deterministic','reflex']);
   await expect(page.locator('#agent-feedback')).toContainText('可观测性：需修改');
@@ -34,15 +38,38 @@ test('逐场景核对可观测性、转移和策略，完成后保存进度', as
     if (process.env.KV_CAPTURE_AGENT === '1' && i === 1)
       await page.locator('#agent-title').evaluate(el => el.blur());
     if (process.env.KV_CAPTURE_AGENT === '1' && i === 1)
-      await page.screenshot({path:path.join(process.cwd(), 'docs/assessments/evidence/agent-environments-' + (test.info().project.name === 'mobile' ? 320 : 1280) + '.png'), fullPage:true});
+      await page.screenshot({path:path.join(process.cwd(), 'docs/assessments/evidence/agent-environments-round110-' + (test.info().project.name === 'mobile' ? 320 : 1280) + '.png'), fullPage:true});
     await page.locator('#agent-next').press('Enter');
-    if (i < answers.length-1) await expect(page.locator('#agent-title')).toBeFocused();
+    if (i < answers.length-1) {
+      await expect(page.locator('#agent-title')).toBeFocused();
+      await expect(page.locator('#agent-step')).toHaveJSProperty('value', i + 2);
+    }
   }
   await expect(page.locator('#agent-progress')).toContainText('已记录');
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('kv-ai-uni-progress'))['agent-environments'])).toBe(true);
   await page.locator('#agent-reset').click();
   await expect(page.locator('#agent-number')).toHaveText('场景 1 / 4');
   await expect(page.locator('#agent-next')).toBeDisabled();
+});
+test('320px任务先出现，判断依据、转移示例与扩展练习可用键盘展开', async ({page}) => {
+  await page.setViewportSize({width:320,height:760});
+  await page.goto(url);
+  await expect(page.locator('#agent-title')).toBeInViewport();
+  await expect(page.locator('.task-prompt')).toContainText('核对三项');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  await page.locator('#concept-details > summary').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#concept-details')).toHaveJSProperty('open', true);
+  await expect(page.locator('#concept-details')).toContainText('同一状态和动作会有几个结果');
+  await page.locator('#agent-example-details > summary').focus();
+  await page.keyboard.press('Space');
+  await expect(page.locator('#agent-example-details')).toHaveJSProperty('open', true);
+  await expect(page.locator('#example-outcomes li')).toHaveCount(1);
+  await page.locator('#rational-behavior-details > summary').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#rational-behavior-details')).toHaveJSProperty('open', true);
+  await expect(page.locator('#rb-check')).toBeEnabled();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 test('修改答案撤销核对，存储失败可重试', async ({page}) => {
   await page.addInitScript(() => {

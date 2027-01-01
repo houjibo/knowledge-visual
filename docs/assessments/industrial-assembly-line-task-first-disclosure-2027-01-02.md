@@ -26,9 +26,9 @@
 - 工业流水线桌面/移动专项 24 项通过，覆盖默认折叠、条件与批次数摘要、预设选中状态、键盘展开、单步/运行、队列守恒、计时器、减少动态、320px、file 协议和两批次比较。
 - `npm run check` 通过，浏览器矩阵 5,856 项通过、16 项按发布条件跳过，430 页冒烟通过，11/11 发布浏览器回归组通过。
 - 互动证据完整性、静态检查、站点检查、Markdown 链接和 OpenSpec 严格验证均通过。
-- 提交 `0841dbd7c498a7cfb1c6ab7e742f1faacaf19659` 推送后， [Actions #53209556914](https://github.com/houjibo/knowledge-visual/actions/runs/53209556914) 七个作业全部成功，含发布、部署和公开站点验证。公开 `release-version.json` revision 与提交一致，`site_files_modified` 为 `false`；147 项资源标记由 Actions 发布验证通过。
+- 提交 `0841dbd7c498a7cfb1c6ab7e742f1faacaf19659` 推送后，[Actions #53209556914](https://github.com/houjibo/knowledge-visual/actions/runs/53209556914) 七个作业全部成功，含发布、部署和公开站点验证。归档提交 `a768414ee06152acb3b611b67c7c44bd184d2e90` 的 [Actions #53213559118](https://github.com/houjibo/knowledge-visual/actions/runs/53213559118) 也七项全部成功。最新公开 `release-version.json` revision 为 `a768414e`，`site_files_modified` 为 `false`；147 项资源标记由 Actions 发布验证通过。
 - 公开目标页、控制器和模型与本地 SHA-256 一致。页面 `26c18a35d3e1bbf0942c719e003b7fe0239051e2181d5f3a1e0cc7fbebe742ec`，控制器 `b04201dcac4fa5a526274a8be47ddb418b19b34f9da0fc3821f2801d40610894`，模型 `232a38ba0a90a75ee58acf1cdee2bfc30abc34c26b08b55781998e9c6d33ca45`。
-- 本机再次直接运行 147 项发布验证脚本时 TLS 握手超时，停止了后续重试。Actions 中相同验证步骤成功，公开 revision 和三个目标资源的直接下载哈希均核对通过。真实读屏听读与学习者试用尚未进行。
+- 本机再次直接运行 147 项发布验证脚本时遇 TLS 握手超时，停止了后续重试。两个 Actions 运行中的相同验证步骤成功，最新公开 revision 和三个目标资源的直接下载哈希均核对通过。真实读屏听读与学习者试用尚未进行。
 
 ## 未验收边界
 

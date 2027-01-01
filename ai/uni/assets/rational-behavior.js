@@ -1,6 +1,7 @@
 (function(){
   'use strict';
   const root=document.getElementById('rational-behavior');if(!root)return;
+  if(window.location.hash==='#'+root.id){const disclosure=root.closest('details');if(disclosure){disclosure.open=true;root.scrollIntoView({block:'start'});}}
   const el=id=>root.querySelector('#'+id),model=globalThis.KVRationalBehavior;
   if(!model){el('rb-status').textContent='案例模型未加载，暂时无法核对。';return;}
   const select=el('rb-case'),action=el('rb-action'),category=el('rb-category');

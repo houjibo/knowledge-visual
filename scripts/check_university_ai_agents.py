@@ -42,7 +42,7 @@ def check(review=None):
     assert r['turing_review'] == 'docs/assessments/university-ai-turing-test-2026-12-16.json'
     assert r['boundary'] == {'coverage_percentage':None,'student_attainment':False,
                               'other_units_reviewed':False,'shared_source_counted_once':True}
-    assert r['activity'] == {'scenarios':4,'answer_combinations':48,'browser_local':8,
+    assert r['activity'] == {'scenarios':4,'answer_combinations':48,'browser_local':10,
                              'browser_test':'tests/browser/university-ai-agent-environments.spec.js'}
     resources=lesson_resources(ROOT,PAGE)-{'ai/uni/assets/rational-behavior-model.js','ai/uni/assets/rational-behavior.js','ai/uni/assets/rational-behavior.css'}
     original=before_rational_behavior((ROOT/PAGE).read_text()).encode()

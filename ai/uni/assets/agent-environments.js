@@ -18,6 +18,7 @@
   function show() {
     const s = model.scenarios[index];
     document.getElementById('agent-number').textContent = `场景 ${index + 1} / ${model.scenarios.length}`;
+    document.getElementById('agent-step').value = index + 1;
     document.getElementById('agent-title').textContent = s.title;
     for (const key of ['state', 'observation', 'transition', 'policy']) {
       document.getElementById('agent-' + key).textContent = s[key];
