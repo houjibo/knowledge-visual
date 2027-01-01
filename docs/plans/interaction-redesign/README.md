@@ -2,7 +2,7 @@
 
 **先玩一局，再看原理。** 学生打开一个主题，先看到能动的对象和一个问题。点一下就看到结果，改一个条件就能再试，想知道原因时再展开公式。
 
-[打开跷跷板挑战](demo/lever.htm)　·　[交给 GPT 6 Luna](handoff.md)　·　[详细设计](design.md)　·　[证据与复现](audit.md)　·　[396 页优先级清单](queue.csv)　·　[最新第九十六轮扫描](checks/scan-results-2026-12-31-round96.json)　·　[第九十六轮队列](checks/queue-2026-12-31-round96.csv)
+[打开跷跷板挑战](demo/lever.htm)　·　[交给 GPT 6 Luna](handoff.md)　·　[详细设计](design.md)　·　[证据与复现](audit.md)　·　[396 页优先级清单](queue.csv)　·　[最新第九十七轮扫描](checks/scan-results-2027-01-01-round97.json)　·　[第九十七轮队列](checks/queue-2027-01-01-round97.csv)
 
 ![跷跷板挑战，先从三幅图中选一幅预测](images/start-1280.png)
 
@@ -273,3 +273,7 @@
 ## 2026-12-31 第九十六轮高中负责任发布侦查逐步解锁
 
 平台选择、发布前证据核验和撤回判断按前置条件逐步出现。320px 初态可见字符 973→237、最长段 90→31、页面高 3,530→942px，根级无横向溢出；三个选择项在 320×640 首屏可见。桌面与移动新旧专项 16 项通过。`npm run check` 全部通过，全量 Playwright 5,794 项通过、16 项按环境条件跳过，430 页冒烟通过，发布组 2,011/22/2/4/3 项通过。提交 `59de0c803124451bed6a1355ad312d8ecab55e1b` 的全站扫描覆盖 396 主题，根级溢出和未标记控件均为零，队列 C44/D63/E289，目标页进入 E 类第 179 位。原进度键、3/3 完成规则、错答订正、本地模拟和来源披露保持不变。Actions [#52983982001](https://github.com/houjibo/knowledge-visual/actions/runs/52983982001) 七个作业成功，公开 manifest revision `56358b4d`，147 项资源核验通过，目标页和四项依赖 SHA-256 与本地一致；320px 和 1280px 公网三阶段流程通过。细节见[评估记录](../../assessments/high-responsible-publishing-progressive-mission-2026-12-31.md)、[第九十六轮扫描](checks/scan-results-2026-12-31-round96.json)和[队列](checks/queue-2026-12-31-round96.csv)。
+
+## 2027-01-01 第九十七轮高中化学实验加餐任务按需展开
+
+五种主实验模式保持首态可用，探究过程和分离质量核对两项加餐改为独立原生折叠入口。320px 初态可见非空白字符 972→524，最长项 72→61，页面高度 3,789px→2,226px，根级无横向溢出。桌面/移动新旧专项 52 项通过，快捷链接和直接片段焦点路径重复验证 80 项通过。全站扫描 396 页，根级溢出与未标记自制控件均为零，队列 C43/D63/E290，本页在 E 类第 49 位。`npm run check` 全量浏览器 5,802 项通过、16 项跳过，430 页冒烟及发布组 2,015/22/2/4/3 项全部通过。Actions [#53067555539](https://github.com/houjibo/knowledge-visual/actions/runs/53067555539) 七个作业成功，公开 revision `21e3acc6`，147 项资源和目标页六项依赖 SHA-256 匹配，公网专项 8 项通过。细节见[化学实验评估记录](../../assessments/high-chemistry-experiment-supplemental-disclosures-2027-01-01.md)、[第九十七轮扫描](checks/scan-results-2027-01-01-round97.json)和[队列快照](checks/queue-2027-01-01-round97.csv)。真实手机、屏幕阅读器听读和学习者试用仍待核验。
