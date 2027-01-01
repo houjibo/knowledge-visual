@@ -108,6 +108,10 @@
     $('publish-status').textContent = `已在本页模拟发布版本 ${snapshot.version}；这份快照不会上传。现在修改草稿，比较已发布视图，再重新发布。`;
     $('publish-status').className = 'feedback success';
     maybeSave();
+    if (snapshot.version === 2) {
+      $('quiz-panel').hidden = false;
+      $('quiz-title').focus();
+    }
   }
 
   function checkQuestion(kind, answer, feedbackId, name) {

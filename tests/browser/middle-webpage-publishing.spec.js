@@ -24,6 +24,9 @@ async function answerBoth(page) {
 
 test('structured data changes draft preview and cannot execute typed HTML', async ({page}) => {
   await page.goto(topic);
+  await expect(page.locator('#data-inspector')).not.toHaveAttribute('open', '');
+  await page.locator('#data-inspector summary').click();
+  await expect(page.locator('#draft-data')).toBeVisible();
   await expect(page.locator('#draft-preview .preview-title')).toHaveText('校园科学展');
   await expect(page.locator('#published-empty')).toBeVisible();
   await page.locator('#publish-button').click();
@@ -48,15 +51,14 @@ test('structured data changes draft preview and cannot execute typed HTML', asyn
 
 test('two distinct local publication snapshots and both explanations earn completion', async ({page}) => {
   await page.goto(topic);
-  await page.getByRole('radio', {name: '浏览器电量、鼠标速度和屏幕亮度'}).check();
-  await page.locator('#check-data').click();
-  await expect(page.locator('#data-feedback')).toContainText('再看编辑区');
-  await page.getByRole('radio', {name: '立刻跟着草稿改变'}).check();
-  await page.locator('#check-timing').click();
-  await expect(page.locator('#timing-feedback')).toContainText('再比较');
+  await expect(page.locator('#quiz-panel')).toBeHidden();
   await page.locator('#draft-title').fill('校园科学展新安排');
   await page.locator('#publish-button').click();
   await expect(page.locator('#published-meta')).toContainText('版本 1');
+  await expect(page.locator('#quiz-panel')).toBeHidden();
+  await page.locator('#publish-button').click();
+  await expect(page.locator('#publish-status')).toContainText('相同');
+  await expect(page.locator('#quiz-panel')).toBeHidden();
   await expect(page.locator('#published-preview .preview-body')).toHaveText('用一张网页介绍科学展的活动与参观方式。');
   await page.locator('#draft-body').fill('周六可参观天文与机械模型。');
   await expect(page.locator('#draft-preview .preview-body')).toHaveText('周六可参观天文与机械模型。');
@@ -65,9 +67,18 @@ test('two distinct local publication snapshots and both explanations earn comple
   await page.locator('#publish-button').click();
   await expect(page.locator('#published-meta')).toContainText('版本 2');
   await expect(page.locator('#published-preview .preview-body')).toHaveText('周六可参观天文与机械模型。');
+  await expect(page.locator('#quiz-panel')).toBeVisible();
+  await expect(page.locator('#quiz-title')).toBeFocused();
+  await expect(page.locator('#quiz-title')).toHaveCSS('outline-width', '3px');
   await page.locator('#publish-button').click();
   await expect(page.locator('#publish-status')).toContainText('相同');
   await expect(page.locator('#round-status')).toContainText('2 个不同版本');
+  await page.getByRole('radio', {name: '浏览器电量、鼠标速度和屏幕亮度'}).check();
+  await page.locator('#check-data').click();
+  await expect(page.locator('#data-feedback')).toContainText('再看编辑区');
+  await page.getByRole('radio', {name: '立刻跟着草稿改变'}).check();
+  await page.locator('#check-timing').click();
+  await expect(page.locator('#timing-feedback')).toContainText('再比较');
   await answerBoth(page);
   await expect(page.locator('#progress-status')).toContainText('本机已记录完成');
   await page.reload();

@@ -24,6 +24,48 @@ def previous_catalog(raw):
 
 def previous_count(name,raw):
     text=raw.decode()
+    if name=='tests/browser/middle-webpage-publishing.spec.js' and '#data-inspector' in text:
+        # Reconstruct the test file before the task-first interaction update so
+        # the measurement evidence can retain its reviewed historical digest.
+        current=("  await expect(page.locator('#data-inspector')).not.toHaveAttribute('open', '');\n"
+                 "  await page.locator('#data-inspector summary').click();\n"
+                 "  await expect(page.locator('#draft-data')).toBeVisible();\n")
+        assert text.count(current)==1, 'webpage publishing data disclosure test changed'
+        text=text.replace(current,'')
+        current=("  await expect(page.locator('#quiz-panel')).toBeHidden();\n"
+                 "  await page.locator('#draft-title').fill('校园科学展新安排');\n")
+        previous=("  await page.getByRole('radio', {name: '浏览器电量、鼠标速度和屏幕亮度'}).check();\n"
+                  "  await page.locator('#check-data').click();\n"
+                  "  await expect(page.locator('#data-feedback')).toContainText('再看编辑区');\n"
+                  "  await page.getByRole('radio', {name: '立刻跟着草稿改变'}).check();\n"
+                  "  await page.locator('#check-timing').click();\n"
+                  "  await expect(page.locator('#timing-feedback')).toContainText('再比较');\n"
+                  "  await page.locator('#draft-title').fill('校园科学展新安排');\n")
+        assert text.count(current)==1, 'webpage publishing initial quiz history changed'
+        text=text.replace(current,previous)
+        current=("  await expect(page.locator('#quiz-panel')).toBeHidden();\n"
+                 "  await page.locator('#publish-button').click();\n"
+                 "  await expect(page.locator('#publish-status')).toContainText('相同');\n"
+                 "  await expect(page.locator('#quiz-panel')).toBeHidden();\n")
+        assert text.count(current)==1, 'webpage publishing duplicate first-version history changed'
+        text=text.replace(current,'')
+        current=("  await expect(page.locator('#quiz-panel')).toBeVisible();\n"
+                 "  await expect(page.locator('#quiz-title')).toBeFocused();\n"
+                 "  await expect(page.locator('#quiz-title')).toHaveCSS('outline-width', '3px');\n")
+        assert text.count(current)==1, 'webpage publishing quiz reveal assertions changed'
+        text=text.replace(current,'')
+        current=("  await page.getByRole('radio', {name: '浏览器电量、鼠标速度和屏幕亮度'}).check();\n"
+                 "  await page.locator('#check-data').click();\n"
+                 "  await expect(page.locator('#data-feedback')).toContainText('再看编辑区');\n"
+                 "  await page.getByRole('radio', {name: '立刻跟着草稿正文改变'}).check();\n"
+                 "  await page.locator('#check-timing').click();\n"
+                 "  await expect(page.locator('#timing-feedback')).toContainText('再比较');\n")
+        # The current assertion uses the original radio label, so restore the
+        # same block exactly as it appeared before the staged test update.
+        current=current.replace('草稿正文','草稿')
+        assert text.count(current)==2, 'webpage publishing wrong-answer placement changed'
+        position=text.rfind(current)
+        text=text[:position]+text[position+len(current):]
     if name=='tests/browser/high-algorithm-flowchart.spec.js' and "reveals representations and cases only as construction" in text:
         start=text.index("test('reveals representations and cases only as construction")
         end=text.index("test('corrupt progress remains intact",start)

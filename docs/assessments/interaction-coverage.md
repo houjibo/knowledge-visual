@@ -185,7 +185,7 @@
 - [交流方式选择实验室 · 初中计算机](../../computer/middle/online-learning-modes.html)
   - 桌面与移动验证四种任务条件、时间线与可行性、错误与修正、条件化结论、保存失败重试、目录搜索、加载就绪、320px 键盘、直接文件及发布子路径；真实在线活动、学习迁移、实机和整页屏幕阅读器仍待核。 [middle-online-learning-modes.spec.js](../../tests/browser/middle-online-learning-modes.spec.js)
 - [网页编辑与发布实验室 · 初中计算机](../../computer/middle/webpage-publishing.html)
-  - 桌面与移动视口核对结构化字段、草稿预览、模拟版本快照、理解检查和进度保存失败重试；包含 320px、键盘、file 直开及发布子路径。真实托管、公开发布和学习者迁移尚未验证。 [middle-webpage-publishing.spec.js](../../tests/browser/middle-webpage-publishing.spec.js)
+  - 桌面与移动视口核对结构化字段、按需展开数据、发布两版后显示理解题并移动焦点、快照和保存失败重试；包含 320px、键盘、file 直开及发布子路径。真实托管、公开发布和学习者迁移尚未验证。 [middle-webpage-publishing.spec.js](../../tests/browser/middle-webpage-publishing.spec.js)
 - [相邻交换排序实验室 · 小学计算机](../../computer/primary/adjacent-swap-sort.html)
   - 桌面与移动模拟视口验证五数相邻交换、第一轮预测、轮次与已就位区域、无交换早停、两类完成、连续/暂停、异常存储、搜索与进度、320px键盘、减少动态、file及发布子路径；真实设备、屏幕阅读器和真实学习者效果仍需后续核验。 [primary-computer-adjacent-swap-sort.spec.js](../../tests/browser/primary-computer-adjacent-swap-sort.spec.js)
 - [条件分支机器人 · 小学计算机](../../computer/primary/conditional-robot.html)
