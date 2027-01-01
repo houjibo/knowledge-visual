@@ -19,3 +19,7 @@
 ## Migration Plan
 
 不迁移用户进度。撤回变更时须保持控制器与两份课程摘要同步。
+
+## Validation
+
+[本机验证报告](../../../../docs/assessments/high-genai-snapshot-retry-2027-01-01.md)记录了三种屏宽的复现、未改选对照、修正、回归与验证边界。
