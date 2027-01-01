@@ -17,7 +17,7 @@
 - 控制器修正后，桌面和移动项目各 11 项专项测试通过，共 22/22。模型测试、跨页面课程资源哈希检查和交互覆盖索引检查通过。
 - `npm run check:static` 复跑通过，包括 430 个页面巡检、3666 个 Markdown 文件和 4782 个本地链接检查。严格 OpenSpec 校验 565 项通过。
 - 上一轮公开站点检查使用已部署的 `977fefcf`，桌面/移动 8 项通过、6 项按本机存储和文件环境跳过。该版本不包含本轮来源状态修正。
-- 首次全项目 Actions [#53091670858](https://github.com/houjibo/knowledge-visual/actions/runs/53091670858) 失败，测试把首次选择来源后的提示误判为残留警告，四个新增用例在桌面与移动均未走到核心断言。控制器现按是否曾通过核验显示相应提示。修正后桌面和移动专项 22/22 通过，后续全项目 Actions 与公开站点验收待再次提交推送。
+- 首次全项目 Actions [#53091670858](https://github.com/houjibo/knowledge-visual/actions/runs/53091670858) 失败，测试把首次选择来源后的提示误判为残留警告，四个新增用例在桌面与移动均未走到核心断言。控制器现按是否曾通过核验显示相应提示。
 
 ## 首次选择提示与旧重试复验
 
@@ -26,6 +26,12 @@
 - 在 `977fefcf` 的公开课程资源上回放新增的 8 项用例，桌面和移动各 4 项失败。其中 A、B 改错后仍能写入完成记录，改答后也未清除失败保存重试按钮。
 - 本机工作树用 `npx playwright test tests/browser/high-genai-responsible-use.spec.js tests/browser/high-genai-source-edits.spec.js --project=desktop --project=mobile --workers=1 --retries=0` 复验，使用独立本机端口，22 项全部通过。
 - 另用 320 和 1280 像素键盘操作分别覆盖两组来源，4 条误存路径降至 0 条，4 条重新判断、完成后再改答和刷新历史路径均通过。此结论以本机文件为准，不代表已上线。
+
+## 提交与公开核验
+
+- 修正提交 `4659defad5b0688bb3e8cf0f9acb73c863148af8` 的 Actions [#53094529608](https://github.com/houjibo/knowledge-visual/actions/runs/53094529608) 七个作业全部成功，包含静态检查、桌面和移动全量浏览器、构建、部署及公开发布验证。
+- 公开 manifest revision 为 `4659defad5b0688bb3e8cf0f9acb73c863148af8`，`site_files_modified` 为 `false`。目标 HTML、模型和控制器与本地文件逐字节一致。
+- 公网桌面/移动专项 16 项通过、6 项因本机文件和存储条件跳过，新增来源改答用例全部通过。独立全站脚本本机补验连续遇到 TLS 握手超时，Actions 内的公开发布验证已通过。
 
 ## 范围
 

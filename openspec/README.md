@@ -10,7 +10,7 @@
 
 [高中生成式 AI 负责任使用材料卡逐张核验](changes/archive/2027-01-01-high-genai-responsible-use-progressive-cards/proposal.md)把六类输入材料改为一次一张、显示进度并允许回看，六卡全部通过后才开放来源核验。Actions [#53087220146](https://github.com/houjibo/knowledge-visual/actions/runs/53087220146) 七个作业成功，公开 revision `977fefcf` 和 147 项资源核验通过，目标页与两个脚本 SHA-256 一致；公网专项 8 项通过、6 项按环境跳过。后续独立复核发现来源判断改答仍需撤销协作状态，见[复位评估](../docs/assessments/high-genai-source-verdict-edit-invalidation-2027-01-01.md)，源码修正待后续 Actions。
 
-[高中生成式 AI 来源判断改答状态复位](changes/invalidate-genai-source-edits/proposal.md)补充来源改答后撤销依赖结论、协作选择和过期重试的保护。本机专项 22/22、静态全检和严格 OpenSpec 已通过，本变更等待推送后的 Actions 与公开站点核验。
+[高中生成式 AI 来源判断改答状态复位](changes/archive/2027-01-01-invalidate-genai-source-edits/proposal.md)补充来源改答后撤销依赖结论、协作选择和过期重试的保护。本机专项 22/22、静态全检和严格 OpenSpec 已通过。Actions [#53094529608](https://github.com/houjibo/knowledge-visual/actions/runs/53094529608) 七项成功，公开 revision `4659defa`，目标页及两个脚本逐字节一致；公网专项 16 项通过、6 项按环境跳过。
 
 [初中一次函数后续挑战按需展开](changes/archive/2026-12-31-middle-linear-function-progressive-disclosure/proposal.md)保留坐标系直接任务，将情境函数、描点和方程点坐标三个后续实验改为原生默认折叠挑战。全站 396 页扫描无根级溢出和未标记控件；全量 Playwright 5,772 项通过、16 项跳过。Actions [#52873734507](https://github.com/houjibo/knowledge-visual/actions/runs/52873734507) 七个作业成功，公开目标页和 13 项资源字节一致，桌面/移动键盘专项各 1 项通过。真实设备、完整读屏听读和学习者试用仍待核。
 
