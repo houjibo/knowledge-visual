@@ -8,7 +8,9 @@
 
 等容和等压轨迹检查现使用 Playwright `expect.poll` 采集画布，直到对应几何跨度达到阈值。页面交互和 Canvas 实现保持不变。桌面与移动各重复运行 10 次，共 160 项通过。
 
-此修正只调整浏览器断言的等待条件。Actions #1068 因桌面测试失败而跳过发布，修正提交后的工作流和公开部署结果仍需单独核验。
+此修正只调整浏览器断言的等待条件。Actions #1068 因桌面测试失败而跳过发布。修正提交 `674775a1869de370dd6d1bacb0f321db08201b4c` 的 Actions [#1069](https://github.com/houjibo/knowledge-visual/actions/runs/53075973281) 七个作业全部成功，桌面/移动全量测试、部署资源校验和公网学习路径回归均通过。公开 `release-version.json` 的 revision 与该提交一致，且 `site_files_modified=false`。
+
+独立重复运行发布资源校验时遇到 TLS 握手超时，已停止重复请求。Actions 的发布资源校验作业已成功，另直接读取公开 manifest 确认 revision 一致。
 
 ## 未覆盖范围
 
