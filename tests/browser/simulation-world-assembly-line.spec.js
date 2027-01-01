@@ -9,6 +9,10 @@ const topic = process.env.KV_PUBLISHED_BASE_URL
 async function step(page, count = 1) {
   for (let i = 0; i < count; i++) await page.locator('#step-button').click();
 }
+async function openDetails(page, selector) {
+  const details = page.locator(selector);
+  if (!(await details.evaluate(element => element.open))) await details.locator('summary').click();
+}
 async function elapsed(page, time) {
   await expect(page.locator('#elapsed-time')).toHaveText(String(time));
   await expect(page.locator('#assembly-scene')).toHaveAttribute('data-time', String(time));
@@ -36,6 +40,13 @@ test('默认暂停且八件编号唯一，单步能观察队列和同秒转站',
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.goto(topic);
+  await expect(page.locator('#settings-details')).not.toHaveJSProperty('open', true);
+  await expect(page.locator('#review-details')).not.toHaveJSProperty('open', true);
+  await expect(page.locator('#condition-summary')).toHaveText('切割 2 · 装配 5 · 质检 2 秒/件');
+  await expect(page.locator('#default-preset')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#balanced-preset')).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('#default-preset')).toBeVisible();
+  await expect(page.locator('#step-button')).toBeVisible();
   await expect(page.locator('#run-button')).toHaveAttribute('aria-pressed', 'false');
   await elapsed(page, 0);
   await expect(page.locator('#pending-count')).toHaveText('7');
@@ -89,6 +100,8 @@ test('改善装配后整批20秒，对照保留完整条件并省24秒', async (
   await page.clock.runFor(22000);
   await page.locator('#balanced-preset').click();
   await elapsed(page, 0);
+  await expect(page.locator('#balanced-preset')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#default-preset')).toHaveAttribute('aria-pressed', 'false');
   await expect(page.locator('#cut-time')).toHaveValue('2');
   await expect(page.locator('#assembly-time')).toHaveValue('2');
   await expect(page.locator('#quality-time')).toHaveValue('2');
@@ -100,6 +113,8 @@ test('改善装配后整批20秒，对照保留完整条件并省24秒', async (
   await elapsed(page, 20);
   await expect(page.locator('#previous-completed-time')).toContainText('44');
   await expect(page.locator('#last-completed-time')).toContainText('20');
+  await openDetails(page, '#review-details');
+  await expect(page.locator('#review-summary')).toHaveText('批次复盘 · 2 次完整运行');
   await expect(page.locator('#comparison-result')).toContainText('24');
   const earlierConditions = await page.locator('#previous-completed-times').innerText();
   const recentConditions = await page.locator('#last-completed-times').innerText();
@@ -107,6 +122,7 @@ test('改善装配后整批20秒，对照保留完整条件并省24秒', async (
   expect(recentConditions).toMatch(/2\s*\/\s*2\s*\/\s*2/);
   expect(parseFloat(await page.locator('#theoretical-rate').innerText())).toBe(30);
   expect(parseFloat(await page.locator('#batch-rate').innerText())).toBe(24);
+  await openDetails(page, '#settings-details');
   await page.locator('#assembly-time').selectOption('6');
   await step(page, 3);
   await page.locator('#rerun-button').click();
@@ -118,6 +134,7 @@ test('改善装配后整批20秒，对照保留完整条件并省24秒', async (
 
 test('所有1秒工位不会同秒跨越两站，首件3秒及整批10秒', async ({page}) => {
   await page.goto(topic);
+  await openDetails(page, '#settings-details');
   for (const selector of ['#cut-time','#assembly-time','#quality-time']) await page.locator(selector).selectOption('1');
   await step(page, 1);
   await expect(page.locator('#assembly-workpiece .part')).toHaveAttribute('data-item-id', '1');
@@ -137,6 +154,7 @@ test('所有1秒工位不会同秒跨越两站，首件3秒及整批10秒', asyn
 test('瓶颈可移到切割或质检，各控件绑定正确工位且下游排队可见', async ({page}) => {
   await page.clock.install();
   await page.goto(topic);
+  await openDetails(page, '#settings-details');
   await page.locator('#cut-time').selectOption('6');
   await page.locator('#assembly-time').selectOption('2');
   await page.locator('#quality-time').selectOption('1');
@@ -182,11 +200,14 @@ test('暂停恢复和手动步进不会产生重叠计时器', async ({page}) =>
 test('每个工位参数和示例变更均清零暂停，重跑保留当前参数', async ({page}) => {
   await page.clock.install();
   await page.goto(topic);
+  await openDetails(page, '#settings-details');
   for (const selector of ['#cut-time','#assembly-time','#quality-time']) {
     await page.locator('#run-button').click();
     await page.clock.runFor(1000);
     await page.locator(selector).selectOption('6');
     await elapsed(page, 0);
+    await expect(page.locator('#default-preset')).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('#balanced-preset')).toHaveAttribute('aria-pressed', 'false');
     await expect(page.locator('#run-button')).toHaveAttribute('aria-pressed','false');
     await page.clock.runFor(2000);
     await elapsed(page, 0);
@@ -255,11 +276,19 @@ test('320px可读可操作，模型边界和概念依据可查看', async ({page
   await page.setViewportSize({width:320,height:844});
   await page.goto(topic);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
-  for (const id of ['#cut-time','#assembly-time','#quality-time','#step-button','#run-button']) await expect(page.locator(id)).toBeVisible();
+  await expect(page.locator('#settings-details')).not.toHaveJSProperty('open', true);
+  await expect(page.locator('#review-details')).not.toHaveJSProperty('open', true);
+  await expect(page.locator('#condition-summary')).toHaveText('切割 2 · 装配 5 · 质检 2 秒/件');
+  for (const id of ['#default-preset','#balanced-preset','#step-button','#run-button']) await expect(page.locator(id)).toBeVisible();
+  await page.locator('#settings-details > summary').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#settings-details')).toHaveJSProperty('open', true);
+  await expect(page.locator('#assembly-time')).toBeVisible();
   await page.locator('#assembly-time').focus();
   await page.keyboard.press('4');
   await page.keyboard.press('Tab');
   await expect(page.locator('#assembly-time')).toHaveValue('4');
+  await expect(page.locator('#condition-summary')).toHaveText('切割 2 · 装配 4 · 质检 2 秒/件');
   await page.getByText('模型假设、逐秒规则与概念依据', {exact:true}).click();
   await expect(page.locator('details.notes')).toContainText('不包含运输耗时');
   await expect(page.locator('a[href="https://www.lean.org/lexicon-terms/cycle-time/"]')).toBeVisible();

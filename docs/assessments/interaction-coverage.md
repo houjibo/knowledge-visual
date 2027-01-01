@@ -887,7 +887,7 @@
   - 测验重复计分、四题通关、刷新目录与写入失败；未覆盖整页探究和计算。 [science-quiz-topics.spec.js](../../tests/browser/science-quiz-topics.spec.js)
   - 温度边界与简化假设、动画暂停恢复及单道练习反馈；云雨生成非定量模型，未覆盖全部科学内容。 [water-cycle.spec.js](../../tests/browser/water-cycle.spec.js)
 - [工业流水线模拟 · 模拟世界](../../simulation-world/assembly-line.html)
-  - 桌面与移动视口验证工业场景查找、八件编号守恒、同步加工与排队、44秒/20秒对照、产能口径、参数和计时器隔离、键盘与减少动态、320px、file协议及无学科进度；真实设备、屏幕阅读器和真实产线适用性尚未全面验收。 [simulation-world-assembly-line.spec.js](../../tests/browser/simulation-world-assembly-line.spec.js)
+  - 桌面与移动视口验证瓶颈/均衡预设和单步/运行首态、默认收起的三站参数与复盘区、实时条件/完整批次摘要及 aria-pressed 预设状态；另覆盖八件编号守恒、同步加工与排队、44秒/20秒对照、产能口径、参数和计时器隔离、Enter/Space、320px、file协议及无学科进度。真实设备、屏幕阅读器听读和真实产线适用性尚未全面验收。 [simulation-world-assembly-line.spec.js](../../tests/browser/simulation-world-assembly-line.spec.js)
 - [皮带与带轮模拟 · 模拟世界](../../simulation-world/belt-pulley.html)
   - 桌面与移动视口检查目录搜索、无打滑轮径比及快慢旋向预测、开口/交叉带路、90度步进、打滑边界、计时器与动态偏好暂停、file直开、320px键盘及发布子路径；真实设备、屏幕阅读器与工程适用性未验收。 [simulation-world-belt-pulley.spec.js](../../tests/browser/simulation-world-belt-pulley.spec.js)
 - [凸轮送料与工厂节拍模拟 · 模拟世界](../../simulation-world/cam-factory.html)

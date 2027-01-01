@@ -45,6 +45,8 @@
   function conditions(times) { return `${times.join(' / ')} 秒/件（切割 / 装配 / 质检）`; }
 
   function renderComparison() {
+    const completedRuns = Number(Boolean(previousCompleted)) + Number(Boolean(lastCompleted));
+    put('review-summary', completedRuns ? `批次复盘 · ${completedRuns} 次完整运行` : '批次复盘 · 尚无完整运行');
     put('previous-completed-time', previousCompleted ? previousCompleted.duration : '—');
     put('last-completed-time', lastCompleted ? lastCompleted.duration : '—');
     put('previous-completed-times', previousCompleted ? conditions(previousCompleted.times) : '尚无完整记录');
@@ -63,6 +65,9 @@
 
   function render() {
     const metrics = Model.getMetrics(state);
+    put('condition-summary', `切割 ${state.times[0]} · 装配 ${state.times[1]} · 质检 ${state.times[2]} 秒/件`);
+    document.getElementById('default-preset').setAttribute('aria-pressed', String(state.times.join('/') === '2/5/2'));
+    document.getElementById('balanced-preset').setAttribute('aria-pressed', String(state.times.every(time => time === 2)));
     scene.dataset.time = String(state.time);
     scene.dataset.running = String(timer !== null);
     scene.dataset.completed = String(metrics.completedCount);
