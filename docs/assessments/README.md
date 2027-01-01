@@ -1,4 +1,4 @@
-[工业流水线首态任务优先与复盘按需展开](industrial-assembly-line-task-first-disclosure-2027-01-02.md)保留两种示例、单步/运行和队列状态，将自定义参数与批次复盘收进默认折叠区。320px 初态字符减少 41.5%，最长项减少 40.9%，页面高度减少 26.1%；专项 24 项和模型测试通过。全量浏览器 5,856 项通过、16 项按配置跳过，430 页冒烟和 11 组发布回归通过。Actions、公开部署与字节核验待核。
+[工业流水线首态任务优先与复盘按需展开](industrial-assembly-line-task-first-disclosure-2027-01-02.md)保留两种示例、单步/运行和队列状态，将自定义参数与批次复盘收进默认折叠区。320px 初态字符减少 41.5%，最长项减少 40.9%，页面高度减少 26.1%；专项 24 项和模型测试通过。全量浏览器 5,856 项通过、16 项按配置跳过，430 页冒烟和 11 组发布回归通过。Actions [#53209556914](https://github.com/houjibo/knowledge-visual/actions/runs/53209556914) 七个作业成功，公开 revision `0841dbd7`、147 项资源与目标页和两个依赖 SHA-256 一致。本机完整发布验证遭遇 TLS 握手超时，详见[评估记录](industrial-assembly-line-task-first-disclosure-2027-01-02.md)。
 
 [高中查找策略任务优先与参数按需展开](high-search-strategies-progressive-disclosure-2027-01-02.md)将预测和查找操作置于首态，把参数及挑战明细改为原生折叠区并显示动态条件与进度。320px 初态字符减少 36.0%，最长项减少 43.6%，页面高度减少 29.9%；修正版 [Actions #53199037737](https://github.com/houjibo/knowledge-visual/actions/runs/53199037737) 全部作业成功，公开 manifest revision 与提交 `88b8eb17` 一致，147 项资源验收通过，目标 HTML、控制器和模型哈希一致。真实读屏、学习者试用待核。
 
