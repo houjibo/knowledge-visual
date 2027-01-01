@@ -285,4 +285,4 @@
 
 ## 2027-01-01 第九十九轮初中网页编辑与发布任务优先
 
-网页编辑页将 JSON 结构改为按需展开，并在两个不同快照发布后才显示理解检查，随后聚焦题目标题。320px 初态字符 897→473，最长可见项 79→34，页面高度 3,633px→2,393px，宽度保持 320px。桌面/移动专项 12 项通过。以上仅复测本页，其他 395 个主题沿用第九十八轮同环境数据，没有生成新的全站扫描快照。数据模型、完成门槛、存储键和模拟发布边界不变。变更方案见[OpenSpec](../../../openspec/changes/middle-webpage-publishing-task-first/proposal.md)，证据与剩余验收项见[评估记录](../../assessments/middle-webpage-publishing-task-first-2027-01-01.md)。仓库全量 `npm run check` 通过，Actions 和公开站点核验待完成。
+网页编辑页将 JSON 结构改为按需展开，并在两个不同快照发布后才显示理解检查，随后聚焦题目标题。320px 初态字符 897→473，最长可见项 79→34，页面高度 3,633px→2,393px，宽度保持 320px。桌面/移动专项 12 项通过。以上仅复测本页，其他 395 个主题沿用第九十八轮同环境数据，没有生成新的全站扫描快照。数据模型、完成门槛、存储键和模拟发布边界不变。变更方案见[OpenSpec](../../../openspec/changes/archive/2027-01-01-middle-webpage-publishing-task-first/proposal.md)，证据与剩余验收项见[评估记录](../../assessments/middle-webpage-publishing-task-first-2027-01-01.md)。仓库全量 `npm run check` 通过；Actions [#1075](https://github.com/houjibo/knowledge-visual/actions/runs/53105359783) 七项成功，公开 revision 与提交一致，目标页和两个脚本字节匹配，公网专项 6 项通过、6 项按条件跳过。

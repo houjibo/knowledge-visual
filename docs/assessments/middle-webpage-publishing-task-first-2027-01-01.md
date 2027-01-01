@@ -38,4 +38,13 @@
 - `tests/browser/middle-webpage-publishing.spec.js` 桌面与移动共 12 项通过。
 - `npm run check:static` 通过，含静态模型与课程证据检查、430 页检查、3671 个 Markdown 文件和 4790 条本地链接。严格 OpenSpec 检查包含本轮未归档变更，565 项通过。
 - 完整 `npm run check` 退出 0，主浏览器矩阵、页面加载冒烟和发布浏览器组均通过。
-- Actions、公开 manifest 与目标资源 SHA-256 核验结果将在发布后补记。
+- 提交 `efe4e054b14b5a22d824173287f0854293ea5590` 已推送至 `main`。GitHub Actions [#1075](https://github.com/houjibo/knowledge-visual/actions/runs/53105359783) 七项作业全部成功，包含桌面/移动主矩阵、构建、部署和 verify-deployment。
+- 公开 `release-version.json` revision 为 `efe4e054b14b5a22d824173287f0854293ea5590`，`site_files_modified=false`。目标页与控制器、模型脚本的本地和公开 SHA-256 一致。
+
+| 公开资源 | SHA-256 |
+|---|---|
+| `computer/middle/webpage-publishing.html` | `9fa77e7433578f3e990b42c19fd84dbe9c53fbe94f0f08dbd9381ebb6b75ed73` |
+| `computer/middle/assets/webpage-publishing.js` | `d238fedfb7334dd81d453e673b29ef9f32d225201bcf9f8b17f1ba6506f5b956` |
+| `computer/middle/assets/webpage-publishing-model.js` | `0f0fd6f51df12ad9f2b2f6bc74306e9368d886c586d4ae332c73334b0957bde1` |
+
+- 公开桌面/移动专项 12 项中 6 项通过、6 项按发布环境跳过。跳过项覆盖本地文件访问、故障注入和本机课程目录，快照/测验路径均在公网运行。
