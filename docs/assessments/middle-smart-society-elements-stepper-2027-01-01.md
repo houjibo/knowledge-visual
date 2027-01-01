@@ -6,7 +6,7 @@
 
 系统映射模型、后续五个边界案例、自主可控判断、课程完成键、存储重试和本地合成数据边界保持不变。没有保存逐项答案或新增进度键。
 
-设计记录见[OpenSpec 变更](../../openspec/changes/middle-smart-society-element-stepper/proposal.md)、[设计](../../openspec/changes/middle-smart-society-element-stepper/design.md)和[任务表](../../openspec/changes/middle-smart-society-element-stepper/tasks.md)。
+设计记录见[已归档 OpenSpec 变更](../../openspec/changes/archive/2027-01-02-middle-smart-society-element-stepper/proposal.md)、[设计](../../openspec/changes/archive/2027-01-02-middle-smart-society-element-stepper/design.md)和[任务表](../../openspec/changes/archive/2027-01-02-middle-smart-society-element-stepper/tasks.md)。
 
 ## 首态测量
 
@@ -32,7 +32,7 @@
 - OpenSpec 严格校验 567 项通过。Markdown 链接检查覆盖 3,702 个文件和 4,834 个本地链接。交互覆盖索引与页面盘点均保持同步。
 - 页面和专项测试被较早的学习历史评估按哈希留档。校验器在比对历史时先撤销本轮页面与测试改动，以继续验证历史原值；历史评估没有改写。
 
-远端 Actions 与本轮公开页面哈希校验待本轮提交部署后完成。
+提交 `523e79fc` 的 Actions [#53160081408](https://github.com/houjibo/knowledge-visual/actions/runs/53160081408) 中核心检查、桌面和移动回归均成功。该提交部署任务因 main 已前进到 `68789e4d` 而跳过。公开 manifest 现为 `68789e4d95ccc6f5a0e4488b8188d84eca988cd2`，`site_files_modified:false`。智慧社会页、共享模型和进度/样式依赖均与本地 SHA-256 匹配。它与第 105 轮训练/测试页合并执行的公网专项共 14 项通过、6 项按条件跳过，其中本页专项为 4 项通过、6 项跳过。具体发布和哈希记录见[第 105 轮评估](high-ai-training-test-result-disclosure-2027-01-01.md)。
 
 ## 未验收边界
 

@@ -14,4 +14,4 @@
 
 - [x] 3.1 更新交互证据、全站扫描、队列快照和页面评估记录，并验证生成索引与页面盘点保持一致。
 - [x] 3.2 运行相关模型检查、OpenSpec 严格校验和完整 `npm run check`。
-- [ ] 3.3 推送后核验 Actions、公开 manifest、目标页与脚本哈希，再归档 OpenSpec。
+- [x] 3.3 推送后核验 Actions、公开 manifest、目标页与脚本哈希，再归档 OpenSpec。

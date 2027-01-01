@@ -14,4 +14,4 @@
 
 - [x] 3.1 更新全站扫描、队列、评估记录和历史页面哈希适配。
 - [x] 3.2 运行既有模型、相关浏览器回归、OpenSpec 严格检查和完整 `npm run check`。
-- [ ] 3.3 推送后核验 Actions、公开 manifest、目标页面和资源哈希及公网专项，再归档 OpenSpec。
+- [x] 3.3 推送后核验 Actions、公开 manifest、目标页面和资源哈希及公网专项，再归档 OpenSpec。

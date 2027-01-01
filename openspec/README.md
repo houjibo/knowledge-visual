@@ -174,3 +174,10 @@
 [大学复变函数先预测后观察](changes/archive/2026-12-30-university-complex-analysis-task-first-controls/proposal.md)完成桌面/移动 12 项和 DOM 读序复核，修正映射练习状态判定。Actions #52692051455 七个作业通过，公开 revision `e7642583`，复变函数页 41,925 字节且 SHA-256 与提交一致。
 
 [大学原子核物理先预测后操作](changes/archive/2026-12-30-university-nuclear-task-first-controls/proposal.md)完成桌面/移动 14 项，先前首发检查发现的风险索引过期已在 `e7642583` 修复。Actions #52692051455 七个作业通过，公开 revision `e7642583`，核物理页 40,813 字节且 SHA-256 与提交一致。
+
+[初中智慧社会系统六要素逐项匹配](changes/archive/2027-01-02-middle-smart-society-element-stepper/proposal.md)完成首态简化、逐题反馈和系统边界解锁。提交 `523e79fc` 的核心、桌面和移动检查成功。该旧提交部署被当前 main 保护跳过，随提交 `68789e4d` 公开后，智慧社会页及脚本哈希一致，相关公网组合回归 14 项通过、6 项按条件跳过。
+
+[高中训练/测试结果按需展开](changes/archive/2027-01-02-high-ai-training-test-result-disclosure/proposal.md)保留图表、阈值和测试标签揭示边界，并将逐项样本与说明收进原生详情。桌面/移动专项 16 项、全量检查通过。Actions [#53164932816](https://github.com/houjibo/knowledge-visual/actions/runs/53164932816) 的检查、构建、部署和部署核验成功。公开 manifest revision `68789e4d`，训练/测试页和共享依赖 SHA-256 与本地一致，公网专项 10 项通过。
+
+
+[小学条件分支机器人路线提示按需展开](changes/archive/2027-01-02-primary-condition-robot-guidance-disclosure/proposal.md)以短挑战保留首屏任务，把可选路线和重置提示放入原生详情。320px 首态字符 832→663、最长项 85→44、页面高度 2554→2343px。桌面/移动回归38项通过，Actions [#53169404730](https://github.com/houjibo/knowledge-visual/actions/runs/53169404730) 所有作业成功，公开目标页面 SHA-256 匹配本地，公网专项8项通过。

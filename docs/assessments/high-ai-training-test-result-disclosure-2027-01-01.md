@@ -4,7 +4,7 @@
 
 训练与测试实验保留图表、阈值、训练指标和查看留出测试结果的操作。八条训练样本、测试逐项结果以及结果解释分别放入默认关闭的原生详情。首次明确查看测试集后，逐项样本详情自动打开，便于对照预测和真实标签。测试真实标签与测试指标仍只由原有查看按钮揭示。
 
-样本、分类算法、准确率、学习进度和完成条件保持不变。改动只影响 `ai/high/train-test-generalization.html` 的呈现方式和相应浏览器回归。完整设计见[OpenSpec 提案](../../openspec/changes/high-ai-training-test-result-disclosure/proposal.md)、[设计记录](../../openspec/changes/high-ai-training-test-result-disclosure/design.md)和[任务表](../../openspec/changes/high-ai-training-test-result-disclosure/tasks.md)。
+样本、分类算法、准确率、学习进度和完成条件保持不变。改动只影响 `ai/high/train-test-generalization.html` 的呈现方式和相应浏览器回归。完整设计见[已归档 OpenSpec 提案](../../openspec/changes/archive/2027-01-02-high-ai-training-test-result-disclosure/proposal.md)、[设计记录](../../openspec/changes/archive/2027-01-02-high-ai-training-test-result-disclosure/design.md)和[任务表](../../openspec/changes/archive/2027-01-02-high-ai-training-test-result-disclosure/tasks.md)。
 
 ## 首态测量
 
@@ -28,7 +28,9 @@
 - `node tests/release-browser-groups.test.js`、交互覆盖索引生成与检查通过。专项已加入移动发布浏览器回归。
 - 本地全量 `npm run check` 通过。桌面/移动 Playwright 5,838 项通过、16 项按环境跳过，430 页发布包冒烟通过，九个发布浏览器组均通过，组内数量为 2,035/22/2/4/3/8/4/5/5。
 - `openspec validate --all --strict` 通过，567 项通过。Markdown 链接检查覆盖 3,707 个文件及 4,845 个本地链接。交互覆盖索引、页面盘点和 `git diff --check` 均通过。
-- 推送后 Actions、公开 manifest、目标页面哈希和公网专项待核验。
+- Actions [#53164932816](https://github.com/houjibo/knowledge-visual/actions/runs/53164932816) 的核心检查、桌面/移动回归、构建、部署和部署核验全部成功。公开 manifest revision 为 `68789e4d95ccc6f5a0e4488b8188d84eca988cd2`，`site_files_modified:false`。
+- 公开专项 `KV_PUBLISHED_BASE_URL=https://houjibo.github.io/knowledge-visual/ npx playwright test tests/browser/high-ai-train-test-progressive-disclosure.spec.js --reporter=line` 桌面与移动 10 项全部通过。与智慧社会专项组合执行时共 14 项通过、6 项按环境跳过。
+- 训练/测试页及共享依赖的本地/公网 SHA-256 完全一致。训练/测试页为 `eb6a67b0609d779693acaeaae96a8ba4601dc1564d1bfafab35ae8b55b85c4ac`，`assets/js/subject-progress.js` 为 `47c513e8288190a4058eb4155118b0de438dae8fd5c45a207b2b04c47a620307`，`assets/css/subject-learning.css` 为 `8274e77992fa19caf8750d9402e2af30f90f7f87da3ea8fd71372e149e926781`。
 
 ## 未验收边界
 
