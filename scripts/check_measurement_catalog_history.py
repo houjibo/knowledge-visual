@@ -24,6 +24,15 @@ def previous_catalog(raw):
 
 def previous_count(name,raw):
     text=raw.decode()
+    if name=='tests/browser/high-network-assembly.spec.js' and "{name: '网络组装实验室'}" in text:
+        # Reconstruct the browser spec before controls were moved into the
+        # advanced-settings disclosure and the compact hero title was introduced.
+        current="{name: '网络组装实验室'}"
+        assert text.count(current)==2, 'network assembly compact-title assertions changed'
+        text=text.replace(current,"{name: '小型网络组装与带宽实验室'}")
+        current="  await page.locator('#link-settings summary').click();\n"
+        assert text.count(current)==2, 'network assembly settings disclosure test adapters changed'
+        text=text.replace(current,'')
     if name=='tests/browser/middle-webpage-publishing.spec.js' and '#data-inspector' in text:
         # Reconstruct the test file before the task-first interaction update so
         # the measurement evidence can retain its reviewed historical digest.

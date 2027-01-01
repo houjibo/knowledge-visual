@@ -143,6 +143,7 @@
       showFeedback('experiment-status', '当前配置下至少一台终端不可达。请检查链路并重新核验网络。', 'error');
       return;
     }
+    byId('topology-details').open = true;
     if (access === 'wifi') {
       wifiResult = result;
       done.wifi = true;
@@ -170,6 +171,7 @@
     if (result.allReachable) {
       done.network = true;
       showFeedback('network-status', '两台终端都存在通往服务端的完整路径。继续预测 Wi-Fi 笔记本的瓶颈。', 'success');
+      byId('topology-details').open = true;
     } else {
       done.network = false;
       const unreachable = Object.entries(result.clients).filter(([, state]) => !state.reachable)
@@ -177,6 +179,11 @@
       showFeedback('network-status', `仍有终端不可达：${unreachable.join('；')}。接通缺失链路后重新核验。`, 'error');
     }
     renderSteps();
+    if (result.allReachable) {
+      const next = byId('predict-title');
+      next.focus({preventScroll: true});
+      next.scrollIntoView({block: 'nearest'});
+    }
   }
 
   function checkPrediction() {

@@ -52,9 +52,10 @@ test('assembles routes, gates simulation behind prediction and compares shared t
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(topic);
-  await expect(page.getByRole('heading', {name: '小型网络组装与带宽实验室'})).toBeVisible();
+  await expect(page.getByRole('heading', {name: '网络组装实验室'})).toBeVisible();
   await expect(page.locator('#run-wifi')).toBeDisabled();
   await connectNetwork(page);
+  await page.locator('#link-settings summary').click();
   await page.locator('#link-ap').uncheck();
   await page.locator('#check-network').click();
   await expect(page.locator('#network-status')).toContainText('笔记本（交换机—无线接入点上联断开）');
@@ -86,6 +87,7 @@ test('changing a link rate invalidates stale predictions and both simulation sna
   await connectNetwork(page);
   await predictWifiBottleneck(page);
   await page.locator('#run-wifi').click();
+  await page.locator('#link-settings summary').click();
   await page.locator('#rate-wifi').selectOption('2');
   await expect(page.locator('#run-wifi')).toBeDisabled();
   await expect(page.locator('#laptop-wifi-result')).toHaveText('尚未运行');
@@ -144,7 +146,7 @@ test('320px keyboard use stays inside viewport', async ({page}) => {
 test('direct file open and release subpath load the model and primary interaction', async ({page}) => {
   test.skip(!!process.env.KV_PUBLISHED_BASE_URL, '公网专项不打开本机文件或临时发布服务器');
   await page.goto(pathToFileURL(resolve(__dirname, '../../computer/high/network-assembly.html')).href);
-  await expect(page.getByRole('heading', {name: '小型网络组装与带宽实验室'})).toBeVisible();
+  await expect(page.getByRole('heading', {name: '网络组装实验室'})).toBeVisible();
   await page.locator('#link-wan').check();
   await page.locator('#check-network').click();
   await expect(page.locator('#network-status')).toContainText('两台终端都存在');
