@@ -157,7 +157,7 @@
 - [负责任发布与传播实验室 · 高中计算机](../../computer/high/responsible-publishing.html)
   - 桌面与移动验证虚构节水成果发布任务下的平台按需求选用、发布前来源/隐私/授权/权限四项检查与问题稿拦截、撤回原件与已转发副本的传播边界、无真实发布与外部请求、损坏/拒写进度恢复、首页搜索与主题计数、320px键盘、文件直开和发布子路径；平台与稿件为本地脚本而非真实平台，受控真实平台、真实传播后果、学习者迁移和整页屏幕阅读器未验收；四阶段任务优先、原生进度条与阶段提示、错答可重试但不计进度、解锁后键盘焦点迁移及320px初态。 [high-responsible-publishing.spec.js](../../tests/browser/high-responsible-publishing.spec.js)、[high-responsible-publishing-progressive-mission.spec.js](../../tests/browser/high-responsible-publishing-progressive-mission.spec.js)
 - [查找策略对照实验室 · 高中计算机](../../computer/high/search-strategies.html)
-  - 桌面与移动模拟视口验证7/15项顺序与二分逐步比较、候选排除、首位与靠后反转、未找到规模对照、乱序阻止、四组预测与前提完成、计时器、异常存储、搜索和高中进度、320px键盘、减少动态、file及发布子路径；真实设备、屏幕阅读器和学习者效果仍待核验。 [high-computer-search-strategies.spec.js](../../tests/browser/high-computer-search-strategies.spec.js)
+  - 桌面与移动模拟视口验证任务优先首态、默认收起的参数与挑战区、动态条件/0至5项挑战摘要、Enter/Space展开和320px键盘路径；并覆盖7/15项顺序与二分逐步比较、候选排除、首位与靠后反转、未找到规模对照、乱序阻止、四组预测与前提完成、计时器、异常存储、搜索和高中进度、减少动态、file及发布子路径。真实设备、完整屏幕阅读器听读和学习者效果仍待核验。 [high-computer-search-strategies.spec.js](../../tests/browser/high-computer-search-strategies.spec.js)
 - [二进制像素工坊 · 初中计算机](../../computer/middle/binary-pixels.html)
   - 桌面与移动浏览器验证两个独立学科入口、旧主题地址跳转、四个首批主题的核心计算、正确/错误反馈、完成记录或存储失败、重置、键盘操作、旧进度迁移及 320px 窄屏；标准课程覆盖、真实设备和整页屏幕阅读器仍未验收。 [split-subjects-learning.spec.js](../../tests/browser/split-subjects-learning.spec.js)
 - [身份与保密实验室 · 初中计算机](../../computer/middle/identity-encryption.html)

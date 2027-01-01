@@ -31,6 +31,7 @@
     stepButton.disabled = state.done;
     playButton.disabled = state.done || timer !== null;
     pauseButton.disabled = timer === null;
+    pauseButton.hidden = timer === null;
     predictionSelect.disabled = state.order === 'shuffled' || state.ticks > 0;
   }
   function cardState(side, index) {
@@ -123,6 +124,10 @@
     Object.entries(labels).forEach(([key, label]) => {
       const li = document.createElement('li'); li.textContent = `${achieved[key] ? '✓ 已完成' : '○ 待完成'} · ${label}`; list.append(li);
     });
+    const completed = Object.values(achieved).filter(Boolean).length;
+    const summary = get('challenge-summary');
+    const summaryText = `对照挑战 · ${completed}/5 完成`;
+    if (summary.textContent !== summaryText) summary.textContent = summaryText;
     get('retry-save').hidden = !pendingSave;
     if (pendingSave) {
       progressStatus.textContent = `${historicalCompletion ? '本机先前已有完成记录；' : ''}五项挑战已完成，但本次记录未能保存。${state.done ? '' : '当前轮尚未完成；'}恢复存储后可重试保存此前赢得的资格，损坏记录原文会保留。`;
@@ -149,6 +154,9 @@
   function render() {
     renderControls(); renderStrategies(); renderChallenge();
     const shuffled = state.order === 'shuffled';
+    const condition = get('condition-summary');
+    const conditionText = `${state.size} 项 · ${shuffled ? '乱序' : '已排序'} · 查找 ${state.target}`;
+    if (condition.textContent !== conditionText) condition.textContent = conditionText;
     prerequisitePanel.hidden = !shuffled;
     get('setting-note').textContent = shuffled ? '乱序时仅运行顺序查找；二分查找不会给出虚假的次数或结果。可在下方核对原因。' :
       '两侧只统计与数据项的比较，不计排序准备和设备运行时间。预测在两侧结束后揭晓。';

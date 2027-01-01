@@ -221,6 +221,28 @@ def previous_count(name,raw):
             expected=3 if "#autonomy-details" in current else 1
             assert text.count(current)==expected, 'IoT disclosure test history adapter changed'
             text=text.replace(current,previous)
+    if name=='tests/browser/high-computer-search-strategies.spec.js' and 'async function openSettings(page)' in text:
+        # Reconstruct the pre-disclosure browser spec. The current tests open
+        # native settings and challenge details before interacting with their
+        # now-collapsed controls and add assertions for their visible state.
+        adaptations=[
+            ("async function openSettings(page) {\n  const settings = page.locator('#settings-details');\n  if (!(await settings.evaluate(element => element.open))) await settings.locator('summary').click();\n}\n", ''),
+            ("  await openSettings(page);\n", ''),
+            ("  await expect(page.locator('#challenge-summary')).toHaveText('对照挑战 · 1/5 完成');\n", ''),
+            ("  await expect(page.locator('#challenge-summary')).toHaveText('对照挑战 · 2/5 完成');\n", ''),
+            ("  await expect(page.locator('#challenge-summary')).toHaveText('对照挑战 · 4/5 完成');\n", ''),
+            ("  await expect(page.locator('#challenge-summary')).toHaveText('对照挑战 · 5/5 完成');\n", ''),
+            ("  await page.locator('#challenge-summary').click();\n  await expect(page.locator('#challenge-list')).toBeVisible();\n", ''),
+            ("  await expect(page.locator('#pause-button')).toBeHidden();\n", ''),
+            ("  await page.locator('#challenge-summary').click();\n", ''),
+            ("  await expect(page.locator('#settings-details')).not.toHaveJSProperty('open', true);\n  await expect(page.locator('#challenge-details')).not.toHaveJSProperty('open', true);\n  await expect(page.locator('#condition-summary')).toHaveText('15 项 · 已排序 · 查找 14');\n  await expect(page.locator('#step-button')).toBeVisible();\n  await expect(page.locator('#settings-details')).toContainText('更换数据条件');\n  await expect(page.locator('#challenge-summary')).toHaveText('对照挑战 · 0/5 完成');\n  await expect(page.locator('#challenge-list')).toBeHidden();\n", ''),
+            ("  await page.locator('#settings-details > summary').focus();\n  await page.keyboard.press('Enter');\n  await expect(page.locator('#settings-details')).toHaveJSProperty('open', true);\n  await expect(page.locator('#size-select')).toBeVisible();\n", ''),
+            ("outline: getComputedStyle(document.querySelector('#settings-details > summary')).outlineStyle", "outline: getComputedStyle(document.querySelector('#step-button')).outlineStyle"),
+        ]
+        for current,previous in adaptations:
+            expected=4 if current == "  await openSettings(page);\n" else 2 if current == "  await page.locator('#challenge-summary').click();\n" else 1
+            assert text.count(current)==expected, 'search-strategies disclosure test history adapter changed'
+            text=text.replace(current,previous)
     if name=='index.html':
         current='35 个知识点</span>\n      <div class="subject-progress" data-subject="computer" data-total="35">'
         if current in text:

@@ -1,3 +1,5 @@
+[高中查找策略任务优先与参数按需展开](high-search-strategies-progressive-disclosure-2027-01-02.md)将预测和查找操作置于首态，把参数及挑战明细改为原生折叠区并显示动态条件与进度。320px 初态字符减少 36.0%，最长项减少 43.6%，页面高度减少 29.9%；全库 `npm run check` 已通过。公开部署与真实读屏、学习者试用待核。
+
 [初中网页编辑与发布任务优先复核](middle-webpage-publishing-task-first-2027-01-01.md)默认收起结构化 JSON，发布两个不同版本后再显示理解检查并聚焦题目。320px 初态字符减少 47.3%，最长项减少 57.0%，页面高度减少 34.1%；桌面/移动专项 12 项通过。`npm run check`、Actions #1075 和公开 SHA 核验均通过；公网专项 6 项通过、6 项按发布条件跳过。
 
 [高中生成式 AI 负责任使用材料卡逐张核验复核](high-genai-responsible-use-progressive-cards-2027-01-01.md)将六项分类改为逐卡判断并显示进度，理由在作答后出现；修改已通过卡会重置后续环节。320px 初态字符减少 49.5%、最长项减少 35.0%、页面高度减少 47.2%；专项桌面/移动 20 项通过。全量浏览器 5,806 项通过、16 项按配置跳过，430 页冒烟与五组发布回归通过。Actions [#53087220146](https://github.com/houjibo/knowledge-visual/actions/runs/53087220146) 七个作业成功，公开 revision `977fefcf`，147 项资源验证通过，目标页与两个脚本 SHA-256 一致；公网专项 8 项通过、6 项跳过。后续来源改答复位见[专项复核](high-genai-source-verdict-edit-invalidation-2027-01-01.md)，Actions [#53094529608](https://github.com/houjibo/knowledge-visual/actions/runs/53094529608) 七项成功，公开 revision `4659defa`，目标 HTML、模型和控制器字节一致，公网专项 16 项通过、6 项按环境跳过。

@@ -21,6 +21,16 @@ FLOWCHART_DISCLOSURE_PRIOR = 'ee0c3572be6eb621f5ea5f55293c407658c12fab454b881fdd
 FLOWCHART_CONTROLLER_PATH = 'computer/high/assets/algorithm-flowchart.js'
 FLOWCHART_CONTROLLER_PRIOR = 'ad519bd5fbfc4afffb9f1417f25130a8211e97c2475483fd08d92427f3d93416'
 FLOWCHART_DISCLOSURE_REBIND = 'docs/assessments/high-algorithm-flowchart-progressive-learning-rebind-2026-12-31.json'
+SEARCH_STRATEGIES_DISCLOSURE_PATH = 'computer/high/search-strategies.html'
+SEARCH_STRATEGIES_DISCLOSURE_PRIOR = '49e8db3085548ce3c388ae27346f662ba2c6263333a5b0890006fb8ef31ded5c'
+SEARCH_STRATEGIES_CONTROLLER_PATH = 'computer/high/assets/search-strategies.js'
+SEARCH_STRATEGIES_CONTROLLER_PRIOR = 'ac63b8e39958fba1c231b6d17b897025df6abb59b1706f57a540f5ad56f4a234'
+SEARCH_STRATEGIES_MODEL_PATH = 'computer/high/assets/search-strategies-model.js'
+SEARCH_STRATEGIES_MODEL_SHA256 = 'dd47476988642398ebceeb33be1f9a74d14a55c288260a4de460f466daf90ed7'
+SEARCH_STRATEGIES_DISCLOSURE_CURRENT = {
+    SEARCH_STRATEGIES_DISCLOSURE_PATH: 'b457d5becd82d83ee54068959d8dfb29e04d96105b60ce46a37fa347dbf32eae',
+    SEARCH_STRATEGIES_CONTROLLER_PATH: 'b2f1ed5c67718fbb16e87985a1de46754791edc13129c44982a1426d57a0213e',
+}
 
 
 def previous_discrete_mode_controls_page(raw):
@@ -329,6 +339,69 @@ def check_flowchart_disclosure_rebind(root, name, previous_hash):
     assert publication.get('actions_url', '').endswith('/actions/runs/52794236918'), 'flowchart Actions identity changed'
 
 
+def previous_search_strategies_disclosure_material(name, raw):
+    text = raw.decode('utf-8')
+    if name == SEARCH_STRATEGIES_DISCLOSURE_PATH:
+        additions = [
+            '    .task-prompt { margin: 8px 0; font-size: 1.1rem; font-weight: 700; }\n',
+            '    .condition-summary { display: inline-block; margin: 0 0 12px; padding: 5px 10px; border-radius: 999px; background: #eef2fb; color: #303d55; font-weight: 700; }\n',
+            '    #settings-details { margin-top: 14px; padding-top: 10px; border-top: 1px solid #d6dfed; }\n',
+            '    #settings-details[open] > .settings { margin-top: 12px; }\n',
+            '    #settings-details > summary, #challenge-details > summary { min-height: 44px; padding: 9px 2px; }\n',
+            '    #settings-details .button-row { margin-bottom: 2px; }\n',
+        ]
+        for addition in additions:
+            assert text.count(addition) == 1, 'search-strategies disclosure style boundary changed'
+            text = text.replace(addition, '', 1)
+        start = text.index('      <header class="hero">')
+        end = text.index('      <section class="panel" aria-labelledby="workspace-title">', start)
+        original = '''      <header class="hero"><p class="eyebrow">高中计算机 · 算法与效率</p><h1>查找策略对照实验室</h1><p>相同数据、相同目标，两种查找各走一步。顺序查找从左往右；二分查找先看中间，再按比较结果排除不可能的一半。</p></header>
+      <section class="panel" aria-labelledby="settings-title"><h2 id="settings-title">设计一次查找</h2>
+        <div class="settings">
+          <label for="size-select">数据项数量<select id="size-select"><option value="15">15 项</option><option value="7">7 项</option></select></label>
+          <label for="order-select">数据顺序<select id="order-select"><option value="sorted">已按从小到大排列</option><option value="shuffled">乱序排列</option></select></label>
+          <label for="target-select">查找目标<select id="target-select"><option value="near">靠后：14</option><option value="front">首位：1</option><option value="missing">未出现：16</option></select></label>
+          <label for="prediction-select">预测比较次数较少的是<select id="prediction-select"><option value="">先作预测</option><option value="linear">顺序查找</option><option value="binary">二分查找</option><option value="tie">一样多</option></select></label>
+        </div>
+        <p id="setting-note" class="note">两侧只统计与数据项的比较，不计排序准备和设备运行时间。预测在两侧结束后揭晓。</p>
+        <div class="button-row"><button type="button" id="step-button">两侧各查一步</button><button type="button" id="play-button" class="secondary">连续查找</button><button type="button" id="pause-button" class="secondary" disabled>暂停</button><button type="button" id="reset-button" class="secondary">重新查找</button><button type="button" id="example-button" class="secondary">恢复示例</button></div>
+        <p id="run-status" class="status-box" role="status" aria-live="polite">先预测，再逐步比较。</p>
+      </section>
+'''
+        text = text[:start] + original + text[end:]
+        current = '      <section class="panel" aria-labelledby="challenge-title"><details id="challenge-details"><summary id="challenge-summary" aria-live="polite" aria-atomic="true">对照挑战 · 0/5</summary><h2 id="challenge-title">完成五项挑战</h2><p>四组有序输入须各自预测正确并运行到两侧终点，再正确解释乱序前提。已完成项目会保留在本页会话中。</p><ul id="challenge-list" class="challenge-list"></ul><p id="progress-status" class="progress-panel">正在读取本机学习进度…</p><button type="button" id="retry-save" class="secondary" hidden>重试保存完成记录</button></details></section>'
+        previous = '      <section class="panel" aria-labelledby="challenge-title"><h2 id="challenge-title">完成对照挑战</h2><p>四组有序输入须各自预测正确并运行到两侧终点；再用乱序输入正确解释二分的前提。已经完成的组别会在本页会话内保留。</p><ul id="challenge-list" class="challenge-list"></ul><p id="progress-status" class="progress-panel">正在读取本机学习进度…</p><button type="button" id="retry-save" class="secondary" hidden>重试保存完成记录</button></section>'
+        assert text.count(current) == 1, 'search-strategies challenge disclosure boundary changed'
+        text = text.replace(current, previous, 1)
+    elif name == SEARCH_STRATEGIES_CONTROLLER_PATH:
+        changes = [
+            ('    pauseButton.hidden = timer === null;\n', ''),
+            ('    const completed = Object.values(achieved).filter(Boolean).length;\n    const summary = get(\'challenge-summary\');\n    const summaryText = `对照挑战 · ${completed}/5 完成`;\n    if (summary.textContent !== summaryText) summary.textContent = summaryText;\n', ''),
+            ('    const condition = get(\'condition-summary\');\n    const conditionText = `${state.size} 项 · ${shuffled ? \'乱序\' : \'已排序\'} · 查找 ${state.target}`;\n    if (condition.textContent !== conditionText) condition.textContent = conditionText;\n', ''),
+        ]
+        for current, previous in changes:
+            assert text.count(current) == 1, 'search-strategies controller boundary changed'
+            text = text.replace(current, previous, 1)
+    else:
+        raise AssertionError('unexpected search-strategies UI material')
+    return text.encode('utf-8')
+
+
+def check_search_strategies_disclosure_rebind(root, name, previous_hash):
+    from check_reference_topic_evidence import local_file
+    prior_hashes = {
+        SEARCH_STRATEGIES_DISCLOSURE_PATH: SEARCH_STRATEGIES_DISCLOSURE_PRIOR,
+        SEARCH_STRATEGIES_CONTROLLER_PATH: SEARCH_STRATEGIES_CONTROLLER_PRIOR,
+    }
+    assert prior_hashes.get(name) == previous_hash, 'unexpected search-strategies UI material history'
+    raw = local_file(root, name).read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == SEARCH_STRATEGIES_DISCLOSURE_CURRENT[name], 'search-strategies UI material changed beyond reviewed bytes'
+    previous = previous_search_strategies_disclosure_material(name, raw)
+    assert hashlib.sha256(previous).hexdigest() == previous_hash, 'search-strategies UI rebind failed to reconstruct prior material'
+    model = local_file(root, SEARCH_STRATEGIES_MODEL_PATH).read_bytes()
+    assert hashlib.sha256(model).hexdigest() == SEARCH_STRATEGIES_MODEL_SHA256, 'search-strategies model changed with UI rebind'
+
+
 def previous_bytes(name, current):
     lines = []
     for line in current.decode('utf-8').splitlines(keepends=True):
@@ -358,6 +431,9 @@ def check_rebound_material(root, name, previous_hash):
         return
     if name in {FLOWCHART_DISCLOSURE_PATH, FLOWCHART_CONTROLLER_PATH} and previous_hash == {FLOWCHART_DISCLOSURE_PATH: FLOWCHART_DISCLOSURE_PRIOR, FLOWCHART_CONTROLLER_PATH: FLOWCHART_CONTROLLER_PRIOR}[name]:
         check_flowchart_disclosure_rebind(root, name, previous_hash)
+        return
+    if name in {SEARCH_STRATEGIES_DISCLOSURE_PATH, SEARCH_STRATEGIES_CONTROLLER_PATH}:
+        check_search_strategies_disclosure_rebind(root, name, previous_hash)
         return
     record = json.loads(local_file(root, RECORD).read_text(encoding='utf-8'))
     assert record['kind'] == 'count-only-browser-assertion-rebinding'

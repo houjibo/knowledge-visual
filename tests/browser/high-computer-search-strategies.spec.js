@@ -10,7 +10,12 @@ const progressKey = 'kv-computer-high-progress';
 async function compare(page, count) {
   for (let index = 0; index < count; index++) await page.locator('#step-button').click();
 }
+async function openSettings(page) {
+  const settings = page.locator('#settings-details');
+  if (!(await settings.evaluate(element => element.open))) await settings.locator('summary').click();
+}
 async function round(page, {size = '15', scenario, prediction, steps}) {
+  await openSettings(page);
   await page.locator('#size-select').selectOption(size);
   await page.locator('#target-select').selectOption(scenario);
   await page.locator('#prediction-select').selectOption(prediction);
@@ -51,6 +56,8 @@ test('near-end and first-position targets reverse which strategy compares less',
   await expect(page.locator('#binary-next')).toContainText('第 14 项找到');
   await expect(page.locator('#prediction-status')).toContainText('预测正确');
   await expect(page.locator('#challenge-list')).toContainText('✓ 已完成 · 15 项：靠后');
+  await expect(page.locator('#challenge-summary')).toHaveText('对照挑战 · 1/5 完成');
+  await openSettings(page);
   await page.locator('#target-select').selectOption('front');
   await page.locator('#prediction-select').selectOption('linear');
   await compare(page, 4);
@@ -58,6 +65,7 @@ test('near-end and first-position targets reverse which strategy compares less',
   await expect(page.locator('#binary-count')).toHaveText('4');
   await expect(page.locator('#prediction-status')).toContainText('预测正确');
   await expect(page.locator('#challenge-list')).toContainText('✓ 已完成 · 15 项：首位');
+  await expect(page.locator('#challenge-summary')).toHaveText('对照挑战 · 2/5 完成');
   expect(await page.evaluate(key => localStorage.getItem(key), progressKey)).toBeNull();
 });
 
@@ -67,7 +75,10 @@ test('four sorted rounds and the unsorted prerequisite are required for saved co
   await expect(page.locator('#scale-summary')).toContainText('7 项时顺序 7 次、二分 3 次');
   await expect(page.locator('#scale-summary')).toContainText('15 项时顺序 15 次、二分 4 次');
   await expect(page.locator('#challenge-list')).toContainText('○ 待完成 · 乱序');
+  await expect(page.locator('#challenge-summary')).toHaveText('对照挑战 · 4/5 完成');
   expect(await page.evaluate(key => localStorage.getItem(key), progressKey)).toBeNull();
+  await page.locator('#challenge-summary').click();
+  await expect(page.locator('#challenge-list')).toBeVisible();
   await page.locator('#order-select').selectOption('shuffled');
   await expect(page.locator('#binary-count')).toHaveText('—');
   await expect(page.locator('#binary-next')).toContainText('不能直接使用');
@@ -75,6 +86,7 @@ test('four sorted rounds and the unsorted prerequisite are required for saved co
   await page.locator('#check-prerequisite').click();
   await expect(page.locator('#challenge-list li')).toHaveCount(5);
   await expect(page.locator('#challenge-list')).toContainText('✓ 已完成 · 乱序');
+  await expect(page.locator('#challenge-summary')).toHaveText('对照挑战 · 5/5 完成');
   await expect(page.locator('#progress-status')).toContainText('已保存');
   expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)), progressKey)).toEqual({'search-strategies': true});
   await page.locator('#reset-button').click();
@@ -92,6 +104,7 @@ test('wrong predictions never qualify a completed round', async ({page}) => {
 
 test('unsorted data never fabricates a binary result and wrong prerequisite answer is correctable', async ({page}) => {
   await page.goto(topic);
+  await openSettings(page);
   await page.locator('#order-select').selectOption('shuffled');
   await expect(page.locator('#prediction-select')).toBeDisabled();
   await expect(page.locator('#binary-count')).toHaveText('—');
@@ -118,9 +131,11 @@ test('continuous run pauses and changing size cancels the old timer', async ({pa
   await page.locator('#play-button').click();
   await expect(page.locator('#linear-count')).toHaveText('1');
   await page.locator('#pause-button').click();
+  await expect(page.locator('#pause-button')).toBeHidden();
   await page.waitForTimeout(650);
   await expect(page.locator('#linear-count')).toHaveText('1');
   await page.locator('#play-button').click();
+  await openSettings(page);
   await page.locator('#size-select').selectOption('7');
   await expect(page.locator('#linear-count')).toHaveText('0');
   await expect(page.locator('#binary-next')).toContainText('第 1–7 项');
@@ -145,6 +160,7 @@ test('corrupt progress stays intact and earned completion can be retried after r
   await page.locator('#order-select').selectOption('shuffled');
   await page.locator('#prerequisite-select').selectOption('sorted');
   await page.locator('#check-prerequisite').click();
+  await page.locator('#challenge-summary').click();
   await expect(page.locator('#retry-save')).toBeVisible();
   expect(await page.evaluate(key => localStorage.getItem(key), progressKey)).toBe('{broken');
   await page.locator('#reset-button').click();
@@ -168,6 +184,7 @@ test('write rejection is reported and retry succeeds after writes recover', asyn
   await page.locator('#order-select').selectOption('shuffled');
   await page.locator('#prerequisite-select').selectOption('sorted');
   await page.locator('#check-prerequisite').click();
+  await page.locator('#challenge-summary').click();
   await expect(page.locator('#progress-status')).toContainText('未能保存');
   expect(await page.evaluate(key => localStorage.getItem(key), progressKey)).toBeNull();
   await page.locator('#reset-button').click();
@@ -201,14 +218,25 @@ test('320px keyboard and reduced motion preserve a readable manual comparison', 
   await page.setViewportSize({width: 320, height: 720});
   await page.emulateMedia({reducedMotion: 'reduce'});
   await page.goto(topic);
+  await expect(page.locator('#settings-details')).not.toHaveJSProperty('open', true);
+  await expect(page.locator('#challenge-details')).not.toHaveJSProperty('open', true);
+  await expect(page.locator('#condition-summary')).toHaveText('15 项 · 已排序 · 查找 14');
+  await expect(page.locator('#step-button')).toBeVisible();
+  await expect(page.locator('#settings-details')).toContainText('更换数据条件');
+  await expect(page.locator('#challenge-summary')).toHaveText('对照挑战 · 0/5 完成');
+  await expect(page.locator('#challenge-list')).toBeHidden();
   await page.locator('#prediction-select').selectOption('binary');
   await expect(page.locator('#prediction-select')).toHaveValue('binary');
   await page.locator('#step-button').focus();
   await page.keyboard.press('Enter');
   await expect(page.locator('#binary-count')).toHaveText('1');
+  await page.locator('#settings-details > summary').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#settings-details')).toHaveJSProperty('open', true);
+  await expect(page.locator('#size-select')).toBeVisible();
   const dimensions = await page.evaluate(() => ({width: document.documentElement.scrollWidth,
     viewport: document.documentElement.clientWidth,
-    outline: getComputedStyle(document.querySelector('#step-button')).outlineStyle}));
+    outline: getComputedStyle(document.querySelector('#settings-details > summary')).outlineStyle}));
   expect(dimensions.width).toBeLessThanOrEqual(dimensions.viewport);
   expect(dimensions.outline).not.toBe('none');
 });

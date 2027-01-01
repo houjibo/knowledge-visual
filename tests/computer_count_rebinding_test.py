@@ -16,6 +16,11 @@ from check_computer_count_rebinding import (
     RECORD,
     check_rebound_material,
     check_rebound_runtime,
+    previous_search_strategies_disclosure_material,
+    SEARCH_STRATEGIES_DISCLOSURE_PATH,
+    SEARCH_STRATEGIES_DISCLOSURE_PRIOR,
+    SEARCH_STRATEGIES_CONTROLLER_PATH,
+    SEARCH_STRATEGIES_CONTROLLER_PRIOR,
 )
 
 
@@ -70,6 +75,17 @@ class ComputerCountRebindingTest(unittest.TestCase):
     def test_discrete_rebind_rejects_unrecorded_snapshot_hash(self):
         with self.assertRaisesRegex(AssertionError, 'not in reviewed material chain'):
             check_rebound_material(ROOT, DISCRETE_PAGE, '1' * 64)
+
+    def test_search_strategies_progressive_disclosure_reconstructs_reviewed_material(self):
+        for path, expected in [
+            (SEARCH_STRATEGIES_DISCLOSURE_PATH, SEARCH_STRATEGIES_DISCLOSURE_PRIOR),
+            (SEARCH_STRATEGIES_CONTROLLER_PATH, SEARCH_STRATEGIES_CONTROLLER_PRIOR),
+        ]:
+            raw = (ROOT / path).read_bytes()
+            prior = previous_search_strategies_disclosure_material(path, raw)
+            self.assertEqual(hashlib.sha256(prior).hexdigest(), expected)
+            changed = previous_search_strategies_disclosure_material(path, raw + b'\n// outside reviewed UI change\n')
+            self.assertNotEqual(hashlib.sha256(changed).hexdigest(), expected)
 
     def test_discrete_mode_rebind_rejects_changes_outside_its_markup_boundary(self):
         record = json.loads((ROOT / DISCRETE_REBIND).read_text())
