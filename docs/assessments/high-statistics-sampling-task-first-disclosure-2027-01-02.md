@@ -31,6 +31,7 @@
 - 代码提交 `539159541f388e7fb7a6c7823d8fb8c36f113f17` 的 Actions [#53232002066](https://github.com/houjibo/knowledge-visual/actions/runs/53232002066) 七项作业全部成功，含部署、公网资源标记和已发布页面检查。公开 manifest revision 匹配提交，`site_files_modified` 为 `false`，147 项资源核验通过。
 - 公网桌面/移动专项共4项通过。公开统计页长53,006字节，SHA-256 `3e846d077d485e65f00db08bfcf31db3a9919f32fad41badca3c5503033cc2de`，与本地完全一致。
 - OpenSpec 已归档到 `openspec/changes/archive/2027-01-02-high-statistics-sampling-task-first-disclosure/`；全仓 567 项严格 OpenSpec 校验通过。归档文档提交 `63e36ff28fe7a1ae1dea02d2addf289c1f8be13e` 的 Actions [#53236265191](https://github.com/houjibo/knowledge-visual/actions/runs/53236265191) 七项全部成功。公开 manifest revision 匹配，`site_files_modified` 为 `false`，147 项资源通过部署后核验。本机重复拉取资源时遇到 TLS 握手超时，未把本机重试作为发布证据。
+- 初始归档提交 `2537621f` 的静态门禁发现变更规格漏写用途并生成 `Purpose TBD` 占位；修正用途后，`63e36ff2` 的静态检查、完整 Actions 和部署后核验全部成功。
 - 修改抽样首态后，历史样本方差来源检查增加了页面回退归一化，继续验证其原始课程内容和既有公开资源记录。历史来源记录与发布数据未改。
 
 ## 验收边界

@@ -4,7 +4,7 @@
 
 保留六张带标签的训练卡、用户判断、颜色或形状线索、四张复习图的预测及真实标签核对。规则说明收进原生折叠详情，首屏仍提示虚构样例和简单投票边界。分类投票、预测、标签揭示、学习进度和完成逻辑没有改动。
 
-设计见[OpenSpec 提案](../../openspec/changes/primary-ai-feature-classification-explanation-disclosure/proposal.md)、[设计记录](../../openspec/changes/primary-ai-feature-classification-explanation-disclosure/design.md)和[任务表](../../openspec/changes/primary-ai-feature-classification-explanation-disclosure/tasks.md)。
+设计见[OpenSpec 提案](../../openspec/changes/archive/2027-01-02-primary-ai-feature-classification-explanation-disclosure/proposal.md)、[设计记录](../../openspec/changes/archive/2027-01-02-primary-ai-feature-classification-explanation-disclosure/design.md)和[任务表](../../openspec/changes/archive/2027-01-02-primary-ai-feature-classification-explanation-disclosure/tasks.md)。
 
 ## 320px 首态测量
 
@@ -27,7 +27,10 @@
 - 小学 AI 分类页桌面与移动既有专项共 14 项通过，覆盖类别票数、用户判断、标签核对、进度存储、文件直开、发布子路径与窄屏。
 - 新回归检查规则详情默认收起、虚构数据边界可见、Enter/Space 展开和收起后预测不变、320px 下 summary 高度不低于 44px。
 - 全量 `npm run check` 通过，包含静态检查、浏览器项目覆盖、5,880 项桌面/移动浏览器检查（5,864 通过、16 项按配置跳过）、430 页冒烟和 11/11 发布回归组。全站互动覆盖和历史来源校验通过；Markdown 检查覆盖 3,749 个文件、4,932 条本地链接，全仓 OpenSpec 严格校验 567 项通过。
-- 提交 Actions、公网资源核验及归档后验证待完成。
+- 代码提交 `ed9788f3384b366201694f4218a17bb4fc78a9ba` 的 Actions [#53241587469](https://github.com/houjibo/knowledge-visual/actions/runs/53241587469) 七项作业全部成功，包含部署后核验。公开 manifest revision 匹配，`site_files_modified` 为 `false`，147 项资源通过。
+- 公开页面 20,434 字节，SHA-256 `4cbf9ea29ea704ddb3020143fcd7d02c3343bf1d314980518ac415a536c5f8f0`，与本地完全一致；公开地址桌面/移动专项14项通过。
+- OpenSpec 已归档；归档后全仓 567 项严格校验、3,750 个 Markdown 文件和 4,933 条本地链接检查通过。
+- 归档后的首次静态门禁发现变更规格缺少 `Purpose`，导致 CLI 生成基础规格占位文字。已在归档变更和基础规格补上用途，并重跑 `npm run check:static` 通过。
 
 ## 验收边界
 
