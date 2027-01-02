@@ -4,7 +4,7 @@
 
 把页面入口改成“先写一个阈值，再看程序从训练卡里选出的阈值”。首屏先提示选卡、调阈值和训练。训练/预测定义、手写规则与阈值枚举解释放入默认收起的原生详情。虚构数据提示仍常显，训练后仍显示候选阈值错分和并列取最小规则，查看留出结果前仍提示固定公开数据及重复使用的评估边界。训练模型、样本、完成和保存逻辑没有改动。
 
-实现设计见[OpenSpec 提案](../../openspec/changes/middle-ai-rule-learned-task-first-disclosure/proposal.md)、[设计记录](../../openspec/changes/middle-ai-rule-learned-task-first-disclosure/design.md)和[任务表](../../openspec/changes/middle-ai-rule-learned-task-first-disclosure/tasks.md)。
+实现设计见[OpenSpec 提案](../../openspec/changes/archive/2027-01-02-middle-ai-rule-learned-task-first-disclosure/proposal.md)、[设计记录](../../openspec/changes/archive/2027-01-02-middle-ai-rule-learned-task-first-disclosure/design.md)和[任务表](../../openspec/changes/archive/2027-01-02-middle-ai-rule-learned-task-first-disclosure/tasks.md)。
 
 ## 320px 首态测量
 
@@ -29,7 +29,10 @@ Chromium 使用 320×800 视口、新的 zh-CN 上下文并阻断站外请求。
 - `npm run check` 通过：全量浏览器 5,860 项通过、16 项按配置跳过；430 页冒烟和 11/11 发布回归组通过。回归组计数为 2037 / 22 / 2 / 4 / 3 / 8 / 4 / 5 / 5 / 4 / 5。
 - 归档前仓库严格 OpenSpec 校验 566 项通过，当前 Round111 change 单独严格校验通过；归档后的全量静态、互动覆盖、Markdown 链接与 OpenSpec 校验退出码均为 0。
 - 修改浏览器专项后，三份历史课程记录中的派生测试计数指纹需要同步。已按各自历史计数归一化规则重新绑定，并通过小学 AI 数据采集、大学图灵测试与高中生成式通知三项独立来源校验。
-- Actions、公开部署、147 项资源标记及目标资源 SHA-256 待本次提交后核验。
+- 代码提交 `eb802fad5ce7c16c9288b71038ed4f7a5e3a382b` 的 Actions [#53224862026](https://github.com/houjibo/knowledge-visual/actions/runs/53224862026) 七项作业全部成功，含公开部署与 147 项资源标记核验。公开 manifest revision 与提交一致，`site_files_modified` 为 `false`。
+- 公开页面、训练控制器、模型和共享进度脚本 SHA-256 与提交一致。页面 `a4edd44456d575dea8d9cdaedb0e91a0b15f382b40bb89bbf72c9753ba8cc98a`，控制器 `83c2759b8533dd640c1c3764ee0788beb32506a78995ab5b6406f5ee78f24474`，模型 `f5d9817d18303b80f03ba10ec2292d9458493cbc23414143ba1c64963326bf9b`，共享进度脚本 `47c513e8288190a4058eb4155118b0de438dae8fd5c45a207b2b04c47a620307`。
+- 公网专项桌面与移动共 8 项通过、8 项按测试配置跳过。跳过项是存储故障注入、文件直开、本地子路径故障检查及外部请求拦截等本机条件测试。
+- OpenSpec 规格已合并到基线并归档；本次归档文档提交和公开检查正在进行。
 - 真实数据、学习迁移、真实设备和完整屏幕阅读器听读没有测试。
 
 ## 验收边界
