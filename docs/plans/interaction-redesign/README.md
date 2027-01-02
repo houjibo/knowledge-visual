@@ -2,7 +2,7 @@
 
 **先玩一局，再看原理。** 学生打开一个主题，先看到能动的对象和一个问题。点一下就看到结果，改一个条件就能再试，想知道原因时再展开公式。
 
-[打开跷跷板挑战](demo/lever.htm)　·　[交给 GPT 6 Luna](handoff.md)　·　[详细设计](design.md)　·　[证据与复现](audit.md)　·　[396 页优先级清单](queue.csv)　·　[最新第一百零七轮扫描](checks/scan-results-2027-01-02-round107.json)　·　[第一百零七轮队列](checks/queue-2027-01-02-round107.csv)
+[打开跷跷板挑战](demo/lever.htm)　·　[交给 GPT 6 Luna](handoff.md)　·　[详细设计](design.md)　·　[证据与复现](audit.md)　·　[396 页优先级清单](queue.csv)　·　[最新第一百一十五轮扫描](checks/scan-results-2027-01-03-round115.json)　·　[第一百一十五轮队列](checks/queue-2027-01-03-round115.csv)
 
 ![跷跷板挑战，先从三幅图中选一幅预测](images/start-1280.png)
 
@@ -323,3 +323,8 @@
 ## 2027-01-03 第一百一十四轮模拟世界机械臂三目标短挑战
 
 机械臂页增加可重开的三目标可达性预测，答对当前项后开放下一关。改变杆长后需重新判断，手动改目标或恢复默认参数会回到自由探索。三条规律按需展开，理想二维模型的真实设备限制仍在首屏可见。320px 首态字符 766→622，最长项 118→76，页面高度 2430→2250px，根级宽度保持320px。桌面和移动专项24项通过，完整 `npm run check` 通过。全站396个主题无根级溢出和未标记自制控件，队列 C26/D63/E307，本页由 C 阅读复核转入 E 轮换抽查。Actions [#53325649133](https://github.com/houjibo/knowledge-visual/actions/runs/53325649133) 七项成功，公开 revision `1081eb10`，页面及控制器 SHA-256 匹配本地，公网专项20项通过、4项按环境跳过。详见[评估记录](../../assessments/simulation-world-robot-arm-three-target-challenge-2027-01-03.md)、[第114轮扫描](checks/scan-results-2027-01-03-round114.json)和[队列快照](checks/queue-2027-01-03-round114.csv)。
+
+
+## 2027-01-03 第一百一十五轮高中生成式 AI 公告逐题审核
+
+把两份固定通知样例和来源卡作为短任务入口，每次只呈现一项判断。答错后留在当前题订正，答对后推进；技术与应用背景默认收起。来源、人工审核要求、本机完成规则和虚构材料边界保持不变。320px 初态字符 748→427，最长项 83→41，页面高度 2857→1981px；全站 396 个主题根级溢出与未标记自制控件均为零，队列 C25/D63/E308，目标页从 C 转入 E 第 180 位。桌面/移动专项 10 项通过，模型 16 种答案组合与历史证据检查通过。截图、流程边界见[评估记录](../../assessments/high-ai-generative-public-notices-progressive-questions-2027-01-03.md)。全量 `npm run check` 通过，含桌面/移动各 2,943 项项目矩阵、430 页冒烟及 11/11 发布浏览器组；严格 OpenSpec 568/568 通过。公开验收待完成。扫描与队列见[第 115 轮扫描](checks/scan-results-2027-01-03-round115.json)和[队列快照](checks/queue-2027-01-03-round115.csv)。
