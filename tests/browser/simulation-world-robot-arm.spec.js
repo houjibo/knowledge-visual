@@ -73,6 +73,83 @@ test('默认图形、杆长和文字同尺度且关节控件具名', async ({pag
   await expect(page.locator('#show-pose')).toBeDisabled();
 });
 
+test('三关挑战允许重试、调杆后重答并完成或重开', async ({page}) => {
+  await page.goto(topic);
+  const storageBefore = await page.evaluate(() => JSON.stringify(Object.entries(localStorage)));
+  await expect(page.locator('#next-challenge')).toBeDisabled();
+  await page.locator('#start-challenge').click();
+  await expect(page.locator('#challenge-status')).toContainText('第 1/3 关');
+  await expect(page.locator('#target-x')).toHaveValue('120');
+  await expect(page.locator('#target-y')).toHaveValue('40');
+
+  await page.locator('#prediction-select').selectOption('unreachable');
+  await page.locator('#check-prediction').click();
+  await expect(page.locator('#prediction-status')).toContainText('这次未猜对');
+  await expect(page.locator('#next-challenge')).toBeDisabled();
+  await page.locator('#prediction-select').selectOption('reachable');
+  await page.locator('#check-prediction').click();
+  await expect(page.locator('#challenge-status')).toContainText('第 1/3 关通过');
+  await expect(page.locator('#next-challenge')).toBeEnabled();
+
+  await page.locator('#next-challenge').click();
+  await expect(page.locator('#challenge-status')).toContainText('第 2/3 关');
+  await expect(page.locator('#target-x')).toHaveValue('180');
+  await expect(page.locator('#target-y')).toHaveValue('0');
+  await page.locator('#prediction-select').selectOption('unreachable');
+  await page.locator('#check-prediction').click();
+  await expect(page.locator('#challenge-status')).toContainText('第 2/3 关通过');
+
+  await range(page, 'first-length', 110);
+  await range(page, 'second-length', 80);
+  await expect(page.locator('#prediction-select')).toHaveValue('');
+  await expect(page.locator('#challenge-status')).toContainText('第 2/3 关：');
+  await expect(page.locator('#next-challenge')).toBeDisabled();
+  await page.locator('#prediction-select').selectOption('reachable');
+  await page.locator('#check-prediction').click();
+  await page.locator('#next-challenge').click();
+
+  await expect(page.locator('#challenge-status')).toContainText('第 3/3 关');
+  await expect(page.locator('#target-x')).toHaveValue('0');
+  await expect(page.locator('#target-y')).toHaveValue('10');
+  await page.locator('#prediction-select').selectOption('unreachable');
+  await page.locator('#check-prediction').click();
+  await page.locator('#next-challenge').click();
+  await expect(page.locator('#challenge-status')).toContainText('三关完成');
+
+  await page.locator('#start-challenge').click();
+  await expect(page.locator('#challenge-status')).toContainText('第 1/3 关');
+  await expect(page.locator('#first-length')).toHaveValue('90');
+  await expect(page.locator('#second-length')).toHaveValue('60');
+  expect(await page.evaluate(() => JSON.stringify(Object.entries(localStorage)))).toBe(storageBefore);
+});
+
+test('手动改目标或选择自由预设会退出挑战', async ({page}) => {
+  await page.goto(topic);
+  await page.locator('#start-challenge').click();
+  await page.locator('#target-far').click();
+  await expect(page.locator('#challenge-status')).toHaveText('已选择自由目标预设。');
+  await expect(page.locator('#next-challenge')).toBeDisabled();
+  await page.locator('#start-challenge').click();
+  await page.locator('#target-x').fill('100');
+  await page.locator('#target-x').press('Tab');
+  await expect(page.locator('#challenge-status')).toHaveText('目标已移动，已回到自由探索。');
+  await expect(page.locator('#prediction-select')).toHaveValue('');
+  await page.locator('#start-challenge').click();
+  await page.locator('#reset-arm').click();
+  await expect(page.locator('#challenge-status')).toHaveText('已恢复默认参数，回到自由探索。');
+  await page.locator('#start-challenge').click();
+  await page.locator('#arm-svg').scrollIntoViewIfNeeded();
+  const box = await page.locator('#arm-svg').boundingBox();
+  const x = box.x + box.width / 2, y = box.y + box.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + box.width * 40 / 440, y - box.height * 30 / 440, {steps: 4});
+  await page.mouse.up();
+  await expect(page.locator('#challenge-status')).toHaveText('已拖动目标，回到自由探索。');
+  await expect(page.locator('#target-x')).toHaveValue('40');
+  await expect(page.locator('#target-y')).toHaveValue('30');
+});
+
 test('固定肩角转肘，肘点不变而末端沿另一杆圆周移动', async ({page}) => {
   await page.goto(topic);
   await range(page, 'shoulder-angle', 0);
@@ -187,6 +264,17 @@ test('320px 键盘与减少动态偏好保持手动操作且页面无横向溢�
   await page.locator('#shoulder-angle').press('ArrowRight');
   await expect(page.locator('#shoulder-angle')).not.toHaveValue('35');
   await expect(page.locator('#action-status')).toContainText('机械臂已更新');
+  const review = page.locator('#learning-review');
+  const reviewSummary = review.locator('summary');
+  await expect(review).not.toHaveAttribute('open', '');
+  expect(await reviewSummary.evaluate(node => node.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
+  await reviewSummary.focus();
+  await page.keyboard.press('Enter');
+  await expect(review).toHaveAttribute('open', '');
+  await expect(review).toContainText('长度决定可达环带');
+  await page.keyboard.press('Space');
+  await expect(review).not.toHaveAttribute('open', '');
+  await page.locator('#shoulder-angle').focus();
   const widths = await page.evaluate(() => ({
     document: document.documentElement.scrollWidth,
     viewport: document.documentElement.clientWidth,

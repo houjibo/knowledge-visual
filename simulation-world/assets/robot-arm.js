@@ -13,13 +13,24 @@
   const predictionInput = document.getElementById('prediction-select');
   const predictionStatus = document.getElementById('prediction-status');
   const actionStatus = document.getElementById('action-status');
+  const challengeStatus = document.getElementById('challenge-status');
+  const startChallengeButton = document.getElementById('start-challenge');
+  const nextChallengeButton = document.getElementById('next-challenge');
   const showButton = document.getElementById('show-pose');
   const flipButton = document.getElementById('flip-pose');
+  const challengeTargets = [
+    {x: 120, y: 40, name: '常规目标'},
+    {x: 180, y: 0, name: '远处目标'},
+    {x: 0, y: 10, name: '近基座目标'}
+  ];
   let parameters = {...Model.defaults};
   let predictionChecked = false;
   let poseShown = false;
   let branch = 1;
   let pointerId = null;
+  let challengeIndex = -1;
+  let challengeSolved = false;
+  let challengeComplete = false;
 
   function fixed(value) {
     return (Math.abs(value) < .05 ? 0 : value).toFixed(1);
@@ -36,7 +47,31 @@
     predictionChecked = false;
     poseShown = false;
     branch = 1;
+    challengeSolved = false;
     predictionInput.value = '';
+  }
+  function updateChallengeStatus(message) {
+    nextChallengeButton.disabled = challengeIndex < 0 || !challengeSolved || challengeComplete;
+    startChallengeButton.textContent = challengeComplete ? '再玩一次' : challengeIndex >= 0 ? '重开挑战' : '开始三关挑战';
+    if (message) {
+      challengeStatus.textContent = message;
+    } else if (challengeComplete) {
+      challengeStatus.textContent = '三关完成。可再玩一次，也可继续自由探索。';
+    } else if (challengeIndex < 0) {
+      challengeStatus.textContent = '先预测目标能否到达，答对后进入下一关。挑战不保存进度。';
+    } else if (challengeSolved) {
+      challengeStatus.textContent = challengeIndex === challengeTargets.length - 1
+        ? '第 3/3 关通过。点击“下一关”完成挑战。'
+        : `第 ${challengeIndex + 1}/3 关通过。点击“下一关”继续。`;
+    } else {
+      challengeStatus.textContent = `第 ${challengeIndex + 1}/3 关：${challengeTargets[challengeIndex].name}。先预测，再检验。`;
+    }
+  }
+  function leaveChallenge(message) {
+    challengeIndex = -1;
+    challengeSolved = false;
+    challengeComplete = false;
+    updateChallengeStatus(message || '已回到自由探索。');
   }
   function render() {
     const pose = Model.pose(parameters);
@@ -102,8 +137,13 @@
       actionStatus.textContent = '请输入控件范围内的有限数值。';
       return;
     }
-    if (key === 'l1' || key === 'l2' || key === 'targetX' || key === 'targetY') clearPrediction();
-    else poseShown = false;
+    if (key === 'targetX' || key === 'targetY') {
+      leaveChallenge('目标已移动，已回到自由探索。');
+      clearPrediction();
+    } else if (key === 'l1' || key === 'l2') {
+      clearPrediction();
+      updateChallengeStatus();
+    } else poseShown = false;
     render();
     actionStatus.textContent = key === 'targetX' || key === 'targetY'
       ? '目标已移动；请重新预测是否可达。' : '机械臂已更新；观察肘点、末端与环带。';
@@ -117,11 +157,14 @@
   predictionInput.addEventListener('change', () => {
     predictionChecked = false;
     poseShown = false;
+    challengeSolved = false;
     render();
+    updateChallengeStatus();
     actionStatus.textContent = '判断已更改；请重新检验预测。';
   });
   for (const [id, x, y] of [['target-near', 120, 40], ['target-far', 180, 0], ['target-inner', 0, 10]]) {
     document.getElementById(id).addEventListener('click', () => {
+      leaveChallenge('已选择自由目标预设。');
       parameters = {...parameters, targetX: x, targetY: y};
       clearPrediction(); render();
       actionStatus.textContent = `目标已设为 (${x}, ${y}) mm；请重新预测。`;
@@ -135,8 +178,37 @@
     }
     predictionChecked = true;
     render();
-    actionStatus.textContent = Model.reachability(parameters).reachable
+    const reachable = Model.reachability(parameters).reachable;
+    challengeSolved = predictionInput.value === (reachable ? 'reachable' : 'unreachable');
+    updateChallengeStatus();
+    actionStatus.textContent = reachable
       ? '可以查看一组关节姿态，再试另一种肘向。' : '当前长度无法到达这个目标；试着改变杆长。';
+  });
+  startChallengeButton.addEventListener('click', () => {
+    parameters = {...Model.defaults};
+    challengeIndex = 0;
+    challengeComplete = false;
+    clearPrediction();
+    render();
+    updateChallengeStatus();
+    actionStatus.textContent = '挑战开始。先判断第一处目标是否可达。';
+  });
+  nextChallengeButton.addEventListener('click', () => {
+    if (challengeIndex < 0 || !challengeSolved) return;
+    if (challengeIndex === challengeTargets.length - 1) {
+      challengeComplete = true;
+      challengeSolved = false;
+      updateChallengeStatus();
+      actionStatus.textContent = '三关挑战完成。可以重新挑战或自由调节机械臂。';
+      return;
+    }
+    challengeIndex += 1;
+    const target = challengeTargets[challengeIndex];
+    parameters = {...parameters, targetX: target.x, targetY: target.y};
+    clearPrediction();
+    render();
+    updateChallengeStatus();
+    actionStatus.textContent = `已进入第 ${challengeIndex + 1}/3 关。先预测目标是否可达。`;
   });
   function showPose(nextBranch) {
     if (!predictionChecked) return;
@@ -152,6 +224,7 @@
   showButton.addEventListener('click', () => showPose(1));
   flipButton.addEventListener('click', () => showPose(-branch));
   document.getElementById('reset-arm').addEventListener('click', () => {
+    leaveChallenge('已恢复默认参数，回到自由探索。');
     parameters = {...Model.defaults};
     clearPrediction(); render();
     actionStatus.textContent = '已恢复默认杆长、角度和目标。';
@@ -169,6 +242,7 @@
   }
   svg.addEventListener('pointerdown', event => {
     if (event.button !== 0) return;
+    leaveChallenge('已拖动目标，回到自由探索。');
     pointerId = event.pointerId;
     svg.setPointerCapture(pointerId);
     updatePointerTarget(event);
@@ -186,4 +260,5 @@
   svg.addEventListener('pointerup', endPointer);
   svg.addEventListener('pointercancel', endPointer);
   render();
+  updateChallengeStatus();
 })();
