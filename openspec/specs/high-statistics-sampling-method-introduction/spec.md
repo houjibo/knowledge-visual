@@ -1,7 +1,7 @@
 # high-statistics-sampling-method-introduction Specification
 
 ## Purpose
-TBD - created by archiving change high-statistics-sampling-task-first-disclosure. Update Purpose after archive.
+让学习者通过运行随机、系统和分层抽样观察样本编号与分层配额，按需查看方法定义和实现边界，并保证键盘与窄屏操作可用。
 
 ## Requirements
 
