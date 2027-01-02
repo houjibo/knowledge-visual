@@ -17,6 +17,18 @@ test('颜色与形状线索产生可复核的预测，揭示标签后持续说�
   await expect(page.locator('#test-examples')).not.toContainText('真实标签：');
   await expect(page.locator('#test-summary')).toHaveText('真实标签尚未查看。当前只显示规则预测。');
 
+  const ruleExplanation = page.locator('#feature-vote-explanation');
+  const predictionBeforeReading = await page.locator('#test-examples').innerText();
+  await expect(ruleExplanation).not.toHaveAttribute('open', '');
+  await expect(page.locator('#rule-boundary')).toContainText('虚构');
+  await ruleExplanation.locator('summary').focus();
+  await page.keyboard.press('Enter');
+  await expect(ruleExplanation).toHaveAttribute('open', '');
+  await expect(ruleExplanation).toContainText('票数相同');
+  await page.keyboard.press('Space');
+  await expect(ruleExplanation).not.toHaveAttribute('open', '');
+  expect(await page.locator('#test-examples').innerText()).toBe(predictionBeforeReading);
+
   await page.getByRole('button', {name: '查看真实标签'}).click();
   await expect(page.locator('#test-summary')).toHaveText('颜色线索：预测正确 2/4，判断错误 1，票数相同而不确定 1。');
   await expect(page.locator('#test-examples')).toContainText('真实标签：苹果；预测错误');
@@ -118,6 +130,9 @@ test('先留下自己的判断和依据，再核对两条规则的票数', async
 test('修订判断保留所见信息，复习图始终说明来自训练卡', async ({page}) => {
   await page.setViewportSize({width: 320, height: 760});
   await page.goto(fruitPage);
+  const ruleSummary = page.locator('#feature-vote-explanation summary');
+  expect(await ruleSummary.evaluate(node => node.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
+  await expect(page.locator('#rule-boundary')).toBeVisible();
   const observed = await page.locator('#training-examples svg').evaluateAll(nodes => nodes.map(n => n.outerHTML));
   const practice = await page.locator('#test-examples svg').evaluateAll(nodes => nodes.map(n => n.outerHTML));
   const trial = await page.locator('#fruit-card svg').evaluate(node => node.outerHTML);

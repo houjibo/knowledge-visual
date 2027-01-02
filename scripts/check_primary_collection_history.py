@@ -42,4 +42,28 @@ def previous_count(name, raw):
                 line = line.replace('0/2','0/1').replace('1/2','1/1')
             lines.append(line)
         text = ''.join(lines)
+        if name == 'tests/browser/primary-ai-feature-classification.spec.js':
+            round113_assertions = (
+                "\n"
+                "  const ruleExplanation = page.locator('#feature-vote-explanation');\n"
+                "  const predictionBeforeReading = await page.locator('#test-examples').innerText();\n"
+                "  await expect(ruleExplanation).not.toHaveAttribute('open', '');\n"
+                "  await expect(page.locator('#rule-boundary')).toContainText('虚构');\n"
+                "  await ruleExplanation.locator('summary').focus();\n"
+                "  await page.keyboard.press('Enter');\n"
+                "  await expect(ruleExplanation).toHaveAttribute('open', '');\n"
+                "  await expect(ruleExplanation).toContainText('票数相同');\n"
+                "  await page.keyboard.press('Space');\n"
+                "  await expect(ruleExplanation).not.toHaveAttribute('open', '');\n"
+                "  expect(await page.locator('#test-examples').innerText()).toBe(predictionBeforeReading);\n"
+            )
+            assert text.count(round113_assertions) == 1
+            text = text.replace(round113_assertions, '', 1)
+            round113_mobile_assertions = (
+                "  const ruleSummary = page.locator('#feature-vote-explanation summary');\n"
+                "  expect(await ruleSummary.evaluate(node => node.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);\n"
+                "  await expect(page.locator('#rule-boundary')).toBeVisible();\n"
+            )
+            assert text.count(round113_mobile_assertions) == 1
+            text = text.replace(round113_mobile_assertions, '', 1)
     return text.encode()
