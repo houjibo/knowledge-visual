@@ -4,7 +4,7 @@
 
 高中数学统计页首卡改为短实验任务。学习者可依次运行简单随机、系统与分层抽样，观察选中编号和分层配额，并重新抽样。每种方法的解释移到默认收起的原生详情。抽样动画、随机过程、重置、样本数量、动态配额及其他统计入口没有改动。
 
-设计见[OpenSpec 提案](../../openspec/changes/high-statistics-sampling-task-first-disclosure/proposal.md)、[设计记录](../../openspec/changes/high-statistics-sampling-task-first-disclosure/design.md)和[任务表](../../openspec/changes/high-statistics-sampling-task-first-disclosure/tasks.md)。
+设计见[OpenSpec 提案](../../openspec/changes/archive/2027-01-02-high-statistics-sampling-task-first-disclosure/proposal.md)、[设计记录](../../openspec/changes/archive/2027-01-02-high-statistics-sampling-task-first-disclosure/design.md)和[任务表](../../openspec/changes/archive/2027-01-02-high-statistics-sampling-task-first-disclosure/tasks.md)。
 
 ## 320px 首态测量
 
@@ -28,7 +28,9 @@
 - 高中统计既有专项、相关统计解释与大学统计交互合计138项通过。覆盖分层配额、三种抽样重置、候选耗尽与续批、数据分组、来源任务、百分位数、样本方差、回归图表、窄屏、文件直开和发布子路径。
 - 全量 `npm run check` 已通过，包含静态检查、浏览器项目覆盖、5880 项桌面/移动浏览器检查（5864 通过、16 项按配置跳过）、430 页冒烟和 11/11 发布回归组。
 - 全站 396 项扫描、优先队列交叉核对、互动覆盖、Markdown 链接及 OpenSpec 严格校验通过。
-- 代码提交 Actions、公网资源核验与归档后验收待完成。
+- 代码提交 `539159541f388e7fb7a6c7823d8fb8c36f113f17` 的 Actions [#53232002066](https://github.com/houjibo/knowledge-visual/actions/runs/53232002066) 七项作业全部成功，含部署、公网资源标记和已发布页面检查。公开 manifest revision 匹配提交，`site_files_modified` 为 `false`，147 项资源核验通过。
+- 公网桌面/移动专项共4项通过。公开统计页长53,006字节，SHA-256 `3e846d077d485e65f00db08bfcf31db3a9919f32fad41badca3c5503033cc2de`，与本地完全一致。
+- OpenSpec 已归档到 `openspec/changes/archive/2027-01-02-high-statistics-sampling-task-first-disclosure/`；全仓 567 项严格 OpenSpec 校验通过。归档文档提交后的 Actions 和公开 manifest 检查待完成。
 - 修改抽样首态后，历史样本方差来源检查增加了页面回退归一化，继续验证其原始课程内容和既有公开资源记录。历史来源记录与发布数据未改。
 
 ## 验收边界

@@ -181,3 +181,7 @@
 
 
 [小学条件分支机器人路线提示按需展开](changes/archive/2027-01-02-primary-condition-robot-guidance-disclosure/proposal.md)以短挑战保留首屏任务，把可选路线和重置提示放入原生详情。320px 首态字符 832→663、最长项 85→44、页面高度 2554→2343px。桌面/移动回归38项通过，Actions [#53169404730](https://github.com/houjibo/knowledge-visual/actions/runs/53169404730) 所有作业成功，公开目标页面 SHA-256 匹配本地，公网专项8项通过。
+
+[初中 AI 手写阈值实验任务优先与方法按需查看](changes/archive/2027-01-02-middle-ai-rule-learned-task-first-disclosure/proposal.md)保留训练、留出评估边界与虚构数据提示，把长方法定义收进按需入口。320px 首态字符792→505，最长项98→55，页面高度2863→2470px；专项16项通过。代码 Actions [#53224862026](https://github.com/houjibo/knowledge-visual/actions/runs/53224862026) 与归档 Actions [#53227832804](https://github.com/houjibo/knowledge-visual/actions/runs/53227832804) 七项作业均成功，归档公开 revision `2d823a9f`，资源核验与发布页面检查通过。
+
+[高中统计三种抽样任务优先与方法按需查看](changes/archive/2027-01-02-high-statistics-sampling-task-first-disclosure/proposal.md)把三种方法对比改成短观察任务，定义按需查看。320px 首态字符782→610，最长项87→79，页面高度2485→2364px；桌面/移动专项4项通过。Actions [#53232002066](https://github.com/houjibo/knowledge-visual/actions/runs/53232002066) 七项作业成功，公开 revision `53915954`、147项资源核验通过，统计页53,006字节与本地SHA-256一致。

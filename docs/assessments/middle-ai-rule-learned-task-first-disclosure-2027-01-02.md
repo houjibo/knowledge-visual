@@ -32,7 +32,7 @@ Chromium 使用 320×800 视口、新的 zh-CN 上下文并阻断站外请求。
 - 代码提交 `eb802fad5ce7c16c9288b71038ed4f7a5e3a382b` 的 Actions [#53224862026](https://github.com/houjibo/knowledge-visual/actions/runs/53224862026) 七项作业全部成功，含公开部署与 147 项资源标记核验。公开 manifest revision 与提交一致，`site_files_modified` 为 `false`。
 - 公开页面、训练控制器、模型和共享进度脚本 SHA-256 与提交一致。页面 `a4edd44456d575dea8d9cdaedb0e91a0b15f382b40bb89bbf72c9753ba8cc98a`，控制器 `83c2759b8533dd640c1c3764ee0788beb32506a78995ab5b6406f5ee78f24474`，模型 `f5d9817d18303b80f03ba10ec2292d9458493cbc23414143ba1c64963326bf9b`，共享进度脚本 `47c513e8288190a4058eb4155118b0de438dae8fd5c45a207b2b04c47a620307`。
 - 公网专项桌面与移动共 8 项通过、8 项按测试配置跳过。跳过项是存储故障注入、文件直开、本地子路径故障检查及外部请求拦截等本机条件测试。
-- OpenSpec 规格已合并到基线并归档；本次归档文档提交和公开检查正在进行。
+- OpenSpec 规格已合并到基线并归档。归档文档提交 `2d823a9f` 的 Actions [#53227832804](https://github.com/houjibo/knowledge-visual/actions/runs/53227832804) 七项作业全部成功，公开 revision 与归档提交一致，`site_files_modified` 为 `false`。147 项资源核验与已发布页面浏览器检查通过。本机再次运行 Python 直连时受 TLS 握手/读取超时影响，远端正式发布核验已通过。
 - 真实数据、学习迁移、真实设备和完整屏幕阅读器听读没有测试。
 
 ## 验收边界
