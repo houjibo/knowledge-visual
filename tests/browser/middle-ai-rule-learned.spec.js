@@ -10,6 +10,9 @@ async function trainAndTest(page) { await page.locator('#train-button').click();
 
 test('真实训练枚举阈值并在同一留出集显示不同错误', async ({page}) => {
   await page.goto(topic);
+  await expect(page.locator('#method-details')).not.toHaveJSProperty('open', true);
+  await expect(page.locator('.task-prompt')).toContainText('选训练卡');
+  await expect(page.locator('.hero')).toContainText('先写一个阈值');
   await expect(page.locator('#test-button')).toBeDisabled();
   await expect(page.locator('#test-rows tr')).toHaveCount(0);
   await page.locator('#train-button').click();
@@ -87,6 +90,13 @@ test('320px 键盘、文件直开和发布子路径', async ({page}) => {
   test.skip(!!process.env.KV_PUBLISHED_BASE_URL, '仅本机文件和发布包');
   await page.setViewportSize({width:320,height:740});
   await page.goto(pathToFileURL(resolve(__dirname,'../../ai/middle/rule-learned-comparison.html')).href);
+  await expect(page.locator('#method-details')).not.toHaveJSProperty('open', true);
+  await page.locator('#method-details > summary').focus(); await page.keyboard.press('Enter');
+  await expect(page.locator('#method-details')).toHaveJSProperty('open', true);
+  await expect(page.locator('#method-details')).toContainText('训练用已知标签选择参数');
+  await page.keyboard.press('Space');
+  await expect(page.locator('#method-details')).not.toHaveJSProperty('open', true);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   await page.locator('#train-button').focus(); await page.keyboard.press('Enter');
   await expect(page.locator('#training-summary')).toContainText('阈值 3、4');
   await page.locator('#test-button').focus(); await page.keyboard.press('Enter');

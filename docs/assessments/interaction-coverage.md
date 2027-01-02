@@ -28,7 +28,7 @@
 - [回答核验实验室 · 初中人工智能](../../ai/middle/output-verification.html)
   - 桌面与 320px 视口核验四条固定模拟回答，检查证据支持/反驳/不足、漏答聚焦、错答修正、本机存储失败及键盘提交；真实设备和屏幕阅读器尚未全面验收。 [middle-ai-output-verification.spec.js](../../tests/browser/middle-ai-output-verification.spec.js)
 - [手写规则与学习阈值 · 初中人工智能](../../ai/middle/rule-learned-comparison.html)
-  - 桌面与移动验证训练子集、阈值误差与并列规则、同一留出集合对照、测试参与选择提示、进度异常、320px 键盘、文件直开及发布子路径；真实数据、真实学习迁移、实机和整页屏幕阅读器仍待核。 [middle-ai-rule-learned.spec.js](../../tests/browser/middle-ai-rule-learned.spec.js)
+  - 桌面与移动验证训练子集、阈值误差与并列规则、同一留出集合对照、测试参与选择提示、进度异常、320px 键盘、文件直开及发布子路径；本轮将实验任务前置，方法说明由原生详情按需查看，留出集边界与并列依据仍可见。真实数据、真实学习迁移、实机和整页屏幕阅读器仍待核。 [middle-ai-rule-learned.spec.js](../../tests/browser/middle-ai-rule-learned.spec.js)
 - [智慧社会系统辨析实验室 · 初中人工智能](../../ai/middle/smart-society-system.html)
   - 将图书咨询规则智能体收进默认折叠的加餐入口，键盘可展开与收起；设置本地规则智能体状态与动作，运行六个案例。活动不连接真实目录或训练模型。 [middle-ai-library-agent.spec.js](../../tests/browser/middle-ai-library-agent.spec.js)
   - 桌面与移动验证虚构城市案例六要素逐项匹配、进度播报、错答停留、已匹配项回看和全对后开放边界判断，系统与单一自动化设备边界、自主可控做法与单一厂商锁定风险、零真实平台连接与站外请求、损坏和拒写进度恢复、首页 AI 学科计数、320px 键盘、文件直开和发布子路径。真实系统调研、平台运维、学习者迁移和整页屏幕阅读器未验收。 [middle-ai-smart-society-system.spec.js](../../tests/browser/middle-ai-smart-society-system.spec.js)
