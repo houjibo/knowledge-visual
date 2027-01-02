@@ -4,7 +4,7 @@
 
 把页面说明压缩为“看线索，判断环境与策略”，当前场景显示题号进度和三项判断提示。作答证据仍包括任务状态、传感读数、状态转移和决策规则。三个概念提示、一次状态转移例子，以及独立的目标最优/示例人选比较默认收起，需时用原生详情打开。已有的 `#rational-behavior` 片段链接会自动展开扩展练习。原四场景答案、反馈、完成保存和重试逻辑保持不变。
 
-交互设计和要求见 [OpenSpec 提案](../../openspec/changes/university-ai-agent-environments-task-first-disclosure/proposal.md)、[设计记录](../../openspec/changes/university-ai-agent-environments-task-first-disclosure/design.md)及[任务表](../../openspec/changes/university-ai-agent-environments-task-first-disclosure/tasks.md)。
+交互设计和要求见 [OpenSpec 提案](../../openspec/changes/archive/2027-01-02-university-ai-agent-environments-task-first-disclosure/proposal.md)、[设计记录](../../openspec/changes/archive/2027-01-02-university-ai-agent-environments-task-first-disclosure/design.md)及[任务表](../../openspec/changes/archive/2027-01-02-university-ai-agent-environments-task-first-disclosure/tasks.md)。
 
 ## 320px 首态测量
 
@@ -27,7 +27,10 @@
 - 智能体环境与理性行为桌面/移动专项合计 18 项通过，覆盖四场景判定与保存、扩展练习、Enter/Space、片段定位、默认折叠、场景进度同步、320px、file 直开和发布子路径。
 - 场景模型仍覆盖 48 组答案组合；CS2023 来源记录和行为比较资源指纹已同步更新。
 - `npm run check` 通过：全量浏览器 5,860 项通过、16 项按配置跳过；430 页冒烟和 11/11 发布回归组通过。回归组计数为 2037 / 22 / 2 / 4 / 3 / 8 / 4 / 5 / 5 / 4 / 5。
-- 静态门禁、互动覆盖、来源与资源指纹、Markdown 链接和严格 OpenSpec 566 项通过。当前变更尚未推送，Actions、公开部署和资源 SHA 验证待完成。真实学习者试用、真实设备检查与完整读屏听读尚未进行。
+- 静态门禁、互动覆盖、来源与资源指纹、Markdown 链接和严格 OpenSpec 566 项通过。
+- 代码提交 `87c4db2095d46ecef7b71f0ea7fcd8d4ccaa63df` 的 Actions [#53217898054](https://github.com/houjibo/knowledge-visual/actions/runs/53217898054) 七个作业全部成功，含 147 项公开资源标记验证。公开 `release-version.json` revision 与代码提交一致，`site_files_modified` 为 `false`。
+- 公开 HTML、控制器、模型和样式资源与提交 SHA-256 一致。HTML `6663cfb61b397ad733f23dd672685f8eb2a20adb0c555d94150673de3ef4226a`，样式 `5b17b2503d8298a51dd5bf17bd21ff87e4c91575db884293c6a794dff7d53158`，场景控制器 `033ed83883b3e20523aca998924a9b860dd0bb8d7b5d9db0a07262b16ca91ae6`，行为控制器 `57674b1606b29ac43529252f46646004c73237eaa6008598a332a5422eb2bae0`。两项模型哈希分别为 `7f202862cd4388ffaf467baaf4aea1d68ec36b1baa7df96657e6c032b1c85750` 与 `662b7c5dd750f6ec8e862a9c2ab29ae7c3d0cafc213e00a526314f24782ef893`，共享进度脚本为 `47c513e8288190a4058eb4155118b0de438dae8fd5c45a207b2b04c47a620307`。
+- 真实学习者试用、真实设备检查与完整读屏听读尚未进行。
 
 ## 验收边界
 
