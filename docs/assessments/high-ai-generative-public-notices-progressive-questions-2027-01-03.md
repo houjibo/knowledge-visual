@@ -28,4 +28,4 @@
 
 - [本轮全站扫描](../plans/interaction-redesign/checks/scan-results-2027-01-03-round115.json)
 - [本轮优先队列](../plans/interaction-redesign/checks/queue-2027-01-03-round115.csv)
-- [OpenSpec 变更方案](../../openspec/changes/high-ai-generative-public-notices-progressive-questions/proposal.md)
+- [OpenSpec 变更方案](../../openspec/changes/archive/2027-01-03-high-ai-generative-public-notices-progressive-questions/proposal.md)

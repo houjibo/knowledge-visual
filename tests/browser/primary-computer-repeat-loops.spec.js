@@ -16,20 +16,36 @@ async function expectPosition(page, column, row) {
   await expect(page.locator('#robot-grid')).toHaveAttribute('data-row', String(row));
 }
 
-test('循环展开与每一步坐标、轮次和两种程序标记一致', async ({page}) => {
+test('循环展开与每一步状态一致，辅助说明可键盘按需查看', async ({page}, info) => {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(topic);
+  if (process.env.KV_CAPTURE_REPEAT_LOOPS === '1') {
+    const width = info.project.name === 'mobile' ? 320 : 1280;
+    await page.locator('main').screenshot({path: resolve(process.cwd(), `docs/assessments/evidence/repeat-loops-round116-${width}.png`)});
+  }
   expect(await page.locator('#repeat-count option').evaluateAll(options => options.map(option => option.value))).toEqual(['1', '2', '3', '4']);
   await expect(page.locator('#body-first')).toHaveValue('right');
   await expect(page.locator('#body-second')).toHaveValue('up');
   await expect(page.locator('#expanded-commands li')).toHaveCount(4);
   await expect(page.locator('[aria-current="step"]')).toHaveCount(0);
+  await expect(page.locator('#completion-boundary')).toContainText('无碰撞');
+  const guides = page.locator('.loop-guides details');
+  await expect(guides).toHaveCount(2);
+  await expect(guides.nth(0)).not.toHaveAttribute('open', '');
+  const helpSummary = guides.nth(0).locator('summary');
+  expect(await helpSummary.evaluate(element => element.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
+  await helpSummary.focus();
+  await page.keyboard.press('Enter');
+  await expect(guides.nth(0)).toHaveAttribute('open', '');
   await page.locator('#repeat-count').selectOption('3');
   await expect(page.locator('#loop-body li')).toHaveCount(2);
   await expect(page.locator('#expanded-commands li')).toHaveCount(6);
   await expect(page.locator('#loop-summary')).toContainText('6');
   await expect(page.locator('#comparison-note')).toBeVisible();
+  await expect(page.locator('#comparison-note')).toContainText('6 步');
+  await page.keyboard.press('Space');
+  await expect(guides.nth(0)).not.toHaveAttribute('open', '');
   const positions = [[2,5], [2,4], [3,4], [3,3], [4,3], [4,2]];
   for (const [index, [column, row]] of positions.entries()) {
     const expanded = page.locator('#expanded-commands li').nth(index);
