@@ -12,4 +12,4 @@
 ## 3. Acceptance and Delivery
 
 - [x] 3.1 Run focused tests, full project checks, narrow-screen review and the updated scan/queue
-- [ ] 3.2 Update assessment and audit, archive OpenSpec, commit, push and verify the public release
+- [x] 3.2 Update assessment and audit, archive OpenSpec, commit, push and verify the public release
