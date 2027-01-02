@@ -12,4 +12,4 @@
 ## 3. Acceptance and Delivery
 
 - [x] 3.1 Run page tests, full checks, scan and queue update
-- [ ] 3.2 Update assessment and plan records, archive OpenSpec, commit, push and verify public behavior
+- [x] 3.2 Update assessment and plan records, archive OpenSpec, commit, push and verify public behavior

@@ -22,7 +22,7 @@
 
 全站扫描覆盖 396 个主题，根级溢出、未标记自制控件均为零。桌面/移动专项 10 项通过，包括首态、样例门槛、逐题订正、键盘焦点、窄屏、目录入口、存储失败重试、文件直开和脚本故障。模型 16 种答案组合通过，历史课程证据检查 2 项通过。
 
-本地截图已检查，记录的是看完样例后进入第一题的状态，避免只展示答完的页面。见[320px](evidence/generative-notices-round115-320.png)和[1280px](evidence/generative-notices-round115-1280.png)。全量 `npm run check` 通过，桌面/移动 Playwright 项目各收集 2,943 项，430 页加载冒烟和 11/11 发布浏览器组完成；严格 OpenSpec 568/568 通过。远端 Actions 与公开站点核验将在提交后补记。未进行真实设备、完整读屏听读或学生试用。
+本地截图已检查，记录的是看完样例后进入第一题的状态，避免只展示答完的页面。见[320px](evidence/generative-notices-round115-320.png)和[1280px](evidence/generative-notices-round115-1280.png)。全量 `npm run check` 通过，桌面/移动 Playwright 项目各收集 2,943 项，430 页加载冒烟和 11/11 发布浏览器组完成；严格 OpenSpec 568/568 通过。提交 `a3cab1fcbd42bb127754efed276b5df625c44e13` 的 [GitHub Actions #53333753645](https://github.com/houjibo/knowledge-visual/actions/runs/53333753645) 7 项作业全部成功。公开 `release-version.json` revision 与提交一致，`site_files_modified:false`；目标 HTML、控制器、模型、共享样式和进度脚本共 5 项 SHA-256 与本地匹配。公网桌面/移动专项 10/10 通过。未进行真实设备、完整读屏听读或学生试用。
 
 ## 相关记录
 
